@@ -1416,7 +1416,7 @@ def _talk_mode_selector(profile: dict) -> str:
         key=f"talk_context_{active}",
         placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
     )
-    with st.container(horizontal=True, gap=None):
+    with st.container(horizontal=True, gap="small"):
         if st.button(
             "Send to Insta Talk",
             key="talk_send_mode",
