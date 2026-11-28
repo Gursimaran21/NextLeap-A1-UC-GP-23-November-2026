@@ -113,6 +113,16 @@ st.markdown(
       [data-testid="stButton"]:has([title="Clear personal note"]) {
         margin-left: -3px !important;
       }
+      [data-testid="stButton"]:has([title="Clear personal note"]) > button {
+        width: auto !important;
+        min-width: max-content !important;
+      }
+      [data-testid="stButton"]:has([title="Clear personal note"]) [data-testid="stMarkdownContainer"] {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        width: auto !important;
+      }
       [data-testid="stButton"]:has([title="Refresh own care plan"]) {
         margin-left: -16px !important;
       }
