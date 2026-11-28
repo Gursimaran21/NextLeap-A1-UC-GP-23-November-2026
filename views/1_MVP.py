@@ -1348,7 +1348,7 @@ def _talk_mode_selector(profile: dict) -> str:
     context = st.text_input(
         "Add context for this mode (optional)",
         key=f"talk_context_{active}",
-        placeholder="e.g., Deep cleaning was 9 months ago",
+        placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
     )
     send_col, clear_col, _ = st.columns([158, 170, 800])
     with send_col:
