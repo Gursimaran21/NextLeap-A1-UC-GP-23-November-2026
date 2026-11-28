@@ -1434,10 +1434,6 @@ def _render_decider(profile: dict) -> None:
     if voice_text:
         _handle_talk(active_mode, voice_text, profile, replace=True)
 
-    prompt = st.chat_input("What's going on at home? (no personal details)")
-    if prompt:
-        _handle_talk(active_mode, prompt, profile, replace=True)
-
 
 def _render_reflection() -> None:
     st.subheader("Step 4: Insta Talk after a service")
