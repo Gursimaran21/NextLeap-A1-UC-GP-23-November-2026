@@ -260,6 +260,67 @@ st.markdown(
       [data-testid="stButton"]:has([title="Add private reminder to Step 2"]) > button * {
         color: #FFFFFF !important;
       }
+      /* Compact purple Quick prompts. */
+      [data-testid="stButton"]:has([title="AC not cooling"]) > button,
+      [data-testid="stButton"]:has([title="Tap dripping"]) > button,
+      [data-testid="stButton"]:has([title="Deep cleaning"]) > button,
+      [data-testid="stButton"]:has([title="Pest control"]) > button,
+      [data-testid="stButton"]:has([title="Explain AC service"]) > button,
+      [data-testid="stButton"]:has([title="After AC service"]) > button {
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stButton"]:has([title="AC not cooling"]) > button *,
+      [data-testid="stButton"]:has([title="Tap dripping"]) > button *,
+      [data-testid="stButton"]:has([title="Deep cleaning"]) > button *,
+      [data-testid="stButton"]:has([title="Pest control"]) > button *,
+      [data-testid="stButton"]:has([title="Explain AC service"]) > button *,
+      [data-testid="stButton"]:has([title="After AC service"]) > button *,
+      [data-testid="stButton"]:has([title="AC not cooling"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Tap dripping"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Deep cleaning"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Pest control"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Explain AC service"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="After AC service"]) [data-testid="stMarkdownContainer"] {
+        font-size: 12px !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        width: auto !important;
+      }
+      [data-testid="stButton"]:has([title="AC not cooling"]) > button,
+      [data-testid="stButton"]:has([title="AC not cooling"]) > button:hover,
+      [data-testid="stButton"]:has([title="Tap dripping"]) > button,
+      [data-testid="stButton"]:has([title="Tap dripping"]) > button:hover,
+      [data-testid="stButton"]:has([title="Deep cleaning"]) > button,
+      [data-testid="stButton"]:has([title="Deep cleaning"]) > button:hover,
+      [data-testid="stButton"]:has([title="Pest control"]) > button,
+      [data-testid="stButton"]:has([title="Pest control"]) > button:hover,
+      [data-testid="stButton"]:has([title="Explain AC service"]) > button,
+      [data-testid="stButton"]:has([title="Explain AC service"]) > button:hover,
+      [data-testid="stButton"]:has([title="After AC service"]) > button,
+      [data-testid="stButton"]:has([title="After AC service"]) > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stButton"]:has([title="AC not cooling"]) > button,
+      [data-testid="stButton"]:has([title="AC not cooling"]) > button *,
+      [data-testid="stButton"]:has([title="Tap dripping"]) > button,
+      [data-testid="stButton"]:has([title="Tap dripping"]) > button *,
+      [data-testid="stButton"]:has([title="Deep cleaning"]) > button,
+      [data-testid="stButton"]:has([title="Deep cleaning"]) > button *,
+      [data-testid="stButton"]:has([title="Pest control"]) > button,
+      [data-testid="stButton"]:has([title="Pest control"]) > button *,
+      [data-testid="stButton"]:has([title="Explain AC service"]) > button,
+      [data-testid="stButton"]:has([title="Explain AC service"]) > button *,
+      [data-testid="stButton"]:has([title="After AC service"]) > button,
+      [data-testid="stButton"]:has([title="After AC service"]) > button * {
+        color: #FFFFFF !important;
+      }
       [data-testid="stProgress"] [data-testid="stProgressBarTrack"] > div {
         background-color: #500C6B !important;
       }

@@ -1387,10 +1387,23 @@ def _render_decider(profile: dict) -> None:
 
     st.markdown("**Quick prompts**")
     st.caption("Tap an example to send it, or type your own below. Examples are not instructions.")
-    prompt_cols = st.columns(4)
+    compact_labels = {
+        "AC not cooling",
+        "Tap dripping",
+        "Deep cleaning",
+        "Pest control",
+        "Explain AC service",
+        "After AC service",
+    }
+    prompt_cols = st.columns(len(QUICK_PROMPTS))
     for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
-        with prompt_cols[idx % 4]:
-            if st.button(label, key=f"quick_prompt_{idx}", width="stretch"):
+        with prompt_cols[idx]:
+            if st.button(
+                label,
+                key=f"quick_prompt_{idx}",
+                width="content",
+                type="primary" if label in compact_labels else "secondary",
+            ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
 
