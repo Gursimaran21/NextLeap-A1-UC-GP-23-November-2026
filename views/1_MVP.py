@@ -297,6 +297,8 @@ def _init_state() -> None:
         "intake_service": insta_talk.CARE_PLAN_CATEGORIES[0],
         "mvp_leading": {},
         "mvp_reflection_text": "",
+        "mvp_reflection_seq": 0,
+        "mvp_saved_service_details": None,
         "mvp_custom_need": "",
         "mvp_chat": [],
         "mvp_pending_clarification": None,
@@ -1396,9 +1398,10 @@ def _clear_text_box(key: str) -> None:
     st.session_state[key] = ""
 
 
-def _clear_reflection_box() -> None:
-    """Clear the Step 4 note and remount its widget so the visible box empties."""
+def _reset_service_details() -> None:
+    """Clear the Step 4 note, its saved snapshot, and remount the note widget."""
     st.session_state.mvp_reflection_text = ""
+    st.session_state.mvp_saved_service_details = None
     st.session_state.mvp_reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0)) + 1
 
 
@@ -1711,16 +1714,57 @@ def _render_reflection() -> None:
         with st.container(border=True):
             st.markdown("**Your answer**")
             st.markdown(str(text).strip())
-        with st.container(horizontal=True, gap="small"):
-            if st.button("Submit", key="reflection_submit", width="content"):
-                st.session_state.mvp_reflection_submitted = str(text).strip()
-                st.success("Your answer is submitted.")
-            st.button(
-                "Clear Insta Talk service",
-                key="reflection_clear",
-                on_click=_clear_reflection_box,
-                width="content",
+
+    with st.container(horizontal=True, gap="small"):
+        if st.button(
+            "Save Insta Talk service details",
+            key="save_service_details",
+            type="primary",
+            width="content",
+        ):
+            note = str(text or "").strip()
+            if note:
+                st.session_state.mvp_saved_service_details = {
+                    "note": note,
+                    "saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                }
+                st.success("Insta Talk service details saved.")
+            else:
+                st.warning("Write a note before saving service details.")
+        st.button(
+            "Reset",
+            key="reset_service_details",
+            on_click=_reset_service_details,
+            width="content",
+        )
+
+    saved = st.session_state.get("mvp_saved_service_details")
+    if saved:
+        st.caption("Saved service snapshot for the session")
+        snapshot_rows = [
+            {"Section": "Insta Talk service", "Field": "Note for next time", "Value": saved.get("note", "")},
+            {"Section": "Insta Talk service", "Field": "Saved at", "Value": saved.get("saved_at", "")},
+        ]
+        header_html = "".join(
+            f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
+            f'padding:8px 10px; font-size:13px;">{col}</th>'
+            for col in ("Section", "Field", "Value")
+        )
+        body_html = "".join(
+            "<tr>"
+            + "".join(
+                f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
+                f'font-size:13px;">{html.escape(str(row[col]))}</td>'
+                for col in ("Section", "Field", "Value")
             )
+            + "</tr>"
+            for row in snapshot_rows
+        )
+        st.markdown(
+            f'<table style="width:100%; border-collapse:collapse;">'
+            f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+            unsafe_allow_html=True,
+        )
 
     if st.button("Aftercare check", key="aftercare_check"):
         result = insta_talk.mode_response(

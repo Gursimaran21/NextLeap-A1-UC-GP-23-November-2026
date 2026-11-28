@@ -142,32 +142,37 @@ st.markdown(
         text-overflow: clip !important;
         width: auto !important;
       }
-      [data-testid="stButton"]:has([title="Submit"]) > button,
-      [data-testid="stButton"]:has([title="Submit"]) > button:hover,
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) > button,
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) > button:hover {
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button,
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button,
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button * {
+        color: #FFFFFF !important;
+      }
+      [data-testid="stButton"]:has([title="Reset"]) > button,
+      [data-testid="stButton"]:has([title="Reset"]) > button:hover {
         background-color: #EBDFF0 !important;
         border: 1px solid #D9C6E0 !important;
       }
-      [data-testid="stButton"]:has([title="Submit"]) > button,
-      [data-testid="stButton"]:has([title="Submit"]) > button *,
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) > button,
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) > button * {
+      [data-testid="stButton"]:has([title="Reset"]) > button,
+      [data-testid="stButton"]:has([title="Reset"]) > button * {
         color: #500C6B !important;
       }
-      [data-testid="stButton"]:has([title="Submit"]) > button,
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) > button {
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button,
+      [data-testid="stButton"]:has([title="Reset"]) > button {
         width: auto !important;
         min-width: max-content !important;
       }
-      [data-testid="stButton"]:has([title="Submit"]) [data-testid="stMarkdownContainer"],
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) [data-testid="stMarkdownContainer"] {
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Reset"]) [data-testid="stMarkdownContainer"] {
         white-space: normal !important;
         overflow: visible !important;
         text-overflow: clip !important;
         width: auto !important;
       }
-      [data-testid="stButton"]:has([title="Clear Insta Talk service"]) {
+      [data-testid="stButton"]:has([title="Reset"]) {
         margin-left: -3px !important;
       }
       [data-testid="stButton"]:has([title="Refresh own care plan"]) {
