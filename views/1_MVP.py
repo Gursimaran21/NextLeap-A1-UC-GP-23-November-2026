@@ -1361,7 +1361,7 @@ def _talk_mode_selector(profile: dict) -> str:
         placeholder="e.g., Deep cleaning was 9 months ago",
     )
     if st.button("Send to Insta Talk", key="talk_send_mode", type="primary"):
-        _handle_talk(active, context, profile)
+        _handle_talk(active, context, profile, replace=True)
     return active
 
 
@@ -1381,7 +1381,7 @@ def _render_decider(profile: dict) -> None:
         with prompt_cols[idx]:
             if st.button(label, key=f"quick_prompt_{idx}", width="stretch"):
                 st.session_state.mvp_talk_mode = mode
-                _handle_talk(mode, text, profile)
+                _handle_talk(mode, text, profile, replace=True)
 
     st.divider()
     _talk_mode_selector(profile)
@@ -1425,11 +1425,11 @@ def _render_decider(profile: dict) -> None:
         "hca_voice_step3",
     )
     if voice_text:
-        _handle_talk(active_mode, voice_text, profile)
+        _handle_talk(active_mode, voice_text, profile, replace=True)
 
     prompt = st.chat_input("What's going on at home? (no personal details)")
     if prompt:
-        _handle_talk(active_mode, prompt, profile)
+        _handle_talk(active_mode, prompt, profile, replace=True)
 
 
 def _render_reflection() -> None:
