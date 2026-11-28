@@ -140,6 +140,10 @@ QUICK_PROMPTS = [
     ("Tap dripping", "Decide", "Tap dripping"),
     ("No need right now", "No action", "No service needed right now"),
     ("Planning cue", "Next 90 days", "Deep cleaning was 9 months ago"),
+    ("Deep cleaning", "Decide", "Deep cleaning"),
+    ("Pest control", "Decide", "Pest control"),
+    ("Explain AC service", "Explain", "AC Service"),
+    ("After AC service", "Aftercare", "AC Service"),
 ]
 
 HISTORY_FIELDS = [
@@ -1383,9 +1387,9 @@ def _render_decider(profile: dict) -> None:
 
     st.markdown("**Quick prompts**")
     st.caption("Tap an example to send it, or type your own below. Examples are not instructions.")
-    prompt_cols = st.columns(len(QUICK_PROMPTS))
+    prompt_cols = st.columns(4)
     for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
-        with prompt_cols[idx]:
+        with prompt_cols[idx % 4]:
             if st.button(label, key=f"quick_prompt_{idx}", width="stretch"):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
