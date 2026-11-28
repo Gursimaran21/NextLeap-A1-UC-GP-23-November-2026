@@ -138,12 +138,12 @@ STEPS = [
 QUICK_PROMPTS = [
     ("AC not cooling", "Decide", "AC not cooling"),
     ("Tap dripping", "Decide", "Tap dripping"),
-    ("No need right now", "No action", "No service needed right now"),
-    ("Planning cue", "Next 90 days", "Deep cleaning was 9 months ago"),
     ("Deep cleaning", "Decide", "Deep cleaning"),
     ("Pest control", "Decide", "Pest control"),
     ("Explain AC service", "Explain", "AC Service"),
     ("After AC service", "Aftercare", "AC Service"),
+    ("No need right now", "No action", "No service needed right now"),
+    ("Planning cue", "Next 90 days", "Deep cleaning was 9 months ago"),
 ]
 
 HISTORY_FIELDS = [
