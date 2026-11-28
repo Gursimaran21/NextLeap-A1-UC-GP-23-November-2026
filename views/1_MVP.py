@@ -1396,6 +1396,56 @@ def _clear_text_box(key: str) -> None:
     st.session_state[key] = ""
 
 
+def _insta_talk_session_markdown() -> str:
+    """Build a compact, private markdown export of the current Step 3 conversation."""
+    lines = [
+        "# Insta Talk session",
+        "",
+        "Public prototype · No bookings · No account access · Public information only",
+        "",
+        f"Exported: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        "",
+    ]
+    turns = 0
+    for msg in list(st.session_state.get("mvp_chat", [])):
+        role = "You" if msg.get("role") == "user" else "Insta Talk"
+        content = str(msg.get("content") or "").strip()
+        if not content:
+            continue
+        if role == "You":
+            turns += 1
+            lines.extend([f"## Turn {turns}", "", "**You**", "", content, ""])
+        else:
+            lines.extend(["**Insta Talk**", "", content, ""])
+            meta = msg.get("meta") or {}
+            if meta:
+                lines.append(
+                    "Tool: "
+                    + str(meta.get("chosen_tool", ""))
+                    + " · Route: "
+                    + str(meta.get("route", ""))
+                    + " · Confidence: "
+                    + str(meta.get("confidence", ""))
+                )
+            questions = list(meta.get("clarifying_questions") or [])
+            if questions:
+                lines.extend(["", "Clarifying questions:"])
+                lines.extend([f"- {q}" for q in questions])
+            reference = meta.get("public_reference") or {}
+            if meta.get("used_public_reference") and reference:
+                lines.extend(
+                    [
+                        "",
+                        "Public reference: "
+                        + str(reference.get("basis", ""))
+                        + (f" — {reference.get('source_url')}" if reference.get("source_url") else ""),
+                    ]
+                )
+            lines.append("")
+    lines.extend(["", "From Urban Company,", "Insta Talk"])
+    return "\n".join(lines).strip() + "\n"
+
+
 def _talk_mode_selector(profile: dict) -> str:
     st.markdown("**Insta Talk modes**")
     pending = st.session_state.get("mvp_pending_clarification")
@@ -1605,6 +1655,20 @@ def _render_decider(profile: dict) -> None:
             _handle_clarification_answer(pending, voice_text, profile)
         else:
             _handle_talk(active_mode, voice_text, profile, replace=True)
+
+    if st.session_state.get("mvp_chat"):
+        st.divider()
+        st.markdown("**Session export**")
+        st.caption("Download this Insta Talk conversation as a private PDF file.")
+        session_md = _insta_talk_session_markdown()
+        st.download_button(
+            "Download Insta Talk session (PDF)",
+            data=export.md_to_pdf_bytes(session_md),
+            file_name="insta_talk_session.pdf",
+            mime="application/pdf",
+            type="primary",
+            width="content",
+        )
 
 
 def _render_reflection() -> None:
