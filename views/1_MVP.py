@@ -1376,6 +1376,22 @@ def _talk_mode_selector(profile: dict) -> str:
     return active
 
 
+def _ac_quick_prompt_preview():
+    """Return the AC-not-cooling quick-prompt turn for inline display."""
+    chat = list(st.session_state.get("mvp_chat", []))
+    if len(chat) < 2:
+        return None
+    user_msg, assistant_msg = chat[-2], chat[-1]
+    if user_msg.get("role") != "user" or assistant_msg.get("role") != "assistant":
+        return None
+    if str(user_msg.get("content", "")) != "AC not cooling":
+        return None
+    meta = assistant_msg.get("meta") or {}
+    if meta.get("mode") != "Decide":
+        return None
+    return user_msg, assistant_msg, meta
+
+
 def _render_decider(profile: dict) -> None:
     st.subheader("Step 3: Insta Talk — Need Decider")
     st.caption(
@@ -1407,37 +1423,54 @@ def _render_decider(profile: dict) -> None:
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
 
+    preview = _ac_quick_prompt_preview()
+    if preview:
+        user_msg, assistant_msg, meta = preview
+        with st.container(border=True):
+            st.markdown(str(user_msg.get("content", "")))
+            st.markdown(str(assistant_msg.get("content", "")))
+            st.caption(
+                f"Tool used this turn: `{meta.get('chosen_tool','')}` · "
+                f"Route: {meta.get('route','')} · Confidence: {meta.get('confidence','')}"
+            )
+            pr = meta.get("public_reference")
+            if meta.get("used_public_reference") and pr:
+                st.info(f"Public reference: {pr.get('basis','')} ")
+                if pr.get("source_url"):
+                    st.markdown(f"[Source]({pr['source_url']})")
+
     st.divider()
     _talk_mode_selector(profile)
 
-    for idx, msg in enumerate(list(st.session_state.mvp_chat)):
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-            if msg.get("meta"):
-                m = msg["meta"]
-                st.caption(
-                    f"Tool used this turn: `{m.get('chosen_tool','')}` · "
-                    f"Route: {m.get('route','')} · Confidence: {m.get('confidence','')}"
-                )
-                if m.get("clarifying_questions"):
-                    st.markdown("**Clarifying questions:**")
-                    for q in m["clarifying_questions"]:
-                        st.markdown(f"- {q}")
-                if m.get("used_public_reference") and m.get("public_reference"):
-                    pr = m["public_reference"]
-                    st.info(f"Public reference: {pr.get('basis','')} ")
-                    if pr.get("source_url"):
-                        st.markdown(f"[Source]({pr['source_url']})")
-                if m.get("plan_item") and st.button(
-                    "Add private reminder to Step 2",
-                    key=f"add_plan_cue_{idx}",
-                    type="primary",
-                ):
-                    plan = list(st.session_state.get("mvp_plan", []))
-                    plan.append(dict(m["plan_item"]))
-                    st.session_state.mvp_plan = plan
-                    st.session_state.mvp_plan_summary = ""
-                    st.success("Private cue added to the Step 2 plan.")
+    if not preview:
+        for idx, msg in enumerate(list(st.session_state.mvp_chat)):
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+                if msg.get("meta"):
+                    m = msg["meta"]
+                    st.caption(
+                        f"Tool used this turn: `{m.get('chosen_tool','')}` · "
+                        f"Route: {m.get('route','')} · Confidence: {m.get('confidence','')}"
+                    )
+                    if m.get("clarifying_questions"):
+                        st.markdown("**Clarifying questions:**")
+                        for q in m["clarifying_questions"]:
+                            st.markdown(f"- {q}")
+                    if m.get("used_public_reference") and m.get("public_reference"):
+                        pr = m["public_reference"]
+                        st.info(f"Public reference: {pr.get('basis','')} ")
+                        if pr.get("source_url"):
+                            st.markdown(f"[Source]({pr['source_url']})")
+                    if m.get("plan_item") and st.button(
+                        "Add private reminder to Step 2",
+                        key=f"add_plan_cue_{idx}",
+                        type="primary",
+                    ):
+                        plan = list(st.session_state.get("mvp_plan", []))
+                        plan.append(dict(m["plan_item"]))
+                        st.session_state.mvp_plan = plan
+                        st.session_state.mvp_plan_summary = ""
+                        st.success("Private cue added to the Step 2 plan.")
 
     last_assistant = next(
         (m for m in reversed(list(st.session_state.mvp_chat)) if m["role"] == "assistant"),
