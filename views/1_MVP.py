@@ -299,6 +299,7 @@ def _init_state() -> None:
         "mvp_reflection_text": "",
         "mvp_reflection_seq": 0,
         "mvp_saved_service_details": None,
+        "mvp_save_notice": None,
         "mvp_custom_need": "",
         "mvp_chat": [],
         "mvp_pending_clarification": None,
@@ -1402,6 +1403,7 @@ def _reset_service_details() -> None:
     """Clear the Step 4 note, its saved snapshot, and remount the note widget."""
     st.session_state.mvp_reflection_text = ""
     st.session_state.mvp_saved_service_details = None
+    st.session_state.mvp_save_notice = None
     st.session_state.mvp_reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0)) + 1
 
 
@@ -1711,28 +1713,35 @@ def _render_reflection() -> None:
     st.session_state.mvp_reflection_text = text
 
     with st.container(horizontal=True, gap="small"):
-        with st.container(width="content"):
-            if st.button(
-                "Save Insta Talk service details",
-                key="save_service_details",
-                type="primary",
-                width="content",
-            ):
-                note = str(text or "").strip()
-                if note:
-                    st.session_state.mvp_saved_service_details = {
-                        "note": note,
-                        "saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-                    }
-                    st.success("Insta Talk service details saved.")
-                else:
-                    st.warning("Write a note before saving service details.")
+        if st.button(
+            "Save Insta Talk service details",
+            key="save_service_details",
+            type="primary",
+            width="content",
+        ):
+            note = str(text or "").strip()
+            if note:
+                st.session_state.mvp_saved_service_details = {
+                    "note": note,
+                    "saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                }
+                st.session_state.mvp_save_notice = "success"
+            else:
+                st.session_state.mvp_save_notice = "warning"
         st.button(
             "Reset",
             key="reset_service_details",
             on_click=_reset_service_details,
             width="content",
         )
+
+    notice = st.session_state.get("mvp_save_notice")
+    if notice == "success":
+        with st.container(width="content"):
+            st.success("Insta Talk service details saved.")
+    elif notice == "warning":
+        with st.container(width="content"):
+            st.warning("Write a note before saving service details.")
 
     saved = st.session_state.get("mvp_saved_service_details")
     if saved:
