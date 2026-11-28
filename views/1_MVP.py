@@ -1552,12 +1552,22 @@ def _render_decider(profile: dict) -> None:
                                 key="clarify_answer",
                                 placeholder="e.g., Kitchen socket needs fixing",
                             )
-                            if st.button(
-                                "Send answer to Insta Talk",
-                                key="clarify_send",
-                                type="primary",
-                            ):
-                                _handle_clarification_answer(pending, answer, profile)
+                            with st.container(horizontal=True, gap="small"):
+                                if st.button(
+                                    "Send answer to Insta Talk",
+                                    key="clarify_send",
+                                    type="primary",
+                                    width="content",
+                                ):
+                                    _handle_clarification_answer(pending, answer, profile)
+                                st.button(
+                                    "Clear answer to Insta Talk",
+                                    key="clarify_clear",
+                                    type="secondary",
+                                    width="content",
+                                    on_click=_clear_text_box,
+                                    args=("clarify_answer",),
+                                )
                     if m.get("used_public_reference") and m.get("public_reference"):
                         pr = m["public_reference"]
                         st.info(f"Public reference: {pr.get('basis','')} ")
