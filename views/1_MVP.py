@@ -1715,7 +1715,8 @@ def _render_reflection() -> None:
             st.markdown("**Your answer**")
             st.markdown(str(text).strip())
 
-    with st.container(horizontal=True, gap="small"):
+    save_col, reset_col = st.columns([3, 1])
+    with save_col:
         if st.button(
             "Save Insta Talk service details",
             key="save_service_details",
@@ -1728,9 +1729,11 @@ def _render_reflection() -> None:
                     "note": note,
                     "saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                 }
-                st.success("Insta Talk service details saved.")
+                with st.container(width="content"):
+                    st.success("Insta Talk service details saved.")
             else:
                 st.warning("Write a note before saving service details.")
+    with reset_col:
         st.button(
             "Reset",
             key="reset_service_details",
