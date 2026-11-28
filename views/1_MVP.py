@@ -1416,8 +1416,7 @@ def _talk_mode_selector(profile: dict) -> str:
         key=f"talk_context_{active}",
         placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
     )
-    send_col, clear_col, _ = st.columns([158, 600, 370], gap="small")
-    with send_col:
+    with st.container(horizontal=True, gap="small"):
         if st.button(
             "Send to Insta Talk",
             key="talk_send_mode",
@@ -1429,26 +1428,24 @@ def _talk_mode_selector(profile: dict) -> str:
                 _handle_clarification_answer(pending, context, profile)
             else:
                 _handle_talk(active, context, profile, replace=True)
-    with clear_col:
-        with st.container(horizontal=True, gap="small"):
-            if st.button(
-                "Clear Insta Talk modes",
-                key="talk_mode_clear",
-                type="secondary",
-                width="content",
-            ):
-                st.session_state.mvp_chat = []
-                st.session_state.mvp_pending_clarification = None
-                st.session_state.mvp_talk_mode = "Decide"
-                st.rerun()
-            st.button(
-                "Clear Context mode",
-                key="clear_context_mode",
-                type="secondary",
-                width="content",
-                on_click=_clear_text_box,
-                args=(f"talk_context_{active}",),
-            )
+        if st.button(
+            "Clear Insta Talk modes",
+            key="talk_mode_clear",
+            type="secondary",
+            width="content",
+        ):
+            st.session_state.mvp_chat = []
+            st.session_state.mvp_pending_clarification = None
+            st.session_state.mvp_talk_mode = "Decide"
+            st.rerun()
+        st.button(
+            "Clear Context mode",
+            key="clear_context_mode",
+            type="secondary",
+            width="content",
+            on_click=_clear_text_box,
+            args=(f"talk_context_{active}",),
+        )
     return active
 
 
