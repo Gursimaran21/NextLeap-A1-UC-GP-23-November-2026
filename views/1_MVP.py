@@ -1110,7 +1110,7 @@ def _render_calendar(profile: dict) -> None:
                 placeholder="e.g., Bathroom cleaning",
                 key="mvp_custom_need",
             )
-            with st.container(horizontal=True, gap=None):
+            with st.container(horizontal=True, gap="small"):
                 if st.button("Add as personal note", type="primary", width="content") and st.session_state.get("mvp_custom_need", "").strip():
                     custom = st.session_state.mvp_custom_need
                     plan = list(st.session_state.get("mvp_plan", []))
@@ -1416,13 +1416,13 @@ def _talk_mode_selector(profile: dict) -> str:
         key=f"talk_context_{active}",
         placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
     )
-    send_col, clear_col, _ = st.columns([158, 600, 370], gap=None)
+    send_col, clear_col, _ = st.columns([158, 600, 370], gap="small")
     with send_col:
         if st.button(
             "Send to Insta Talk",
             key="talk_send_mode",
             type="primary",
-            width=170,
+            width="content",
         ):
             pending = st.session_state.get("mvp_pending_clarification")
             if pending and str(context or "").strip():
