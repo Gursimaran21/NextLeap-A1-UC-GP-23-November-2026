@@ -110,6 +110,9 @@ st.markdown(
       [data-testid="stButton"]:has([title="Clear personal note"]) > button * {
         color: #500C6B !important;
       }
+      [data-testid="stButton"]:has([title="Clear personal note"]) {
+        margin-left: -3px !important;
+      }
       [data-testid="stButton"]:has([title="Refresh own care plan"]) {
         margin-left: -16px !important;
       }
@@ -130,6 +133,9 @@ st.markdown(
       [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button,
       [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button * {
         color: #FFFFFF !important;
+      }
+      [data-testid="stButton"]:has([title="No need right now"]) {
+        margin-left: -3px !important;
       }
       [data-testid="stButton"]:has([title="Build guided care plan"]) > button,
       [data-testid="stButton"]:has([title="Reset guided care plan"]) > button,
