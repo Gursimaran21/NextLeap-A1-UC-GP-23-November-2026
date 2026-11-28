@@ -1710,30 +1710,23 @@ def _render_reflection() -> None:
     )
     st.session_state.mvp_reflection_text = text
 
-    if str(text or "").strip():
-        with st.container(border=True):
-            st.markdown("**Your answer**")
-            st.markdown(str(text).strip())
-
-    save_col, reset_col = st.columns([3, 1])
-    with save_col:
-        if st.button(
-            "Save Insta Talk service details",
-            key="save_service_details",
-            type="primary",
-            width="content",
-        ):
-            note = str(text or "").strip()
-            if note:
-                st.session_state.mvp_saved_service_details = {
-                    "note": note,
-                    "saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-                }
-                with st.container(width="content"):
+    with st.container(horizontal=True, gap="small"):
+        with st.container(width="content"):
+            if st.button(
+                "Save Insta Talk service details",
+                key="save_service_details",
+                type="primary",
+                width="content",
+            ):
+                note = str(text or "").strip()
+                if note:
+                    st.session_state.mvp_saved_service_details = {
+                        "note": note,
+                        "saved_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                    }
                     st.success("Insta Talk service details saved.")
-            else:
-                st.warning("Write a note before saving service details.")
-    with reset_col:
+                else:
+                    st.warning("Write a note before saving service details.")
         st.button(
             "Reset",
             key="reset_service_details",
