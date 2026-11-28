@@ -266,7 +266,9 @@ st.markdown(
       [data-testid="stButton"]:has([title="Deep cleaning"]) > button,
       [data-testid="stButton"]:has([title="Pest control"]) > button,
       [data-testid="stButton"]:has([title="Explain AC service"]) > button,
-      [data-testid="stButton"]:has([title="After AC service"]) > button {
+      [data-testid="stButton"]:has([title="After AC service"]) > button,
+      [data-testid="stButton"]:has([title="Planning cue"]) > button,
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) > button {
         width: auto !important;
         min-width: max-content !important;
         height: 30px !important;
@@ -285,7 +287,11 @@ st.markdown(
       [data-testid="stButton"]:has([title="Deep cleaning"]) [data-testid="stMarkdownContainer"],
       [data-testid="stButton"]:has([title="Pest control"]) [data-testid="stMarkdownContainer"],
       [data-testid="stButton"]:has([title="Explain AC service"]) [data-testid="stMarkdownContainer"],
-      [data-testid="stButton"]:has([title="After AC service"]) [data-testid="stMarkdownContainer"] {
+      [data-testid="stButton"]:has([title="After AC service"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Planning cue"]) > button *,
+      [data-testid="stButton"]:has([title="Planning cue"]) [data-testid="stMarkdownContainer"],
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) > button *,
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) [data-testid="stMarkdownContainer"] {
         font-size: 12px !important;
         white-space: nowrap !important;
         overflow: visible !important;
@@ -303,7 +309,9 @@ st.markdown(
       [data-testid="stButton"]:has([title="Explain AC service"]) > button,
       [data-testid="stButton"]:has([title="Explain AC service"]) > button:hover,
       [data-testid="stButton"]:has([title="After AC service"]) > button,
-      [data-testid="stButton"]:has([title="After AC service"]) > button:hover {
+      [data-testid="stButton"]:has([title="After AC service"]) > button:hover,
+      [data-testid="stButton"]:has([title="Planning cue"]) > button,
+      [data-testid="stButton"]:has([title="Planning cue"]) > button:hover {
         background-color: #500C6B !important;
         border: 1px solid #500C6B !important;
       }
@@ -318,16 +326,28 @@ st.markdown(
       [data-testid="stButton"]:has([title="Explain AC service"]) > button,
       [data-testid="stButton"]:has([title="Explain AC service"]) > button *,
       [data-testid="stButton"]:has([title="After AC service"]) > button,
-      [data-testid="stButton"]:has([title="After AC service"]) > button * {
+      [data-testid="stButton"]:has([title="After AC service"]) > button *,
+      [data-testid="stButton"]:has([title="Planning cue"]) > button,
+      [data-testid="stButton"]:has([title="Planning cue"]) > button * {
         color: #FFFFFF !important;
       }
-      [data-testid="stElementContainer"].st-key-quick_prompt_1 { margin-left: -66px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_2 { margin-left: -141px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_3 { margin-left: -208px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_4 { margin-left: -286px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_5 { margin-left: -334px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_6 { margin-left: -396px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_7 { margin-left: -422px !important; }
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) > button,
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+      }
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) > button,
+      [data-testid="stButton"]:has([title="Clear Quick prompts"]) > button * {
+        color: #500C6B !important;
+      }
+      [data-testid="stElementContainer"].st-key-quick_prompt_1 { margin-left: -48px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_2 { margin-left: -105px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_3 { margin-left: -154px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_4 { margin-left: -214px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_5 { margin-left: -244px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 { margin-left: -288px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_7 { margin-left: -296px !important; }
+      [data-testid="stElementContainer"].st-key-clear_quick_prompts { margin-left: -351px !important; }
       [data-testid="stProgress"] [data-testid="stProgressBarTrack"] > div {
         background-color: #500C6B !important;
       }

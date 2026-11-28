@@ -1414,8 +1414,9 @@ def _render_decider(profile: dict) -> None:
         "Pest control",
         "Explain AC service",
         "After AC service",
+        "Planning cue",
     }
-    prompt_cols = st.columns(len(QUICK_PROMPTS))
+    prompt_cols = st.columns(len(QUICK_PROMPTS) + 1)
     for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
         with prompt_cols[idx]:
             if st.button(
@@ -1426,6 +1427,15 @@ def _render_decider(profile: dict) -> None:
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
+    with prompt_cols[-1]:
+        if st.button(
+            "Clear Quick prompts",
+            key="clear_quick_prompts",
+            width="content",
+            type="secondary",
+        ):
+            st.session_state.mvp_chat = []
+            st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
