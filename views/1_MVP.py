@@ -1323,6 +1323,7 @@ def _handle_talk(
     *,
     backend_text: str = "",
     followup_answer: str = "",
+    source: str = "",
 ) -> None:
     if replace:
         st.session_state.mvp_chat = []
@@ -1331,7 +1332,10 @@ def _handle_talk(
     if not text:
         text = _mode_default_text(mode)
     user_text = text or "No service needed right now."
-    st.session_state.mvp_chat.append({"role": "user", "content": user_text})
+    user_message = {"role": "user", "content": user_text}
+    if source:
+        user_message["source"] = source
+    st.session_state.mvp_chat.append(user_message)
     if st.session_state.get("mvp_decision_started") is None:
         st.session_state.mvp_decision_started = time.time()
     result = insta_talk.mode_response(
@@ -1409,7 +1413,7 @@ def _talk_mode_selector(profile: dict) -> str:
         with cols[idx]:
             if st.button(label, key=f"talk_mode_{idx}", width="content", type="primary"):
                 st.session_state.mvp_talk_mode = mode
-                _handle_talk(mode, _mode_default_text(mode), profile, replace=True)
+                _handle_talk(mode, _mode_default_text(mode), profile, replace=True, source="mode")
     st.caption(f"Active mode: {active}")
     context = st.text_input(
         "Add context for this mode (optional)",
@@ -1457,6 +1461,8 @@ def _quick_prompt_preview():
         return None
     user_msg, assistant_msg = chat[-2], chat[-1]
     if user_msg.get("role") != "user" or assistant_msg.get("role") != "assistant":
+        return None
+    if user_msg.get("source") == "mode":
         return None
     text = str(user_msg.get("content", ""))
     allowed_modes = {
