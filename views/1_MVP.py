@@ -1416,7 +1416,7 @@ def _talk_mode_selector(profile: dict) -> str:
         key=f"talk_context_{active}",
         placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
     )
-    send_col, clear_col, _ = st.columns([158, 600, 370])
+    send_col, clear_col, _ = st.columns([158, 600, 370], gap=None)
     with send_col:
         if st.button(
             "Send to Insta Talk",
@@ -1430,7 +1430,7 @@ def _talk_mode_selector(profile: dict) -> str:
             else:
                 _handle_talk(active, context, profile, replace=True)
     with clear_col:
-        with st.container(horizontal=True, gap=None):
+        with st.container(horizontal=True, gap="small"):
             if st.button(
                 "Clear Insta Talk modes",
                 key="talk_mode_clear",
