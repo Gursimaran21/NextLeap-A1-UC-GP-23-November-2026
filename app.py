@@ -175,6 +175,15 @@ st.markdown(
       [data-testid="stButton"]:has([title="Reset"]) {
         margin-left: -3px !important;
       }
+      [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button,
+      [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+      }
+      [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button,
+      [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button * {
+        color: #500C6B !important;
+      }
       [data-testid="stButton"]:has([title="Refresh own care plan"]) {
         margin-left: -16px !important;
       }
