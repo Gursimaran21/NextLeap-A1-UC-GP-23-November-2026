@@ -1396,6 +1396,12 @@ def _clear_text_box(key: str) -> None:
     st.session_state[key] = ""
 
 
+def _clear_reflection_box() -> None:
+    """Clear the Step 4 note and remount its widget so the visible box empties."""
+    st.session_state.mvp_reflection_text = ""
+    st.session_state.mvp_reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0)) + 1
+
+
 def _insta_talk_session_markdown() -> str:
     """Build a compact, private markdown export of the current Step 3 conversation."""
     lines = [
@@ -1690,12 +1696,31 @@ def _render_reflection() -> None:
         ).strip()
         st.rerun()
 
+    reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0))
+    reflection_key = f"mvp_reflection_text_{reflection_seq}"
+    if reflection_key not in st.session_state:
+        st.session_state[reflection_key] = str(st.session_state.get("mvp_reflection_text", "") or "")
     text = st.text_area(
         "What should I remember for next time? (optional, no personal details)",
-        value=st.session_state.get("mvp_reflection_text", ""),
+        key=reflection_key,
         height=120,
     )
     st.session_state.mvp_reflection_text = text
+
+    if str(text or "").strip():
+        with st.container(border=True):
+            st.markdown("**Your answer**")
+            st.markdown(str(text).strip())
+        with st.container(horizontal=True, gap="small"):
+            if st.button("Submit", key="reflection_submit", width="content"):
+                st.session_state.mvp_reflection_submitted = str(text).strip()
+                st.success("Your answer is submitted.")
+            st.button(
+                "Clear Insta Talk service",
+                key="reflection_clear",
+                on_click=_clear_reflection_box,
+                width="content",
+            )
 
     if st.button("Aftercare check", key="aftercare_check"):
         result = insta_talk.mode_response(
