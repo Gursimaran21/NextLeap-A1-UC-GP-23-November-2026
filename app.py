@@ -101,6 +101,15 @@ st.markdown(
       [data-testid="stButton"]:has([title="Add as personal note"]) > button * {
         color: #FFFFFF !important;
       }
+      [data-testid="stButton"]:has([title="Clear personal note"]) > button,
+      [data-testid="stButton"]:has([title="Clear personal note"]) > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+      }
+      [data-testid="stButton"]:has([title="Clear personal note"]) > button,
+      [data-testid="stButton"]:has([title="Clear personal note"]) > button * {
+        color: #500C6B !important;
+      }
       [data-testid="stButton"]:has([title="Refresh own care plan"]) {
         margin-left: -16px !important;
       }
@@ -223,16 +232,17 @@ st.markdown(
         color: #FFFFFF !important;
       }
       [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) > button,
-      [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) > button:hover {
+      [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) > button:hover,
+      [data-testid="stButton"]:has([title="Clear Context mode"]) > button,
+      [data-testid="stButton"]:has([title="Clear Context mode"]) > button:hover {
         background-color: #EBDFF0 !important;
         border: 1px solid #D9C6E0 !important;
       }
       [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) > button,
-      [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) > button * {
+      [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) > button *,
+      [data-testid="stButton"]:has([title="Clear Context mode"]) > button,
+      [data-testid="stButton"]:has([title="Clear Context mode"]) > button * {
         color: #500C6B !important;
-      }
-      [data-testid="stButton"]:has([title="Clear Insta Talk modes"]) {
-        margin-left: -14px !important;
       }
       [data-testid="stButton"]:has([title="Send to Insta Talk"]) > button,
       [data-testid="stButton"]:has([title="Send to Insta Talk"]) > button:hover {

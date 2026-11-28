@@ -1110,23 +1110,32 @@ def _render_calendar(profile: dict) -> None:
                 placeholder="e.g., Bathroom cleaning",
                 key="mvp_custom_need",
             )
-            if st.button("Add as personal note", type="primary", width="content") and st.session_state.get("mvp_custom_need", "").strip():
-                custom = st.session_state.mvp_custom_need
-                plan = list(st.session_state.get("mvp_plan", []))
-                plan.append({
-                    "need": custom.strip(),
-                    "status": "Your note",
-                    "due_in_days": 30,
-                    "why": "You added this as an upcoming requirement.",
-                    "basis": "Your own note; no external claim is made.",
-                    "source_url": "",
-                    "confidence": 0.4,
-                    "route_hint": "USER_NOTE",
-                    "evidence": "customer input only",
-                })
-                st.session_state.mvp_plan = plan
-                st.session_state.mvp_plan_summary = ""
-                st.rerun()
+            with st.container(horizontal=True, gap=None):
+                if st.button("Add as personal note", type="primary", width="content") and st.session_state.get("mvp_custom_need", "").strip():
+                    custom = st.session_state.mvp_custom_need
+                    plan = list(st.session_state.get("mvp_plan", []))
+                    plan.append({
+                        "need": custom.strip(),
+                        "status": "Your note",
+                        "due_in_days": 30,
+                        "why": "You added this as an upcoming requirement.",
+                        "basis": "Your own note; no external claim is made.",
+                        "source_url": "",
+                        "confidence": 0.4,
+                        "route_hint": "USER_NOTE",
+                        "evidence": "customer input only",
+                    })
+                    st.session_state.mvp_plan = plan
+                    st.session_state.mvp_plan_summary = ""
+                    st.rerun()
+                st.button(
+                    "Clear personal note",
+                    key="clear_personal_note",
+                    type="secondary",
+                    width="content",
+                    on_click=_clear_text_box,
+                    args=("mvp_custom_need",),
+                )
 
         plan = list(st.session_state.get("mvp_plan", []))
         if plan:
@@ -1378,6 +1387,11 @@ def _mode_default_text(mode: str) -> str:
     return category
 
 
+def _clear_text_box(key: str) -> None:
+    """Reset a text-input widget before it is instantiated on the next run."""
+    st.session_state[key] = ""
+
+
 def _talk_mode_selector(profile: dict) -> str:
     st.markdown("**Insta Talk modes**")
     pending = st.session_state.get("mvp_pending_clarification")
@@ -1402,7 +1416,7 @@ def _talk_mode_selector(profile: dict) -> str:
         key=f"talk_context_{active}",
         placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
     )
-    send_col, clear_col, _ = st.columns([158, 170, 800])
+    send_col, clear_col, _ = st.columns([158, 600, 370])
     with send_col:
         if st.button(
             "Send to Insta Talk",
@@ -1416,16 +1430,25 @@ def _talk_mode_selector(profile: dict) -> str:
             else:
                 _handle_talk(active, context, profile, replace=True)
     with clear_col:
-        if st.button(
-            "Clear Insta Talk modes",
-            key="talk_mode_clear",
-            type="secondary",
-            width=170,
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.session_state.mvp_talk_mode = "Decide"
-            st.rerun()
+        with st.container(horizontal=True, gap=None):
+            if st.button(
+                "Clear Insta Talk modes",
+                key="talk_mode_clear",
+                type="secondary",
+                width="content",
+            ):
+                st.session_state.mvp_chat = []
+                st.session_state.mvp_pending_clarification = None
+                st.session_state.mvp_talk_mode = "Decide"
+                st.rerun()
+            st.button(
+                "Clear Context mode",
+                key="clear_context_mode",
+                type="secondary",
+                width="content",
+                on_click=_clear_text_box,
+                args=(f"talk_context_{active}",),
+            )
     return active
 
 
