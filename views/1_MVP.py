@@ -1344,24 +1344,31 @@ def _talk_mode_selector(profile: dict) -> str:
             if st.button(label, key=f"talk_mode_{idx}", width="content", type="primary"):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, _mode_default_text(mode), profile, replace=True)
-    with cols[len(insta_talk.TALK_MODES)]:
-        if st.button(
-            "Clear Insta Talk modes",
-            key="talk_mode_clear",
-            width="content",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_talk_mode = "Decide"
-            st.rerun()
     st.caption(f"Active mode: {active}")
     context = st.text_input(
         "Add context for this mode (optional)",
         key=f"talk_context_{active}",
         placeholder="e.g., Deep cleaning was 9 months ago",
     )
-    if st.button("Send to Insta Talk", key="talk_send_mode", type="primary"):
-        _handle_talk(active, context, profile, replace=True)
+    send_col, clear_col, _ = st.columns([180, 220, 800])
+    with send_col:
+        if st.button(
+            "Send to Insta Talk",
+            key="talk_send_mode",
+            type="primary",
+            width="content",
+        ):
+            _handle_talk(active, context, profile, replace=True)
+    with clear_col:
+        if st.button(
+            "Clear Insta Talk modes",
+            key="talk_mode_clear",
+            type="secondary",
+            width="content",
+        ):
+            st.session_state.mvp_chat = []
+            st.session_state.mvp_talk_mode = "Decide"
+            st.rerun()
     return active
 
 
