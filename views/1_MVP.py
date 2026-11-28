@@ -1661,7 +1661,7 @@ def _render_decider(profile: dict) -> None:
         st.markdown("**Session export**")
         st.caption("Download this Insta Talk conversation as a private PDF file.")
         session_md = _insta_talk_session_markdown()
-        st.download_button(
+        session_downloaded = st.download_button(
             "Download Insta Talk session (PDF)",
             data=export.md_to_pdf_bytes(session_md),
             file_name="insta_talk_session.pdf",
@@ -1669,6 +1669,8 @@ def _render_decider(profile: dict) -> None:
             type="primary",
             width="content",
         )
+        if session_downloaded:
+            st.success("Insta Talk session (PDF) is downloaded.")
 
 
 def _render_reflection() -> None:
