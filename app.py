@@ -160,10 +160,14 @@ st.markdown(
       [data-testid="stButton"]:has([title="Reset"]) > button * {
         color: #500C6B !important;
       }
-      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button,
-      [data-testid="stButton"]:has([title="Reset"]) > button {
+      [data-testid="stButton"]:has([title="Save Insta Talk service details"]) > button {
         width: auto !important;
         min-width: max-content !important;
+      }
+      [data-testid="stButton"]:has([title="Reset"]) > button {
+        width: 190.67px !important;
+        min-width: 190.67px !important;
+        max-width: 190.67px !important;
       }
       [data-testid="stButton"]:has([title="Save Insta Talk service details"]) [data-testid="stMarkdownContainer"],
       [data-testid="stButton"]:has([title="Reset"]) [data-testid="stMarkdownContainer"] {
