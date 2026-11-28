@@ -1376,18 +1376,22 @@ def _talk_mode_selector(profile: dict) -> str:
     return active
 
 
-def _ac_quick_prompt_preview():
-    """Return the AC-not-cooling quick-prompt turn for inline display."""
+def _quick_prompt_preview():
+    """Return a Quick-prompt turn for inline display below the prompt buttons."""
     chat = list(st.session_state.get("mvp_chat", []))
     if len(chat) < 2:
         return None
     user_msg, assistant_msg = chat[-2], chat[-1]
     if user_msg.get("role") != "user" or assistant_msg.get("role") != "assistant":
         return None
-    if str(user_msg.get("content", "")) != "AC not cooling":
+    text = str(user_msg.get("content", ""))
+    allowed_modes = {
+        prompt_mode for _, prompt_mode, prompt_text in QUICK_PROMPTS if prompt_text == text
+    }
+    if not allowed_modes:
         return None
     meta = assistant_msg.get("meta") or {}
-    if meta.get("mode") != "Decide":
+    if meta.get("mode") not in allowed_modes:
         return None
     return user_msg, assistant_msg, meta
 
@@ -1423,7 +1427,7 @@ def _render_decider(profile: dict) -> None:
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
 
-    preview = _ac_quick_prompt_preview()
+    preview = _quick_prompt_preview()
     if preview:
         user_msg, assistant_msg, meta = preview
         with st.container(border=True):
