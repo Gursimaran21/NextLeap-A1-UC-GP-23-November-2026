@@ -321,6 +321,13 @@ st.markdown(
       [data-testid="stButton"]:has([title="After AC service"]) > button * {
         color: #FFFFFF !important;
       }
+      [data-testid="stElementContainer"].st-key-quick_prompt_1 { margin-left: -66px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_2 { margin-left: -141px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_3 { margin-left: -208px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_4 { margin-left: -286px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_5 { margin-left: -334px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 { margin-left: -396px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_7 { margin-left: -422px !important; }
       [data-testid="stProgress"] [data-testid="stProgressBarTrack"] > div {
         background-color: #500C6B !important;
       }
