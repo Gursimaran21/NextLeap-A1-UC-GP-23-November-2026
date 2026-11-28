@@ -256,7 +256,8 @@ STEP_EXPLANATIONS = [
             5. Building/neighbour issue → local or neighbour help<br>
             6. Clear service category → public-grounded category guidance<br>
             7. Low confidence → wait and watch<br><br>
-            Every answer shows the route, confidence, reason, why other routes were not chosen, and a public source where available.
+            Every answer shows the route, confidence, reason, why other routes were not chosen, and a public source where available.<br><br>
+            8. Clarifying question open → answer it in the box under the question (or the context box). Insta Talk keeps your earlier text, re-routes with your detail, and shows a fresh route instead of repeating the question. For example, “Kitchen socket needs fixing” returns public electrical-outlet guidance; sparks or a burning smell routes to immediate help.
             """,
         )
         + _detail(

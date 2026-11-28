@@ -159,6 +159,9 @@ CATEGORY_KEYWORDS = {
     "Deep Cleaning": ["deep clean", "sofa clean", "bathroom clean", "kitchen clean", "mattress clean"],
     "Pest Control": ["pest", "cockroach", "ants", "termites", "mosquito", "rats"],
     "Appliance Repair": ["fridge", "refrigerator", "washing machine", "microwave", "geyser", "appliance"],
+    "Electrical": [
+        "socket", "outlet", "electrical", "wiring", "switchboard", "flickering light", "loose plug",
+    ],
     "Salon": ["salon", "haircut", "facial", "grooming"],
 }
 
@@ -218,6 +221,12 @@ def category_guide() -> list[dict[str, str]]:
             "category": "Appliance Repair",
             "covers": "Fridge, washing machine, geyser and kitchen ventilation",
             "consider_when": "Unusual noise, weak performance, or safety signs",
+            "source_url": "https://www.cpsc.gov/safety-education/safety-guides/home/electrical-safety",
+        },
+        {
+            "category": "Electrical",
+            "covers": "Outlets, switches and basic wiring safety checks",
+            "consider_when": "A socket that needs attention, warm outlets, flickering lights or loose plugs",
             "source_url": "https://www.cpsc.gov/safety-education/safety-guides/home/electrical-safety",
         },
         {

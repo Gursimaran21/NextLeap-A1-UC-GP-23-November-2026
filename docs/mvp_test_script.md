@@ -24,8 +24,9 @@
 ### T2 — Vague need (~3 min)
 - Ask them to type exactly: `something feels off in my kitchen but not sure what`
 - **Expected:** `ask_clarifying_question`; **no recommendation** (route shows WAIT_AND_WATCH, confidence ~0.2, 2 clarifying questions).
-- Then ask them to answer the clarifying questions in their own words and resubmit.
-- Observe: Do they understand why nothing was recommended? Do the questions feel helpful or annoying?
+- Then ask them to answer the clarifying questions in their own words using the answer box under the questions (or the context box), and select **Send answer to Insta Talk**.
+- **Expected:** the answer is combined with the original text and re-routed. For example, “Kitchen socket needs fixing” → **UC_CATEGORY** electrical-outlet guidance with a public source, not the same clarifying questions. Safety words such as sparks or burning smell → **SEEK_IMMEDIATE_HELP**.
+- Observe: Do they understand why nothing was recommended? Do the questions feel helpful or annoying? Does the follow-up reply acknowledge their answer?
 
 ### T3 — Clear need (~3 min)
 - Ask them to type exactly: `AC not cooling since two days`

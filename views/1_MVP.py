@@ -299,6 +299,7 @@ def _init_state() -> None:
         "mvp_reflection_text": "",
         "mvp_custom_need": "",
         "mvp_chat": [],
+        "mvp_pending_clarification": None,
         "mvp_reflection": None,
         "mvp_feedback": {},
         "mvp_talk_mode": "Decide",
@@ -1272,9 +1273,11 @@ def _coverage_html(badge: dict) -> str:
     )
 
 
-def _append_decider_result(result: dict, mode: str = "") -> None:
+def _append_decider_result(result: dict, mode: str = "", followup_answer: str = "") -> None:
     trace = result.get("tool_trace", {})
     parts = []
+    if followup_answer:
+        parts.append(f"Thanks — you clarified: **{followup_answer}**")
     if mode:
         parts.append(f"**Insta Talk mode:** {mode}")
     parts.append(f"**Route:** {result.get('route')}")
@@ -1298,13 +1301,23 @@ def _append_decider_result(result: dict, mode: str = "") -> None:
             "public_reference": result.get("public_reference"),
             "mode": mode,
             "plan_item": result.get("plan_item"),
+            "clarification_answer": followup_answer,
         },
     })
 
 
-def _handle_talk(mode: str, text: str, profile: dict, replace: bool = False) -> None:
+def _handle_talk(
+    mode: str,
+    text: str,
+    profile: dict,
+    replace: bool = False,
+    *,
+    backend_text: str = "",
+    followup_answer: str = "",
+) -> None:
     if replace:
         st.session_state.mvp_chat = []
+        st.session_state.mvp_pending_clarification = None
     text = str(text or "").strip()
     if not text:
         text = _mode_default_text(mode)
@@ -1314,7 +1327,7 @@ def _handle_talk(mode: str, text: str, profile: dict, replace: bool = False) -> 
         st.session_state.mvp_decision_started = time.time()
     result = insta_talk.mode_response(
         mode,
-        text,
+        backend_text or text,
         profile=profile,
         plan=st.session_state.get("mvp_plan", []),
         session_hash=st.session_state.mvp_session_hash,
@@ -1322,8 +1335,35 @@ def _handle_talk(mode: str, text: str, profile: dict, replace: bool = False) -> 
     trace = result.get("tool_trace", {})
     if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
         mvp.log_tool_trace(trace)
-    _append_decider_result(result, mode)
+    _append_decider_result(result, mode, followup_answer=followup_answer)
+    questions = list(result.get("clarifying_questions") or [])
+    if questions:
+        st.session_state.mvp_pending_clarification = {
+            "mode": mode,
+            "text": backend_text or user_text,
+            "questions": questions,
+        }
+    else:
+        st.session_state.mvp_pending_clarification = None
     st.rerun()
+
+
+def _handle_clarification_answer(pending: dict, answer: str, profile: dict) -> None:
+    """Treat a typed answer as a follow-up to the last clarifying question."""
+    answer = str(answer or "").strip()
+    if not answer:
+        return
+    original = str(pending.get("text") or "").strip()
+    merged = f"{original} {answer}".strip() if original else answer
+    mode = str(pending.get("mode") or "Decide")
+    _handle_talk(
+        mode,
+        answer,
+        profile,
+        replace=False,
+        backend_text=merged,
+        followup_answer=answer,
+    )
 
 
 def _mode_default_text(mode: str) -> str:
@@ -1340,7 +1380,15 @@ def _mode_default_text(mode: str) -> str:
 
 def _talk_mode_selector(profile: dict) -> str:
     st.markdown("**Insta Talk modes**")
-    st.caption("Tap a mode to run a sample turn. Use the context box below to send your own details.")
+    pending = st.session_state.get("mvp_pending_clarification")
+    st.caption(
+        "Tap a mode to run a sample turn. Use the context box below to send your own details."
+        + (
+            " A clarifying question is open — answer it in the box under the question, or use this context box."
+            if pending
+            else ""
+        )
+    )
     active = str(st.session_state.get("mvp_talk_mode", "Decide"))
     cols = st.columns([129, 122, 124, 98, 164, 143, 122, 376])
     for idx, (mode, label) in enumerate(insta_talk.TALK_MODES):
@@ -1362,7 +1410,11 @@ def _talk_mode_selector(profile: dict) -> str:
             type="primary",
             width=170,
         ):
-            _handle_talk(active, context, profile, replace=True)
+            pending = st.session_state.get("mvp_pending_clarification")
+            if pending and str(context or "").strip():
+                _handle_clarification_answer(pending, context, profile)
+            else:
+                _handle_talk(active, context, profile, replace=True)
     with clear_col:
         if st.button(
             "Clear Insta Talk modes",
@@ -1371,6 +1423,7 @@ def _talk_mode_selector(profile: dict) -> str:
             width=170,
         ):
             st.session_state.mvp_chat = []
+            st.session_state.mvp_pending_clarification = None
             st.session_state.mvp_talk_mode = "Decide"
             st.rerun()
     return active
@@ -1435,6 +1488,7 @@ def _render_decider(profile: dict) -> None:
             type="secondary",
         ):
             st.session_state.mvp_chat = []
+            st.session_state.mvp_pending_clarification = None
             st.rerun()
 
     preview = _quick_prompt_preview()
@@ -1470,6 +1524,19 @@ def _render_decider(profile: dict) -> None:
                         st.markdown("**Clarifying questions:**")
                         for q in m["clarifying_questions"]:
                             st.markdown(f"- {q}")
+                        pending = st.session_state.get("mvp_pending_clarification")
+                        if pending and idx == len(st.session_state.mvp_chat) - 1:
+                            answer = st.text_input(
+                                "Your answer (in your own words)",
+                                key="clarify_answer",
+                                placeholder="e.g., Kitchen socket needs fixing",
+                            )
+                            if st.button(
+                                "Send answer to Insta Talk",
+                                key="clarify_send",
+                                type="primary",
+                            ):
+                                _handle_clarification_answer(pending, answer, profile)
                     if m.get("used_public_reference") and m.get("public_reference"):
                         pr = m["public_reference"]
                         st.info(f"Public reference: {pr.get('basis','')} ")
@@ -1496,7 +1563,11 @@ def _render_decider(profile: dict) -> None:
         "hca_voice_step3",
     )
     if voice_text:
-        _handle_talk(active_mode, voice_text, profile, replace=True)
+        pending = st.session_state.get("mvp_pending_clarification")
+        if pending:
+            _handle_clarification_answer(pending, voice_text, profile)
+        else:
+            _handle_talk(active_mode, voice_text, profile, replace=True)
 
 
 def _render_reflection() -> None:
