@@ -101,14 +101,6 @@ st.markdown(
       [data-testid="stButton"]:has([title="Add as personal note"]) > button * {
         color: #FFFFFF !important;
       }
-      [data-testid="stButton"]:has([title="No need right now"]) > button {
-        background-color: #EBDFF0 !important;
-        border: 1px solid #D9C6E0 !important;
-      }
-      [data-testid="stButton"]:has([title="No need right now"]) > button,
-      [data-testid="stButton"]:has([title="No need right now"]) > button * {
-        color: #500C6B !important;
-      }
       [data-testid="stButton"]:has([title="Refresh own care plan"]) {
         margin-left: -16px !important;
       }
@@ -346,8 +338,38 @@ st.markdown(
       [data-testid="stElementContainer"].st-key-quick_prompt_4 { margin-left: -214px !important; }
       [data-testid="stElementContainer"].st-key-quick_prompt_5 { margin-left: -244px !important; }
       [data-testid="stElementContainer"].st-key-quick_prompt_6 { margin-left: -288px !important; }
-      [data-testid="stElementContainer"].st-key-quick_prompt_7 { margin-left: -296px !important; }
-      [data-testid="stElementContainer"].st-key-clear_quick_prompts { margin-left: -351px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_7 { margin-left: -316px !important; }
+      [data-testid="stElementContainer"].st-key-clear_quick_prompts { margin-left: -371px !important; }
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 [data-testid="stButton"] > button:hover {
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 [data-testid="stButton"] > button *,
+      [data-testid="stElementContainer"].st-key-quick_prompt_6 [data-testid="stMarkdownContainer"] {
+        color: #FFFFFF !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        width: auto !important;
+      }
+      [data-testid="stElementContainer"].st-key-care_no_need [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-care_no_need [data-testid="stButton"] > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+      }
+      [data-testid="stElementContainer"].st-key-care_no_need [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-care_no_need [data-testid="stButton"] > button * {
+        color: #500C6B !important;
+      }
       [data-testid="stProgress"] [data-testid="stProgressBarTrack"] > div {
         background-color: #500C6B !important;
       }
