@@ -90,6 +90,11 @@ st.markdown(
         width: auto !important;
       }
       [data-testid="stButton"]:has([title="Reset intake check"]) > button,
+      [data-testid="stButton"]:has([title="Reset intake check"]) > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+      }
+      [data-testid="stButton"]:has([title="Reset intake check"]) > button,
       [data-testid="stButton"]:has([title="Reset intake check"]) > button * {
         color: #500C6B !important;
       }
@@ -723,13 +728,21 @@ st.markdown(
       [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left,
       [data-testid="stVerticalBlock"].st-key-feedback_csv_left,
       [data-testid="stVerticalBlock"].st-key-feedback_save_message,
-      [data-testid="stVerticalBlock"].st-key-feedback_download_message {
+      [data-testid="stVerticalBlock"].st-key-feedback_download_message,
+      [data-testid="stVerticalBlock"].st-key-leading_guided_intake_save_col,
+      [data-testid="stVerticalBlock"].st-key-leading_guided_intake_reset_col,
+      [data-testid="stVerticalBlock"].st-key-leading_guided_intake_message,
+      [data-testid="stVerticalBlock"].st-key-leading_continuity_loop_save_col,
+      [data-testid="stVerticalBlock"].st-key-leading_continuity_loop_reset_col,
+      [data-testid="stVerticalBlock"].st-key-leading_continuity_loop_message {
         width: max-content !important;
         min-width: max-content !important;
         overflow: visible !important;
       }
       [data-testid="stVerticalBlock"].st-key-feedback_save_message [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-feedback_download_message [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-leading_guided_intake_message [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-leading_continuity_loop_message [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-home_download_message [data-testid="stAlert"] {
         width: max-content !important;
         min-width: max-content !important;

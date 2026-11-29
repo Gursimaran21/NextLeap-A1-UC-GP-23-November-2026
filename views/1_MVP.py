@@ -1340,7 +1340,8 @@ def _leading_check(
     button_label: str,
 ) -> None:
     """Render and save a short leading-indicator check for one flow."""
-    with st.container(border=True):
+    check_ctx = st.container() if button_label == "Save intake check" else st.container(border=True)
+    with check_ctx:
         st.markdown("**Quick check**")
         numbered_labels = tuple(f"{i}. {label}" for i, label in enumerate(labels, 1))
         first = st.radio(numbered_labels[0], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[0])
@@ -1351,42 +1352,32 @@ def _leading_check(
             if button_label != "Save intake check"
             else f"{event}_answers"
         )
-        save_clicked = False
-        if button_label == "Save intake check":
-            save_col, reset_col, _check_spacer = st.columns([0.188, 0.188, 0.624])
-            with save_col:
+        reset_label = (
+            "Reset intake check"
+            if button_label == "Save intake check"
+            else button_label.replace("Save", "Reset", 1)
+        )
+        with st.container(horizontal=True, gap="small"):
+            with st.container(width="content", key=f"leading_{flow}_save_col"):
                 save_clicked = st.button(
                     button_label,
                     key=f"leading_{flow}",
                     width="content",
                     type="primary",
                 )
-            with reset_col:
+            with st.container(width="content", key=f"leading_{flow}_reset_col"):
                 st.button(
-                    "Reset intake check",
+                    reset_label,
                     key=f"leading_{flow}_reset",
                     width="content",
                     on_click=_reset_leading_check,
                     args=(keys, event),
                 )
-        else:
-            with st.container(horizontal=True, gap="small"):
-                save_clicked = st.button(
-                    button_label,
-                    key=f"leading_{flow}",
-                    width="content",
-                    type="primary",
-                )
-                st.button(
-                    button_label.replace("Save", "Reset", 1),
-                    key=f"leading_{flow}_reset",
-                    width="content",
-                    on_click=_reset_leading_check,
-                    args=(keys, event),
-                )
+        with st.container(key=f"leading_{flow}_message"):
+            check_message = st.empty()
         if save_clicked:
             if first == "Select" or second == "Select":
-                st.warning("Choose an answer for both questions before saving.")
+                check_message.warning("Choose an answer for both questions before saving.")
             else:
                 _log_leading_indicator(event, flow, {
                     fields[0]: first,
@@ -1399,9 +1390,9 @@ def _leading_check(
                     "third": int(third),
                 }
                 if button_label == "Save intake check":
-                    st.success("Intake check is saved locally.")
+                    check_message.success("Intake check is saved locally.")
                 else:
-                    st.success("Continuity check details saved.")
+                    check_message.success("Continuity check details saved.")
         saved_answers = st.session_state.get(answers_key)
         if saved_answers and button_label != "Save intake check":
             snapshot_rows = [
