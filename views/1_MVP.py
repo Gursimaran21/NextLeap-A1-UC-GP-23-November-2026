@@ -1390,10 +1390,69 @@ def _leading_check(
                     "third": int(third),
                 }
                 if button_label == "Save intake check":
-                    check_message.success("Intake check is saved locally.")
+                    check_message.success("Intake check details saved.")
                 else:
                     check_message.success("Continuity check details saved.")
         saved_answers = st.session_state.get(answers_key)
+        if saved_answers and button_label == "Save intake check":
+            intake_rows = [
+                {
+                    "S. No.": 1,
+                    "Next Need": saved_answers.get("first", ""),
+                    "Review Window": saved_answers.get("second", ""),
+                    "Confident Now": f"{saved_answers.get('third', '')}/5",
+                }
+            ]
+            intake_columns = ("S. No.", "Next Need", "Review Window", "Confident Now")
+            intake_header_html = "".join(
+                f'<th style="background:#EBDFF0; color:#500C6B; text-align:left; '
+                f'padding:8px 10px; font-size:13px; font-weight:700;">{col}</th>'
+                for col in intake_columns
+            )
+            intake_body_html = "".join(
+                "<tr>"
+                + "".join(
+                    f'<td style="padding:8px 10px; border-bottom:1px solid #EBDFF0; '
+                    f'color:#500C6B; font-size:13px; '
+                    f'text-align:{"center" if col == "S. No." else "left"};">'
+                    f"{html.escape(str(row[col]))}</td>"
+                    for col in intake_columns
+                )
+                + "</tr>"
+                for row in intake_rows
+            )
+            with st.expander("Intake check snapshot for the session", expanded=True):
+                st.markdown(
+                    f'<table style="width:100%; border-collapse:collapse;">'
+                    f"<thead><tr>{intake_header_html}</tr></thead><tbody>{intake_body_html}</tbody></table>",
+                    unsafe_allow_html=True,
+                )
+                intake_df = pd.DataFrame(intake_rows, columns=intake_columns)
+                with st.container(horizontal=True, gap="small"):
+                    with st.container(width="content", key="intake_xlsx_left"):
+                        intake_xlsx_downloaded = st.download_button(
+                            "Download Intake check (XLSX)",
+                            data=_styled_intake_check_xlsx_bytes(intake_df),
+                            file_name=f"intake_check_{date.today().isoformat()}.xlsx",
+                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            type="primary",
+                            key="intake_check_xlsx",
+                        )
+                    with st.container(width="content", key="intake_csv_left"):
+                        intake_csv_downloaded = st.download_button(
+                            "Download Intake check (CSV)",
+                            data=intake_df.to_csv(index=False).encode("utf-8"),
+                            file_name=f"intake_check_{date.today().isoformat()}.csv",
+                            mime="text/csv",
+                            type="primary",
+                            key="intake_check_csv",
+                        )
+                with st.container(key="intake_download_message"):
+                    intake_download_message = st.empty()
+                if intake_xlsx_downloaded:
+                    intake_download_message.success("Intake check (XLSX) is downloaded.")
+                if intake_csv_downloaded:
+                    intake_download_message.success("Intake check (CSV) is downloaded.")
         if saved_answers and button_label != "Save intake check":
             snapshot_rows = [
                 {
@@ -1733,6 +1792,50 @@ def _styled_continuity_check_xlsx_bytes(df: pd.DataFrame) -> bytes:
 
     sheet.row_dimensions[1].height = 22
     for column, width in zip(("A", "B", "C", "D"), (10, 20, 20, 22)):
+        sheet.column_dimensions[column].width = width
+
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
+def _styled_intake_check_xlsx_bytes(df: pd.DataFrame) -> bytes:
+    """Export the intake check snapshot with purple borders, text, and light-purple cells."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+    export_df = df.copy()
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Intake check"
+    sheet.append(list(export_df.columns))
+    for row in export_df.itertuples(index=False, name=None):
+        sheet.append(list(row))
+
+    thin_border = Side(style="thin", color="500C6B")
+    table_border = Border(
+        left=thin_border,
+        right=thin_border,
+        top=thin_border,
+        bottom=thin_border,
+    )
+    cell_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    header_font = Font(color="500C6B", bold=True)
+    data_font = Font(color="500C6B")
+    serial_font = Font(color="500C6B", bold=True)
+
+    for row in sheet.iter_rows():
+        for cell in row:
+            cell.border = table_border
+            cell.fill = cell_fill
+            cell.font = header_font if cell.row == 1 else data_font
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.font = serial_font
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    sheet.row_dimensions[1].height = 22
+    for column, width in zip(("A", "B", "C", "D"), (10, 24, 20, 20)):
         sheet.column_dimensions[column].width = width
 
     buffer = BytesIO()
@@ -2495,7 +2598,7 @@ def _render_reflection() -> None:
             for row in feedback_rows
         )
         feedback_df = pd.DataFrame(feedback_rows, columns=feedback_columns)
-        with st.expander("Saved feedback check for the snapshot for the session", expanded=True):
+        with st.expander("Saved feedback snapshot for the session", expanded=True):
             st.markdown(
                 f'<table style="width:100%; border-collapse:collapse;">'
                 f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",

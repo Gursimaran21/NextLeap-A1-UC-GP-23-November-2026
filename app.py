@@ -130,6 +130,19 @@ st.markdown(
         color: #500C6B !important;
         font-size: 12px !important;
       }
+      [data-testid="stElementContainer"].st-key-intake_check_xlsx [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-intake_check_xlsx [data-testid="stButton"] > button:hover,
+      [data-testid="stElementContainer"].st-key-intake_check_csv [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-intake_check_csv [data-testid="stButton"] > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stElementContainer"].st-key-intake_check_xlsx [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-intake_check_xlsx [data-testid="stButton"] > button *,
+      [data-testid="stElementContainer"].st-key-intake_check_csv [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-intake_check_csv [data-testid="stButton"] > button * {
+        color: #FFFFFF !important;
+      }
       [data-testid="stButton"]:has([title="Add as personal note"]) > button {
         background-color: #500C6B !important;
         border: 1px solid #500C6B !important;
@@ -729,6 +742,9 @@ st.markdown(
       [data-testid="stVerticalBlock"].st-key-feedback_csv_left,
       [data-testid="stVerticalBlock"].st-key-feedback_save_message,
       [data-testid="stVerticalBlock"].st-key-feedback_download_message,
+      [data-testid="stVerticalBlock"].st-key-intake_xlsx_left,
+      [data-testid="stVerticalBlock"].st-key-intake_csv_left,
+      [data-testid="stVerticalBlock"].st-key-intake_download_message,
       [data-testid="stVerticalBlock"].st-key-leading_guided_intake_save_col,
       [data-testid="stVerticalBlock"].st-key-leading_guided_intake_reset_col,
       [data-testid="stVerticalBlock"].st-key-leading_guided_intake_message,
@@ -741,6 +757,7 @@ st.markdown(
       }
       [data-testid="stVerticalBlock"].st-key-feedback_save_message [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-feedback_download_message [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-intake_download_message [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-leading_guided_intake_message [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-leading_continuity_loop_message [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-home_download_message [data-testid="stAlert"] {
