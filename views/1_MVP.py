@@ -580,28 +580,33 @@ def _render_profile() -> dict:
                 "Field": history_labels[key],
                 "Value": ", ".join(map(str, value)) if isinstance(value, list) else str(value or "Not provided"),
             })
+        display_rows = [
+            {"S. No.": serial, **row} for serial, row in enumerate(snapshot_rows, start=1)
+        ]
+        columns = ("S. No.", "Section", "Field", "Value")
         st.caption("Saved home snapshot for this session")
         header_html = "".join(
             f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
             f'padding:8px 10px; font-size:13px;">{col}</th>'
-            for col in ("Section", "Field", "Value")
+            for col in columns
         )
         body_html = "".join(
             "<tr>"
             + "".join(
                 f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
-                f'font-size:13px;">{html.escape(str(row[col]))}</td>'
-                for col in ("Section", "Field", "Value")
+                f'font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
+                f'{html.escape(str(row[col]))}</td>'
+                for col in columns
             )
             + "</tr>"
-            for row in snapshot_rows
+            for row in display_rows
         )
         st.markdown(
             f'<table style="width:100%; border-collapse:collapse;">'
             f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
             unsafe_allow_html=True,
         )
-        snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
+        snapshot_df = pd.DataFrame(display_rows, columns=columns)
         snapshot_downloaded = st.download_button(
             "Download home snapshot (CSV)",
             data=snapshot_df.to_csv(index=False).encode("utf-8"),
@@ -2049,6 +2054,8 @@ def _render_reflection() -> None:
                 unsafe_allow_html=True,
             )
             snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
+            csv_df = snapshot_df.copy()
+            csv_df.insert(0, "S. No.", range(1, len(csv_df) + 1))
             with st.container(horizontal=True, gap="small"):
                 xlsx_downloaded = st.download_button(
                     "Download service snapshot (XLSX)",
@@ -2059,7 +2066,7 @@ def _render_reflection() -> None:
                 )
                 service_snapshot_downloaded = st.download_button(
                     "Download service snapshot (CSV)",
-                    data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                    data=csv_df.to_csv(index=False).encode("utf-8"),
                     file_name=f"service_snapshot_{date.today().isoformat()}.csv",
                     mime="text/csv",
                     type="primary",
