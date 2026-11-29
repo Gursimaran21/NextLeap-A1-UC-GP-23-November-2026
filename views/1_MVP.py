@@ -2020,7 +2020,7 @@ def _render_reflection() -> None:
         st.session_state[reflection_key] = str(st.session_state.get("mvp_reflection_text", "") or "")
 
     voice_text = _voice_bridge(
-        "What should I remember for next time?",
+        str(st.session_state.get(reflection_key, "") or ""),
         "hca_voice_step4",
     )
     if voice_text:
