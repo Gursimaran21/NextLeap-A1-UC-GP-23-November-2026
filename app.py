@@ -93,6 +93,38 @@ st.markdown(
       [data-testid="stButton"]:has([title="Reset intake check"]) > button * {
         color: #500C6B !important;
       }
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop [data-testid="stButton"] > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop [data-testid="stButton"] > button * {
+        color: #FFFFFF !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop_reset [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop_reset [data-testid="stButton"] > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop_reset [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-leading_continuity_loop_reset [data-testid="stButton"] > button * {
+        color: #500C6B !important;
+        font-size: 12px !important;
+      }
       [data-testid="stButton"]:has([title="Add as personal note"]) > button {
         background-color: #500C6B !important;
         border: 1px solid #500C6B !important;
