@@ -866,7 +866,7 @@ def _render_plan_details(
     if st.session_state.get(summary_key):
         with st.expander("Grounded summary", expanded=True):
             st.markdown(
-                f'<div style="margin:8px 4px 4px 4px;">'
+                f'<div style="width:92%; margin:8px auto 4px auto;">'
                 f'{_tinted_note(st.session_state[summary_key])}</div>',
                 unsafe_allow_html=True,
             )
