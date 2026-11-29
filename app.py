@@ -703,7 +703,8 @@ st.markdown(
         overflow: visible !important;
       }
       [data-testid="stVerticalBlock"].st-key-feedback_save_message [data-testid="stAlert"],
-      [data-testid="stVerticalBlock"].st-key-feedback_download_message [data-testid="stAlert"] {
+      [data-testid="stVerticalBlock"].st-key-feedback_download_message [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-home_download_message [data-testid="stAlert"] {
         width: max-content !important;
         min-width: max-content !important;
         max-width: none !important;

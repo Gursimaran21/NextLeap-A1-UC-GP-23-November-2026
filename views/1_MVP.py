@@ -612,38 +612,54 @@ def _render_profile() -> dict:
             {"S. No.": serial, **row} for serial, row in enumerate(snapshot_rows, start=1)
         ]
         columns = ("S. No.", "Section", "Field", "Value")
-        st.caption("Saved home snapshot for this session")
-        header_html = "".join(
-            f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
-            f'padding:8px 10px; font-size:13px;">{col}</th>'
-            for col in columns
-        )
-        body_html = "".join(
-            "<tr>"
-            + "".join(
-                f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
-                f'font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
-                f'{html.escape(str(row[col]))}</td>'
+        snapshot_df = pd.DataFrame(display_rows, columns=columns)
+        with st.expander("Saved home snapshot for the session", expanded=True):
+            header_html = "".join(
+                f'<th style="background:#EBDFF0; color:#500C6B; font-weight:700; '
+                f'text-align:left; padding:8px 10px; font-size:13px;">{col}</th>'
                 for col in columns
             )
-            + "</tr>"
-            for row in display_rows
-        )
-        st.markdown(
-            f'<table style="width:100%; border-collapse:collapse;">'
-            f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
-            unsafe_allow_html=True,
-        )
-        snapshot_df = pd.DataFrame(display_rows, columns=columns)
-        snapshot_downloaded = st.download_button(
-            "Download home snapshot (CSV)",
-            data=snapshot_df.to_csv(index=False).encode("utf-8"),
-            file_name=f"home_snapshot_{date.today().isoformat()}.csv",
-            mime="text/csv",
-            type="primary",
-        )
-        if snapshot_downloaded:
-            st.success("Home snapshot (CSV) is downloaded.")
+            body_html = "".join(
+                "<tr>"
+                + "".join(
+                    f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
+                    f'font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
+                    f'{html.escape(str(row[col]))}</td>'
+                    for col in columns
+                )
+                + "</tr>"
+                for row in display_rows
+            )
+            st.markdown(
+                f'<table style="width:100%; border-collapse:collapse;">'
+                f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+                unsafe_allow_html=True,
+            )
+            with st.container(horizontal=True, gap="small"):
+                with st.container(width="content", key="home_xlsx_left"):
+                    snapshot_xlsx_downloaded = st.download_button(
+                        "Download home snapshot (XLSX)",
+                        data=_styled_home_snapshot_xlsx_bytes(snapshot_df),
+                        file_name=f"home_snapshot_{date.today().isoformat()}.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        type="primary",
+                        key="home_snapshot_xlsx",
+                    )
+                with st.container(width="content", key="home_csv_left"):
+                    snapshot_downloaded = st.download_button(
+                        "Download home snapshot (CSV)",
+                        data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                        file_name=f"home_snapshot_{date.today().isoformat()}.csv",
+                        mime="text/csv",
+                        type="primary",
+                        key="home_snapshot_csv",
+                    )
+            with st.container(key="home_download_message"):
+                home_download_message = st.empty()
+            if snapshot_xlsx_downloaded:
+                home_download_message.success("Home snapshot (XLSX) is downloaded.")
+            if snapshot_downloaded:
+                home_download_message.success("Home snapshot (CSV) is downloaded.")
 
     return st.session_state.get("mvp_profile", profile)
 
@@ -1594,6 +1610,45 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
         cell.alignment = Alignment(wrap_text=True, vertical="top")
     sheet.row_dimensions[1].height = 22
     for column, width in zip(("A", "B", "C", "D"), (10, 22, 24, 90)):
+        sheet.column_dimensions[column].width = width
+
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
+def _styled_home_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
+    """Export the home snapshot with light-purple cells and bold serial numbers."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+    export_df = df.copy()
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Home snapshot"
+    sheet.append(list(export_df.columns))
+    for row in export_df.itertuples(index=False, name=None):
+        sheet.append(list(row))
+
+    thin = Side(style="thin", color="EBDFF0")
+    table_border = Border(left=thin, right=thin, top=thin, bottom=thin)
+    header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    data_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    regular_font = Font(color="500C6B")
+    bold_font = Font(color="500C6B", bold=True)
+
+    for row in sheet.iter_rows():
+        for cell in row:
+            cell.border = table_border
+            cell.fill = header_fill if cell.row == 1 else data_fill
+            cell.font = bold_font if cell.row == 1 else regular_font
+            cell.alignment = Alignment(
+                horizontal="center" if cell.column == 1 else "left", vertical="top"
+            )
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.font = bold_font
+    sheet.row_dimensions[1].height = 22
+    for column, width in zip(("A", "B", "C", "D"), (10, 18, 42, 70)):
         sheet.column_dimensions[column].width = width
 
     buffer = BytesIO()
