@@ -1745,41 +1745,41 @@ def _render_reflection() -> None:
 
     saved = st.session_state.get("mvp_saved_service_details")
     if saved:
-        st.caption("Saved service snapshot for the session")
-        snapshot_rows = [
-            {"Section": "Insta Talk service", "Field": "Note for next time", "Value": saved.get("note", "")},
-            {"Section": "Insta Talk service", "Field": "Saved at", "Value": saved.get("saved_at", "")},
-        ]
-        header_html = "".join(
-            f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
-            f'padding:8px 10px; font-size:13px;">{col}</th>'
-            for col in ("Section", "Field", "Value")
-        )
-        body_html = "".join(
-            "<tr>"
-            + "".join(
-                f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
-                f'font-size:13px;">{html.escape(str(row[col]))}</td>'
+        with st.expander("Saved service snapshot for the session"):
+            snapshot_rows = [
+                {"Section": "Insta Talk service", "Field": "Note for next time", "Value": saved.get("note", "")},
+                {"Section": "Insta Talk service", "Field": "Saved at", "Value": saved.get("saved_at", "")},
+            ]
+            header_html = "".join(
+                f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
+                f'padding:8px 10px; font-size:13px;">{col}</th>'
                 for col in ("Section", "Field", "Value")
             )
-            + "</tr>"
-            for row in snapshot_rows
-        )
-        st.markdown(
-            f'<table style="width:100%; border-collapse:collapse;">'
-            f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
-            unsafe_allow_html=True,
-        )
-        snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
-        service_snapshot_downloaded = st.download_button(
-            "Download service snapshot (CSV)",
-            data=snapshot_df.to_csv(index=False).encode("utf-8"),
-            file_name=f"service_snapshot_{date.today().isoformat()}.csv",
-            mime="text/csv",
-            type="primary",
-        )
-        if service_snapshot_downloaded:
-            st.success("Service snapshot (CSV) is downloaded.")
+            body_html = "".join(
+                "<tr>"
+                + "".join(
+                    f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
+                    f'font-size:13px;">{html.escape(str(row[col]))}</td>'
+                    for col in ("Section", "Field", "Value")
+                )
+                + "</tr>"
+                for row in snapshot_rows
+            )
+            st.markdown(
+                f'<table style="width:100%; border-collapse:collapse;">'
+                f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+                unsafe_allow_html=True,
+            )
+            snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
+            service_snapshot_downloaded = st.download_button(
+                "Download service snapshot (CSV)",
+                data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                file_name=f"service_snapshot_{date.today().isoformat()}.csv",
+                mime="text/csv",
+                type="primary",
+            )
+            if service_snapshot_downloaded:
+                st.success("Service snapshot (CSV) is downloaded.")
 
     if st.button("Aftercare check", key="aftercare_check"):
         result = insta_talk.mode_response(
