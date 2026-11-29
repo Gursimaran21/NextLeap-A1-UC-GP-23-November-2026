@@ -695,13 +695,15 @@ st.markdown(
       }
       [data-testid="stVerticalBlock"].st-key-feedback_save_col,
       [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left,
-      [data-testid="stVerticalBlock"].st-key-feedback_csv_left {
+      [data-testid="stVerticalBlock"].st-key-feedback_csv_left,
+      [data-testid="stVerticalBlock"].st-key-feedback_save_message,
+      [data-testid="stVerticalBlock"].st-key-feedback_download_message {
         width: max-content !important;
         min-width: max-content !important;
         overflow: visible !important;
       }
-      [data-testid="stVerticalBlock"].st-key-feedback_save_col [data-testid="stAlert"],
-      [data-testid="stVerticalBlock"].st-key-feedback_csv_left [data-testid="stAlert"] {
+      [data-testid="stVerticalBlock"].st-key-feedback_save_message [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-feedback_download_message [data-testid="stAlert"] {
         width: max-content !important;
         min-width: max-content !important;
         max-width: none !important;

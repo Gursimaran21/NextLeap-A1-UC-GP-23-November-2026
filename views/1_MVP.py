@@ -2319,11 +2319,12 @@ def _render_reflection() -> None:
             save_feedback_clicked = st.button(
                 "Save feedback", key="save_feedback", type="primary", width="content"
             )
-            feedback_message = st.empty()
         with st.container(width="content", key="feedback_reset_col"):
             st.button(
                 "Reset feedback", key="reset_feedback", on_click=_reset_feedback, width="content"
             )
+    with st.container(key="feedback_save_message"):
+        feedback_message = st.empty()
 
     if save_feedback_clicked:
         record = {
@@ -2393,11 +2394,12 @@ def _render_reflection() -> None:
                         type="primary",
                         key="feedback_continuity_csv",
                     )
-                    feedback_message = st.empty()
+            with st.container(key="feedback_download_message"):
+                feedback_download_message = st.empty()
             if feedback_xlsx_downloaded:
-                feedback_message.success("Feedback continuity (XLSX) is downloaded.")
+                feedback_download_message.success("Feedback continuity (XLSX) is downloaded.")
             if feedback_csv_downloaded:
-                feedback_message.success("Feedback continuity (CSV) is downloaded.")
+                feedback_download_message.success("Feedback continuity (CSV) is downloaded.")
 
     st.divider()
     st.success("Nothing here books anything. These are public facts and your own notes.")
