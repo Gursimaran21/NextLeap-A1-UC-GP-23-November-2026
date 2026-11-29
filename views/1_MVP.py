@@ -1189,10 +1189,7 @@ def _render_calendar(profile: dict) -> None:
                 st.session_state.mvp_plan = []
                 st.session_state.mvp_plan_summary = ""
                 st.session_state.mvp_continuity_review_notice = ""
-                st.session_state.mvp_own_refresh_notice = True
                 st.rerun()
-        if st.session_state.pop("mvp_own_refresh_notice", False):
-            st.success("Own care plan refreshed.")
         with st.container():
             st.text_input(
                 "Add an upcoming need you already know (optional)",
