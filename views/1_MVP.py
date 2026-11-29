@@ -307,6 +307,7 @@ def _init_state() -> None:
         "mvp_pending_clarification": None,
         "mvp_reflection": None,
         "mvp_feedback": {},
+        "mvp_feedback_notice": False,
         "mvp_feedback_seq": 0,
         "mvp_talk_mode": "Decide",
         "mvp_decision_started": None,
@@ -317,11 +318,20 @@ def _init_state() -> None:
         st.session_state.setdefault(k, v)
 
 
+def _step4_complete() -> bool:
+    """Step 4 is done once the quick feedback form has been saved."""
+    return bool(st.session_state.get("mvp_feedback"))
+
+
 def _stepper() -> None:
     step = int(st.session_state.mvp_step)
+    step4_done = _step4_complete()
     cards = []
     for i, label in enumerate(STEPS, start=1):
-        if i < step:
+        if step4_done and i == len(STEPS):
+            status, badge, bg, border = "Completed", "✅", "#EAF6EE", "#BFE3C8"
+            circle_bg, circle_fg, text_fg, badge_bg = "#2E7D46", "#FFFFFF", "#1F5130", "#D6F0DC"
+        elif i < step:
             status, badge, bg, border = "Completed", "✅", "#EAF6EE", "#BFE3C8"
             circle_bg, circle_fg, text_fg, badge_bg = "#2E7D46", "#FFFFFF", "#1F5130", "#D6F0DC"
         elif i == step:
@@ -353,7 +363,11 @@ def _stepper() -> None:
                 """
             )
         )
-    line_pct = 0.0 if len(STEPS) <= 1 else (step - 1) / (len(STEPS) - 1) * 75
+    line_pct = (
+        75.0
+        if step4_done
+        else (0.0 if len(STEPS) <= 1 else (step - 1) / (len(STEPS) - 1) * 75)
+    )
     st.markdown(
         _clean_html(
             f"""
@@ -431,6 +445,8 @@ def _reset_home_intake_state() -> None:
     st.session_state.mvp_continuity = None
     st.session_state.mvp_reflection = None
     st.session_state.mvp_reflection_text = ""
+    st.session_state.mvp_feedback = {}
+    st.session_state.mvp_feedback_notice = False
     st.session_state.mvp_intake_edit = False
     st.rerun()
 
@@ -1516,6 +1532,7 @@ def _reset_feedback() -> None:
     for field in ("useful", "match", "clear", "revisit"):
         st.session_state[f"fb_{field}_{seq}"] = "Select"
     st.session_state.mvp_feedback = {}
+    st.session_state.mvp_feedback_notice = False
     st.session_state.mvp_feedback_seq = seq + 1
 
 
@@ -2343,6 +2360,11 @@ def _render_reflection() -> None:
         }
         mvp.log_feedback(record)
         st.session_state.mvp_feedback = record
+        st.session_state.mvp_feedback_notice = True
+        st.rerun()
+
+    if st.session_state.get("mvp_feedback_notice"):
+        st.session_state.mvp_feedback_notice = False
         feedback_message.success("Feedback check details saved.")
 
     saved_feedback = st.session_state.get("mvp_feedback") or {}
