@@ -1770,6 +1770,16 @@ def _render_reflection() -> None:
             f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
             unsafe_allow_html=True,
         )
+        snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
+        service_snapshot_downloaded = st.download_button(
+            "Download service snapshot (CSV)",
+            data=snapshot_df.to_csv(index=False).encode("utf-8"),
+            file_name=f"service_snapshot_{date.today().isoformat()}.csv",
+            mime="text/csv",
+            type="primary",
+        )
+        if service_snapshot_downloaded:
+            st.success("Service snapshot (CSV) is downloaded.")
 
     if st.button("Aftercare check", key="aftercare_check"):
         result = insta_talk.mode_response(
