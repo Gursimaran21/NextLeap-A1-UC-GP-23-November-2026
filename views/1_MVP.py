@@ -1903,31 +1903,6 @@ def _render_reflection() -> None:
             width="content",
         )
 
-    with st.container(horizontal=True, gap="small"):
-        if st.button("Aftercare check", key="aftercare_check"):
-            result = insta_talk.mode_response(
-                "Aftercare",
-                text,
-                plan=st.session_state.get("mvp_plan", []),
-                session_hash=st.session_state.mvp_session_hash,
-            )
-            trace = result.get("tool_trace", {})
-            if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
-                mvp.log_tool_trace(trace)
-            st.session_state.mvp_aftercare_result = result
-            st.rerun()
-        if st.button("Clear Aftercare check", key="clear_aftercare_check"):
-            st.session_state.mvp_aftercare_result = None
-            st.rerun()
-        if st.button("Generate reflection checklist", key="generate_reflection_checklist", type="primary"):
-            ref = mvp.reflect(text, session_hash=st.session_state.mvp_session_hash)
-            st.session_state.mvp_reflection = ref
-            st.rerun()
-        if st.button("Clear Generate reflection checklist", key="clear_reflection_checklist"):
-            st.session_state.mvp_reflection = None
-            st.session_state.mvp_continuity = None
-            st.rerun()
-
     notice = st.session_state.get("mvp_save_notice")
     if notice == "success":
         with st.container(width="content"):
@@ -1988,6 +1963,31 @@ def _render_reflection() -> None:
                 st.success("Service snapshot (CSV) is downloaded.")
             if xlsx_downloaded:
                 st.success("Service snapshot (XLSX) is downloaded.")
+
+    with st.container(horizontal=True, gap="small"):
+        if st.button("Aftercare check", key="aftercare_check"):
+            result = insta_talk.mode_response(
+                "Aftercare",
+                text,
+                plan=st.session_state.get("mvp_plan", []),
+                session_hash=st.session_state.mvp_session_hash,
+            )
+            trace = result.get("tool_trace", {})
+            if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
+                mvp.log_tool_trace(trace)
+            st.session_state.mvp_aftercare_result = result
+            st.rerun()
+        if st.button("Clear Aftercare check", key="clear_aftercare_check"):
+            st.session_state.mvp_aftercare_result = None
+            st.rerun()
+        if st.button("Generate reflection checklist", key="generate_reflection_checklist", type="primary"):
+            ref = mvp.reflect(text, session_hash=st.session_state.mvp_session_hash)
+            st.session_state.mvp_reflection = ref
+            st.rerun()
+        if st.button("Clear Generate reflection checklist", key="clear_reflection_checklist"):
+            st.session_state.mvp_reflection = None
+            st.session_state.mvp_continuity = None
+            st.rerun()
 
     aftercare = st.session_state.get("mvp_aftercare_result")
     if aftercare:
