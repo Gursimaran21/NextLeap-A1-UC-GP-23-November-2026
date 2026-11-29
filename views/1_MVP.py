@@ -75,7 +75,7 @@ export default function({ parentElement, data, setStateValue, setTriggerValue })
     status.textContent = "Listening…";
     rec.onresult = (event) => {
       const text = event.results[0][0].transcript || "";
-      status.textContent = "Voice note received.";
+      status.textContent = `Voice note received: ${text} Speak again anytime.`;
       setStateValue("transcript", text);
       setTriggerValue("transcript_ready", true);
     };
@@ -2014,20 +2014,23 @@ def _render_reflection() -> None:
         "Speak or type; nothing is uploaded."
     )
 
+    reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0))
+    reflection_key = f"mvp_reflection_text_{reflection_seq}"
+    if reflection_key not in st.session_state:
+        st.session_state[reflection_key] = str(st.session_state.get("mvp_reflection_text", "") or "")
+
     voice_text = _voice_bridge(
         "What should I remember for next time?",
         "hca_voice_step4",
     )
     if voice_text:
-        st.session_state.mvp_reflection_text = (
+        updated_text = (
             str(st.session_state.get("mvp_reflection_text", "") or "") + " " + voice_text
         ).strip()
+        st.session_state.mvp_reflection_text = updated_text
+        st.session_state.mvp_reflection_seq = reflection_seq + 1
         st.rerun()
 
-    reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0))
-    reflection_key = f"mvp_reflection_text_{reflection_seq}"
-    if reflection_key not in st.session_state:
-        st.session_state[reflection_key] = str(st.session_state.get("mvp_reflection_text", "") or "")
     text = st.text_area(
         "What should I remember for next time? (optional, no personal details)",
         key=reflection_key,
