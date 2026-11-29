@@ -719,6 +719,13 @@ st.markdown(
       [data-testid="stElementContainer"].st-key-clear_summary_mvp_review_summary [data-testid="stButton"] > button * {
         color: #500C6B !important;
       }
+      [data-testid="stElementContainer"].st-key-grounded_summary_mvp_plan_summary [data-testid="stMarkdownContainer"],
+      [data-testid="stElementContainer"].st-key-grounded_summary_mvp_review_summary [data-testid="stMarkdownContainer"] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 140px !important;
+      }
       [data-testid="stVerticalBlock"].st-key-feedback_save_col,
       [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left,
       [data-testid="stVerticalBlock"].st-key-feedback_csv_left,
