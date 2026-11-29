@@ -937,14 +937,16 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 cues.append(dict(care["plan_item"]))
                 st.session_state.mvp_review_cues = cues
                 st.session_state.mvp_review_summary = ""
-                st.success("Private cue added below.")
             if st.session_state.get("mvp_review_cues"):
-                _render_plan_details(
-                    st.session_state.mvp_review_cues,
-                    profile,
-                    history,
-                    summary_key="mvp_review_summary",
-                )
+                with st.expander("First review cue", expanded=True):
+                    if add_cue_clicked:
+                        st.success("Private cue added below.")
+                    _render_plan_details(
+                        st.session_state.mvp_review_cues,
+                        profile,
+                        history,
+                        summary_key="mvp_review_summary",
+                    )
             pdf_col, none_col, note_col, _pdf_spacer = st.columns([0.313, 0.18, 0.387, 0.12])
             with pdf_col:
                 care_pdf_downloaded = st.download_button(
