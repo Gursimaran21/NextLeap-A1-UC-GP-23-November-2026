@@ -2033,16 +2033,14 @@ def _render_reflection() -> None:
                     "confidence": cont.get("confidence", 0),
                     "note": "Private summary generated locally. No upload and no external action.",
                 }
-                cont_col1, cont_col2 = st.columns(2)
-                with cont_col1:
-                    if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", width="content"):
+                with st.container(horizontal=True, gap="small"):
+                    if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", type="primary", width="content"):
                         plan = list(st.session_state.get("mvp_plan", []))
                         plan.append(dict(cont["plan_item"]))
                         st.session_state.mvp_plan = plan
                         st.session_state.mvp_plan_summary = ""
                         st.success("Private review cue added to Step 2.")
-                with cont_col2:
-                    if st.button("Open review window in Step 2", key="continuity_open_step2", width="content"):
+                    if st.button("Open review window in Step 2", key="continuity_open_step2", type="primary", width="content"):
                         st.session_state.mvp_step = 2
                         st.rerun()
                 continuity_pdf_downloaded = st.download_button(

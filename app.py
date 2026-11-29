@@ -281,6 +281,19 @@ st.markdown(
       [data-testid="stElementContainer"].st-key-continuity_summary_pdf [data-testid="stDownloadButton"] > button * {
         font-size: 12px !important;
       }
+      [data-testid="stElementContainer"].st-key-continuity_add_plan [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-continuity_add_plan [data-testid="stButton"] > button:hover,
+      [data-testid="stElementContainer"].st-key-continuity_open_step2 [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-continuity_open_step2 [data-testid="stButton"] > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stElementContainer"].st-key-continuity_add_plan [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-continuity_add_plan [data-testid="stButton"] > button *,
+      [data-testid="stElementContainer"].st-key-continuity_open_step2 [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-continuity_open_step2 [data-testid="stButton"] > button * {
+        color: #FFFFFF !important;
+      }
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button,
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button:hover {
         background-color: #EBDFF0 !important;
