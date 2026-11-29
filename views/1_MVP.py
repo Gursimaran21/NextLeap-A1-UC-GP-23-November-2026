@@ -2631,7 +2631,7 @@ def _render_reflection() -> None:
                 feedback_download_message.success("Feedback continuity (CSV) is downloaded.")
         st.success("Step 4 completed.")
         st.button(
-            "Back to Step 1 (refresh)",
+            "Back to Step 1",
             key="step4_back_to_step1",
             on_click=_back_to_step1,
             type="primary",
