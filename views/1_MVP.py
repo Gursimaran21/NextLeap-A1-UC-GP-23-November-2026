@@ -868,14 +868,7 @@ def _render_plan_details(
             expanded=True,
             key=f"grounded_summary_{summary_key}",
         ):
-            st.markdown(
-                '<div style="display:grid; place-items:center; width:100%; '
-                'min-height:140px; padding:8px 0;">'
-                f'<div style="width:90%; margin:auto;">'
-                f'{_tinted_note(st.session_state[summary_key])}</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
+            st.markdown(st.session_state[summary_key])
     else:
         st.caption("Generate a short summary grounded only in the items above.")
     _vertical_space()
