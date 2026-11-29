@@ -1462,6 +1462,35 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     return buffer.getvalue()
 
 
+def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
+    """Build a private PDF version of the generated reflection checklist."""
+    lines = [
+        "# Personal reflection checklist",
+        "",
+        "Public prototype · No bookings · No account access · Public information only",
+        "",
+        f"Generated: {checklist.get('generated_at', '')}",
+        "",
+    ]
+    open_topics = list(checklist.get("open_topics") or [])
+    if open_topics:
+        lines.extend(["## Open topics to keep in mind", ""])
+        lines.extend([f"- {topic}" for topic in open_topics])
+        lines.append("")
+    followup = str(checklist.get("followup_question") or "").strip()
+    if followup:
+        lines.extend(["## Follow-up question", "", followup, ""])
+    lines.extend(
+        [
+            str(checklist.get("note") or ""),
+            "",
+            "From Urban Company,",
+            "Insta Talk",
+        ]
+    )
+    return export.md_to_pdf_bytes("\n".join(lines).strip() + "\n")
+
+
 def _insta_talk_session_markdown() -> str:
     """Build a compact, private markdown export of the current Step 3 conversation."""
     lines = [
@@ -1790,6 +1819,31 @@ def _render_reflection() -> None:
             width="content",
         )
 
+    with st.container(horizontal=True, gap="small"):
+        if st.button("Aftercare check", key="aftercare_check"):
+            result = insta_talk.mode_response(
+                "Aftercare",
+                text,
+                plan=st.session_state.get("mvp_plan", []),
+                session_hash=st.session_state.mvp_session_hash,
+            )
+            trace = result.get("tool_trace", {})
+            if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
+                mvp.log_tool_trace(trace)
+            st.session_state.mvp_aftercare_result = result
+            st.rerun()
+        if st.button("Clear Aftercare check", key="clear_aftercare_check"):
+            st.session_state.mvp_aftercare_result = None
+            st.rerun()
+        if st.button("Generate reflection checklist", key="generate_reflection_checklist", type="primary"):
+            ref = mvp.reflect(text, session_hash=st.session_state.mvp_session_hash)
+            st.session_state.mvp_reflection = ref
+            st.rerun()
+        if st.button("Clear Generate reflection checklist", key="clear_reflection_checklist"):
+            st.session_state.mvp_reflection = None
+            st.session_state.mvp_continuity = None
+            st.rerun()
+
     notice = st.session_state.get("mvp_save_notice")
     if notice == "success":
         with st.container(width="content"):
@@ -1851,36 +1905,14 @@ def _render_reflection() -> None:
             if xlsx_downloaded:
                 st.success("Service snapshot (XLSX) is downloaded.")
 
-    with st.expander("Aftercare check"):
-        with st.container(horizontal=True, gap="small"):
-            if st.button("Aftercare check", key="aftercare_check"):
-                result = insta_talk.mode_response(
-                    "Aftercare",
-                    text,
-                    plan=st.session_state.get("mvp_plan", []),
-                    session_hash=st.session_state.mvp_session_hash,
-                )
-                trace = result.get("tool_trace", {})
-                if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
-                    mvp.log_tool_trace(trace)
-                st.session_state.mvp_aftercare_result = result
-                st.rerun()
-            if st.button("Clear Aftercare check", key="clear_aftercare_check"):
-                st.session_state.mvp_aftercare_result = None
-                st.rerun()
-
     aftercare = st.session_state.get("mvp_aftercare_result")
     if aftercare:
-        st.info(insta_talk.guard(str(aftercare.get("reason", ""))))
-        if aftercare.get("steps"):
-            st.markdown("**Private aftercare checklist:**")
-            for step in aftercare["steps"]:
-                st.markdown(f"- {step}")
-
-    if st.button("Generate reflection checklist", type="primary"):
-        ref = mvp.reflect(text, session_hash=st.session_state.mvp_session_hash)
-        st.session_state.mvp_reflection = ref
-        st.rerun()
+        with st.expander("Aftercare check result", expanded=True):
+            st.info(insta_talk.guard(str(aftercare.get("reason", ""))))
+            if aftercare.get("steps"):
+                st.markdown("**Private aftercare checklist:**")
+                for step in aftercare["steps"]:
+                    st.markdown(f"- {step}")
 
     ref = st.session_state.get("mvp_reflection")
     cont = st.session_state.get("mvp_continuity")
@@ -1896,6 +1928,13 @@ def _render_reflection() -> None:
             "note": "Private checklist generated locally in your session. No upload. No booking action.",
         }
         st.download_button(
+            "Download personal checklist (PDF)",
+            data=_personal_checklist_pdf_bytes(checklist),
+            file_name="personal_reflection_checklist.pdf",
+            mime="application/pdf",
+            type="primary",
+        )
+        st.download_button(
             "Download personal checklist (JSON)",
             data=json.dumps(checklist, indent=2, ensure_ascii=False).encode("utf-8"),
             file_name="home_care_checklist.json",
@@ -1903,7 +1942,7 @@ def _render_reflection() -> None:
         )
 
         st.markdown("**Post-service continuity loop**")
-        if st.button("Build continuity loop", key="continuity_build", width="stretch"):
+        if st.button("Build continuity loop", key="continuity_build", type="primary", width="content"):
             built_cont = insta_talk.continuity_loop(
                 ref,
                 st.session_state.get("mvp_care_plan"),

@@ -203,6 +203,54 @@ st.markdown(
       [data-testid="stButton"]:has([title="Clear Aftercare check"]) > button * {
         color: #500C6B !important;
       }
+      [data-testid="stButton"]:has([title="Clear Generate reflection checklist"]) > button,
+      [data-testid="stButton"]:has([title="Clear Generate reflection checklist"]) > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stButton"]:has([title="Clear Generate reflection checklist"]) > button,
+      [data-testid="stButton"]:has([title="Clear Generate reflection checklist"]) > button * {
+        color: #500C6B !important;
+      }
+      [data-testid="stButton"]:has([title="Generate reflection checklist"]) > button,
+      [data-testid="stButton"]:has([title="Build continuity loop"]) > button {
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stButton"]:has([title="Generate reflection checklist"]) > button *,
+      [data-testid="stButton"]:has([title="Build continuity loop"]) > button * {
+        font-size: 12px !important;
+      }
+      [data-testid="stButton"]:has([title="Build continuity loop"]) > button,
+      [data-testid="stButton"]:has([title="Build continuity loop"]) > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stButton"]:has([title="Build continuity loop"]) > button,
+      [data-testid="stButton"]:has([title="Build continuity loop"]) > button * {
+        color: #FFFFFF !important;
+      }
+      [data-testid="stElementContainer"].st-key-continuity_build [data-testid="stButton"] > button {
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stElementContainer"].st-key-continuity_build [data-testid="stButton"] > button * {
+        font-size: 12px !important;
+      }
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button,
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button:hover {
         background-color: #EBDFF0 !important;
