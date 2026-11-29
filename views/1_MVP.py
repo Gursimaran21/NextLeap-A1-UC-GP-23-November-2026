@@ -16,7 +16,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
-from src import config, export, insta_talk, llm as llm_mod, mvp
+from src import config, export, insta_talk, mvp
 
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "HCA-LOGO-6.png"
@@ -845,12 +845,11 @@ def _render_plan_details(
             width="content",
         )
     if generate_clicked:
-        use_llm = summary_key == "mvp_plan_summary" and llm_mod.available()
         summary = mvp.summarise_plan(
             profile,
             history,
             plan,
-            llm=llm_mod if use_llm else None,
+            llm=None,
         )
         st.session_state[summary_key] = summary
         mvp.log_tool_trace({
