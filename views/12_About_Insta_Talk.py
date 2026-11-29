@@ -134,13 +134,20 @@ def _about_html() -> str:
         ),
     ]
     pillar_html = "".join(
-        '<div style="display:flex; gap:10px; align-items:flex-start;">'
-        '<span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; '
-        'color:#ffffff; font-size:11px; font-weight:700; display:flex; '
-        f'align-items:center; justify-content:center;">{num}</span>'
-        '<div><div style="font-size:13px; font-weight:700; color:#12212B;">'
-        f'{title}</div><div style="font-size:12px; line-height:1.45; color:#52606A;">'
-        f'{detail}</div></div></div>'
+        _clean_html(
+            f"""
+            <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:12px;
+                        padding:12px; display:flex; gap:10px; align-items:flex-start;">
+              <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B;
+                           color:#ffffff; font-size:11px; font-weight:700; display:flex;
+                           align-items:center; justify-content:center;">{num}</span>
+              <div style="min-width:0;">
+                <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">{title}</div>
+                <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">{detail}</div>
+              </div>
+            </div>
+            """
+        )
         for num, title, detail in pillars
     )
     return _clean_html(
@@ -148,7 +155,7 @@ def _about_html() -> str:
         <div style="display:flex; flex-wrap:wrap; gap:26px; align-items:stretch; background:#F7F1F9;
                     border:1px solid #E6D9EA; border-radius:18px; padding:26px;
                     box-shadow:0 16px 36px rgba(15,27,38,0.08);">
-          <div style="flex:1 1 420px; min-width:300px;">
+          <div style="flex:1 1 560px; min-width:360px;">
             <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                         padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                         text-transform:uppercase; font-weight:700; margin-bottom:12px;">Insta Talk</div>
@@ -164,7 +171,8 @@ def _about_html() -> str:
               aftercare, say no action or frame the next 90 days.
             </p>
             <p style="margin:0 0 12px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">{third_paragraph}</p>
-            <div style="display:grid; gap:12px; margin-bottom:14px;">{pillar_html}</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+                        gap:10px; margin-bottom:14px;">{pillar_html}</div>
             <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">{tag_html}</div>
             <div style="border-top:1px solid #E7EFEB; padding-top:12px; font-size:12px; line-height:1.55;
                         color:#52606A;">
@@ -172,8 +180,8 @@ def _about_html() -> str:
               booking, messaging or account access. No personal contact details are requested.
             </div>
           </div>
-          <div style="flex:1 1 420px; min-width:420px; display:flex; align-items:center; justify-content:center;">
-            <div style="width:420px; height:560px; border-radius:14px; overflow:hidden;">
+          <div style="flex:0 1 420px; min-width:320px; display:flex; align-items:center; justify-content:center;">
+            <div style="width:100%; max-width:420px; height:560px; border-radius:14px; overflow:hidden;">
               <img src="data:image/jpeg;base64,{encoded}" alt="Home care planning visual"
                    style="display:block; width:100%; height:100%; object-fit:cover; border-radius:14px;" />
             </div>
