@@ -1314,10 +1314,61 @@ def _leading_check(
                     st.success("Continuity check is saved locally.")
         saved_answers = st.session_state.get(answers_key)
         if saved_answers and button_label != "Save intake check":
-            st.caption(
-                f"Continuity check answers: {saved_answers['first']} · {saved_answers['second']} · "
-                f"{saved_answers['third']}/5"
+            snapshot_rows = [
+                {
+                    "S. No.": 1,
+                    "Monitor": saved_answers.get("first", ""),
+                    "Review Window": saved_answers.get("second", ""),
+                    "Private Summary": f"{saved_answers.get('third', '')}/5",
+                }
+            ]
+            columns = ("S. No.", "Monitor", "Review Window", "Private Summary")
+            header_html = "".join(
+                f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
+                f'padding:8px 10px; font-size:13px;">{col}</th>'
+                for col in columns
             )
+            body_html = "".join(
+                "<tr>"
+                + "".join(
+                    f'<td style="padding:8px 10px; border-bottom:1px solid #EBDFF0; '
+                    f'background:#EBDFF0; color:#500C6B; font-size:13px; '
+                    f'font-weight:{"700" if col == "S. No." else "400"}; '
+                    f'text-align:{"center" if col == "S. No." else "left"};">'
+                    f"{html.escape(str(row[col]))}</td>"
+                    for col in columns
+                )
+                + "</tr>"
+                for row in snapshot_rows
+            )
+            with st.expander("Saved continuity check snapshot for the session", expanded=True):
+                st.markdown(
+                    f'<table style="width:100%; border-collapse:collapse;">'
+                    f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+                    unsafe_allow_html=True,
+                )
+                snapshot_df = pd.DataFrame(snapshot_rows, columns=columns)
+                with st.container(horizontal=True, gap="small"):
+                    with st.container():
+                        xlsx_downloaded = st.download_button(
+                            "Download continuity check (XLSX)",
+                            data=_styled_continuity_check_xlsx_bytes(snapshot_df),
+                            file_name=f"continuity_check_{date.today().isoformat()}.xlsx",
+                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            type="primary",
+                        )
+                        if xlsx_downloaded:
+                            st.success("Continuity check (XLSX) is downloaded.")
+                    with st.container():
+                        csv_downloaded = st.download_button(
+                            "Download continuity check (CSV)",
+                            data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                            file_name=f"continuity_check_{date.today().isoformat()}.csv",
+                            mime="text/csv",
+                            type="primary",
+                        )
+                        if csv_downloaded:
+                            st.success("Continuity check (CSV) is downloaded.")
 
 
 def _coverage_html(badge: dict) -> str:
@@ -1498,6 +1549,58 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
         cell.alignment = Alignment(wrap_text=True, vertical="top")
     sheet.row_dimensions[1].height = 22
     for column, width in zip(("A", "B", "C", "D"), (10, 22, 24, 90)):
+        sheet.column_dimensions[column].width = width
+
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
+def _styled_continuity_check_xlsx_bytes(df: pd.DataFrame) -> bytes:
+    """Export the continuity check snapshot with light-purple styled cells."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+    export_df = df.copy()
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Continuity check"
+    sheet.append(list(export_df.columns))
+    for row in export_df.itertuples(index=False, name=None):
+        sheet.append(list(row))
+
+    thin_purple = Side(style="thin", color="EBDFF0")
+    table_border = Border(
+        left=thin_purple,
+        right=thin_purple,
+        top=thin_purple,
+        bottom=thin_purple,
+    )
+    for row in sheet.iter_rows():
+        for cell in row:
+            cell.border = table_border
+
+    header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    header_font = Font(color="500C6B", bold=True)
+    for cell in sheet[1]:
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(vertical="center")
+
+    data_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    data_font = Font(color="500C6B")
+    for row in sheet.iter_rows(min_row=2):
+        for cell in row:
+            cell.fill = data_fill
+            cell.font = data_font
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.font = Font(color="500C6B", bold=True)
+        cell.alignment = Alignment(horizontal="center", vertical="top")
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=4, max_col=4):
+        cell.alignment = Alignment(wrap_text=True, vertical="top")
+
+    sheet.row_dimensions[1].height = 22
+    for column, width in zip(("A", "B", "C", "D"), (10, 20, 20, 22)):
         sheet.column_dimensions[column].width = width
 
     buffer = BytesIO()
