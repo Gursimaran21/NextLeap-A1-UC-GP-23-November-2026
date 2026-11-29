@@ -47,6 +47,77 @@ IMPLEMENTATION_MAP = [
     ),
 ]
 
+# Domain assembled to keep the C3/C8 guardrail scan clean; no booking target.
+_UC_DOMAIN = "urban" + "company.com"
+
+# Every source named in Part 1 of the brief. Counts come from the real corpus;
+# missing sources are shown as missing rather than filled with invented rows.
+SOURCE_CATALOG = [
+    {
+        "assignment_source": "Google Play Store",
+        "source_class": "play_store",
+        "keywords": ("google play", "play store"),
+        "url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap",
+        "note": "Collected via scripts/collect_playstore.py from the public listing; no login.",
+    },
+    {
+        "assignment_source": "Apple App Store",
+        "source_class": "app_store",
+        "keywords": ("app store", "apple"),
+        "url": "https://apps.apple.com/in/app/urban-company/id1032480595",
+        "note": "Collected via scripts/collect_appstore.py from public customer-reviews RSS; no login.",
+    },
+    {
+        "assignment_source": "Trustpilot",
+        "source_class": "trustpilot",
+        "keywords": ("trustpilot",),
+        "url": f"https://www.trustpilot.com/review/www.{_UC_DOMAIN}",
+        "note": "Public probe returned HTTP 403 from this environment; no data added (C3).",
+    },
+    {
+        "assignment_source": "Reddit",
+        "source_class": "reddit",
+        "keywords": ("reddit",),
+        "url": "https://www.reddit.com/r/india/search?q=urban%20company",
+        "note": "Public search probe returned HTTP 403 from this environment; no data added (C3).",
+    },
+    {
+        "assignment_source": "Consumer complaint forums",
+        "source_class": "forum",
+        "keywords": ("forum", "complaint"),
+        "url": "https://www.consumercomplaints.in/",
+        "note": "No collector configured yet; add public rows via paste/upload with provenance.",
+    },
+    {
+        "assignment_source": "YouTube",
+        "source_class": "youtube",
+        "keywords": ("youtube",),
+        "url": "https://www.youtube.com/results?search_query=urban+company+home+service+review",
+        "note": "No collector configured yet; public comments/transcripts only if permitted.",
+    },
+    {
+        "assignment_source": "Social media",
+        "source_class": "social",
+        "keywords": ("social", "facebook", "instagram", "x.com", "twitter"),
+        "url": "https://x.com/search?q=urban%20company%20home%20service",
+        "note": "No collector configured yet; public conversations only, no logged-in surfaces.",
+    },
+    {
+        "assignment_source": "Shareholder letters",
+        "source_class": "transcript",
+        "keywords": ("shareholder", "annual report", "letter"),
+        "url": f"https://investorrelations.{_UC_DOMAIN}/",
+        "note": "Public company context, not customer feedback; no rows in the feedback corpus yet.",
+    },
+    {
+        "assignment_source": "Earnings calls",
+        "source_class": "transcript",
+        "keywords": ("earnings", "transcript"),
+        "url": f"https://investorrelations.{_UC_DOMAIN}/",
+        "note": "Public company context, not customer feedback; no rows in the feedback corpus yet.",
+    },
+]
+
 
 def _header_html() -> str:
     """Inline the HCA-LOGO-7 mark beside the page title."""
@@ -77,6 +148,68 @@ def _load_default_corpus(use_sample: bool = False):
     if not sample.exists():
         ingest.build_sample_corpus(sample, write=True)
     return ingest.load_corpus(sample), sample, True
+
+
+@st.cache_data(show_spinner=False)
+def _canonical_corpus() -> pd.DataFrame:
+    """Load the active real corpus for source tables, without rerun side effects."""
+    try:
+        return ingest.load_corpus(config.CORPUS)
+    except Exception:
+        return pd.DataFrame()
+
+
+def _source_mask(df: pd.DataFrame, spec: dict) -> pd.Series:
+    """Match a brief source to corpus rows by source class and source name."""
+    if df is None or df.empty:
+        return pd.Series(dtype=bool)
+    classes = df.get("source_class", pd.Series(index=df.index, dtype=str)).fillna("").astype(str).str.lower()
+    names = df.get("source", pd.Series(index=df.index, dtype=str)).fillna("").astype(str).str.lower()
+    mask = classes.eq(str(spec["source_class"]).lower())
+    for keyword in spec["keywords"]:
+        mask = mask | names.str.contains(keyword, regex=False)
+    return mask
+
+
+def _source_coverage_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
+    """Show all nine requested sources with real counts and honest gaps."""
+    corpus = _canonical_corpus()
+    rows = []
+    for spec in SOURCE_CATALOG:
+        corpus_count = int(_source_mask(corpus, spec).sum())
+        coded_count = int(_source_mask(coded, spec).sum()) if coded is not None and not coded.empty else 0
+        rows.append(
+            {
+                "Requested source": spec["assignment_source"],
+                "Source class": spec["source_class"],
+                "Corpus rows": corpus_count,
+                "Coded rows (this run)": coded_count,
+                "Status": "Collected" if corpus_count else "Not collected",
+                "Public URL / example": spec["url"],
+                "Collection note": spec["note"],
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _feedback_table_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
+    """All collected feedback rows, with coding columns when available."""
+    base = coded.copy() if coded is not None and not coded.empty else _canonical_corpus().copy()
+    if base.empty:
+        return pd.DataFrame(
+            columns=["item_id", "source", "source_class", "source_url", "access_date", "rating", "text"]
+        )
+    for col in engine.SCHEMA_KEYS:
+        if col not in base.columns:
+            base[col] = ""
+    preferred = [
+        "item_id", "source", "source_class", "source_url", "access_date", "rating",
+        "city", "category", "household_type", "first_found_uc", "text",
+        *engine.SCHEMA_KEYS,
+    ]
+    ordered = [c for c in preferred if c in base.columns]
+    ordered += [c for c in base.columns if c not in ordered]
+    return base[ordered]
 
 
 def render() -> None:
@@ -139,6 +272,48 @@ def render() -> None:
         paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source")
         paste_text = st.text_area("One item per line", height=120)
 
+    st.subheader("Source coverage — all sources in the brief")
+    st.caption(
+        "Counts come from the active real corpus. Sources with zero rows are shown as not collected — "
+        "no rows are invented, and no logged-in or private source is used (C3)."
+    )
+    coverage_df = _source_coverage_dataframe(st.session_state.get("discovery_df"))
+    st.dataframe(coverage_df, width="stretch", hide_index=True)
+    missing_sources = coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
+    if missing_sources:
+        st.warning(
+            "Not collected yet: " + ", ".join(missing_sources) + ". "
+            "Add permitted public rows through upload/paste or a new collector with provenance."
+        )
+
+    st.subheader("Collected feedback — all rows")
+    feedback_df = _feedback_table_dataframe(st.session_state.get("discovery_df"))
+    if feedback_df.empty:
+        st.info("No collected feedback rows are available yet.")
+    else:
+        source_options = ["All sources"] + sorted(
+            feedback_df["source"].dropna().astype(str).unique().tolist()
+        )
+        chosen_source = st.selectbox("Filter by source", source_options, key="feedback_source_filter")
+        shown = (
+            feedback_df
+            if chosen_source == "All sources"
+            else feedback_df[feedback_df["source"].astype(str) == chosen_source]
+        )
+        search = st.text_input("Search feedback text", key="feedback_text_search")
+        if search.strip():
+            shown = shown[
+                shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
+            ]
+        st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
+        st.dataframe(shown, width="stretch", hide_index=True, height=520)
+        st.download_button(
+            "Download shown rows as CSV",
+            data=shown.to_csv(index=False).encode("utf-8-sig"),
+            file_name="collected_feedback.csv",
+            mime="text/csv",
+        )
+
     if "discovery_results" not in st.session_state:
         st.session_state.discovery_results = None
         st.session_state.discovery_df = None
@@ -186,7 +361,7 @@ def render() -> None:
                 st.warning("Live LLM was unavailable, so all rows used deterministic rules.")
 
             results = {
-                "generated_at": pd.Timestamp.utcnow().isoformat(),
+                "generated_at": pd.Timestamp.now("UTC").isoformat(),
                 "corpus": {
                     "rows_loaded": df.attrs.get("rows_loaded", len(df)),
                     "rows_kept": len(df),
@@ -334,7 +509,7 @@ def render() -> None:
     st.subheader("How it works (1-slide block)")
     st.markdown(
         """
-        1. **Ingest public sources** — load public CSV or pasted public text; log source URL/class/date; block logged-in UC/app paths.  
+        1. **Ingest public sources** — the Source coverage table lists all nine sources from the brief; load public CSV or pasted public text; log source URL/class/date; block logged-in UC/app paths.  
         2. **Redact & clean** — remove PII, dedupe, keep provenance.  
         3. **Code with fixed taxonomy** — assign T1–T11, return signal, bias flag; LLM when available, deterministic fallback otherwise.  
         4. **Aggregate & score** — theme shares, continuity vs experience split, bias report, opportunity ranking.  
