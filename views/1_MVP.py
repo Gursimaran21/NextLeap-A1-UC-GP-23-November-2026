@@ -1491,6 +1491,47 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
     return export.md_to_pdf_bytes("\n".join(lines).strip() + "\n")
 
 
+def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
+    """Build a private PDF version of the continuity loop summary."""
+    lines = [
+        "# Continuity loop summary",
+        "",
+        "Public prototype · No bookings · No account access · Public information only",
+        "",
+        f"Generated: {summary.get('generated_at', '')}",
+        "",
+        f"**Completed service:** {summary.get('completed_service', '')}",
+        "",
+    ]
+    monitor = list(summary.get("monitor") or [])
+    if monitor:
+        lines.extend(["## What to monitor", ""])
+        lines.extend([f"- {item}" for item in monitor])
+        lines.append("")
+    private_notes = list(summary.get("private_notes") or [])
+    if private_notes:
+        lines.extend(["## Private notes", ""])
+        lines.extend([f"- {item}" for item in private_notes])
+        lines.append("")
+    review_window = str(summary.get("review_window") or "").strip()
+    if review_window:
+        lines.extend(["## Review window", "", review_window, ""])
+    followup = str(summary.get("followup_question") or "").strip()
+    if followup:
+        lines.extend(["## Follow-up question", "", followup, ""])
+    lines.extend(
+        [
+            f"Confidence: {summary.get('confidence', 0)}",
+            "",
+            str(summary.get("note") or ""),
+            "",
+            "From Urban Company,",
+            "Insta Talk",
+        ]
+    )
+    return export.md_to_pdf_bytes("\n".join(lines).strip() + "\n")
+
+
 def _insta_talk_session_markdown() -> str:
     """Build a compact, private markdown export of the current Step 3 conversation."""
     lines = [
@@ -1928,82 +1969,93 @@ def _render_reflection() -> None:
             for t in ref.get("open_topics", []):
                 st.markdown(f"- {t}")
             st.write("**Follow-up question:**", ref.get("followup_question", ""))
-            st.download_button(
+            personal_pdf_downloaded = st.download_button(
                 "Download personal checklist (PDF)",
                 data=_personal_checklist_pdf_bytes(checklist),
                 file_name="personal_reflection_checklist.pdf",
                 mime="application/pdf",
                 type="primary",
             )
+            if personal_pdf_downloaded:
+                st.success("Personal checklist (PDF) is downloaded.")
 
         st.markdown("**Post-service continuity loop**")
-        if st.button("Build continuity loop", key="continuity_build", type="primary", width="content"):
-            built_cont = insta_talk.continuity_loop(
-                ref,
-                st.session_state.get("mvp_care_plan"),
-                text,
-                session_hash=st.session_state.mvp_session_hash,
-            )
-            st.session_state.mvp_continuity = built_cont
-            _log_leading_indicator("continuity_loop_built", "continuity_loop", {
-                "completed_service": built_cont.get("completed_service", ""),
-                "review_source": "public" if built_cont.get("source_url") else "own notes",
-                "confidence": built_cont.get("confidence", 0),
-                "coverage": (built_cont.get("plan_item", {}).get("coverage", {}) or {}).get("label", ""),
-            }, quiet=True)
-            st.rerun()
+        with st.container(horizontal=True, gap="small"):
+            if st.button("Build continuity loop", key="continuity_build", type="primary", width="content"):
+                built_cont = insta_talk.continuity_loop(
+                    ref,
+                    st.session_state.get("mvp_care_plan"),
+                    text,
+                    session_hash=st.session_state.mvp_session_hash,
+                )
+                st.session_state.mvp_continuity = built_cont
+                _log_leading_indicator("continuity_loop_built", "continuity_loop", {
+                    "completed_service": built_cont.get("completed_service", ""),
+                    "review_source": "public" if built_cont.get("source_url") else "own notes",
+                    "confidence": built_cont.get("confidence", 0),
+                    "coverage": (built_cont.get("plan_item", {}).get("coverage", {}) or {}).get("label", ""),
+                }, quiet=True)
+                st.rerun()
+            if st.button("Clear continuity loop", key="clear_continuity_loop"):
+                st.session_state.mvp_continuity = None
+                st.rerun()
 
         cont = st.session_state.get("mvp_continuity")
         if cont:
-            st.info(insta_talk.guard(str(cont.get("reason", ""))))
-            done_col, watch_col, note_col, review_col = st.columns(4)
-            with done_col:
-                st.markdown("**Completed service**")
-                st.markdown(f"- {cont.get('completed_service', '')}")
-            with watch_col:
-                st.markdown("**What to monitor**")
-                for item in cont.get("monitor", []):
-                    st.markdown(f"- {item}")
-            with note_col:
-                st.markdown("**Private notes**")
-                for item in cont.get("private_notes", []):
-                    st.markdown(f"- {item}")
-            with review_col:
-                st.markdown("**Review window**")
-                st.markdown(f"- {cont.get('review_window', '')}")
-                coverage = (cont.get("plan_item", {}) or {}).get("coverage") or {}
-                if coverage:
-                    st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
-            st.caption(cont.get("why", ""))
-            cont_json = {
-                "generated_at": datetime.now(timezone.utc).isoformat(),
-                "completed_service": cont.get("completed_service", ""),
-                "monitor": cont.get("monitor", []),
-                "private_notes": cont.get("private_notes", []),
-                "review_window": cont.get("review_window", ""),
-                "followup_question": cont.get("followup_question", ""),
-                "confidence": cont.get("confidence", 0),
-                "note": "Private summary generated locally. No upload and no external action.",
-            }
-            cont_col1, cont_col2 = st.columns(2)
-            with cont_col1:
-                if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", width="stretch"):
-                    plan = list(st.session_state.get("mvp_plan", []))
-                    plan.append(dict(cont["plan_item"]))
-                    st.session_state.mvp_plan = plan
-                    st.session_state.mvp_plan_summary = ""
-                    st.success("Private review cue added to Step 2.")
-            with cont_col2:
-                if st.button("Open review window in Step 2", key="continuity_open_step2", width="stretch"):
-                    st.session_state.mvp_step = 2
-                    st.rerun()
-            st.download_button(
-                "Download continuity summary (JSON)",
-                data=json.dumps(cont_json, indent=2, ensure_ascii=False).encode("utf-8"),
-                file_name="continuity_summary.json",
-                mime="application/json",
-                width="stretch",
-            )
+            with st.expander("Continuity loop result", expanded=True):
+                st.info(insta_talk.guard(str(cont.get("reason", ""))))
+                done_col, watch_col, note_col, review_col = st.columns(4)
+                with done_col:
+                    st.markdown("**Completed service**")
+                    st.markdown(f"- {cont.get('completed_service', '')}")
+                with watch_col:
+                    st.markdown("**What to monitor**")
+                    for item in cont.get("monitor", []):
+                        st.markdown(f"- {item}")
+                with note_col:
+                    st.markdown("**Private notes**")
+                    for item in cont.get("private_notes", []):
+                        st.markdown(f"- {item}")
+                with review_col:
+                    st.markdown("**Review window**")
+                    st.markdown(f"- {cont.get('review_window', '')}")
+                    coverage = (cont.get("plan_item", {}) or {}).get("coverage") or {}
+                    if coverage:
+                        st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
+                st.caption(cont.get("why", ""))
+                cont_json = {
+                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "completed_service": cont.get("completed_service", ""),
+                    "monitor": cont.get("monitor", []),
+                    "private_notes": cont.get("private_notes", []),
+                    "review_window": cont.get("review_window", ""),
+                    "followup_question": cont.get("followup_question", ""),
+                    "confidence": cont.get("confidence", 0),
+                    "note": "Private summary generated locally. No upload and no external action.",
+                }
+                cont_col1, cont_col2 = st.columns(2)
+                with cont_col1:
+                    if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", width="content"):
+                        plan = list(st.session_state.get("mvp_plan", []))
+                        plan.append(dict(cont["plan_item"]))
+                        st.session_state.mvp_plan = plan
+                        st.session_state.mvp_plan_summary = ""
+                        st.success("Private review cue added to Step 2.")
+                with cont_col2:
+                    if st.button("Open review window in Step 2", key="continuity_open_step2", width="content"):
+                        st.session_state.mvp_step = 2
+                        st.rerun()
+                continuity_pdf_downloaded = st.download_button(
+                    "Download continuity summary (PDF)",
+                    data=_continuity_summary_pdf_bytes(cont_json),
+                    file_name="continuity_summary.pdf",
+                    mime="application/pdf",
+                    type="primary",
+                    key="continuity_summary_pdf",
+                    width="content",
+                )
+                if continuity_pdf_downloaded:
+                    st.success("Continuity summary (PDF) is downloaded.")
 
     if cont:
         _leading_check(

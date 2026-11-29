@@ -251,6 +251,36 @@ st.markdown(
       [data-testid="stElementContainer"].st-key-continuity_build [data-testid="stButton"] > button * {
         font-size: 12px !important;
       }
+      [data-testid="stElementContainer"].st-key-clear_continuity_loop [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-clear_continuity_loop [data-testid="stButton"] > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stElementContainer"].st-key-clear_continuity_loop [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-clear_continuity_loop [data-testid="stButton"] > button * {
+        color: #500C6B !important;
+      }
+      [data-testid="stElementContainer"].st-key-continuity_add_plan [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-continuity_open_step2 [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-continuity_summary_pdf [data-testid="stDownloadButton"] > button {
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stElementContainer"].st-key-continuity_add_plan [data-testid="stButton"] > button *,
+      [data-testid="stElementContainer"].st-key-continuity_open_step2 [data-testid="stButton"] > button *,
+      [data-testid="stElementContainer"].st-key-continuity_summary_pdf [data-testid="stDownloadButton"] > button * {
+        font-size: 12px !important;
+      }
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button,
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button:hover {
         background-color: #EBDFF0 !important;
