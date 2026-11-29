@@ -286,6 +286,7 @@ def _init_state() -> None:
         "mvp_history_version": 0,
         "mvp_plan": [],
         "mvp_plan_summary": "",
+        "mvp_continuity_review_notice": "",
         "mvp_own_refresh_notice": False,
         "mvp_review_cues": [],
         "mvp_review_summary": "",
@@ -422,6 +423,7 @@ def _reset_home_intake_state() -> None:
     st.session_state.mvp_history_version = int(st.session_state.mvp_history_version) + 1
     st.session_state.mvp_plan = []
     st.session_state.mvp_plan_summary = ""
+    st.session_state.mvp_continuity_review_notice = ""
     st.session_state.mvp_care_plan = None
     st.session_state.mvp_review_cues = []
     st.session_state.mvp_review_summary = ""
@@ -551,6 +553,7 @@ def _render_profile() -> dict:
         st.session_state.mvp_history = history
         st.session_state.mvp_plan = []
         st.session_state.mvp_plan_summary = ""
+        st.session_state.mvp_continuity_review_notice = ""
         st.session_state.mvp_care_plan = None
         st.session_state.mvp_review_cues = []
         st.session_state.mvp_review_summary = ""
@@ -984,6 +987,7 @@ def _build_own_plan(profile: dict, history: dict) -> None:
         llm=None,
     )
     st.session_state.mvp_plan_summary = ""
+    st.session_state.mvp_continuity_review_notice = ""
     mvp.log_tool_trace({
         "ts": datetime.now(timezone.utc).isoformat(),
         "session_hash": st.session_state.mvp_session_hash,
@@ -1087,7 +1091,7 @@ def _render_calendar(profile: dict) -> None:
             )
 
 
-    with st.expander("2. Build your own care plan"):
+    with st.expander("2. Build your own care plan", expanded=bool(st.session_state.get("mvp_continuity_review_notice"))):
         st.markdown("### Build your own care plan")
         st.caption(
             "Use your saved home details and public timing guidance to build private planning cues. "
@@ -1103,6 +1107,7 @@ def _render_calendar(profile: dict) -> None:
             if st.button("Refresh own care plan", key="own_plan_refresh", width="content"):
                 st.session_state.mvp_plan = []
                 st.session_state.mvp_plan_summary = ""
+                st.session_state.mvp_continuity_review_notice = ""
                 st.session_state.mvp_own_refresh_notice = True
                 st.rerun()
         if st.session_state.pop("mvp_own_refresh_notice", False):
@@ -1142,6 +1147,9 @@ def _render_calendar(profile: dict) -> None:
                 )
 
         plan = list(st.session_state.get("mvp_plan", []))
+        continuity_notice = str(st.session_state.get("mvp_continuity_review_notice", "") or "").strip()
+        if continuity_notice and plan:
+            st.success(f"Added review cue to Step 2 plan: {continuity_notice}")
         if plan:
             _render_plan_details(plan, profile, history)
 
@@ -1998,11 +2006,12 @@ def _render_reflection() -> None:
                 st.rerun()
             if st.button("Clear continuity loop", key="clear_continuity_loop"):
                 st.session_state.mvp_continuity = None
+                st.session_state.mvp_continuity_review_notice = ""
                 st.rerun()
 
         cont = st.session_state.get("mvp_continuity")
         if cont:
-            with st.expander("Continuity loop result", expanded=True):
+            with st.expander("Continuity loop", expanded=True):
                 st.info(insta_talk.guard(str(cont.get("reason", ""))))
                 done_col, watch_col, note_col, review_col = st.columns(4)
                 with done_col:
@@ -2033,27 +2042,39 @@ def _render_reflection() -> None:
                     "confidence": cont.get("confidence", 0),
                     "note": "Private summary generated locally. No upload and no external action.",
                 }
+                add_clicked = False
                 with st.container(horizontal=True, gap="small"):
                     if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", type="primary", width="content"):
                         plan = list(st.session_state.get("mvp_plan", []))
                         plan.append(dict(cont["plan_item"]))
                         st.session_state.mvp_plan = plan
                         st.session_state.mvp_plan_summary = ""
-                        st.success("Private review cue added to Step 2.")
+                        cue_need = str((cont.get("plan_item") or {}).get("need", "") or "").strip()
+                        st.session_state.mvp_continuity_review_notice = cue_need or "Review cue"
+                        add_clicked = True
                     if st.button("Open review window in Step 2", key="continuity_open_step2", type="primary", width="content"):
+                        cue_need = str((cont.get("plan_item") or {}).get("need", "") or "").strip()
+                        st.session_state.mvp_continuity_review_notice = (
+                            str(st.session_state.get("mvp_continuity_review_notice", "") or "").strip()
+                            or cue_need
+                            or "Review cue"
+                        )
                         st.session_state.mvp_step = 2
                         st.rerun()
-                continuity_pdf_downloaded = st.download_button(
-                    "Download continuity summary (PDF)",
-                    data=_continuity_summary_pdf_bytes(cont_json),
-                    file_name="continuity_summary.pdf",
-                    mime="application/pdf",
-                    type="primary",
-                    key="continuity_summary_pdf",
-                    width="content",
-                )
-                if continuity_pdf_downloaded:
-                    st.success("Continuity summary (PDF) is downloaded.")
+                    with st.container():
+                        continuity_pdf_downloaded = st.download_button(
+                            "Download continuity summary (PDF)",
+                            data=_continuity_summary_pdf_bytes(cont_json),
+                            file_name="continuity_summary.pdf",
+                            mime="application/pdf",
+                            type="primary",
+                            key="continuity_summary_pdf",
+                            width="content",
+                        )
+                        if continuity_pdf_downloaded:
+                            st.success("Continuity summary (PDF) is downloaded.")
+                if add_clicked:
+                    st.success("Private review cue added to Step 2.")
 
     if cont:
         _leading_check(
