@@ -2132,6 +2132,8 @@ def _render_reflection() -> None:
             trace = result.get("tool_trace", {})
             if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
                 mvp.log_tool_trace(trace)
+            st.session_state.mvp_reflection = None
+            st.session_state.mvp_continuity = None
             st.session_state.mvp_aftercare_result = result
             st.rerun()
         if st.button("Clear Aftercare check", key="clear_aftercare_check"):
@@ -2139,6 +2141,7 @@ def _render_reflection() -> None:
             st.rerun()
         if st.button("Generate reflection checklist", key="generate_reflection_checklist", type="primary"):
             ref = mvp.reflect(text, session_hash=st.session_state.mvp_session_hash)
+            st.session_state.mvp_aftercare_result = None
             st.session_state.mvp_reflection = ref
             st.rerun()
         if st.button("Clear Generate reflection checklist", key="clear_reflection_checklist"):
