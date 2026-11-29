@@ -1917,29 +1917,24 @@ def _render_reflection() -> None:
     ref = st.session_state.get("mvp_reflection")
     cont = st.session_state.get("mvp_continuity")
     if ref:
-        st.markdown("**Open topics to keep in mind**")
-        for t in ref.get("open_topics", []):
-            st.markdown(f"- {t}")
-        st.write("**Follow-up question:**", ref.get("followup_question", ""))
         checklist = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "open_topics": ref.get("open_topics", []),
             "followup_question": ref.get("followup_question", ""),
             "note": "Private checklist generated locally in your session. No upload. No booking action.",
         }
-        st.download_button(
-            "Download personal checklist (PDF)",
-            data=_personal_checklist_pdf_bytes(checklist),
-            file_name="personal_reflection_checklist.pdf",
-            mime="application/pdf",
-            type="primary",
-        )
-        st.download_button(
-            "Download personal checklist (JSON)",
-            data=json.dumps(checklist, indent=2, ensure_ascii=False).encode("utf-8"),
-            file_name="home_care_checklist.json",
-            mime="application/json",
-        )
+        with st.expander("Generated reflection checklist", expanded=True):
+            st.markdown("**Open topics to keep in mind**")
+            for t in ref.get("open_topics", []):
+                st.markdown(f"- {t}")
+            st.write("**Follow-up question:**", ref.get("followup_question", ""))
+            st.download_button(
+                "Download personal checklist (PDF)",
+                data=_personal_checklist_pdf_bytes(checklist),
+                file_name="personal_reflection_checklist.pdf",
+                mime="application/pdf",
+                type="primary",
+            )
 
         st.markdown("**Post-service continuity loop**")
         if st.button("Build continuity loop", key="continuity_build", type="primary", width="content"):
