@@ -1413,18 +1413,21 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
+    export_df = df.copy()
+    export_df.insert(0, "S. No.", range(1, len(export_df) + 1))
+
     workbook = Workbook()
     sheet = workbook.active
     sheet.title = "Service snapshot"
-    sheet.append(list(df.columns))
-    for row in df.itertuples(index=False, name=None):
+    sheet.append(list(export_df.columns))
+    for row in export_df.itertuples(index=False, name=None):
         sheet.append(list(row))
 
     table_border = Border(
-        left=Side(style="thick", color="500C6B"),
-        right=Side(style="thick", color="500C6B"),
-        top=Side(style="thick", color="500C6B"),
-        bottom=Side(style="thick", color="500C6B"),
+        left=Side(style="thin", color="500C6B"),
+        right=Side(style="thin", color="500C6B"),
+        top=Side(style="thin", color="500C6B"),
+        bottom=Side(style="thin", color="500C6B"),
     )
     for row in sheet.iter_rows():
         for cell in row:
@@ -1436,10 +1439,12 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
         cell.fill = header_fill
         cell.font = header_font
         cell.alignment = Alignment(vertical="center")
-    for (cell,) in sheet.iter_rows(min_row=2, min_col=3, max_col=3):
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.alignment = Alignment(horizontal="center", vertical="top")
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=4, max_col=4):
         cell.alignment = Alignment(wrap_text=True, vertical="top")
     sheet.row_dimensions[1].height = 22
-    for column, width in zip(("A", "B", "C"), (22, 24, 90)):
+    for column, width in zip(("A", "B", "C", "D"), (10, 22, 24, 90)):
         sheet.column_dimensions[column].width = width
 
     buffer = BytesIO()
