@@ -1817,7 +1817,8 @@ def _render_reflection() -> None:
                 "<tr>"
                 + "".join(
                     f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
-                    f'font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
+                    f'color:#500C6B; font-size:13px; '
+                    f'text-align:{"center" if col == "S. No." else "left"};">'
                     f"{html.escape(str(row[col]))}</td>"
                     for col in ("S. No.", "Section", "Field", "Value")
                 )
