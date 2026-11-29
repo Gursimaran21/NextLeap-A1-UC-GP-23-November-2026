@@ -1411,7 +1411,7 @@ def _reset_service_details() -> None:
 def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     """Export a snapshot with the same light-purple column headers as the on-screen table."""
     from openpyxl import Workbook
-    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
     workbook = Workbook()
     sheet = workbook.active
@@ -1419,6 +1419,16 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     sheet.append(list(df.columns))
     for row in df.itertuples(index=False, name=None):
         sheet.append(list(row))
+
+    table_border = Border(
+        left=Side(style="thin", color="EBDFF0"),
+        right=Side(style="thin", color="EBDFF0"),
+        top=Side(style="thin", color="EBDFF0"),
+        bottom=Side(style="thin", color="EBDFF0"),
+    )
+    for row in sheet.iter_rows():
+        for cell in row:
+            cell.border = table_border
 
     header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
     header_font = Font(color="500C6B", bold=True)
