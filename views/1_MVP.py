@@ -430,8 +430,8 @@ def _nav_buttons() -> None:
             st.rerun()
 
 
-def _reset_home_intake_state() -> None:
-    """Clear the combined Step 1 form and its downstream session outputs."""
+def _clear_home_intake_outputs() -> None:
+    """Clear Step 1 details and all downstream session outputs."""
     st.session_state.mvp_profile = {}
     st.session_state.mvp_history = {}
     st.session_state.mvp_profile_version = int(st.session_state.mvp_profile_version) + 1
@@ -448,7 +448,18 @@ def _reset_home_intake_state() -> None:
     st.session_state.mvp_feedback = {}
     st.session_state.mvp_feedback_notice = False
     st.session_state.mvp_intake_edit = False
+
+
+def _reset_home_intake_state() -> None:
+    """Clear the combined Step 1 form and its downstream session outputs."""
+    _clear_home_intake_outputs()
     st.rerun()
+
+
+def _back_to_step1() -> None:
+    """Start a fresh Step 1 session from the completed Step 4 page."""
+    st.session_state.mvp_step = 1
+    _clear_home_intake_outputs()
 
 
 def _render_profile() -> dict:
@@ -2366,9 +2377,16 @@ def _render_reflection() -> None:
     if st.session_state.get("mvp_feedback_notice"):
         st.session_state.mvp_feedback_notice = False
         feedback_message.success("Feedback check details saved.")
+        st.success("Step 4 completed.")
 
     saved_feedback = st.session_state.get("mvp_feedback") or {}
     if saved_feedback:
+        st.button(
+            "Back to Step 1 (refresh)",
+            key="step4_back_to_step1",
+            on_click=_back_to_step1,
+            type="primary",
+        )
         feedback_columns = ("S. No.", "Useful", "Real Need", "Route Clear", "Assistant Later")
         feedback_rows = [
             {
