@@ -1324,7 +1324,7 @@ def _leading_check(
             ]
             columns = ("S. No.", "Monitor", "Review Window", "Private Summary")
             header_html = "".join(
-                f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
+                f'<th style="background:#EBDFF0; color:#500C6B; text-align:left; '
                 f'padding:8px 10px; font-size:13px;">{col}</th>'
                 for col in columns
             )
@@ -1332,8 +1332,7 @@ def _leading_check(
                 "<tr>"
                 + "".join(
                     f'<td style="padding:8px 10px; border-bottom:1px solid #EBDFF0; '
-                    f'background:#EBDFF0; color:#500C6B; font-size:13px; '
-                    f'font-weight:{"700" if col == "S. No." else "400"}; '
+                    f'color:#500C6B; font-size:13px; '
                     f'text-align:{"center" if col == "S. No." else "left"};">'
                     f"{html.escape(str(row[col]))}</td>"
                     for col in columns
@@ -1569,12 +1568,12 @@ def _styled_continuity_check_xlsx_bytes(df: pd.DataFrame) -> bytes:
     for row in export_df.itertuples(index=False, name=None):
         sheet.append(list(row))
 
-    thin_purple = Side(style="thin", color="EBDFF0")
+    thin_border = Side(style="thin", color="500C6B")
     table_border = Border(
-        left=thin_purple,
-        right=thin_purple,
-        top=thin_purple,
-        bottom=thin_purple,
+        left=thin_border,
+        right=thin_border,
+        top=thin_border,
+        bottom=thin_border,
     )
     for row in sheet.iter_rows():
         for cell in row:
