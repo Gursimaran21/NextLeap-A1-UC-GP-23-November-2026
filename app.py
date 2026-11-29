@@ -379,22 +379,20 @@ st.markdown(
         text-overflow: clip !important;
         width: auto !important;
       }
-      [data-testid="stVerticalBlock"].st-key-continuity_pdf_left,
-      [data-testid="stVerticalBlock"].st-key-continuity_csv_left {
-        position: relative !important;
+      [data-testid="stVerticalBlock"].st-key-continuity_pdf_left {
+        width: 170px !important;
+        min-width: 170px !important;
+        max-width: 170px !important;
       }
-      [data-testid="stVerticalBlock"].st-key-continuity_pdf_left:has([data-testid="stAlert"]),
-      [data-testid="stVerticalBlock"].st-key-continuity_csv_left:has([data-testid="stAlert"]) {
-        padding-bottom: 64px !important;
+      [data-testid="stVerticalBlock"].st-key-continuity_csv_left {
+        width: 226px !important;
+        min-width: 226px !important;
+        max-width: 226px !important;
       }
       [data-testid="stVerticalBlock"].st-key-continuity_pdf_left [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-continuity_csv_left [data-testid="stAlert"] {
-        position: absolute !important;
-        top: 34px !important;
-        left: 0 !important;
         width: 100% !important;
-        margin: 0 !important;
-        z-index: 10 !important;
+        margin-top: 4px !important;
       }
       .small-muted { color: #6B7A83; font-size: 0.9rem; }
       [data-testid="stFormSubmitButton"] [data-testid="stBaseButton-secondaryFormSubmit"] {
