@@ -7,6 +7,7 @@ import hashlib
 import html
 import json
 import textwrap
+from io import BytesIO
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -1407,6 +1408,33 @@ def _reset_service_details() -> None:
     st.session_state.mvp_reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0)) + 1
 
 
+def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
+    """Export a snapshot with the same purple column headers as the on-screen table."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Service snapshot"
+    sheet.append(list(df.columns))
+    for row in df.itertuples(index=False, name=None):
+        sheet.append(list(row))
+
+    header_fill = PatternFill(fill_type="solid", fgColor="500C6B")
+    header_font = Font(color="FFFFFF", bold=True)
+    for cell in sheet[1]:
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(vertical="center")
+    sheet.row_dimensions[1].height = 22
+    for column, width in zip(("A", "B", "C"), (22, 24, 90)):
+        sheet.column_dimensions[column].width = width
+
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
 def _insta_talk_session_markdown() -> str:
     """Build a compact, private markdown export of the current Step 3 conversation."""
     lines = [
@@ -1780,6 +1808,15 @@ def _render_reflection() -> None:
             )
             if service_snapshot_downloaded:
                 st.success("Service snapshot (CSV) is downloaded.")
+            xlsx_downloaded = st.download_button(
+                "Download service snapshot (XLSX)",
+                data=_styled_snapshot_xlsx_bytes(snapshot_df),
+                file_name=f"service_snapshot_{date.today().isoformat()}.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+            )
+            if xlsx_downloaded:
+                st.success("Service snapshot (XLSX) is downloaded.")
 
     if st.button("Aftercare check", key="aftercare_check"):
         result = insta_talk.mode_response(

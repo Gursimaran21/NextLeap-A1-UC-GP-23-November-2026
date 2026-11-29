@@ -3,6 +3,7 @@ pandas
 scikit-learn
 reportlab
 pypdf
+openpyxl
 python-dotenv
 altair
 google-play-scraper
