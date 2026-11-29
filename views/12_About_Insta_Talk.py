@@ -180,8 +180,8 @@ def _about_html() -> str:
               booking, messaging or account access. No personal contact details are requested.
             </div>
           </div>
-          <div style="flex:0 1 560px; min-width:420px; display:flex; align-items:center; justify-content:center;">
-            <div style="width:100%; max-width:560px; height:720px; border-radius:14px; overflow:hidden;">
+          <div style="flex:0 1 420px; min-width:320px; display:flex; align-items:center; justify-content:center;">
+            <div style="width:100%; max-width:420px; height:560px; border-radius:14px; overflow:hidden;">
               <img src="data:image/jpeg;base64,{encoded}" alt="Home care planning visual"
                    style="display:block; width:100%; height:100%; object-fit:cover; border-radius:14px;" />
             </div>
