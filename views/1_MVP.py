@@ -1439,7 +1439,16 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
         cell.fill = header_fill
         cell.font = header_font
         cell.alignment = Alignment(vertical="center")
+
+    data_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    data_font = Font(color="500C6B")
+    for row in sheet.iter_rows(min_row=2, min_col=2, max_col=4):
+        for cell in row:
+            cell.fill = data_fill
+            cell.font = data_font
+
     for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.font = Font(color="500C6B", bold=True)
         cell.alignment = Alignment(horizontal="center", vertical="top")
     for (cell,) in sheet.iter_rows(min_row=2, min_col=4, max_col=4):
         cell.alignment = Alignment(wrap_text=True, vertical="top")
