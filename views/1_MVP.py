@@ -865,7 +865,11 @@ def _render_plan_details(
         })
     if st.session_state.get(summary_key):
         with st.expander("Grounded summary", expanded=True):
-            st.markdown(_tinted_note(st.session_state[summary_key]), unsafe_allow_html=True)
+            st.markdown(
+                f'<div style="margin:8px 4px 4px 4px;">'
+                f'{_tinted_note(st.session_state[summary_key])}</div>',
+                unsafe_allow_html=True,
+            )
     else:
         st.caption("Generate a short summary grounded only in the items above.")
     _vertical_space()
