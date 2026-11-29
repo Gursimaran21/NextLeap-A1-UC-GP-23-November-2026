@@ -2346,6 +2346,8 @@ def _render_reflection() -> None:
             st.button(
                 "Reset feedback", key="reset_feedback", on_click=_reset_feedback, width="content"
             )
+    with st.container(key="feedback_save_message"):
+        feedback_message = st.empty()
 
     if save_feedback_clicked:
         record = {
@@ -2359,8 +2361,11 @@ def _render_reflection() -> None:
         mvp.log_feedback(record)
         st.session_state.mvp_feedback = record
         st.session_state.mvp_feedback_notice = True
-        st.session_state.mvp_step = 1
         st.rerun()
+
+    if st.session_state.get("mvp_feedback_notice"):
+        st.session_state.mvp_feedback_notice = False
+        feedback_message.success("Feedback check details saved.")
 
     saved_feedback = st.session_state.get("mvp_feedback") or {}
     if saved_feedback:
@@ -2436,9 +2441,6 @@ def render() -> None:
     st.markdown(_demo_tasks_html(), unsafe_allow_html=True)
 
     _stepper()
-    if st.session_state.get("mvp_feedback_notice"):
-        st.session_state.mvp_feedback_notice = False
-        st.success("Feedback check details saved.")
     profile = st.session_state.get("mvp_profile", {})
     step = int(st.session_state.mvp_step)
     if step == 1:
