@@ -56,6 +56,9 @@ def _about_html() -> str:
         "Safety-first routing",
         "No action",
         "Public grounding",
+        "Quick checks",
+        "Local snapshots",
+        "Session PDF export",
     ]
     tag_html = "".join(
         '<span style="background:#EBDFF0; border:1px solid #D9C6E0; color:#500C6B; '
@@ -113,6 +116,21 @@ def _about_html() -> str:
             "14",
             "Local evaluation",
             "Save short leading indicators on recall, clarity and confidence. No outcome claim and no personal text is stored.",
+        ),
+        (
+            "15",
+            "Quick checks",
+            "Save the three-question intake check and the four-question feedback check with clear saved messages and reset controls.",
+        ),
+        (
+            "16",
+            "Local snapshots",
+            "Review home, intake, continuity, feedback and service snapshots as S. No. tables with local XLSX and CSV downloads.",
+        ),
+        (
+            "17",
+            "Session export",
+            "Download the Insta Talk conversation as a private PDF, or export the own-care and next-cycle plans as PDF files.",
         ),
     ]
     pillar_html = "".join(
@@ -199,7 +217,8 @@ STEP_EXPLANATIONS = [
         )
         + _detail(
             "Output:",
-            "A private profile used only to create planning cues in Step 2.",
+            "A private profile used only to create planning cues in Step 2. Saving home details also opens the "
+            "“Saved home snapshot for the session” expander with an S. No. table and side-by-side XLSX and CSV downloads.",
         ),
     ),
     (
@@ -231,7 +250,10 @@ STEP_EXPLANATIONS = [
         )
         + _detail(
             "Output:",
-            "Markdown plan<br>.ics calendar reminders<br>JSON plan data<br>Optional grounded summary",
+            "Planning cues sit in their own expander directly below the personal-note buttons. “Generate grounded summary” "
+            "is instant and appears in a Grounded summary expander; “Clear generate grounded summary” removes it. "
+            "“Download own care plan (PDF)” sits below the expander, after a divider. Service snapshots, continuity checks "
+            "and the first review cue keep their S. No. tables with local XLSX and CSV exports.",
         ),
     ),
     (
@@ -241,7 +263,8 @@ STEP_EXPLANATIONS = [
             """
             Type or speak a need in plain language, for example:<br>
             “AC not cooling, tap dripping, and something feels off in my kitchen.”<br><br>
-            Choose a mode: Explain, Decide, Prepare, Aftercare, No action, or Next 90 days.
+            Tap a Quick prompt, or choose a mode: Explain, Decide, Prepare, Aftercare, No action,
+            Next 90 days or Care plan. Each mode can also take your own context in the box below it.
             """,
         )
         + _detail(
@@ -263,13 +286,15 @@ STEP_EXPLANATIONS = [
         + _detail(
             "Voice and speak-to-plan:",
             """
-            Speak your need or have the reply read aloud. Typing always works.<br>
-            If you say “Deep cleaning was 9 months ago,” Insta Talk returns a planning cue and offers to add it as a private reminder in Step 2.
+            “🎙 Speak your need” starts browser speech input and shows the transcript; “🔊 Read reply” reads the latest answer aloud.
+            Typing always works. A care-plan answer can offer “Add private reminder to Step 2”, which appends the cue to your Step 2 plan.
             """,
         )
         + _detail(
             "Output:",
-            "A clear route, confidence and reason, why-not explanation, public basis, private planning cue when relevant, and a local decision-journal entry. No booking, payment, pro message, account action or commercial push is created.",
+            "A clear route, confidence and reason, why-not explanation, public basis, private planning cue when relevant, "
+            "a local decision-journal entry, and a “Download Insta Talk session (PDF)” export. No booking, payment, "
+            "pro message, account action or commercial push is created.",
         ),
     ),
     (
@@ -284,12 +309,16 @@ STEP_EXPLANATIONS = [
         + _detail(
             "What the app does:",
             """
-            It creates a private aftercare and continuity note, offers an Aftercare check, generates a checklist, and records feedback on usefulness, real need match, route clarity and revisit intent.
+            Aftercare and reflection displays are mutually exclusive. The Quick check saves an intake-style snapshot,
+            and continuity cues can be added to Step 2. Quick feedback records usefulness, real need match, route clarity
+            and revisit intent, then shows “Saved feedback snapshot for the session”.
             """,
         )
         + _detail(
             "Output:",
-            "Private checklist JSON, continuity note for the next 90 days, and local feedback record. Nothing is uploaded and no external action is taken.",
+            "Private checklist JSON, continuity note for the next 90 days, feedback snapshot XLSX/CSV exports, "
+            "a Completed state after saving feedback, and a “Back to Step 1” button that refreshes the journey. "
+            "Nothing is uploaded and no external action is taken.",
         ),
     ),
 ]
@@ -299,14 +328,16 @@ END_TO_END_STEPS = [
     "User selects About Insta Talk & Steps to understand the journey.",
     "User moves to Insta Talk and sees the Insta Talk Demo.",
     "The stepper tracks progress across four steps.",
-    "Step 1 saves an anonymous profile and optional history.",
-    "Step 2 builds a private 90-day plan.",
-    "Step 3 Insta Talk answers typed or spoken needs using local deterministic logic.",
-    "A spoken timing note can add a private planning cue.",
-    "Step 4 captures post-service continuity and aftercare.",
-    "Exports stay local: Markdown, .ics, JSON and checklist.",
+    "Step 1 saves an anonymous profile and optional history, then shows a home snapshot with XLSX and CSV downloads.",
+    "Step 2 builds a private 90-day plan; planning cues, grounded summaries and the own-care PDF are placed outside the expander or in clear expanders.",
+    "Step 2 also saves a Quick check and shows an intake check snapshot with local XLSX and CSV exports.",
+    "Step 3 Insta Talk answers typed or spoken needs using local deterministic logic across seven modes and Quick prompts.",
+    "Clarifying questions keep the earlier context, and a care-plan answer can add a private reminder to Step 2.",
+    "Step 4 captures post-service continuity and aftercare, then saves Quick feedback into Saved feedback snapshot for the session.",
+    "Step 4 shows Completed and offers Back to Step 1 instead of redirecting automatically.",
+    "Exports stay local: Markdown, .ics, JSON, PDF, XLSX, CSV and checklist.",
     "Routes and decision events are written to the tool trace.",
-    "Gemini may only improve wording; safety and routing stay local.",
+    "Grounded summaries use the instant local path; safety and routing stay local.",
     "No external service is contacted by default.",
 ]
 
@@ -315,6 +346,8 @@ GUARDRAIL_CAN = [
     "Route to DIY, local help, a category, wait, immediate help or no action.",
     "Clarify, prepare, support aftercare and say no service needed.",
     "Create private planning cues and reminder files.",
+    "Export local session PDF, plan PDF, XLSX and CSV snapshots.",
+    "Generate grounded summaries instantly from on-screen cue data.",
 ]
 
 GUARDRAIL_CANNOT = [
@@ -324,6 +357,7 @@ GUARDRAIL_CANNOT = [
     "Apply sales pressure, paid plans or pricing changes.",
     "Use logged-in or private data.",
     "Claim a real booking-rate lift from this prototype.",
+    "Redirect automatically from Step 4 before the user chooses Back to Step 1.",
 ]
 
 EXAMPLES = [
@@ -343,12 +377,18 @@ EXAMPLES = [
         "Choose “No service needed right now”.",
         "No action added. No reminder created. You can return if the situation changes.",
     ),
+    (
+        "Private cue",
+        "Care plan: “AC Service”.",
+        "Shows a care-plan cue, a coverage badge and “Add private reminder to Step 2”. Nothing is scheduled.",
+    ),
 ]
 
 KEY_IDEA = (
-    "Insta Talk helps users notice, understand and plan. Its voice-enabled guidance makes that "
-    "support conversational. It supports the 90-day repeat-service hypothesis through need "
-    "recognition, clarity and continuity - not through booking or sales pressure."
+    "Insta Talk helps users notice, understand and plan. Its four steps now keep the evidence close "
+    "to the action: home and check snapshots, instant grounded summaries, a private-step reminder, "
+    "session PDF export and a feedback snapshot. It supports the 90-day repeat-service hypothesis "
+    "through need recognition, clarity and continuity - not through booking or sales pressure."
 )
 
 
@@ -449,7 +489,7 @@ def _steps_html() -> str:
             <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#12212B;">{KEY_IDEA}</div>
           </div>
           <div style="margin-top:16px; padding-top:14px; border-top:1px solid #E6D9EA; font-size:11px; line-height:1.6; color:#52606A;">
-            Runs offline with deterministic logic; a configured Gemini key may improve wording, but routing and safety rules stay local. Browser voice is optional and typed input always works. Each action is written to a tool trace for the AI audit. No personal details are requested and no external service is contacted.
+            Runs offline with deterministic logic; grounded summaries are generated instantly from on-screen data. Browser voice is optional and typed input always works. Each action is written to a tool trace for the AI audit. Snapshots and exports stay in the current session. No personal details are requested and no external service is contacted.
           </div>
         </div>
         """

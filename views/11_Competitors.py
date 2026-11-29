@@ -153,7 +153,8 @@ COMPARISON = [
     (
         "Customer moment",
         "The challengers own the 'I need help now' moment. Urban Company owns a wider planned-care moment. "
-        "Neither is the same as helping a household decide whether help is needed at all.",
+        "Insta Talk adds the decision moment before either: Quick prompts, context and clarifying questions lead "
+        "to a safe route, a private planning cue or a clear no-action answer.",
     ),
     (
         "Category economics",
@@ -170,8 +171,8 @@ IMPLICATIONS = [
     ),
     (
         "Insta Talk sits before and after the service",
-        "Insta Talk is a customer-side guidance layer: need recognition, safe routing, private planning cues "
-        "and aftercare continuity.",
+        "The built experience now makes that layer visible: four steps, seven guidance modes, Quick prompts, "
+        "clarifying answers, one-tap private reminders, browser voice, aftercare continuity and feedback snapshots.",
     ),
     (
         "No need is a valid outcome",
@@ -179,8 +180,13 @@ IMPLICATIONS = [
         "a marketplace that only succeeds when a job is created.",
     ),
     (
+        "Local evidence travels with the user",
+        "Home, intake, continuity and feedback snapshots use S. No. tables with XLSX and CSV exports, while plans and "
+        "Insta Talk sessions export as PDF. This keeps the proof of need recognition inside the session.",
+    ),
+    (
         "A clear next step",
-        "The public scan points to a practical next step: test whether Insta Talk improves need recognition, "
+        "The public scan points to a practical next step: test whether the current build improves need recognition, "
         "safe routing and aftercare continuity through interviews and hands-on sessions.",
     ),
 ]
@@ -317,7 +323,9 @@ def render() -> None:
                 <p style="margin:0;">
                   The useful distinction is between fulfilment and judgement. Faster dispatch
                   does not tell a household whether a problem is urgent, whether it can be handled safely at home,
-                  or what to remember after a service. Insta Talk sits in that gap.
+                  or what to remember after a service. The current Insta Talk build addresses that gap with seven
+                  guidance modes, Quick prompts, clarifying questions, a private Step 2 reminder, browser voice,
+                  local snapshots and a session PDF export - all without booking or account access.
                 </p>
               </div>
             </div>

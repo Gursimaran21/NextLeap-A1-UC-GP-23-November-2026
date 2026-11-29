@@ -171,59 +171,59 @@ def _clean_html(value: str) -> str:
 DEMO_TASKS = [
     (
         "Complete combined intake",
-        "In Step 1, use the one form: choose home profile answers, set last AC service to '4-6 months', "
-        "last deep cleaning to '7-12 months', plumbing issue to 'None', and add 'Bathroom cleaning' "
-        "as an upcoming requirement. Save once. Point out that one Reset clears both sections.",
+        "In Step 1, choose home profile answers, set last AC service to '4-6 months', last deep cleaning "
+        "to '7-12 months', plumbing issue to 'None', and add 'Bathroom cleaning' as an upcoming requirement. "
+        "Save once, then open 'Saved home snapshot for the session' and try both XLSX and CSV downloads.",
     ),
     (
         "Build a 90-day plan",
-        "In Step 2, build the plan, generate the grounded summary, and download the Markdown "
-        "plan and .ics reminders. Show one cue with its reason, source and confidence.",
+        "In Step 2, build the plan. Open the 'Planning cues' expander below 'Add as personal note', generate "
+        "the grounded summary instantly, and use 'Clear generate grounded summary'. Show 'Download own care "
+        "plan (PDF)' below the divider outside the expander.",
     ),
     (
         "Test no-action",
-        "In Step 2 mark AC servicing as not needed, or in Step 3 choose the 'No action' mode "
-        "and enter 'No service needed right now'. Confirm that no reminder or recommendation "
-        "is added.",
+        "In Step 2 mark AC servicing as not needed, or in Step 3 choose 'No service needed right now'. "
+        "Confirm that no reminder, recommendation or private cue is added.",
     ),
     (
         "Route with Insta Talk",
-        "In Step 3, type or speak <span style=\"background:#EBDFF0; color:#500C6B; padding:2px 6px; "
-        "border-radius:6px;\">AC not cooling, tap dripping, and something feels off in my "
-        "kitchen but not sure what.</span> Try Explain, Decide and Prepare. Show the route, "
-        "confidence, why-not note and public basis. Then say 'Deep cleaning was 9 months ago' "
-        "to show the speak-to-plan cue.",
+        "In Step 3, tap Quick prompts or type <span style=\"background:#EBDFF0; color:#500C6B; "
+        "padding:2px 6px; border-radius:6px;\">AC not cooling, tap dripping, and something feels off in my "
+        "kitchen but not sure what.</span> Try Explain, Decide and Prepare. Show the route, confidence, "
+        "why-not note and public basis. Use '🎙 Speak your need' and '🔊 Read reply', then download the session PDF.",
     ),
     (
-        "Show next-cycle care plan",
-        "In Step 2, pick a recently completed service and open the six care tabs. Show Watch for, "
-        "Note down and Review, one need-recognition cue, a decision question and the source confidence.",
+        "Clarify a vague need",
+        "In Step 3, send 'Something is wrong' through the context box. Answer the clarifying question with "
+        "'Kitchen tap is dripping since morning'. Show that the earlier text is kept and the route is recalculated.",
     ),
     (
-        "Run guided intake",
-        "In Step 2, answer the three guided questions, including 'Possible urgency', and show how "
-        "the plan changes. In the guidance tab, point out the source class, freshness and match score.",
+        "Run guided intake check",
+        "In Step 2, answer the three Quick check questions and save. Show 'Intake check details saved.', then "
+        "open 'Intake check snapshot for the session' with S. No., Next Need, Review Window and Confident Now, "
+        "and try both XLSX and CSV downloads.",
+    ),
+    (
+        "Add a private Step 2 cue",
+        "In Step 3, choose 'Care plan', send 'AC Service' in the context box, and tap 'Add private reminder to "
+        "Step 2'. Then show the new cue in the Step 2 Planning cues expander.",
     ),
     (
         "Test continuity loop",
-        "In Step 4, generate a reflection, build the continuity loop, add its review cue to Step 2, "
-        "and download the private summary.",
+        "In Step 4, generate a reflection, add its first review cue to Step 2, and show the divider placed above "
+        "'Download Next-cycle care plan (PDF)' and 'No need right now'.",
     ),
     (
-        "Record leading indicators",
-        "After a guided plan and a continuity loop, save the short local checks on next-need recall, "
-        "review-window clarity and confidence. Show that the evidence is leading, not a booking claim.",
+        "Record quick feedback",
+        "In Step 4, save Quick feedback. Show 'Feedback check details saved.', the renamed 'Saved feedback "
+        "snapshot for the session' expander with its table and XLSX/CSV downloads, then 'Step 4 completed.' "
+        "and 'Back to Step 1'.",
     ),
     (
-        "Use quick prompts and summary",
-        "In Step 3, tap a quick prompt instead of typing. Then open the session summary to see service, "
-        "change, timing and review window, with edit and reset controls.",
-    ),
-    (
-        "Test continuity",
-        "In Step 4, speak or type 'What should I remember for next time?', download the private "
-        "checklist, and submit feedback on usefulness, real need match, route clarity and "
-        "revisit intent.",
+        "Refresh the journey",
+        "From Step 4, tap 'Back to Step 1'. Show that saved home details and outputs are cleared, Step 4 returns "
+        "to Upcoming, and the stepper starts a fresh four-step run.",
     ),
 ]
 
