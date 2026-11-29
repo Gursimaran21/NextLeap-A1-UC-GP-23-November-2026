@@ -308,6 +308,7 @@ def _init_state() -> None:
         "mvp_reflection": None,
         "mvp_feedback": {},
         "mvp_feedback_notice": False,
+        "mvp_step4_redirect_pending": False,
         "mvp_feedback_seq": 0,
         "mvp_talk_mode": "Decide",
         "mvp_decision_started": None,
@@ -430,8 +431,8 @@ def _nav_buttons() -> None:
             st.rerun()
 
 
-def _reset_home_intake_state() -> None:
-    """Clear the combined Step 1 form and its downstream session outputs."""
+def _clear_home_intake_outputs(*, keep_feedback: bool = False) -> None:
+    """Reset Step 1 and its downstream outputs, optionally keeping Step 4 completion."""
     st.session_state.mvp_profile = {}
     st.session_state.mvp_history = {}
     st.session_state.mvp_profile_version = int(st.session_state.mvp_profile_version) + 1
@@ -445,9 +446,16 @@ def _reset_home_intake_state() -> None:
     st.session_state.mvp_continuity = None
     st.session_state.mvp_reflection = None
     st.session_state.mvp_reflection_text = ""
-    st.session_state.mvp_feedback = {}
+    if not keep_feedback:
+        st.session_state.mvp_feedback = {}
     st.session_state.mvp_feedback_notice = False
+    st.session_state.mvp_step4_redirect_pending = False
     st.session_state.mvp_intake_edit = False
+
+
+def _reset_home_intake_state() -> None:
+    """Clear the combined Step 1 form and its downstream session outputs."""
+    _clear_home_intake_outputs()
     st.rerun()
 
 
@@ -2361,11 +2369,17 @@ def _render_reflection() -> None:
         mvp.log_feedback(record)
         st.session_state.mvp_feedback = record
         st.session_state.mvp_feedback_notice = True
+        st.session_state.mvp_step4_redirect_pending = True
         st.rerun()
 
     if st.session_state.get("mvp_feedback_notice"):
         st.session_state.mvp_feedback_notice = False
         feedback_message.success("Feedback check details saved.")
+        st.success("Step 4 completed. Returning to Step 1.")
+        time.sleep(1.2)
+        _clear_home_intake_outputs(keep_feedback=True)
+        st.session_state.mvp_step = 1
+        st.rerun()
 
     saved_feedback = st.session_state.get("mvp_feedback") or {}
     if saved_feedback:
@@ -2435,6 +2449,10 @@ def _render_reflection() -> None:
 
 def render() -> None:
     _init_state()
+    if st.session_state.get("mvp_step4_redirect_pending") and int(st.session_state.mvp_step) != 4:
+        _clear_home_intake_outputs(keep_feedback=True)
+        st.session_state.mvp_step = 1
+        st.rerun()
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("A calm planning assistant for urban home care. No bookings, no account access, no personal details.")
 
