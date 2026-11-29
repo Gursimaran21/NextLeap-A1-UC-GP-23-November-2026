@@ -826,11 +826,12 @@ def _render_plan_details(
     st.divider()
     st.markdown("**Plain-language summary**")
     if st.button("Generate grounded summary", type="primary", key=f"generate_summary_{summary_key}"):
+        use_llm = summary_key == "mvp_plan_summary" and llm_mod.available()
         summary = mvp.summarise_plan(
             profile,
             history,
             plan,
-            llm=llm_mod if llm_mod.available() else None,
+            llm=llm_mod if use_llm else None,
         )
         st.session_state[summary_key] = summary
         mvp.log_tool_trace({
