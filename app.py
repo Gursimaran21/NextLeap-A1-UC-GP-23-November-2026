@@ -701,12 +701,12 @@ st.markdown(
         overflow: visible !important;
       }
       [data-testid="stVerticalBlock"].st-key-feedback_save_col [data-testid="stAlert"],
-      [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-feedback_csv_left [data-testid="stAlert"] {
         width: max-content !important;
         min-width: max-content !important;
         max-width: none !important;
         white-space: nowrap !important;
+        text-align: left !important;
         margin-top: 4px !important;
       }
     </style>

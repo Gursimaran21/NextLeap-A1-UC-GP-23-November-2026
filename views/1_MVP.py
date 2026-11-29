@@ -1637,7 +1637,7 @@ def _styled_feedback_xlsx_bytes(df: pd.DataFrame) -> bytes:
     for row in df.itertuples(index=False, name=None):
         sheet.append(list(row))
 
-    thin_border = Side(style="thin", color="EBDFF0")
+    thin_border = Side(style="thin", color="500C6B")
     table_border = Border(left=thin_border, right=thin_border, top=thin_border, bottom=thin_border)
     cell_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
     data_font = Font(color="500C6B")
@@ -2359,7 +2359,7 @@ def _render_reflection() -> None:
         body_html = "".join(
             "<tr>"
             + "".join(
-                f'<td style="background:#EBDFF0; color:#500C6B; '
+                f'<td style="color:#500C6B; '
                 f'text-align:{"center" if col == "S. No." else "left"}; '
                 f'padding:8px 10px; font-size:13px;">{html.escape(str(row[col]))}</td>'
                 for col in feedback_columns
@@ -2384,7 +2384,6 @@ def _render_reflection() -> None:
                         type="primary",
                         key="feedback_continuity_xlsx",
                     )
-                    feedback_xlsx_message = st.empty()
                 with st.container(width="content", key="feedback_csv_left"):
                     feedback_csv_downloaded = st.download_button(
                         "Download feedback continuity (CSV)",
@@ -2394,11 +2393,11 @@ def _render_reflection() -> None:
                         type="primary",
                         key="feedback_continuity_csv",
                     )
-                    feedback_csv_message = st.empty()
+                    feedback_message = st.empty()
             if feedback_xlsx_downloaded:
-                feedback_xlsx_message.success("Feedback continuity (XLSX) is downloaded.")
+                feedback_message.success("Feedback continuity (XLSX) is downloaded.")
             if feedback_csv_downloaded:
-                feedback_csv_message.success("Feedback continuity (CSV) is downloaded.")
+                feedback_message.success("Feedback continuity (CSV) is downloaded.")
 
     st.divider()
     st.success("Nothing here books anything. These are public facts and your own notes.")
