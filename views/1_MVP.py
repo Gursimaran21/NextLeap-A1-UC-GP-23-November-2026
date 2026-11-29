@@ -2377,16 +2377,9 @@ def _render_reflection() -> None:
     if st.session_state.get("mvp_feedback_notice"):
         st.session_state.mvp_feedback_notice = False
         feedback_message.success("Feedback check details saved.")
-        st.success("Step 4 completed.")
 
     saved_feedback = st.session_state.get("mvp_feedback") or {}
     if saved_feedback:
-        st.button(
-            "Back to Step 1 (refresh)",
-            key="step4_back_to_step1",
-            on_click=_back_to_step1,
-            type="primary",
-        )
         feedback_columns = ("S. No.", "Useful", "Real Need", "Route Clear", "Assistant Later")
         feedback_rows = [
             {
@@ -2446,6 +2439,13 @@ def _render_reflection() -> None:
                 feedback_download_message.success("Feedback continuity (XLSX) is downloaded.")
             if feedback_csv_downloaded:
                 feedback_download_message.success("Feedback continuity (CSV) is downloaded.")
+        st.success("Step 4 completed.")
+        st.button(
+            "Back to Step 1 (refresh)",
+            key="step4_back_to_step1",
+            on_click=_back_to_step1,
+            type="primary",
+        )
 
     st.divider()
     st.success("Nothing here books anything. These are public facts and your own notes.")
