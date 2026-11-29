@@ -1323,9 +1323,8 @@ def _log_leading_indicator(event: str, flow: str, fields: dict, quiet: bool = Fa
 
 def _reset_leading_check(keys: tuple[str, str, str], event: str) -> None:
     """Reset one quick check's answers and its saved local record."""
-    st.session_state[keys[0]] = "Select"
-    st.session_state[keys[1]] = "Select"
-    st.session_state[keys[2]] = 3
+    for key in keys:
+        st.session_state.pop(key, None)
     st.session_state.get("mvp_leading", {}).pop(event, None)
     st.session_state.pop(f"{event}_answers", None)
     st.session_state.pop("mvp_continuity_check_answers", None)
@@ -2234,8 +2233,6 @@ def _render_reflection() -> None:
 
     reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0))
     reflection_key = f"mvp_reflection_text_{reflection_seq}"
-    if reflection_key not in st.session_state:
-        st.session_state[reflection_key] = str(st.session_state.get("mvp_reflection_text", "") or "")
 
     voice_text = _voice_bridge(
         str(st.session_state.get(reflection_key, "") or ""),
@@ -2251,6 +2248,7 @@ def _render_reflection() -> None:
 
     text = st.text_area(
         "What should I remember for next time? (optional, no personal details)",
+        value=str(st.session_state.get("mvp_reflection_text", "") or ""),
         key=reflection_key,
         height=120,
     )
@@ -2519,9 +2517,6 @@ def _render_reflection() -> None:
         "clear": f"fb_clear_{feedback_seq}",
         "revisit": f"fb_revisit_{feedback_seq}",
     }
-    for radio_key in radio_keys.values():
-        if radio_key not in st.session_state:
-            st.session_state[radio_key] = "Select"
     useful = st.radio(
         "1. Was this useful?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["useful"]
     )
