@@ -1851,18 +1851,23 @@ def _render_reflection() -> None:
             if xlsx_downloaded:
                 st.success("Service snapshot (XLSX) is downloaded.")
 
-    if st.button("Aftercare check", key="aftercare_check"):
-        result = insta_talk.mode_response(
-            "Aftercare",
-            text,
-            plan=st.session_state.get("mvp_plan", []),
-            session_hash=st.session_state.mvp_session_hash,
-        )
-        trace = result.get("tool_trace", {})
-        if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
-            mvp.log_tool_trace(trace)
-        st.session_state.mvp_aftercare_result = result
-        st.rerun()
+    with st.expander("Aftercare check"):
+        with st.container(horizontal=True, gap="small"):
+            if st.button("Aftercare check", key="aftercare_check"):
+                result = insta_talk.mode_response(
+                    "Aftercare",
+                    text,
+                    plan=st.session_state.get("mvp_plan", []),
+                    session_hash=st.session_state.mvp_session_hash,
+                )
+                trace = result.get("tool_trace", {})
+                if str(trace.get("chosen_tool", "")).startswith("insta_talk"):
+                    mvp.log_tool_trace(trace)
+                st.session_state.mvp_aftercare_result = result
+                st.rerun()
+            if st.button("Clear Aftercare check", key="clear_aftercare_check"):
+                st.session_state.mvp_aftercare_result = None
+                st.rerun()
 
     aftercare = st.session_state.get("mvp_aftercare_result")
     if aftercare:
@@ -1872,7 +1877,7 @@ def _render_reflection() -> None:
             for step in aftercare["steps"]:
                 st.markdown(f"- {step}")
 
-    if st.button("Generate reflection checklist"):
+    if st.button("Generate reflection checklist", type="primary"):
         ref = mvp.reflect(text, session_hash=st.session_state.mvp_session_hash)
         st.session_state.mvp_reflection = ref
         st.rerun()

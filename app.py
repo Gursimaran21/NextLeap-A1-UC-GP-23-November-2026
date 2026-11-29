@@ -179,6 +179,30 @@ st.markdown(
       [data-testid="stButton"]:has([title="Reset"]) {
         margin-left: -3px !important;
       }
+      [data-testid="stButton"]:has([title="Generate reflection checklist"]) > button,
+      [data-testid="stButton"]:has([title="Generate reflection checklist"]) > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+      }
+      [data-testid="stButton"]:has([title="Generate reflection checklist"]) > button,
+      [data-testid="stButton"]:has([title="Generate reflection checklist"]) > button * {
+        color: #FFFFFF !important;
+      }
+      [data-testid="stButton"]:has([title="Clear Aftercare check"]) > button,
+      [data-testid="stButton"]:has([title="Clear Aftercare check"]) > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+        width: auto !important;
+        min-width: max-content !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        padding: 2px 10px !important;
+        font-size: 12px !important;
+      }
+      [data-testid="stButton"]:has([title="Clear Aftercare check"]) > button,
+      [data-testid="stButton"]:has([title="Clear Aftercare check"]) > button * {
+        color: #500C6B !important;
+      }
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button,
       [data-testid="stFormSubmitButton"]:has([kind="secondaryFormSubmit"]) > button:hover {
         background-color: #EBDFF0 !important;
