@@ -1245,10 +1245,11 @@ def _render_calendar(profile: dict) -> None:
 
         plan = list(st.session_state.get("mvp_plan", []))
         continuity_notice = str(st.session_state.get("mvp_continuity_review_notice", "") or "").strip()
-        if continuity_notice and plan:
-            st.success(f"Added review cue to Step 2 plan: {continuity_notice}")
         if plan:
-            _render_plan_details(plan, profile, history)
+            with st.expander("Planning cues", expanded=True):
+                if continuity_notice:
+                    st.success(f"Added review cue to Step 2 plan: {continuity_notice}")
+                _render_plan_details(plan, profile, history)
 
     st.markdown(
         '<div style="background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; '
