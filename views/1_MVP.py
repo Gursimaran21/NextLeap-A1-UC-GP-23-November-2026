@@ -1238,6 +1238,7 @@ def _reset_leading_check(keys: tuple[str, str, str], event: str) -> None:
     st.session_state[keys[2]] = 3
     st.session_state.get("mvp_leading", {}).pop(event, None)
     st.session_state.pop(f"{event}_answers", None)
+    st.session_state.pop("mvp_continuity_check_answers", None)
 
 
 def _leading_check(
@@ -1255,7 +1256,11 @@ def _leading_check(
         first = st.radio(numbered_labels[0], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[0])
         second = st.radio(numbered_labels[1], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[1])
         third = st.slider(numbered_labels[2], 1, 5, 3, key=keys[2])
-        answers_key = f"{event}_answers"
+        answers_key = (
+            "mvp_continuity_check_answers"
+            if button_label != "Save intake check"
+            else f"{event}_answers"
+        )
         save_clicked = False
         if button_label == "Save intake check":
             save_col, reset_col, _check_spacer = st.columns([0.188, 0.188, 0.624])
@@ -1310,7 +1315,7 @@ def _leading_check(
         saved_answers = st.session_state.get(answers_key)
         if saved_answers and button_label != "Save intake check":
             st.caption(
-                f"Quick check answers: {saved_answers['first']} · {saved_answers['second']} · "
+                f"Continuity check answers: {saved_answers['first']} · {saved_answers['second']} · "
                 f"{saved_answers['third']}/5"
             )
 
