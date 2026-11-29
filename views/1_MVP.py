@@ -917,21 +917,22 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 else:
                     st.caption("Use your own notes; no public timing cue is available.")
             st.caption("Review windows are prompts to check your own situation, not service requirements.")
-            add_cue_clicked = False
-            if care.get("plan_item"):
-                with st.container(horizontal=True, gap="small"):
-                    add_cue_clicked = st.button(
-                        "Add first review cue below",
-                        key="care_add_plan",
-                        type="primary",
-                        width="content",
-                    )
-                    st.button(
-                        "Clear first review cue below",
-                        key="care_clear_plan",
-                        on_click=_clear_first_review_cue,
-                        width="content",
-                    )
+            with st.expander("First review cue", expanded=True):
+                add_cue_clicked = False
+                if care.get("plan_item"):
+                    with st.container(horizontal=True, gap="small"):
+                        add_cue_clicked = st.button(
+                            "Add first review cue below",
+                            key="care_add_plan",
+                            type="primary",
+                            width="content",
+                        )
+                        st.button(
+                            "Clear first review cue below",
+                            key="care_clear_plan",
+                            on_click=_clear_first_review_cue,
+                            width="content",
+                        )
             if add_cue_clicked:
                 cues = list(st.session_state.get("mvp_review_cues", []))
                 cues.append(dict(care["plan_item"]))
