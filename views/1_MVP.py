@@ -1359,6 +1359,7 @@ def _leading_check(
                         )
                         if xlsx_downloaded:
                             st.success("Continuity check (XLSX) is downloaded.")
+                        csv_message = st.empty()
                     with st.container(width="content"):
                         csv_downloaded = st.download_button(
                             "Download continuity check (CSV)",
@@ -1368,8 +1369,8 @@ def _leading_check(
                             type="primary",
                             key="continuity_check_csv",
                         )
-                        if csv_downloaded:
-                            st.success("Continuity check (CSV) is downloaded.")
+                if csv_downloaded:
+                    csv_message.success("Continuity check (CSV) is downloaded.")
 
 
 def _coverage_html(badge: dict) -> str:
@@ -2183,24 +2184,27 @@ def _render_reflection() -> None:
                 }
                 add_clicked = False
                 with st.container(horizontal=True, gap="small"):
-                    if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", type="primary", width="content"):
-                        plan = list(st.session_state.get("mvp_plan", []))
-                        plan.append(dict(cont["plan_item"]))
-                        st.session_state.mvp_plan = plan
-                        st.session_state.mvp_plan_summary = ""
-                        cue_need = str((cont.get("plan_item") or {}).get("need", "") or "").strip()
-                        st.session_state.mvp_continuity_review_notice = cue_need or "Review cue"
-                        add_clicked = True
-                    if st.button("Open review window in Step 2", key="continuity_open_step2", type="primary", width="content"):
-                        cue_need = str((cont.get("plan_item") or {}).get("need", "") or "").strip()
-                        st.session_state.mvp_continuity_review_notice = (
-                            str(st.session_state.get("mvp_continuity_review_notice", "") or "").strip()
-                            or cue_need
-                            or "Review cue"
-                        )
-                        st.session_state.mvp_step = 2
-                        st.rerun()
-                    with st.container():
+                    with st.container(width="content"):
+                        if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", type="primary", width="content"):
+                            plan = list(st.session_state.get("mvp_plan", []))
+                            plan.append(dict(cont["plan_item"]))
+                            st.session_state.mvp_plan = plan
+                            st.session_state.mvp_plan_summary = ""
+                            cue_need = str((cont.get("plan_item") or {}).get("need", "") or "").strip()
+                            st.session_state.mvp_continuity_review_notice = cue_need or "Review cue"
+                            add_clicked = True
+                        pdf_message = st.empty()
+                    with st.container(width="content"):
+                        if st.button("Open review window in Step 2", key="continuity_open_step2", type="primary", width="content"):
+                            cue_need = str((cont.get("plan_item") or {}).get("need", "") or "").strip()
+                            st.session_state.mvp_continuity_review_notice = (
+                                str(st.session_state.get("mvp_continuity_review_notice", "") or "").strip()
+                                or cue_need
+                                or "Review cue"
+                            )
+                            st.session_state.mvp_step = 2
+                            st.rerun()
+                    with st.container(width="content"):
                         continuity_pdf_downloaded = st.download_button(
                             "Download continuity summary (PDF)",
                             data=_continuity_summary_pdf_bytes(cont_json),
@@ -2210,8 +2214,8 @@ def _render_reflection() -> None:
                             key="continuity_summary_pdf",
                             width="content",
                         )
-                        if continuity_pdf_downloaded:
-                            st.success("Continuity summary (PDF) is downloaded.")
+                if continuity_pdf_downloaded:
+                    pdf_message.success("Continuity summary (PDF) is downloaded.")
                 if add_clicked:
                     st.success("Private review cue added to Step 2.")
 
