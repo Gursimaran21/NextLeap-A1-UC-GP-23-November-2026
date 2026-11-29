@@ -114,18 +114,17 @@ def _about_html() -> str:
         f'letter-spacing:0.02em; font-weight:600;">{tag}</span>'
         for tag in tags
     )
-    pillars = [
-        (f"{i + 1:02d}", title, body) for i, (title, body) in enumerate(BUSINESS_UNITS)
+    positioning = [
+        "Trained professionals for at-home beauty, wellness and repair services.",
+        "Transparent, reliable delivery backed by a technology platform.",
+        "Four business units: India services, Insta Help, Native and international.",
     ]
-    pillar_html = "".join(
-        '<div style="display:flex; gap:10px; align-items:flex-start;">'
-        '<span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; '
-        'color:#ffffff; font-size:11px; font-weight:700; display:flex; '
-        f'align-items:center; justify-content:center;">{num}</span>'
-        '<div><div style="font-size:13px; font-weight:700; color:#12212B;">'
-        f'{title}</div><div style="font-size:12px; line-height:1.45; color:#52606A;">'
-        f'{detail}</div></div></div>'
-        for num, title, detail in pillars
+    positioning_html = "".join(
+        '<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:7px;">'
+        '<span style="flex:0 0 6px; height:6px; margin-top:6px; border-radius:50%; background:#500C6B;"></span>'
+        f'<span style="font-size:12px; line-height:1.5; color:#52606A;">{point}</span>'
+        "</div>"
+        for point in positioning
     )
     service_points = ["Beauty &amp; Wellness", "Home Repairs"]
     service_point_html = "".join(
@@ -151,7 +150,7 @@ def _about_html() -> str:
           Its public positioning is to simplify urban living through reliable, high-quality
           and transparent services.
         </p>
-        <div style="display:grid; gap:12px; margin-bottom:14px;">{pillar_html}</div>
+        <div style="margin-bottom:14px;">{positioning_html}</div>
         <div style="margin-bottom:12px;">
           <div style="font-size:12px; font-weight:700; color:#12212B;">Core consumer service categories</div>
           <ul style="margin:6px 0 0 18px; padding:0; font-size:12px; line-height:1.55; color:#52606A;">
@@ -160,8 +159,8 @@ def _about_html() -> str:
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">{tag_html}</div>
       </div>
-      <div style="flex:1 1 340px; min-width:340px; min-height:376px; position:relative;">
-        <div style="position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); aspect-ratio:1 / 1; max-width:100%; border-radius:14px; overflow:hidden;">
+      <div style="flex:1 1 340px; min-width:280px; min-height:376px; display:flex; align-items:center; justify-content:center;">
+        <div style="width:100%; max-width:376px; height:376px; border-radius:14px; overflow:hidden; background:#EBDFF0;">
           <img src="data:image/jpeg;base64,{encoded}" alt="Home care planning visual"
                style="display:block; width:100%; height:100%; object-fit:contain; border-radius:14px;" />
         </div>
@@ -217,7 +216,7 @@ def _our_business_html() -> str:
               <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
                 Our Business
               </h2>
-              <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;">
                 {''.join(cards)}
               </div>
             </div>
@@ -273,7 +272,7 @@ def _home_services_html() -> str:
                 what makes sense for your home - without digging through old chats or guessing
                 when maintenance is due.
               </p>
-              <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
                 {''.join(cards)}
               </div>
             </div>
@@ -285,8 +284,8 @@ def _home_services_html() -> str:
 def _at_a_glance_html() -> str:
     """Render headline figures in an About Us-style card."""
     metrics = [
-        ("Service rating", "4.8"),
-        ("Customers globally", "12M+"),
+        ("Service rating", config.UC_SERVICE_RATING),
+        ("Customers globally", config.UC_CUSTOMERS_GLOBALLY),
         ("Repeat share of NTV", f"~{config.REPEAT_NTV_PCT}%"),
     ]
     tiles = []
@@ -317,9 +316,13 @@ def _at_a_glance_html() -> str:
               <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
                 At a Glance
               </h2>
-              <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
                 {''.join(tiles)}
               </div>
+              <p style="margin:14px 0 0 0; font-size:11px; line-height:1.5; color:#6B7A85;">
+                Source: {config.UC_FIGURES_SOURCE} · figures as on {config.UC_FIGURES_AS_OF} ·
+                see docs/sources.md.
+              </p>
             </div>
             """
         ).strip().splitlines()

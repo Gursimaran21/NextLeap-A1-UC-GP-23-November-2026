@@ -53,6 +53,12 @@ CORE_CATEGORIES = [
 ]
 REPEAT_NTV_PCT = 84
 
+# Public Urban Company figures shown on the Urban Company page (C3: public sources only).
+UC_SERVICE_RATING = "4.8"
+UC_CUSTOMERS_GLOBALLY = "12M+"
+UC_FIGURES_AS_OF = "31 Dec 2024"
+UC_FIGURES_SOURCE = "Public Urban Company About Us and city pages"
+
 METRIC_DEFINITION = """Business metric: Share of customers who complete another booking within 90 days of a completed booking.
 
 Anchor booking: Pick a month. Every customer whose first completed booking in that month was in a core category is counted once. That booking is their anchor booking. Quick-service housekeeping (InstaHelp) is excluded.
