@@ -118,6 +118,24 @@ def render() -> None:
         "illustrative": corpus.get("illustrative"),
     })
 
+    st.subheader("MVP implementation evidence (local, session-only)")
+    st.markdown(
+        """
+        - **Tool trace:** route and decision events from all four Insta Talk steps in `outputs/tool_trace.jsonl`.
+        - **Local snapshots:** home, intake check, continuity check, service and feedback S. No. tables with
+          side-by-side XLSX and CSV downloads.
+        - **Private exports:** session PDF, own-care plan PDF, next-cycle care plan PDF, Markdown, .ics, JSON
+          and checklist files generated in the browser session.
+        - **Feedback:** two-question MVP feedback and the four-question Quick feedback snapshot in
+          `outputs/mvp_feedback.jsonl`.
+        - **Self-check:** tool-choice audit results in `outputs/audit_results.json`.
+        """
+    )
+    st.caption(
+        "These artifacts show what the implemented experience can produce. Nothing is uploaded or linked to an "
+        "account, and they do not demonstrate a booking-rate lift."
+    )
+
     st.subheader("Per-theme precision/recall")
     per_theme = eval_result.get("per_theme", {})
     if per_theme:
@@ -194,6 +212,7 @@ def render() -> None:
         - Illustrative sample data, if used, is for workflow demonstration only and must be replaced before submission.
         - LLM coding is probabilistic; golden-set review and human corrections are required.
         - No PII, screenshots, invoices, addresses, phone numbers, or personal documents are included.
+        - MVP snapshots and exports stay in the current session; they are implementation evidence, not booked outcomes.
         """
     )
 

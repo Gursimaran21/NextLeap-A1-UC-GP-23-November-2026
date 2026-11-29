@@ -36,6 +36,8 @@ def render() -> None:
         - Participants: >=3 users from the target segment; no names or contact details recorded.
         - Method: assign real tasks, observe interaction, note confusion and time-on-task, then ask about usefulness and relevance.
         - Evidence: task outcome, tool trace from `outputs/tool_trace.jsonl`, and feedback from `outputs/mvp_feedback.jsonl`.
+        - New artifacts: saved home/intake/continuity/feedback snapshots, local XLSX/CSV and PDF exports, and the
+          voice transcript path in Step 3. Voice is optional; typed input must always work.
         - Safety: confirm no PII was collected and no booking/messaging/account action was attempted.
         """
     )
@@ -109,6 +111,46 @@ def render() -> None:
         },
     ]
     for t in iteration_2:
+        with st.container(border=True):
+            st.markdown(f"**{t['user']}**")
+            st.write("**Task:**", t["task"])
+            st.write("**Expected evidence:**", t["expected_evidence"])
+            st.write("**Observed:**", t["observed"])
+
+    st.subheader("Iteration 3 task cards (new implementation, unrun)")
+    iteration_3 = [
+        {
+            "user": "R_T9 (placeholder)",
+            "task": "Save an anonymous home profile, open the saved home snapshot and download XLSX and CSV.",
+            "expected_evidence": "S. No. home snapshot; side-by-side XLSX/CSV; no name, phone, address or invoice",
+            "observed": "[Fill after test]",
+        },
+        {
+            "user": "R_T10 (placeholder)",
+            "task": "Run guided intake, build a next-cycle care plan, then open the Intake check snapshot and explain one confidence badge.",
+            "expected_evidence": "guided_intake_plan -> CARE_PLAN; intake check snapshot; why/basis/source/confidence visible",
+            "observed": "[Fill after test]",
+        },
+        {
+            "user": "R_T11 (placeholder)",
+            "task": "Use a Quick prompt and browser voice for one need, then read the reply aloud and download the session PDF.",
+            "expected_evidence": "quick_prompt_N -> chat turn; voice transcript visible; typed input still works; local PDF only",
+            "observed": "[Fill after test]",
+        },
+        {
+            "user": "R_T12 (placeholder)",
+            "task": "Choose 'No service needed right now', then separately ask for a care-plan reminder to Step 2.",
+            "expected_evidence": "NO_ACTION with no reminder for no-need; care-plan answer offers Add private reminder to Step 2",
+            "observed": "[Fill after test]",
+        },
+        {
+            "user": "R_T13 (placeholder)",
+            "task": "Complete aftercare, build the continuity loop, add its review cue to Step 2, save Quick feedback and use Back to Step 1.",
+            "expected_evidence": "continuity_loop -> Step 2 review cue; feedback snapshot; Completed state; no automatic redirect",
+            "observed": "[Fill after test]",
+        },
+    ]
+    for t in iteration_3:
         with st.container(border=True):
             st.markdown(f"**{t['user']}**")
             st.write("**Task:**", t["task"])

@@ -14,6 +14,39 @@ from src import config, discovery_questions, engine, eval as eval_mod, ingest, l
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-7.png"
 
+IMPLEMENTATION_MAP = [
+    (
+        "T1_POST_SERVICE_CLOSURE",
+        "Step 4 continuity loop + Step 2 review cue",
+        "Aftercare, reflection, continuity loop, add review cue to Step 2.",
+    ),
+    (
+        "T2_NEED_RECOGNITION",
+        "Step 1 home snapshot + Step 2 planning cues",
+        "Anonymous profile, saved home snapshot, cues with why/basis/source/confidence.",
+    ),
+    (
+        "T3_MENTAL_AVAILABILITY",
+        "Step 2 guided intake + Step 3 quick prompts",
+        "Next-cycle care plan, quick prompts, private reminder back to Step 2.",
+    ),
+    (
+        "T4_CATEGORY_AWARENESS",
+        "Step 3 public-grounded category guidance",
+        "Service-category explainer, coverage badge, public basis on category answers.",
+    ),
+    (
+        "T5_LOCAL_WHATSAPP_DEFAULT",
+        "Step 3 routes to DIY/local/wait/no action",
+        "The router can recommend DIY, local help, wait or no action; it does not push a category.",
+    ),
+    (
+        "T6_DECISION_CONFIDENCE",
+        "Step 3 modes, clarifications and why-not",
+        "Seven modes, quick prompts, clarifying questions, route confidence and why-not explanation.",
+    ),
+]
+
 
 def _header_html() -> str:
     """Inline the HCA-LOGO-7 mark beside the page title."""
@@ -48,7 +81,10 @@ def _load_default_corpus(use_sample: bool = False):
 
 def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
-    st.caption("Public-source feedback coding into fixed opportunity themes. No logged-in UC scraping.")
+    st.caption(
+        "Public-source feedback coding into fixed opportunity themes, now mapped to the implemented "
+        "Insta Talk flow. No logged-in UC scraping."
+    )
     with st.container(border=True):
         st.markdown("**Discovery controls**")
         ctrl_left, ctrl_right = st.columns([2, 1])
@@ -224,6 +260,24 @@ def render() -> None:
             ).properties(height=300)
             st.altair_chart(chart_opp, width="stretch")
         st.caption("Weights are hand-set heuristics, not data-derived; price themes are excluded under C1. Not validated until interviews are complete.")
+
+    st.subheader("From discovery themes to the implemented experience")
+    st.caption("How the coded themes map to what is now built in Insta Talk. This is a design response, not proof of impact.")
+    impl_df = pd.DataFrame(
+        [
+            {
+                "theme": code,
+                "implemented_in": implemented_in,
+                "what_the_user_sees": detail,
+            }
+            for code, implemented_in, detail in IMPLEMENTATION_MAP
+        ]
+    )
+    st.dataframe(impl_df, width="stretch", hide_index=True)
+    st.caption(
+        "Routes and decision events are written to the tool trace. Grounded summaries use the instant local path; "
+        "safety and routing stay local. See About Insta Talk & Steps for the full four-step walkthrough."
+    )
 
     st.subheader("How it works (1-slide block)")
     st.markdown(

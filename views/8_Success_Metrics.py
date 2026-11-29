@@ -68,6 +68,38 @@ def render() -> None:
             "measurement_source": "MVP UI event/log.",
         },
         {
+            "type": "Leading indicator",
+            "metric": "Guided-intake check completion",
+            "definition": "% of Step 2 users who save the three-question Quick check.",
+            "rationale": "Shows whether a tailored next-cycle plan feels worth a quick check.",
+            "target": "Directional; baseline TBD with real users",
+            "measurement_source": "Intake check snapshot + tool trace.",
+        },
+        {
+            "type": "Leading indicator",
+            "metric": "Continuity-loop reuse rate",
+            "definition": "% of Step 4 users who add the continuity review cue back to Step 2.",
+            "rationale": "Tests whether post-service reflection feeds the next planning cycle.",
+            "target": "Directional; baseline TBD with real users",
+            "measurement_source": "Continuity check snapshot + tool trace.",
+        },
+        {
+            "type": "Leading indicator",
+            "metric": "Local export use",
+            "definition": "% of sessions that download a session PDF, care-plan PDF or XLSX/CSV snapshot.",
+            "rationale": "Indicates whether private artifacts are useful, without uploading anything.",
+            "target": "Directional; baseline TBD with real users",
+            "measurement_source": "Anonymous session events; no account linkage.",
+        },
+        {
+            "type": "Leading indicator",
+            "metric": "Quick prompt / voice opt-in rate",
+            "definition": "% of Step 3 sessions using a Quick prompt or browser voice while typing remains available.",
+            "rationale": "Measures low-effort entry without making voice mandatory.",
+            "target": "Directional; baseline TBD with real users",
+            "measurement_source": "Tool trace + anonymous session events.",
+        },
+        {
             "type": "Guardrail",
             "metric": "False-urgency / bad-route rate",
             "definition": "% of tested golden tasks with wrong route or unsafe suggestion.",
@@ -158,6 +190,17 @@ def render() -> None:
     ])
     st.dataframe(golden_tasks, width="stretch", hide_index=True)
 
+    st.subheader("New implementation tasks (not yet in the audited set)")
+    st.caption("Added for the four-step Insta Talk implementation. These are specifications, not measured results.")
+    implementation_tasks = pd.DataFrame([
+        {"task": "Build a next-cycle care plan after three guided-intake answers", "expected_tool": "guided_intake_plan", "expected_route": "CARE_PLAN"},
+        {"task": "Add a private Step 2 reminder from a care-plan answer", "expected_tool": "add_plan_reminder", "expected_route": "LOCAL_PLAN_CUE"},
+        {"task": "Choose 'No service needed right now'", "expected_tool": "no_action", "expected_route": "NO_ACTION with no reminder"},
+        {"task": "Explain why one planning cue has higher confidence than another", "expected_tool": "explain_confidence", "expected_route": "EXPLAIN with why/basis/source"},
+        {"task": "Complete aftercare and add the continuity review cue to Step 2", "expected_tool": "continuity_loop", "expected_route": "REVIEW_CUE"},
+    ])
+    st.dataframe(implementation_tasks, width="stretch", hide_index=True)
+
     st.markdown("**Precision/recall of tool choice:** computed below from real deterministic runs of the router against the written task specification.")
     st.code("precision = TP / (TP + FP)\nrecall = TP / (TP + FN)\nReport per tool and macro average.", language="text")
 
@@ -186,6 +229,10 @@ def render() -> None:
         2. **No-need rate:** Track % of sessions where the appropriate outcome is no action/wait. System must respect no-need.
         3. **2-week "did I actually need it?" follow-up:** Optional opt-in check (outside MVP transactions) to measure false positives and trust. No booking prompts.
         """
+    )
+    st.caption(
+        "Step 4 now shows a Completed state with Back to Step 1. There is no automatic redirect, booking prompt "
+        "or account action."
     )
 
 

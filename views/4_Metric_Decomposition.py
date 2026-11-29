@@ -43,6 +43,42 @@ def render() -> None:
     for label, detail in chain:
         st.markdown(f"**{label}:** {detail}")
 
+    st.subheader("Implemented feature → indicator map")
+    st.caption("How the current Insta Talk implementation maps to D2-D5. Indicators are leading signals only.")
+    feature_map = pd.DataFrame([
+        {
+            "implementation_feature": "Step 1 saved home snapshot + Step 2 planning cues",
+            "decomposition": "D2 · Need recognition",
+            "leading_indicator": "Cue shown with why, basis, source and confidence",
+            "evidence_source": "Session event + S. No. home snapshot",
+        },
+        {
+            "implementation_feature": "Step 2 guided intake + next-cycle care plan",
+            "decomposition": "D3 · Mental availability",
+            "leading_indicator": "Care plan built and private reminder added back to Step 2",
+            "evidence_source": "Guided-intake check snapshot + tool trace",
+        },
+        {
+            "implementation_feature": "Step 3 service-category explainer + coverage badge",
+            "decomposition": "D4 · Category consideration",
+            "leading_indicator": "Category route shown with public basis and confidence",
+            "evidence_source": "Decision-journal entry + tool trace",
+        },
+        {
+            "implementation_feature": "Step 3 modes, quick prompts, why-not explanation",
+            "decomposition": "D5 · Choice confidence",
+            "leading_indicator": "Route confidence and why-not explanation understood without a booking prompt",
+            "evidence_source": "Quick feedback snapshot + tool trace",
+        },
+        {
+            "implementation_feature": "Step 4 continuity loop + review cue in Step 2",
+            "decomposition": "D3/D5 · Continuity and choice",
+            "leading_indicator": "Review cue added to Step 2 plan; revisit intent recorded",
+            "evidence_source": "Continuity check snapshot + feedback snapshot",
+        },
+    ])
+    st.dataframe(feature_map, width="stretch", hide_index=True)
+
     tree = pd.DataFrame([
         {
             "stage": f"{d['id']} · {d['stage']}",
@@ -72,6 +108,8 @@ def render() -> None:
     st.markdown(
         """
         Focus on **D2-D5**: recognition, mental availability, category consideration, and choice confidence.  
+        The implemented four-step flow supports these through saved home snapshots, planning cues, guided intake,
+        public-grounded routes, quick prompts and the continuity loop.  
         **D1** is partly exogenous; **D6** overlaps experience/ops but can include customer-side clarity.  
         All solutions must stay customer-side and respect C1/C2.
         """

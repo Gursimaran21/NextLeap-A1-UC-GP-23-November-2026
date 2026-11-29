@@ -70,9 +70,30 @@ def render() -> None:
     )
 
     st.info(
-        "Evidence status: segment and product outcome come from the metric and discovery stages. "
-        "Journey scenario, root cause, workarounds, and user value await interview validation "
+        "Evidence status: segment and product outcome come from the metric and discovery stages. The MVP is now "
+        "implemented, but journey scenario, root cause, workarounds and user value still await interview validation "
         "(see views/5_User_Research.py)."
+    )
+
+    st.subheader("Implemented response to this hypothesis")
+    st.markdown(
+        """
+        Insta Talk now turns the root-cause hypothesis into a four-step, customer-side experience:
+
+        1. **Step 1 - Tell me about your home:** anonymous profile and optional service history, saved as a
+           local S. No. snapshot with XLSX/CSV downloads.
+        2. **Step 2 - Your next 90 days:** guided intake and own-care plans, planning cues with why/basis/source/
+           confidence, an instant grounded summary, and a Quick check snapshot. "No need right now" returns
+           NO_ACTION with no reminder.
+        3. **Step 3 - Insta Talk (Need Decider):** typed or spoken needs routed by local deterministic rules across
+           seven modes and Quick prompts, with safety first, no-action respect, clarifying questions that keep
+           context, why-not explanations, public sources and an optional private reminder back to Step 2.
+        4. **Step 4 - After a service:** aftercare and reflection, a continuity loop that can add a review cue to
+           Step 2, a four-question Quick feedback snapshot, a Completed state and Back to Step 1.
+
+        This is an implementation of the hypothesis, not validation. Every artifact stays local and no booking,
+        payment, message or account action is taken. See About Insta Talk & Steps for the full walkthrough.
+        """
     )
 
     st.subheader("What we are not solving")

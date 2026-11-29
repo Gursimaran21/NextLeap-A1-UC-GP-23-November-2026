@@ -106,6 +106,34 @@ def _risk_table() -> pd.DataFrame:
             "early_warning": "One category or one city dominates all findings.",
             "label": "Segment", "color": "#2C6EAA",
         },
+        {
+            "risk": "Browser voice transcript misrecognises a need",
+            "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
+            "mitigation": "Show the transcript for editing; typing always works; never route only from raw voice.",
+            "early_warning": "Users correct or abandon voice input before reaching a route.",
+            "label": "Implementation", "color": "#2C6EAA",
+        },
+        {
+            "risk": "Local snapshots or exports are mistaken for saved records",
+            "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
+            "mitigation": "Label artifacts 'for the session'; no upload; clear XLSX/CSV/PDF download messages.",
+            "early_warning": "Users expect a snapshot to survive a refresh or appear in an account.",
+            "label": "Implementation", "color": "#2C6EAA",
+        },
+        {
+            "risk": "Instant grounded summaries imply external validation",
+            "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
+            "mitigation": "Show why, basis, source and confidence; keep safety and routing local; no LLM dependency claim.",
+            "early_warning": "Users treat a planning cue as a confirmed service requirement.",
+            "label": "AI quality", "color": "#B00020",
+        },
+        {
+            "risk": "Completed state feels like a forced redirect or booking push",
+            "likelihood": "Low", "severity": "High", "impact": "High",
+            "mitigation": "Keep Completed explicit with Back to Step 1; no automatic redirect and no booking CTA.",
+            "early_warning": "Users report being pushed to another step or to a service action.",
+            "label": "Trust", "color": "#E08A00",
+        },
     ])
 
 

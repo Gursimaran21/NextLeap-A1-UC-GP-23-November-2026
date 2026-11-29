@@ -87,6 +87,21 @@ def render() -> None:
             """
         )
 
+    st.subheader("MVP-specific probes (after implementation)")
+    st.markdown(
+        """
+        Ask these as neutral interview prompts; do not lead participants toward the intended answer.
+
+        - Did the saved home snapshot and Step 2 planning cues help you notice a need, or did they create a false need?
+        - Did the next-cycle care plan or a quick prompt make Urban Company more relevant, or did it feel pushy?
+        - Did the route, confidence and why-not explanation make DIY / local / wait / UC clearer?
+        - Did the Step 4 continuity loop and review cue feel useful after a service, or intrusive?
+        - Did browser voice help, and was typing still comfortable? Voice is optional by design.
+        - Did the Completed state and Back to Step 1 control feel clear rather than automatic?
+        """
+    )
+    st.caption("Keep findings blank until real interviews are run. These are prompts, not results.")
+
     st.subheader("Expected outputs (R3)")
     st.markdown(
         """
@@ -98,6 +113,7 @@ def render() -> None:
         | Repeat vs non-repeat comparison | Pending real interviews |
         | Common behavioural patterns | Pending real interviews |
         | Insights validating/challenging AI discovery | Pending real interviews |
+        | MVP four-step feature feedback | Prompts ready above; pending real interviews/tests |
         """
     )
     st.caption("Interview count target: 5–6. Keep evidence anonymized and public-safe. Do not fill placeholders with invented quotes.")
