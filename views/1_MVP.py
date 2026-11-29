@@ -1409,7 +1409,7 @@ def _reset_service_details() -> None:
 
 
 def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
-    """Export a snapshot with the same purple column headers as the on-screen table."""
+    """Export a snapshot with the same light-purple column headers as the on-screen table."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
 
@@ -1420,12 +1420,14 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     for row in df.itertuples(index=False, name=None):
         sheet.append(list(row))
 
-    header_fill = PatternFill(fill_type="solid", fgColor="500C6B")
-    header_font = Font(color="FFFFFF", bold=True)
+    header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    header_font = Font(color="500C6B", bold=True)
     for cell in sheet[1]:
         cell.fill = header_fill
         cell.font = header_font
         cell.alignment = Alignment(vertical="center")
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=3, max_col=3):
+        cell.alignment = Alignment(wrap_text=True, vertical="top")
     sheet.row_dimensions[1].height = 22
     for column, width in zip(("A", "B", "C"), (22, 24, 90)):
         sheet.column_dimensions[column].width = width
@@ -1779,7 +1781,7 @@ def _render_reflection() -> None:
                 {"Section": "Insta Talk service", "Field": "Saved at", "Value": saved.get("saved_at", "")},
             ]
             header_html = "".join(
-                f'<th style="background:#500C6B; color:#FFFFFF; text-align:left; '
+                f'<th style="background:#EBDFF0; color:#500C6B; text-align:left; '
                 f'padding:8px 10px; font-size:13px;">{col}</th>'
                 for col in ("Section", "Field", "Value")
             )
@@ -1799,22 +1801,23 @@ def _render_reflection() -> None:
                 unsafe_allow_html=True,
             )
             snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
-            service_snapshot_downloaded = st.download_button(
-                "Download service snapshot (CSV)",
-                data=snapshot_df.to_csv(index=False).encode("utf-8"),
-                file_name=f"service_snapshot_{date.today().isoformat()}.csv",
-                mime="text/csv",
-                type="primary",
-            )
+            with st.container(horizontal=True, gap="small"):
+                service_snapshot_downloaded = st.download_button(
+                    "Download service snapshot (CSV)",
+                    data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                    file_name=f"service_snapshot_{date.today().isoformat()}.csv",
+                    mime="text/csv",
+                    type="primary",
+                )
+                xlsx_downloaded = st.download_button(
+                    "Download service snapshot (XLSX)",
+                    data=_styled_snapshot_xlsx_bytes(snapshot_df),
+                    file_name=f"service_snapshot_{date.today().isoformat()}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                )
             if service_snapshot_downloaded:
                 st.success("Service snapshot (CSV) is downloaded.")
-            xlsx_downloaded = st.download_button(
-                "Download service snapshot (XLSX)",
-                data=_styled_snapshot_xlsx_bytes(snapshot_df),
-                file_name=f"service_snapshot_{date.today().isoformat()}.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                type="primary",
-            )
             if xlsx_downloaded:
                 st.success("Service snapshot (XLSX) is downloaded.")
 
