@@ -878,21 +878,6 @@ def _render_plan_details(
         st.dataframe(guide_df, width="stretch", hide_index=True)
         if summary_key != "mvp_plan_summary":
             st.caption("Category descriptions use public information. No external action is taken from this page.")
-    if summary_key != "mvp_plan_summary":
-        st.divider()
-    if summary_key == "mvp_plan_summary":
-        st.divider()
-        own_pdf_downloaded = st.download_button(
-            "Download own care plan (PDF)",
-            data=export.md_to_pdf_bytes(_own_plan_pdf_markdown(plan)),
-            file_name="own_care_plan.pdf",
-            mime="application/pdf",
-            type="primary",
-            width="content",
-        )
-        if own_pdf_downloaded:
-            st.success("Own care plan (PDF) is downloaded.")
-
 
 
 def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
@@ -1249,6 +1234,17 @@ def _render_calendar(profile: dict) -> None:
                 if continuity_notice:
                     st.success(f"Added review cue to Step 2 plan: {continuity_notice}")
                 _render_plan_details(plan, profile, history)
+            st.divider()
+            own_pdf_downloaded = st.download_button(
+                "Download own care plan (PDF)",
+                data=export.md_to_pdf_bytes(_own_plan_pdf_markdown(plan)),
+                file_name="own_care_plan.pdf",
+                mime="application/pdf",
+                type="primary",
+                width="content",
+            )
+            if own_pdf_downloaded:
+                st.success("Own care plan (PDF) is downloaded.")
 
     st.markdown(
         '<div style="background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; '
