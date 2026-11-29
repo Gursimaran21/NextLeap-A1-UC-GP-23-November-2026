@@ -1348,7 +1348,7 @@ def _leading_check(
                 )
                 snapshot_df = pd.DataFrame(snapshot_rows, columns=columns)
                 with st.container(horizontal=True, gap="small"):
-                    with st.container(width="content"):
+                    with st.container(width="content", key="continuity_csv_left"):
                         xlsx_downloaded = st.download_button(
                             "Download continuity check (XLSX)",
                             data=_styled_continuity_check_xlsx_bytes(snapshot_df),
@@ -2184,7 +2184,7 @@ def _render_reflection() -> None:
                 }
                 add_clicked = False
                 with st.container(horizontal=True, gap="small"):
-                    with st.container(width="content"):
+                    with st.container(width="content", key="continuity_pdf_left"):
                         if st.button("Add review cue to Step 2 plan", key="continuity_add_plan", type="primary", width="content"):
                             plan = list(st.session_state.get("mvp_plan", []))
                             plan.append(dict(cont["plan_item"]))
