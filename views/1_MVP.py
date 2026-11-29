@@ -865,8 +865,6 @@ def _render_plan_details(
         })
     if st.session_state.get(summary_key):
         with st.expander("Grounded summary", expanded=True):
-            if generate_clicked:
-                st.success("Grounded summary generated.")
             st.markdown(_tinted_note(st.session_state[summary_key]), unsafe_allow_html=True)
     else:
         st.caption("Generate a short summary grounded only in the items above.")
