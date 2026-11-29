@@ -1832,18 +1832,18 @@ def _render_reflection() -> None:
             )
             snapshot_df = pd.DataFrame(snapshot_rows, columns=["Section", "Field", "Value"])
             with st.container(horizontal=True, gap="small"):
-                service_snapshot_downloaded = st.download_button(
-                    "Download service snapshot (CSV)",
-                    data=snapshot_df.to_csv(index=False).encode("utf-8"),
-                    file_name=f"service_snapshot_{date.today().isoformat()}.csv",
-                    mime="text/csv",
-                    type="primary",
-                )
                 xlsx_downloaded = st.download_button(
                     "Download service snapshot (XLSX)",
                     data=_styled_snapshot_xlsx_bytes(snapshot_df),
                     file_name=f"service_snapshot_{date.today().isoformat()}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                )
+                service_snapshot_downloaded = st.download_button(
+                    "Download service snapshot (CSV)",
+                    data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                    file_name=f"service_snapshot_{date.today().isoformat()}.csv",
+                    mime="text/csv",
                     type="primary",
                 )
             if service_snapshot_downloaded:
