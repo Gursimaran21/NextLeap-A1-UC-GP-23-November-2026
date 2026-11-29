@@ -1421,10 +1421,10 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
         sheet.append(list(row))
 
     table_border = Border(
-        left=Side(style="thick", color="EBDFF0"),
-        right=Side(style="thick", color="EBDFF0"),
-        top=Side(style="thick", color="EBDFF0"),
-        bottom=Side(style="thick", color="EBDFF0"),
+        left=Side(style="thick", color="500C6B"),
+        right=Side(style="thick", color="500C6B"),
+        top=Side(style="thick", color="500C6B"),
+        bottom=Side(style="thick", color="500C6B"),
     )
     for row in sheet.iter_rows():
         for cell in row:
