@@ -323,6 +323,12 @@ def _step4_complete() -> bool:
     return bool(st.session_state.get("mvp_feedback"))
 
 
+def _clear_first_review_cue() -> None:
+    """Remove the first review cue added below the Step 2 care plan."""
+    st.session_state.mvp_review_cues = []
+    st.session_state.mvp_review_summary = ""
+
+
 def _stepper() -> None:
     step = int(st.session_state.mvp_step)
     step4_done = _step4_complete()
@@ -911,7 +917,22 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 else:
                     st.caption("Use your own notes; no public timing cue is available.")
             st.caption("Review windows are prompts to check your own situation, not service requirements.")
-            if care.get("plan_item") and st.button("Add first review cue below", key="care_add_plan", type="primary", width="content"):
+            add_cue_clicked = False
+            if care.get("plan_item"):
+                with st.container(horizontal=True, gap="small"):
+                    add_cue_clicked = st.button(
+                        "Add first review cue below",
+                        key="care_add_plan",
+                        type="primary",
+                        width="content",
+                    )
+                    st.button(
+                        "Clear first review cue below",
+                        key="care_clear_plan",
+                        on_click=_clear_first_review_cue,
+                        width="content",
+                    )
+            if add_cue_clicked:
                 cues = list(st.session_state.get("mvp_review_cues", []))
                 cues.append(dict(care["plan_item"]))
                 st.session_state.mvp_review_cues = cues

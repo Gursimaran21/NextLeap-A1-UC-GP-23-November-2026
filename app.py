@@ -693,6 +693,17 @@ st.markdown(
       [data-testid="stElementContainer"].st-key-reset_feedback [data-testid="stButton"] > button * {
         color: #500C6B !important;
       }
+      [data-testid="stElementContainer"].st-key-care_clear_plan [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-care_clear_plan [data-testid="stButton"] > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+        width: auto !important;
+        min-width: max-content !important;
+      }
+      [data-testid="stElementContainer"].st-key-care_clear_plan [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-care_clear_plan [data-testid="stButton"] > button * {
+        color: #500C6B !important;
+      }
       [data-testid="stVerticalBlock"].st-key-feedback_save_col,
       [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left,
       [data-testid="stVerticalBlock"].st-key-feedback_csv_left,
