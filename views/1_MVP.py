@@ -329,6 +329,11 @@ def _clear_first_review_cue() -> None:
     st.session_state.mvp_review_summary = ""
 
 
+def _clear_grounded_summary(summary_key: str) -> None:
+    """Remove the stored grounded summary for the given key."""
+    st.session_state[summary_key] = ""
+
+
 def _stepper() -> None:
     step = int(st.session_state.mvp_step)
     step4_done = _step4_complete()
@@ -825,7 +830,21 @@ def _render_plan_details(
 
     st.divider()
     st.markdown("**Plain-language summary**")
-    if st.button("Generate grounded summary", type="primary", key=f"generate_summary_{summary_key}"):
+    with st.container(horizontal=True, gap="small"):
+        generate_clicked = st.button(
+            "Generate grounded summary",
+            type="primary",
+            key=f"generate_summary_{summary_key}",
+            width="content",
+        )
+        st.button(
+            "Clear generate grounded summary",
+            key=f"clear_summary_{summary_key}",
+            on_click=_clear_grounded_summary,
+            args=(summary_key,),
+            width="content",
+        )
+    if generate_clicked:
         use_llm = summary_key == "mvp_plan_summary" and llm_mod.available()
         summary = mvp.summarise_plan(
             profile,
@@ -845,8 +864,10 @@ def _render_plan_details(
             "confidence": 1.0,
         })
     if st.session_state.get(summary_key):
-        st.markdown("**Grounded summary**")
-        st.markdown(_tinted_note(st.session_state[summary_key]), unsafe_allow_html=True)
+        with st.expander("Grounded summary", expanded=True):
+            if generate_clicked:
+                st.success("Grounded summary generated.")
+            st.markdown(_tinted_note(st.session_state[summary_key]), unsafe_allow_html=True)
     else:
         st.caption("Generate a short summary grounded only in the items above.")
     _vertical_space()
