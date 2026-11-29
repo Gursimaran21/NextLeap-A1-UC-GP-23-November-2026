@@ -7,10 +7,17 @@
 | Source | Items |
 |---|---:|
 | App Store (India) | 465 |
+| ConsumerComplaints.in (public forum) | 2 |
 | Google Play | 170 |
+| Reddit r/india | 3 |
+| Trustpilot (public search index) | 2 |
+| Urban Company Q2 FY27 earnings call | 2 |
+| Urban Company Q2 FY27 shareholders' letter | 2 |
+| X (public post) | 2 |
+| YouTube (public video description) | 3 |
 
-- Total items loaded: **663**
-- Total items kept after cleaning/redaction: **635**
+- Total items loaded: **679**
+- Total items kept after cleaning/redaction: **651**
 - PII redactions: **0**
 - Illustrative sample used: **False**
 
@@ -51,8 +58,8 @@
 
 ## Bias Handling
 
-- Source mix: {'app_store': 465, 'play_store': 170}
-- Complaint-heavy share: 100.0% (635 items)
+- Source mix: {'app_store': 465, 'play_store': 170, 'transcript': 4, 'reddit': 3, 'youtube': 3, 'trustpilot': 2, 'forum': 2, 'social': 2}
+- Complaint-heavy share: 98.2% (639 items)
 - Silent-nonreturner proxy count: 0
 - Limitation: Public posts over-represent vocal/negative experiences, and customers who quietly never return leave little or no public trace. Interview evidence is required to correct this blind spot.
 

@@ -1,7 +1,10 @@
-"""Record public-source availability without collecting or inventing data.
+"""Record direct-fetch availability for public sources; collect nothing here.
 
 Only public, non-authenticated URLs are probed. A failed probe is recorded as
-failed; nothing is turned into corpus evidence. Respect docs/constraints.md C3.
+failed and is not turned into corpus evidence by this script. Content later
+collected through public search indexes is logged separately in
+`docs/sources.md` and `scripts/collect_public_sources.py`.
+Respect docs/constraints.md C3.
 """
 
 from __future__ import annotations
@@ -48,7 +51,12 @@ def run() -> dict:
         rows.append(row)
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "note": "Availability probe only. No content was collected or added to the corpus.",
+        "note": (
+            "Direct-fetch availability probe only; this script collects no content. "
+            "A 403 here means the direct URL was blocked, not that the source is absent. "
+            "Public search-index excerpts collected later are logged in docs/sources.md "
+            "and merged by scripts/collect_public_sources.py."
+        ),
         "rows": rows,
     }
     out = config.OUTPUTS_DIR / "source_availability.json"

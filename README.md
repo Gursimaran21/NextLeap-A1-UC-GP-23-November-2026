@@ -22,7 +22,7 @@ All work must respect [`docs/constraints.md`](docs/constraints.md).
 ## Current Status
 
 - **Build:** MVP, Discovery Engine, Evidence Log, Research/Strategy pages, and 10-slide deck are implemented.
-- **Real data:** `data/public_corpus.csv` now holds **500 real public App Store (India) reviews** (465 kept after cleaning), collected 2026-11-23 via `scripts/collect_appstore.py`. Discovery results, evidence log, and deck regenerated from real data. Golden template regenerated from real reviews (20 rows, unlabelled).
+- **Real data:** active corpus `data/public_corpus_merged.csv` holds **679 real public rows** across nine source classes (App Store, Google Play, Trustpilot, Reddit, consumer-complaint forums, YouTube, X, shareholder letter, earnings transcript); 651 rows kept after ingest/redaction. Discovery results, evidence log, and deck regenerated from real data. Golden template remains 20 unlabelled rows.
 - **QA:** `python -m scripts.qa_check` currently reports **14/15 PASS**.
   - Failing: golden set has 0/20 manually labelled rows (do not fabricate).
 - **Insta Talk guidance:** next-cycle care plans (Watch for / Note down / Review), 3-question guided intake with safety pausing, need cues, category awareness, decision-confidence questions, route-choice guidance, confidence v2 (source class + freshness + match), coverage badges per review cue, quick prompt chips, a private session summary with edit/reset, leading-indicator capture for intake and continuity, post-service continuity loop, and a no-action path. All are local, guidance-only, and based on user input plus `data/public_reference.csv`.
@@ -129,12 +129,12 @@ python -m scripts.qa_check
 ## Submission Checklist
 
 - [ ] `docs/constraints.md` respected; no C1/C2/C3 violations.
-- [x] Public corpus collected (real public data, not only illustrative sample) — 500 App Store (India) reviews, 2026-11-23.
+- [x] Public corpus collected (real public data, not only illustrative sample) — 679 rows across nine public source classes; 651 kept after ingest.
 - [ ] `data/golden_set.csv` has 20 manually labelled rows.
 - [ ] `data/interviews.csv` has 5–6 real anonymized interviews (R01–R06), both `returner_90d` values, >=2 `category` values.
 - [ ] >=3 MVP user tests completed; `views/7_MVP_Testing.py` updated.
 - [ ] `outputs/evidence_log.md` and `outputs/evidence_log.pdf` regenerated after real data updates.
 - [ ] `outputs/NL_UrbanCompany.pdf` rebuilt (10 slides max, no fellow name).
-- [ ] `python -m scripts.qa_check` passes (target 12/12).
+- [ ] `python -m scripts.qa_check` passes (target 15/15; currently 14/15 — golden labels pending).
 - [ ] App deployed on Streamlit Cloud; public links added above.
 - [ ] `config.FELLOW_NAME_TO_EXCLUDE` set locally before final deck QA (do not commit personal name).
