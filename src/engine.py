@@ -190,12 +190,25 @@ Rules:
 ITEM:
 {text}
 """.strip()
-    raw = llm.generate_json(system, prompt, temperature=0.0) if llm and hasattr(llm, "generate_json") else None
+    raw = (
+        llm.generate_json(system, prompt, temperature=0.0, retry_on_invalid=False)
+        if llm and hasattr(llm, "generate_json")
+        else None
+    )
     return _validate_item(raw or {}, text, source_class)
 
 
-def code_corpus(df: pd.DataFrame, llm: Any = None, progress: Any = None) -> pd.DataFrame:
-    """Code all rows in a corpus DataFrame."""
+def code_corpus(
+    df: pd.DataFrame,
+    llm: Any = None,
+    progress: Any = None,
+    llm_row_limit: int | None = None,
+) -> pd.DataFrame:
+    """Code all rows in a corpus DataFrame.
+
+    ``llm_row_limit`` caps live-model calls: rows beyond the cap use the
+    deterministic coder so a slow model cannot stall a large upload.
+    """
     if df is None or df.empty:
         return pd.DataFrame()
     out = df.copy()
@@ -204,7 +217,10 @@ def code_corpus(df: pd.DataFrame, llm: Any = None, progress: Any = None) -> pd.D
     for i, row in enumerate(out.to_dict(orient="records"), start=1):
         text = str(row.get("text", ""))
         source_class = str(row.get("source_class", "other"))
-        coded = code_item(text, llm=llm, source_class=source_class)
+        row_llm = llm
+        if llm_row_limit is not None and i > llm_row_limit:
+            row_llm = None
+        coded = code_item(text, llm=row_llm, source_class=source_class)
         records.append(coded)
         if progress:
             try:

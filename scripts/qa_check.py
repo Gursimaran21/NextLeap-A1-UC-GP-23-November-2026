@@ -69,8 +69,18 @@ def main() -> int:
         hits = [p for p in forbidden if p in deck_txt]
         check("C1 no forbidden phrases in outputs/deck.pdf text", len(hits) == 0, ", ".join(hits[:8]) if hits else "ok")
 
-    # C2/C3 no requests/httpx/urllib/socket in src/mvp.py or any views/
-    net_pat = re.compile(r"\b(requests|httpx|urllib|socket)\b")
+    # C2/C3 no real network imports/calls in src/mvp.py or any views/.
+    # Match import statements and API usage only — the word "socket" also
+    # appears in legitimate household/electrical guidance text.
+    net_pat = re.compile(
+        r"\b(?:"
+        r"import\s+(?:requests|httpx|urllib|socket)\b"
+        r"|from\s+(?:requests|httpx|urllib|socket)\b"
+        r"|(?:requests|httpx)\.(?:get|post|put|patch|delete|head|request)\b"
+        r"|urllib\.request\b"
+        r"|socket\.(?:socket|create_connection|gethostbyname)\b"
+        r")"
+    )
     targets = [ROOT / "src/mvp.py", ROOT / "src/insta_talk.py"] + sorted((ROOT / "views").glob("*.py"))
     net_hits = []
     for p in targets:

@@ -90,13 +90,37 @@ def render() -> None:
         ctrl_left, ctrl_right = st.columns([2, 1])
         with ctrl_left:
             use_sample = st.toggle("Use bundled illustrative sample", value=False)
+            use_llm = st.toggle(
+                "Use live LLM coding (slow, network-dependent)",
+                value=False,
+                key="discovery_use_live_llm",
+                help=(
+                    "Off = fast deterministic coding. On = the first N rows use Gemini; "
+                    "the remaining rows use deterministic rules so large uploads cannot stall."
+                ),
+            )
             run_btn = st.button("Run engine", type="primary", width="stretch")
         with ctrl_right:
             st.caption("LLM status")
-            if llm.available():
+            llm_row_limit = st.number_input(
+                "Max rows via live LLM",
+                min_value=1,
+                max_value=500,
+                value=50,
+                disabled=not use_llm,
+                help="Only the first N rows are sent to the model. The rest use the offline coder.",
+            )
+            if use_llm and llm.available():
                 st.success(f"Live LLM: {llm.active_model()}")
+            elif use_llm:
+                st.warning("Live LLM unavailable or failed; deterministic coding will be used.")
+                if llm.last_error():
+                    st.caption(f"Reason: {llm.last_error()}")
+                if st.button("Retry LLM", key="discovery_retry_llm"):
+                    llm.reset()
+                    st.rerun()
             else:
-                st.info("Offline deterministic fallback (no GEMINI_API_KEY).")
+                st.info("Deterministic coding (fast). Enable live LLM for slower model coding.")
 
     with st.expander("Eligible public sources and current coverage"):
         st.markdown(
@@ -121,12 +145,14 @@ def render() -> None:
 
     if run_btn:
         try:
+            upload_used = False
             if uploaded is not None and not use_sample:
                 tmp = config.OUTPUTS_DIR / "_uploaded_corpus.csv"
                 tmp.write_bytes(uploaded.getbuffer())
                 df = ingest.load_corpus(tmp)
                 src_path = tmp
                 sample_used = False
+                upload_used = True
             else:
                 df, src_path, sample_used = _load_default_corpus(use_sample)
 
@@ -135,7 +161,30 @@ def render() -> None:
                 if not pasted.empty:
                     df = pd.concat([df, pasted], ignore_index=True).drop_duplicates(subset=["text"])
 
-            coded = engine.code_corpus(df, llm=llm)
+            coding_llm = llm if use_llm and llm.available() else None
+            progress_bar = st.progress(0.0, text="Preparing corpus...")
+
+            def _report_progress(i: int, total: int) -> None:
+                progress_bar.progress(i / max(1, total), text=f"Coding row {i} of {total}")
+
+            try:
+                coded = engine.code_corpus(
+                    df,
+                    llm=coding_llm,
+                    llm_row_limit=(llm_row_limit if coding_llm else None),
+                    progress=_report_progress,
+                )
+            finally:
+                progress_bar.empty()
+
+            if use_llm and coding_llm and len(df) > llm_row_limit:
+                st.info(
+                    f"Live LLM coded the first {llm_row_limit} rows; the remaining "
+                    f"{len(df) - llm_row_limit} rows used deterministic rules."
+                )
+            elif use_llm and not coding_llm:
+                st.warning("Live LLM was unavailable, so all rows used deterministic rules.")
+
             results = {
                 "generated_at": pd.Timestamp.utcnow().isoformat(),
                 "corpus": {
@@ -152,18 +201,21 @@ def render() -> None:
                 "bias_report": engine.bias_report(coded),
                 "items": coded.to_dict(orient="records"),
             }
-            # Demo runs on the illustrative sample must never overwrite the
-            # canonical evidence outputs produced from the real public corpus.
-            out_path = (
-                config.OUTPUTS_DIR / "discovery_results_sample.json"
-                if sample_used
-                else config.DISCOVERY_JSON
-            )
+            # Demo and uploaded-corpus runs must never overwrite the canonical
+            # evidence outputs produced from the real public corpus.
+            if sample_used:
+                out_path = config.OUTPUTS_DIR / "discovery_results_sample.json"
+            elif upload_used:
+                out_path = config.OUTPUTS_DIR / "discovery_results_upload.json"
+            else:
+                out_path = config.DISCOVERY_JSON
             out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
             st.session_state.discovery_results = results
             st.session_state.discovery_df = coded
             if sample_used:
                 st.warning("Illustrative sample results saved separately; canonical evidence outputs unchanged.")
+            elif upload_used:
+                st.warning("Uploaded-corpus results saved separately; canonical evidence outputs unchanged.")
             st.success(f"Discovery engine run complete — saved to {out_path.name}.")
         except Exception as e:
             st.error(f"Run failed: {e}")
