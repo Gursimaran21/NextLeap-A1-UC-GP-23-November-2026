@@ -1630,7 +1630,7 @@ def _styled_home_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     for row in export_df.itertuples(index=False, name=None):
         sheet.append(list(row))
 
-    thin = Side(style="thin", color="EBDFF0")
+    thin = Side(style="thin", color="500C6B")
     table_border = Border(left=thin, right=thin, top=thin, bottom=thin)
     header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
     data_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
