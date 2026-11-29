@@ -383,15 +383,20 @@ st.markdown(
         width: 170px !important;
         min-width: 170px !important;
         max-width: 170px !important;
+        overflow: visible !important;
       }
       [data-testid="stVerticalBlock"].st-key-continuity_csv_left {
         width: 226px !important;
         min-width: 226px !important;
         max-width: 226px !important;
+        overflow: visible !important;
       }
       [data-testid="stVerticalBlock"].st-key-continuity_pdf_left [data-testid="stAlert"],
       [data-testid="stVerticalBlock"].st-key-continuity_csv_left [data-testid="stAlert"] {
-        width: 100% !important;
+        width: max-content !important;
+        min-width: max-content !important;
+        max-width: none !important;
+        white-space: nowrap !important;
         margin-top: 4px !important;
       }
       .small-muted { color: #6B7A83; font-size: 0.9rem; }
