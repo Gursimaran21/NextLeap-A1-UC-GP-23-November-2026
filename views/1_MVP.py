@@ -1311,7 +1311,7 @@ def _leading_check(
                 if button_label == "Save intake check":
                     st.success("Intake check is saved locally.")
                 else:
-                    st.success("Continuity check is saved locally.")
+                    st.success("Continuity check details saved.")
         saved_answers = st.session_state.get(answers_key)
         if saved_answers and button_label != "Save intake check":
             snapshot_rows = [
@@ -1348,23 +1348,25 @@ def _leading_check(
                 )
                 snapshot_df = pd.DataFrame(snapshot_rows, columns=columns)
                 with st.container(horizontal=True, gap="small"):
-                    with st.container():
+                    with st.container(width="content"):
                         xlsx_downloaded = st.download_button(
                             "Download continuity check (XLSX)",
                             data=_styled_continuity_check_xlsx_bytes(snapshot_df),
                             file_name=f"continuity_check_{date.today().isoformat()}.xlsx",
                             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                             type="primary",
+                            key="continuity_check_xlsx",
                         )
                         if xlsx_downloaded:
                             st.success("Continuity check (XLSX) is downloaded.")
-                    with st.container():
+                    with st.container(width="content"):
                         csv_downloaded = st.download_button(
                             "Download continuity check (CSV)",
                             data=snapshot_df.to_csv(index=False).encode("utf-8"),
                             file_name=f"continuity_check_{date.today().isoformat()}.csv",
                             mime="text/csv",
                             type="primary",
+                            key="continuity_check_csv",
                         )
                         if csv_downloaded:
                             st.success("Continuity check (CSV) is downloaded.")

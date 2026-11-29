@@ -379,6 +379,9 @@ st.markdown(
         text-overflow: clip !important;
         width: auto !important;
       }
+      [data-testid="stElementContainer"].st-key-continuity_check_csv {
+        margin-left: -16px !important;
+      }
       .small-muted { color: #6B7A83; font-size: 0.9rem; }
       [data-testid="stFormSubmitButton"] [data-testid="stBaseButton-secondaryFormSubmit"] {
         background-color: #F1E4F5 !important;
