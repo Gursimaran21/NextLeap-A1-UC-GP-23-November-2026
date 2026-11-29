@@ -307,6 +307,7 @@ def _init_state() -> None:
         "mvp_pending_clarification": None,
         "mvp_reflection": None,
         "mvp_feedback": {},
+        "mvp_feedback_seq": 0,
         "mvp_talk_mode": "Decide",
         "mvp_decision_started": None,
         "mvp_aftercare_result": None,
@@ -1509,6 +1510,15 @@ def _reset_service_details() -> None:
     st.session_state.mvp_reflection_seq = int(st.session_state.get("mvp_reflection_seq", 0)) + 1
 
 
+def _reset_feedback() -> None:
+    """Clear saved feedback and remount the quick-feedback radio widgets."""
+    seq = int(st.session_state.get("mvp_feedback_seq", 0))
+    for field in ("useful", "match", "clear", "revisit"):
+        st.session_state[f"fb_{field}_{seq}"] = "Select"
+    st.session_state.mvp_feedback = {}
+    st.session_state.mvp_feedback_seq = seq + 1
+
+
 def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
     """Export a snapshot with the same light-purple column headers as the on-screen table."""
     from openpyxl import Workbook
@@ -1608,6 +1618,41 @@ def _styled_continuity_check_xlsx_bytes(df: pd.DataFrame) -> bytes:
 
     sheet.row_dimensions[1].height = 22
     for column, width in zip(("A", "B", "C", "D"), (10, 20, 20, 22)):
+        sheet.column_dimensions[column].width = width
+
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
+def _styled_feedback_xlsx_bytes(df: pd.DataFrame) -> bytes:
+    """Export the feedback snapshot with light-purple cells and thin light-purple borders."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Feedback continuity"
+    sheet.append(list(df.columns))
+    for row in df.itertuples(index=False, name=None):
+        sheet.append(list(row))
+
+    thin_border = Side(style="thin", color="EBDFF0")
+    table_border = Border(left=thin_border, right=thin_border, top=thin_border, bottom=thin_border)
+    cell_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+    data_font = Font(color="500C6B")
+    header_font = Font(color="500C6B", bold=True)
+    for row in sheet.iter_rows():
+        for cell in row:
+            cell.fill = cell_fill
+            cell.border = table_border
+            cell.font = header_font if cell.row == 1 else data_font
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+    for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    sheet.row_dimensions[1].height = 22
+    for column, width in zip(("A", "B", "C", "D", "E"), (10, 18, 18, 18, 20)):
         sheet.column_dimensions[column].width = width
 
     buffer = BytesIO()
@@ -2243,11 +2288,44 @@ def _render_reflection() -> None:
 
     st.divider()
     st.markdown("**Quick feedback**")
-    useful = st.radio("Was this useful?", ["Select", "Yes", "Partly", "No"], horizontal=True, key="fb_useful")
-    matched = st.radio("Did this match a real need?", ["Select", "Yes", "Partly", "No"], horizontal=True, key="fb_match")
-    clear = st.radio("Was the route clear?", ["Select", "Yes", "Partly", "No"], horizontal=True, key="fb_clear")
-    revisit = st.radio("Will you revisit this assistant later?", ["Select", "Yes", "Maybe", "No"], horizontal=True, key="fb_revisit")
-    if st.button("Submit feedback"):
+    feedback_seq = int(st.session_state.get("mvp_feedback_seq", 0))
+    radio_keys = {
+        "useful": f"fb_useful_{feedback_seq}",
+        "match": f"fb_match_{feedback_seq}",
+        "clear": f"fb_clear_{feedback_seq}",
+        "revisit": f"fb_revisit_{feedback_seq}",
+    }
+    for radio_key in radio_keys.values():
+        if radio_key not in st.session_state:
+            st.session_state[radio_key] = "Select"
+    useful = st.radio(
+        "1. Was this useful?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["useful"]
+    )
+    matched = st.radio(
+        "2. Did this match a real need?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["match"]
+    )
+    clear = st.radio(
+        "3. Was the route clear?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["clear"]
+    )
+    revisit = st.radio(
+        "4. Will you revisit this assistant later?",
+        ["Select", "Yes", "Maybe", "No"],
+        horizontal=True,
+        key=radio_keys["revisit"],
+    )
+
+    with st.container(horizontal=True, gap="small"):
+        with st.container(width="content", key="feedback_save_col"):
+            save_feedback_clicked = st.button(
+                "Save feedback", key="save_feedback", type="primary", width="content"
+            )
+            feedback_message = st.empty()
+        with st.container(width="content", key="feedback_reset_col"):
+            st.button(
+                "Reset feedback", key="reset_feedback", on_click=_reset_feedback, width="content"
+            )
+
+    if save_feedback_clicked:
         record = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "session_hash": st.session_state.mvp_session_hash,
@@ -2258,7 +2336,69 @@ def _render_reflection() -> None:
         }
         mvp.log_feedback(record)
         st.session_state.mvp_feedback = record
-        st.success("Feedback saved locally to outputs/mvp_feedback.jsonl.")
+        feedback_message.success("Feedback check details saved.")
+
+    saved_feedback = st.session_state.get("mvp_feedback") or {}
+    if saved_feedback:
+        feedback_columns = ("S. No.", "Useful", "Real Need", "Route Clear", "Assistant Later")
+        feedback_rows = [
+            {
+                "S. No.": 1,
+                "Useful": saved_feedback.get("useful", ""),
+                "Real Need": saved_feedback.get("matched_real_need", ""),
+                "Route Clear": saved_feedback.get("route_clear", ""),
+                "Assistant Later": saved_feedback.get("revisit_intent", ""),
+            }
+        ]
+        header_html = "".join(
+            f'<th style="background:#EBDFF0; color:#500C6B; font-weight:700; '
+            f'text-align:{"center" if col == "S. No." else "left"}; '
+            f'padding:8px 10px; font-size:13px;">{col}</th>'
+            for col in feedback_columns
+        )
+        body_html = "".join(
+            "<tr>"
+            + "".join(
+                f'<td style="background:#EBDFF0; color:#500C6B; '
+                f'text-align:{"center" if col == "S. No." else "left"}; '
+                f'padding:8px 10px; font-size:13px;">{html.escape(str(row[col]))}</td>'
+                for col in feedback_columns
+            )
+            + "</tr>"
+            for row in feedback_rows
+        )
+        feedback_df = pd.DataFrame(feedback_rows, columns=feedback_columns)
+        with st.expander("Saved feedback check for the snapshot for the session", expanded=True):
+            st.markdown(
+                f'<table style="width:100%; border-collapse:collapse;">'
+                f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+                unsafe_allow_html=True,
+            )
+            with st.container(horizontal=True, gap="small"):
+                with st.container(width="content", key="feedback_xlsx_left"):
+                    feedback_xlsx_downloaded = st.download_button(
+                        "Download feedback continuity (XLSX)",
+                        data=_styled_feedback_xlsx_bytes(feedback_df),
+                        file_name=f"feedback_continuity_{date.today().isoformat()}.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        type="primary",
+                        key="feedback_continuity_xlsx",
+                    )
+                    feedback_xlsx_message = st.empty()
+                with st.container(width="content", key="feedback_csv_left"):
+                    feedback_csv_downloaded = st.download_button(
+                        "Download feedback continuity (CSV)",
+                        data=feedback_df.to_csv(index=False).encode("utf-8"),
+                        file_name=f"feedback_continuity_{date.today().isoformat()}.csv",
+                        mime="text/csv",
+                        type="primary",
+                        key="feedback_continuity_csv",
+                    )
+                    feedback_csv_message = st.empty()
+            if feedback_xlsx_downloaded:
+                feedback_xlsx_message.success("Feedback continuity (XLSX) is downloaded.")
+            if feedback_csv_downloaded:
+                feedback_csv_message.success("Feedback continuity (CSV) is downloaded.")
 
     st.divider()
     st.success("Nothing here books anything. These are public facts and your own notes.")

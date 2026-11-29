@@ -669,6 +669,46 @@ st.markdown(
         padding-left: 8px !important;
         padding-right: 8px !important;
       }
+
+      /* Quick feedback save/reset buttons and their messages. */
+      [data-testid="stElementContainer"].st-key-save_feedback [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-save_feedback [data-testid="stButton"] > button:hover {
+        background-color: #500C6B !important;
+        border: 1px solid #500C6B !important;
+        width: auto !important;
+        min-width: max-content !important;
+      }
+      [data-testid="stElementContainer"].st-key-save_feedback [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-save_feedback [data-testid="stButton"] > button * {
+        color: #FFFFFF !important;
+      }
+      [data-testid="stElementContainer"].st-key-reset_feedback [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-reset_feedback [data-testid="stButton"] > button:hover {
+        background-color: #EBDFF0 !important;
+        border: 1px solid #D9C6E0 !important;
+        width: auto !important;
+        min-width: max-content !important;
+      }
+      [data-testid="stElementContainer"].st-key-reset_feedback [data-testid="stButton"] > button,
+      [data-testid="stElementContainer"].st-key-reset_feedback [data-testid="stButton"] > button * {
+        color: #500C6B !important;
+      }
+      [data-testid="stVerticalBlock"].st-key-feedback_save_col,
+      [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left,
+      [data-testid="stVerticalBlock"].st-key-feedback_csv_left {
+        width: max-content !important;
+        min-width: max-content !important;
+        overflow: visible !important;
+      }
+      [data-testid="stVerticalBlock"].st-key-feedback_save_col [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-feedback_xlsx_left [data-testid="stAlert"],
+      [data-testid="stVerticalBlock"].st-key-feedback_csv_left [data-testid="stAlert"] {
+        width: max-content !important;
+        min-width: max-content !important;
+        max-width: none !important;
+        white-space: nowrap !important;
+        margin-top: 4px !important;
+      }
     </style>
     """,
     unsafe_allow_html=True,
