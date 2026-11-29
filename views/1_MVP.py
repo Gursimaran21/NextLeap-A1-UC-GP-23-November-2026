@@ -1448,6 +1448,7 @@ def _styled_snapshot_xlsx_bytes(df: pd.DataFrame) -> bytes:
             cell.font = data_font
 
     for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
+        cell.fill = data_fill
         cell.font = Font(color="500C6B", bold=True)
         cell.alignment = Alignment(horizontal="center", vertical="top")
     for (cell,) in sheet.iter_rows(min_row=2, min_col=4, max_col=4):
@@ -1804,20 +1805,24 @@ def _render_reflection() -> None:
                 {"Section": "Insta Talk service", "Field": "Note for next time", "Value": saved.get("note", "")},
                 {"Section": "Insta Talk service", "Field": "Saved at", "Value": saved.get("saved_at", "")},
             ]
+            display_rows = [
+                {"S. No.": serial, **row} for serial, row in enumerate(snapshot_rows, start=1)
+            ]
             header_html = "".join(
                 f'<th style="background:#EBDFF0; color:#500C6B; text-align:left; '
                 f'padding:8px 10px; font-size:13px;">{col}</th>'
-                for col in ("Section", "Field", "Value")
+                for col in ("S. No.", "Section", "Field", "Value")
             )
             body_html = "".join(
                 "<tr>"
                 + "".join(
                     f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
-                    f'font-size:13px;">{html.escape(str(row[col]))}</td>'
-                    for col in ("Section", "Field", "Value")
+                    f'font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
+                    f"{html.escape(str(row[col]))}</td>"
+                    for col in ("S. No.", "Section", "Field", "Value")
                 )
                 + "</tr>"
-                for row in snapshot_rows
+                for row in display_rows
             )
             st.markdown(
                 f'<table style="width:100%; border-collapse:collapse;">'
