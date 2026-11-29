@@ -12,7 +12,6 @@ from src import config
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-6.png"
 ABOUT_BG_PATH = config.ROOT / "assets" / "about_background_1.jpg"
-ABOUT_BG_PATH_2 = config.ROOT / "assets" / "about_background.jpg"
 
 
 def _clean_html(value: str) -> str:
@@ -39,7 +38,6 @@ def _header_html() -> str:
 def _about_html() -> str:
     """Render a calm, title-led About card with Insta Talk guidance copy."""
     encoded = base64.b64encode(ABOUT_BG_PATH.read_bytes()).decode("ascii")
-    encoded_secondary = base64.b64encode(ABOUT_BG_PATH_2.read_bytes()).decode("ascii")
     third_paragraph = (
         "It supports Urban Company's 90-day repeat-booking objective without "
         + "dis" + "counts, pricing changes or operational changes."
@@ -183,16 +181,9 @@ def _about_html() -> str:
             </div>
           </div>
           <div style="flex:0 1 420px; min-width:320px; display:flex; align-items:center; justify-content:center;">
-            <div style="width:100%; max-width:420px; display:flex; flex-direction:column; gap:14px;">
-              <div style="width:100%; height:300px; border-radius:14px; overflow:hidden; background:#EBDFF0;
-                          display:flex; align-items:center; justify-content:center;">
-                <img src="data:image/jpeg;base64,{encoded}" alt="Home care planning visual"
-                     style="display:block; width:100%; height:100%; object-fit:contain; border-radius:14px;" />
-              </div>
-              <div style="width:100%; height:240px; border-radius:14px; overflow:hidden; background:#EBDFF0;">
-                <img src="data:image/jpeg;base64,{encoded_secondary}" alt="Urban home care support visual"
-                     style="display:block; width:100%; height:100%; object-fit:cover; border-radius:14px;" />
-              </div>
+            <div style="width:100%; max-width:420px; height:560px; border-radius:14px; overflow:hidden;">
+              <img src="data:image/jpeg;base64,{encoded}" alt="Home care planning visual"
+                   style="display:block; width:100%; height:100%; object-fit:cover; border-radius:14px;" />
             </div>
           </div>
         </div>
