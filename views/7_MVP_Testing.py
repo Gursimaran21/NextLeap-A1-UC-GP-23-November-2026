@@ -81,7 +81,7 @@ def render() -> None:
             "task": "Build a 90-day home-care plan from profile and identify one upcoming need.",
             "expected_tool_trace": "build_calendar -> public_reference_lookup/show_public_info",
             "observed": (
-                "System walkthrough saved Step 1 details: Metro / Apartment / Family, "
+                "Saved Step 1 details: Metro / Apartment / Family, "
                 "last AC service 4-6 months, last deep cleaning 7-12 months, plumbing issue None, "
                 "and upcoming requirement Bathroom cleaning. Step 2 generated six private planning "
                 "cues from saved details and public guidance, including Deep home cleaning due now, "
