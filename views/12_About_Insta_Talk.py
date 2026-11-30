@@ -258,10 +258,9 @@ STEP_EXPLANATIONS = [
         )
         + _detail(
             "Output:",
-            "Planning cues sit in their own expander directly below the personal-note buttons. “Generate grounded summary” "
-            "is instant and appears in a Grounded summary expander; “Clear generate grounded summary” removes it. "
-            "“Download own care plan (PDF)” sits below the expander, after a divider. Service snapshots, continuity checks "
-            "and the first review cue keep their S. No. tables with local XLSX and CSV exports.",
+            "Planning cues appear in their own expander below the personal-note buttons. “Generate grounded summary” "
+            "is instant and can be cleared with one click. A personal care plan PDF is available alongside service "
+            "snapshots, continuity checks and the first review cue, each with local XLSX and CSV exports.",
         ),
     ),
     (

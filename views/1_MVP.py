@@ -177,9 +177,8 @@ DEMO_TASKS = [
     ),
     (
         "Build a 90-day plan",
-        "In Step 2, build the plan. Open the 'Planning cues' expander below 'Add as personal note', generate "
-        "the grounded summary instantly, and use 'Clear generate grounded summary'. Show 'Download own care "
-        "plan (PDF)' below the divider outside the expander.",
+        "In Step 2, walk through the 90-day plan: review the planning cues, generate the grounded "
+        "summary, clear it to show the reset, and download the personal care plan PDF.",
     ),
     (
         "Test no-action",
