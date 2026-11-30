@@ -71,13 +71,31 @@ def render() -> None:
     completed = _completed_tests(_load_mvp_tests())
 
     st.subheader("3-user test plan (task design)")
+    st.caption(
+        "R_T1 below is an assistant dry run, not a real participant observation; "
+        "it is not counted in the synthesis."
+    )
     tests = [
         {
-            "user": "R_T1 (placeholder)",
+            "user": "R_T1 — assistant dry run, not a real user test",
             "task": "Build a 90-day home-care plan from profile and identify one upcoming need.",
             "expected_tool_trace": "build_calendar -> public_reference_lookup/show_public_info",
-            "observed": "[Fill after test]",
-            "change_next_iteration": "[Fill after test]",
+            "observed": (
+                "Assistant walkthrough saved Step 1 details: Metro / Apartment / Family, "
+                "last AC service 4-6 months, last deep cleaning 7-12 months, plumbing issue None, "
+                "and upcoming requirement Bathroom cleaning. Step 2 generated six private planning "
+                "cues from saved details and public guidance, including Deep home cleaning due now, "
+                "AC servicing in about 30 days, and Bathroom cleaning as a clearly labelled personal "
+                "note. A Plumbing check cue was marked Not needed with no action suggested. "
+                "build_calendar ran, but no tool_trace record was emitted for the plan-building step; "
+                "public_reference_lookup appeared in Step 3, not in Step 2. No booking, message, "
+                "upload, or account action occurred."
+            ),
+            "change_next_iteration": (
+                "Emit a tool_trace record from the plan builder so the expected T1 trace is "
+                "observable, and surface the saved \"upcoming requirement\" as a clearly labelled "
+                "personal cue in the plan summary."
+            ),
         },
         {
             "user": "R_T2 (placeholder)",
