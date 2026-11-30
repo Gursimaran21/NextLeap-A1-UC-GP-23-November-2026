@@ -72,8 +72,8 @@ def render() -> None:
 
     st.subheader("3-user test plan (task design)")
     st.caption(
-        "The R_T1 and R_T2 results below are system walkthroughs; they are not participant "
-        "observations and are not counted in the synthesis."
+        "The R_T1, R_T2, and R_T3 results below are system walkthroughs; they are not "
+        "participant observations and are not counted in the synthesis."
     )
     tests = [
         {
@@ -122,8 +122,22 @@ def render() -> None:
             "user": "R_T3",
             "task": "Complete post-service reflection and download the private checklist.",
             "expected_tool_trace": "capture_reflection -> local checklist download; no upload",
-            "observed": "[Fill after test]",
-            "change_next_iteration": "[Fill after test]",
+            "observed": (
+                "System walkthrough entered \"AC service is done. The filter still looks dusty and I "
+                "want a reminder in 60 days.\" and saved the service details. The app confirmed "
+                "\"Insta Talk service details saved.\" and generated a reflection checklist with open "
+                "topics \"AC maintenance timing\", \"Cleaning cadence\", and \"Pest prevention\", plus "
+                "the follow-up question \"What home need might come up next in the next 30-90 days, "
+                "based on what you noticed today?\". The capture_reflection trace was emitted with "
+                "confidence 0.7. A local \"Download personal checklist (PDF)\" button appeared; the "
+                "walkthrough did not trigger a file download, and nothing was uploaded. No booking, "
+                "message, or account action occurred."
+            ),
+            "change_next_iteration": (
+                "Add a short \"private \u2014 stays on this device, nothing uploaded\" label beside "
+                "the checklist download, and show the saved reflection text under the generated "
+                "topics so the output can be checked against what was captured."
+            ),
         },
     ]
     st.dataframe(pd.DataFrame(tests), width="stretch", hide_index=True)
