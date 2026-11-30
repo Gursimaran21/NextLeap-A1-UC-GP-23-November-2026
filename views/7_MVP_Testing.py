@@ -374,7 +374,32 @@ def render() -> None:
             "user": "R_T11",
             "task": "Use a Quick prompt and browser voice for one need, then read the reply aloud and download the session PDF.",
             "expected_evidence": "quick_prompt_N -> chat turn; voice transcript visible; typed input still works; local PDF only",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Tapped quick_prompt_1 (\"Tap dripping\") in Step 3. It replaced the chat with a "
+                "two-message user/assistant turn in the inline quick-prompt preview, with the "
+                "caption \"Tool used this turn: public_reference_lookup · Route: UC_CATEGORY · "
+                "Confidence: 0.7\". The trace recorded chosen_tool public_reference_lookup, "
+                "reason \"Matched core category Plumbing\", user_input_length 12, route "
+                "UC_CATEGORY and confidence 0.7. The browser voice strip was mounted with the "
+                "buttons \"🎙 Speak your need\" and \"🔊 Read reply\", the status \"Browser "
+                "voice is optional. Typing always works.\", and the caption \"Voice is "
+                "processed by your browser. You can switch to typing anytime.\" Its JavaScript "
+                "uses browser SpeechRecognition with language en-IN, shows \"Listening…\", stores "
+                "the finished transcript and triggers a rerun, and uses browser speechSynthesis "
+                "to read the latest plain-text reply up to 900 characters. In this local check "
+                "no microphone transcript or audible playback was captured, so no voice "
+                "transcript was visible; the status explicitly falls back to typed input when "
+                "browser voice is unavailable. Typed input still worked: entering \"Tap dripping "
+                "in the kitchen\" in \"Add context for this mode (optional)\" and clicking "
+                "\"Send to Insta Talk\" replaced the chat with a new user/assistant turn, and the "
+                "trace added a second public_reference_lookup / UC_CATEGORY / 0.7 entry with "
+                "user_input_length 27. \"Clear Quick prompts\" and \"Clear Insta Talk modes\" "
+                "remained available. With chat present, \"Session export\" offered only "
+                "\"Download Insta Talk session (PDF)\" (insta_talk_session.pdf), built locally "
+                "from the conversation turns with Tool/Route/Confidence lines; clicking it "
+                "produced \"Insta Talk session (PDF) is downloaded.\" No upload, booking, "
+                "message, or account action occurred."
+            ),
         },
         {
             "user": "R_T12",
