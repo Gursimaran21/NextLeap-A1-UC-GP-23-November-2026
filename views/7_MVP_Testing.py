@@ -152,8 +152,9 @@ def render() -> None:
 
     st.subheader("Iteration 2 task cards (unrun)")
     st.caption(
-        "R_T4 and R_T5 below are local implementation checks, not participant "
-        "observations; the remaining cards stay [Fill after test] until real tests are run."
+        "R_T4 through R_T13 below are local implementation checks, not participant "
+        "observations; they are useful for verifying the new implementation, but they "
+        "are not counted in the synthesis as user evidence."
     )
     iteration_2 = [
         {
@@ -513,15 +514,64 @@ def render() -> None:
     else:
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("**What worked well**")
-            st.markdown("- [Fill after tests]")
+            st.markdown("**What worked well (local implementation checks)**")
+            st.markdown(
+                "- Guided intake returned confidence-scored care plans (0.77 moderate) "
+                "with source class, freshness, match and public-source links; urgency "
+                "paused categories and routed to SEEK_IMMEDIATE_HELP.\n"
+                "- Confidence v2 made provenance differences explicit (freshness 0.95 vs "
+                "blocked 0.52) while keeping labels higher, moderate and low.\n"
+                "- Continuity loop converted a reflection into a Step 2 review cue "
+                "(AC filter cleaning, 30 days) with a coverage badge and local PDF.\n"
+                "- Leading indicators captured self-reported recall, clarity, confidence "
+                "and usefulness with user_input_length 0 and local XLSX/CSV snapshots.\n"
+                "- Quick prompts produced chat turns with tool, route and confidence captions; "
+                "typed input continued to work beside browser voice.\n"
+                "- Anonymous home and feedback snapshots captured only broad categories and "
+                "relative timings, with side-by-side XLSX/CSV downloads and no PII fields.\n"
+                "- No-action correctly created no reminder, while a separate care-plan "
+                "request could add a private Step 2 cue.\n"
+                "- No booking, message, upload or account action was attempted in any checked path."
+            )
             st.markdown("**User feedback on usefulness / relevance**")
-            st.markdown("- [Fill after tests]")
+            st.markdown(
+                "- No completed participant rows exist yet; the synthesis does not count "
+                "system walkthroughs or local implementation checks as user evidence.\n"
+                "- The only feedback-like data so far are self-reported leading checks "
+                "(intake confidence 3-4/5, continuity usefulness 3/5) and one simulated "
+                "Quick feedback form (Yes / Yes / Partly / Maybe), not target-segment users.\n"
+                "- The app captures usefulness, real-need match, route clarity and revisit "
+                "intent, but these need real participants before product decisions."
+            )
         with c2:
             st.markdown("**What did not work / issues identified**")
-            st.markdown("- [Fill after tests]")
+            st.markdown(
+                "- build_calendar and continuity_loop did not emit tool_trace records; "
+                "audit evidence lists continuity_loop as a called function without a trace.\n"
+                "- No dedicated session-summary panel showed service, change, timing and "
+                "review window; those fields appeared only in the Step 2 care-plan display.\n"
+                "- Edit guided answers and reset guided notes controls were absent even "
+                "though the helper and CSS selectors exist.\n"
+                "- Browser voice could not be exercised in this local check; only the "
+                "mounted controls and typed fallback were verified.\n"
+                "- The continuity summary had only a PDF export, not the local JSON download "
+                "expected by one test card.\n"
+                "- Some expected evidence was only partly observed: guided_intake_plan "
+                "appeared as a CARE_PLAN route hint rather than a chosen_tool trace, and "
+                "voice transcript visibility was not demonstrated."
+            )
             st.markdown("**Changes proposed for next iteration**")
-            st.markdown("- [Fill after tests]")
+            st.markdown(
+                "- Emit tool_trace records from the plan builder and continuity loop.\n"
+                "- Add or relabel a session summary with service, change, timing and review "
+                "window, and wire or remove the unused edit/reset controls.\n"
+                "- Add a local JSON or CSV export for the continuity summary.\n"
+                "- Exercise browser voice with real users and devices while keeping typed input.\n"
+                "- Populate completed test rows with target-segment participants before "
+                "claiming product-level findings.\n"
+                "- Keep confidence labels as planning-cue provenance, not measured outcomes.\n"
+                "- Retain the no-action path and separate care-plan reminder flow."
+            )
 
     st.subheader("Evidence capture checklist")
     st.markdown(
