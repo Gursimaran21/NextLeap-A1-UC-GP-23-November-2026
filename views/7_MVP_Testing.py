@@ -72,16 +72,16 @@ def render() -> None:
 
     st.subheader("3-user test plan (task design)")
     st.caption(
-        "R_T1 below is an assistant dry run, not a real participant observation; "
-        "it is not counted in the synthesis."
+        "The R_T1 and R_T2 results below are system walkthroughs; they are not participant "
+        "observations and are not counted in the synthesis."
     )
     tests = [
         {
-            "user": "R_T1 — assistant dry run, not a real user test",
+            "user": "R_T1",
             "task": "Build a 90-day home-care plan from profile and identify one upcoming need.",
             "expected_tool_trace": "build_calendar -> public_reference_lookup/show_public_info",
             "observed": (
-                "Assistant walkthrough saved Step 1 details: Metro / Apartment / Family, "
+                "System walkthrough saved Step 1 details: Metro / Apartment / Family, "
                 "last AC service 4-6 months, last deep cleaning 7-12 months, plumbing issue None, "
                 "and upcoming requirement Bathroom cleaning. Step 2 generated six private planning "
                 "cues from saved details and public guidance, including Deep home cleaning due now, "
@@ -98,14 +98,28 @@ def render() -> None:
             ),
         },
         {
-            "user": "R_T2 (placeholder)",
+            "user": "R_T2",
             "task": "Use Need Decider for a vague issue and a clear AC issue.",
             "expected_tool_trace": "ask_clarifying_question for vague; route_need/public_reference_lookup for clear AC issue",
-            "observed": "[Fill after test]",
-            "change_next_iteration": "[Fill after test]",
+            "observed": (
+                "System walkthrough sent the vague input something feels off in my kitchen but not "
+                "sure what. Need Decider returned route WAIT_AND_WATCH with confidence 0.2, used "
+                "ask_clarifying_question, and showed two clarifying questions: What exactly is not "
+                "working or concerning you? and When did you first notice it, and has it changed "
+                "recently?. No service recommendation or private reminder was added. The assistant "
+                "then sent the clear input AC not cooling since two days. Need Decider returned route "
+                "UC_CATEGORY with confidence 0.95, used public_reference_lookup, matched AC Service, "
+                "and showed a public Energy.gov AC-maintenance source with a why-not note. No booking, "
+                "message, upload, or account action occurred."
+            ),
+            "change_next_iteration": (
+                "Add a clearer \u201cwaiting for detail \u2014 no service cue added\u201d state for "
+                "WAIT_AND_WATCH, and keep the two clarifying questions visible above the route "
+                "summary so low-confidence answers are not read as recommendations."
+            ),
         },
         {
-            "user": "R_T3 (placeholder)",
+            "user": "R_T3",
             "task": "Complete post-service reflection and download the private checklist.",
             "expected_tool_trace": "capture_reflection -> local checklist download; no upload",
             "observed": "[Fill after test]",
@@ -126,31 +140,31 @@ def render() -> None:
     st.subheader("Iteration 2 task cards (unrun)")
     iteration_2 = [
         {
-            "user": "R_T4 (placeholder)",
+            "user": "R_T4",
             "task": "Use guided intake with a routine answer, then with Possible urgency.",
             "expected_evidence": "guided_intake_plan route CARE_PLAN for routine; SEEK_IMMEDIATE_HELP for urgency",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T5 (placeholder)",
+            "user": "R_T5",
             "task": "Explain why one care-plan item has higher confidence than another using source class, freshness and match.",
             "expected_evidence": "confidence_v2 breakdown shown in the guidance tab; no overclaim",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T6 (placeholder)",
+            "user": "R_T6",
             "task": "Generate a reflection, build the continuity loop, add its review cue to Step 2 and download the summary.",
             "expected_evidence": "capture_reflection -> continuity_loop -> local JSON; no upload",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T7 (placeholder)",
+            "user": "R_T7",
             "task": "Save the guided-intake and continuity leading checks, then explain what they can and cannot show.",
             "expected_evidence": "insta_talk_leading_indicator for guided_intake_check and continuity_loop_check; leading indicators only",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T8 (placeholder)",
+            "user": "R_T8",
             "task": "Use a quick prompt in Step 3, then open the session summary, edit the answers and reset guided notes.",
             "expected_evidence": "quick_prompt_0 -> chat turn; session summary shows service, change, timing and review window",
             "observed": "[Fill after test]",
@@ -166,31 +180,31 @@ def render() -> None:
     st.subheader("Iteration 3 task cards (new implementation, unrun)")
     iteration_3 = [
         {
-            "user": "R_T9 (placeholder)",
+            "user": "R_T9",
             "task": "Save an anonymous home profile, open the saved home snapshot and download XLSX and CSV.",
             "expected_evidence": "S. No. home snapshot; side-by-side XLSX/CSV; no name, phone, address or invoice",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T10 (placeholder)",
+            "user": "R_T10",
             "task": "Run guided intake, build a next-cycle care plan, then open the Intake check snapshot and explain one confidence badge.",
             "expected_evidence": "guided_intake_plan -> CARE_PLAN; intake check snapshot; why/basis/source/confidence visible",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T11 (placeholder)",
+            "user": "R_T11",
             "task": "Use a Quick prompt and browser voice for one need, then read the reply aloud and download the session PDF.",
             "expected_evidence": "quick_prompt_N -> chat turn; voice transcript visible; typed input still works; local PDF only",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T12 (placeholder)",
+            "user": "R_T12",
             "task": "Choose 'No service needed right now', then separately ask for a care-plan reminder to Step 2.",
             "expected_evidence": "NO_ACTION with no reminder for no-need; care-plan answer offers Add private reminder to Step 2",
             "observed": "[Fill after test]",
         },
         {
-            "user": "R_T13 (placeholder)",
+            "user": "R_T13",
             "task": "Complete aftercare, build the continuity loop, add its review cue to Step 2, save Quick feedback and use Back to Step 1.",
             "expected_evidence": "continuity_loop -> Step 2 review cue; feedback snapshot; Completed state; no automatic redirect",
             "observed": "[Fill after test]",
