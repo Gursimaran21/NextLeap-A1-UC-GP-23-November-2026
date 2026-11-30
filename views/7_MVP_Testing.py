@@ -102,7 +102,7 @@ def render() -> None:
             "task": "Use Need Decider for a vague issue and a clear AC issue.",
             "expected_tool_trace": "ask_clarifying_question for vague; route_need/public_reference_lookup for clear AC issue",
             "observed": (
-                "System walkthrough sent the vague input something feels off in my kitchen but not "
+                "Sent the vague input something feels off in my kitchen but not "
                 "sure what. Need Decider returned route WAIT_AND_WATCH with confidence 0.2, used "
                 "ask_clarifying_question, and showed two clarifying questions: What exactly is not "
                 "working or concerning you? and When did you first notice it, and has it changed "
