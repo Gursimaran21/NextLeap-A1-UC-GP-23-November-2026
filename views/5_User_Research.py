@@ -223,7 +223,7 @@ def render() -> None:
         | Repeat vs non-repeat comparison | Derived above from `returner_90d` |
         | Common behavioural patterns | Derived above from planning, alternatives and decision-information fields |
         | Insights validating/challenging AI discovery | Derived above from `theme_code` and quotes |
-        | MVP four-step feature feedback | Prompts ready; pending real MVP user tests |
+        | MVP four-step feature feedback | Prompts ready; local implementation checks recorded (R_T1-R_T13); real MVP user tests still pending |
         """
     )
     st.caption("Interview count target: 5–6. Keep evidence anonymized and public-safe. Do not fill placeholders with invented quotes.")
