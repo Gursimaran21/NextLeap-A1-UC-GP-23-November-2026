@@ -10,4 +10,5 @@ outputs/*
 !outputs/evidence_log.md
 !outputs/evidence_log.pdf
 !outputs/discovery_results.json
+!outputs/audit_results.json
 data/raw/

@@ -66,16 +66,17 @@ SLIDES: list[dict] = [
     },
     {
         "n": 5,
-        "title": "Six planned interviews, split between returners and non-returners, will test the continuity hypothesis in customers' own words",
-        "key_message": "Primary research is designed to validate continuity gaps while surfacing genuine no-need and trust nuances.",
+        "title": "Six real interviews confirm continuity gaps and show why return is not one fixable moment",
+        "key_message": "R01-R06 validate post-service closure, local/WhatsApp defaults, decision confidence and planning, while preserving genuine no-need and local preference as limits.",
         "bullets": [
-            "Anonymized R01-R06 interviews; no PII/screenshots/invoices/documents.",
-            "Protocol targets: post-service closure, local/WhatsApp defaults, decision confidence, genuine no-need.",
-            "Status: pending - placeholders in data/interviews.csv until real interviews are recorded; synthesis will compare against engine findings.",
+            "6 anonymized interviews (24-11-2026, consent obtained): 2 returners (R02, R04), 4 non-returners (R01, R03, R05, R06); no PII.",
+            "R01: “Once the technician finished and left, I didn't really think about when the next service should be until summer heat hit.”",
+            "R02 still defaults to WhatsApp/local help for quick tasks; R04 called a local electrician for urgency despite being a returner.",
+            "R03/R05 need clearer category and decision confidence; R06 plans seasonally. No interview row maps to the experience-only control theme T8.",
         ],
         "visual": "interview_quotes",
         "footnote_links": ["data/interviews.csv", "views/5_User_Research.py"],
-        "source_refs": ["Primary interviews (placeholder until filled)"],
+        "source_refs": ["Primary interviews (R01-R06, real)"],
     },
     {
         "n": 6,

@@ -11,6 +11,32 @@ from src import config
 
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-12.png"
+MVP_TESTS_PATH = config.DATA_DIR / "mvp_user_tests.csv"
+TO_FILL = {"", "to_fill", "todo", "nan", "none"}
+COMPLETION_COLS = [
+    "participant_id", "test_date", "segment", "observed", "time_on_task_min",
+    "task_success", "feedback_useful", "feedback_relevance", "tool_evidence",
+    "pii_check", "no_account_action", "change_next_iteration",
+]
+
+
+def _filled(value: object) -> bool:
+    return str(value or "").strip().lower() not in TO_FILL
+
+
+def _load_mvp_tests() -> pd.DataFrame:
+    """Load the real test log. TO_FILL rows are templates, not evidence."""
+    if not MVP_TESTS_PATH.exists():
+        return pd.DataFrame()
+    df = pd.read_csv(MVP_TESTS_PATH, dtype=str).fillna("")
+    return df
+
+
+def _completed_tests(df: pd.DataFrame) -> pd.DataFrame:
+    if df.empty:
+        return df
+    cols = [c for c in COMPLETION_COLS if c in df.columns]
+    return df[df[cols].apply(lambda col: col.map(_filled)).all(axis=1)]
 
 
 def _header_html() -> str:
@@ -42,7 +68,32 @@ def render() -> None:
         """
     )
 
-    st.subheader("3-user test plan")
+    st.subheader("Test evidence template")
+    st.caption(
+        f"Fill `{MVP_TESTS_PATH.relative_to(config.ROOT)}`. "
+        "Rows with TO_FILL are templates, not completed tests. No names or contact details."
+    )
+    test_log = _load_mvp_tests()
+    completed = _completed_tests(test_log)
+    if test_log.empty:
+        st.warning(f"Template missing: {MVP_TESTS_PATH}")
+    else:
+        show_cols = [
+            c for c in [
+                "test_id", "participant_id", "test_date", "segment", "task_id",
+                "observed", "time_on_task_min", "task_success",
+                "feedback_useful", "feedback_relevance", "change_next_iteration",
+            ] if c in test_log.columns
+        ]
+        st.dataframe(test_log[show_cols], width="stretch", hide_index=True)
+        st.metric("Completed test rows", f"{len(completed)}/3")
+        if len(completed) < 3:
+            st.warning(
+                "Fewer than 3 completed tests. Keep the synthesis below pending until real "
+                "observations are entered; do not fabricate task outcomes."
+            )
+
+    st.subheader("3-user test plan (task design)")
     tests = [
         {
             "user": "R_T1 (placeholder)",
@@ -157,18 +208,36 @@ def render() -> None:
             st.write("**Expected evidence:**", t["expected_evidence"])
             st.write("**Observed:**", t["observed"])
 
-    st.subheader("Synthesis (pending real tests)")
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown("**What worked well**")
-        st.markdown("- [Fill after tests]")
-        st.markdown("**User feedback on usefulness / relevance**")
-        st.markdown("- [Fill after tests]")
-    with c2:
-        st.markdown("**What did not work / issues identified**")
-        st.markdown("- [Fill after tests]")
-        st.markdown("**Changes proposed for next iteration**")
-        st.markdown("- [Fill after tests]")
+    st.subheader("Synthesis")
+    if len(completed) >= 3:
+        successful = int((completed["task_success"].str.lower().isin({"yes", "pass", "success", "true"})).sum())
+        useful = int((completed["feedback_useful"].str.lower().isin({"yes", "mostly", "true"})).sum())
+        relevance = int((completed["feedback_relevance"].str.lower().isin({"yes", "mostly", "true"})).sum())
+        changes = [x for x in completed["change_next_iteration"].tolist() if _filled(x)]
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown(f"**Task completion:** {successful}/{len(completed)} recorded as successful.")
+            st.markdown(f"**Usefulness:** {useful}/{len(completed)} positive responses.")
+            st.markdown(f"**Relevance:** {relevance}/{len(completed)} positive responses.")
+        with c2:
+            st.markdown("**Changes proposed for next iteration**")
+            for change in changes[:5]:
+                st.markdown(f"- {change}")
+            if not changes:
+                st.markdown("- No changes recorded in the completed rows.")
+        st.caption("Counts come only from completed rows in the local test log; no placeholder is counted.")
+    else:
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown("**What worked well**")
+            st.markdown("- [Fill after tests]")
+            st.markdown("**User feedback on usefulness / relevance**")
+            st.markdown("- [Fill after tests]")
+        with c2:
+            st.markdown("**What did not work / issues identified**")
+            st.markdown("- [Fill after tests]")
+            st.markdown("**Changes proposed for next iteration**")
+            st.markdown("- [Fill after tests]")
 
     st.subheader("Evidence capture checklist")
     st.markdown(

@@ -8,10 +8,41 @@ import json
 import pandas as pd
 import streamlit as st
 
-from src import config
+from src import config, eval as eval_mod
 
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-13.png"
+
+
+def _audit_summary() -> dict | None:
+    """Read the deterministic audit report if it has been generated."""
+    path = config.OUTPUTS_DIR / "audit_results.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _golden_agreement_status() -> str:
+    """Measure agreement on the canonical run; never infer it from an upload."""
+    try:
+        golden = eval_mod.load_golden()
+        results = json.loads(config.DISCOVERY_JSON.read_text(encoding="utf-8"))
+        coded = pd.DataFrame(results.get("items", []))
+        golden_ids = set(golden["item_id"].astype(str))
+        run_ids = set(coded["item_id"].astype(str)) if not coded.empty else set()
+        overlap = len(golden_ids & run_ids)
+        if overlap < len(golden_ids):
+            return f"N/A — current run has {overlap}/{len(golden_ids)} golden rows"
+        result = eval_mod.evaluate(coded, golden)
+        agreement = result.get("agreement_pct")
+        if agreement is None:
+            return "Not computed — golden labels incomplete"
+        return f"{agreement}% on {result.get('n_evaluated', overlap)} labelled rows"
+    except Exception:
+        return "Not computed"
 
 
 def _header_html() -> str:
@@ -30,6 +61,14 @@ def _header_html() -> str:
 def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("Measure continuity value without incentives, spam, or account actions.")
+    audit = _audit_summary()
+    golden_status = _golden_agreement_status()
+    audit_scope = ""
+    if audit:
+        audit_scope = (
+            f"{audit.get('n_tasks', 0)} deterministic tasks "
+            f"({audit.get('n_router_tasks', 0)} router + {audit.get('n_implementation_tasks', 0)} implementation)"
+        )
 
     st.subheader("Metric ladder")
     st.info(config.METRIC_DEFINITION)
@@ -136,41 +175,51 @@ def render() -> None:
 
     st.subheader("AI performance metrics (R7)")
     st.caption(
-        "Defined but not yet computed — pending the labelled golden-task audit and real user tests. "
-        "No accuracy figure is claimed before measurement."
+        "Golden-set agreement is measured on the canonical public-corpus run. Tool-choice figures come from a "
+        "deterministic system self-check, not from user tests or measured booking outcomes."
     )
+    tool_status = "Not computed — run the audit"
+    no_action_status = tool_status
+    incorrect_status = tool_status
+    if audit:
+        tool_status = f"{audit.get('tool_accuracy_pct')}% across {audit_scope}"
+        no_action_status = (
+            f"{audit.get('no_action_recognition_pct')}% on {audit.get('n_no_action_tasks', 0)} no-need tasks "
+            f"({audit.get('no_action_route_pct')}% of all tasks took a no-action route)"
+        )
+        incorrect_status = f"{audit.get('incorrect_route_pct')}% route mismatches; user feedback still pending"
     ai_metrics = pd.DataFrame([
         {
             "metric": "AI recommendation accuracy",
             "definition": "Share of coded AI outputs that match human labels on the golden set.",
             "measurement_method": "Compare engine output with manually labelled rows in data/golden_set.csv.",
-            "target": "TBD after baseline; must be reported honestly",
+            "target": "Reported honestly; no target set before real labels",
             "rationale": "Validate AI insights instead of accepting them blindly.",
-            "status": "Pending 20 manual labels",
+            "status": golden_status,
         },
         {
             "metric": "Correct tool choice at the right moment",
-            "definition": "Share of turns where the chosen tool matches the expected tool for that need.",
-            "measurement_method": "outputs/tool_trace.jsonl against the 10 golden tasks below.",
-            "target": "TBD after audit",
+            "definition": "Share of tasks where the chosen tool matches the expected tool for that need.",
+            "measurement_method": "outputs/audit_results.json against the written task specification.",
+            "target": "Directional; system self-check only",
             "rationale": "The agent must select the right tool, not just a plausible one.",
-            "status": "Pending golden-task audit",
+            "status": tool_status,
         },
         {
             "metric": "No-action recognition",
-            "definition": "Share of no-need cases routed to WAIT_AND_WATCH or a clarifying question.",
-            "measurement_method": "Golden tasks with no actionable need; tool-trace review.",
-            "target": "TBD after audit",
+            "definition": "Share of no-need cases routed to WAIT_AND_WATCH or NO_ACTION.",
+            "measurement_method": "outputs/audit_results.json; no-need tasks in the deterministic audit.",
+            "target": "Directional; avoid false demand",
             "rationale": "Recognise when no recommendation is required; avoid false demand.",
-            "status": "Pending golden-task audit",
+            "status": no_action_status,
         },
         {
             "metric": "Incorrect / unnecessary recommendation rate",
-            "definition": "Share of turns with a wrong, unsafe, or pushy recommendation.",
-            "measurement_method": "Trace audit plus 'matched real need' user feedback.",
-            "target": "TBD; drive toward zero for unsafe cases",
+            "definition": "Share of tasks with a wrong, unsafe, or pushy recommendation.",
+            "measurement_method": "outputs/audit_results.json mismatches; real-need match still needs user tests.",
+            "target": "Drive toward zero for unsafe cases",
             "rationale": "Guardrail against unnecessary bookings and misleading guidance.",
-            "status": "Pending audit and user tests",
+            "status": incorrect_status,
         },
     ])
     st.dataframe(ai_metrics, width="stretch", hide_index=True)
@@ -190,14 +239,15 @@ def render() -> None:
     ])
     st.dataframe(golden_tasks, width="stretch", hide_index=True)
 
-    st.subheader("New implementation tasks (not yet in the audited set)")
-    st.caption("Added for the four-step Insta Talk implementation. These are specifications, not measured results.")
+    st.subheader("Four-step Insta Talk implementation tasks")
+    st.caption("Now included in outputs/audit_results.json. Expected tools/routes match the callable functions in src/insta_talk.py.")
     implementation_tasks = pd.DataFrame([
-        {"task": "Build a next-cycle care plan after three guided-intake answers", "expected_tool": "guided_intake_plan", "expected_route": "CARE_PLAN"},
-        {"task": "Add a private Step 2 reminder from a care-plan answer", "expected_tool": "add_plan_reminder", "expected_route": "LOCAL_PLAN_CUE"},
-        {"task": "Choose 'No service needed right now'", "expected_tool": "no_action", "expected_route": "NO_ACTION with no reminder"},
-        {"task": "Explain why one planning cue has higher confidence than another", "expected_tool": "explain_confidence", "expected_route": "EXPLAIN with why/basis/source"},
-        {"task": "Complete aftercare and add the continuity review cue to Step 2", "expected_tool": "continuity_loop", "expected_route": "REVIEW_CUE"},
+        {"task": "Guided intake: routine Deep Cleaning answer", "expected_tool": "guided_intake_plan", "expected_route": "CARE_PLAN", "audited": "Yes"},
+        {"task": "Guided intake: possible-urgency answer", "expected_tool": "guided_intake_plan", "expected_route": "SEEK_IMMEDIATE_HELP", "audited": "Yes"},
+        {"task": "Add a private Step 2 reminder from a spoken timing note", "expected_tool": "insta_talk_planning_cue", "expected_route": "PLAN_CUE", "audited": "Yes"},
+        {"task": "Choose 'No service needed right now'", "expected_tool": "route_need", "expected_route": "NO_ACTION (no reminder)", "audited": "Yes"},
+        {"task": "Explain why a checked public cue outranks an unrecorded note", "expected_tool": "confidence_v2", "expected_route": "EXPLAIN (score + parts)", "audited": "Yes"},
+        {"task": "Complete aftercare and build the continuity review cue", "expected_tool": "continuity_loop", "expected_route": "CONTINUITY", "audited": "Yes"},
     ])
     st.dataframe(implementation_tasks, width="stretch", hide_index=True)
 
@@ -208,11 +258,24 @@ def render() -> None:
     if audit_path.exists():
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         st.subheader("Computed tool-choice audit (system self-check)")
+        st.caption(
+            f"Scope: {audit_scope} · Generated: {audit.get('generated_at', 'unknown')} · "
+            f"No-action recognition: {audit.get('no_action_recognition_pct')}% on "
+            f"{audit.get('n_no_action_tasks', 0)} no-need tasks"
+        )
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Tool accuracy", f"{audit.get('tool_accuracy_pct')}%")
         m2.metric("Route accuracy", f"{audit.get('route_accuracy_pct')}%")
         m3.metric("No-action routes", f"{audit.get('no_action_route_pct')}%")
         m4.metric("Incorrect routes", f"{audit.get('incorrect_route_pct')}%")
+        audit_rows = pd.DataFrame(audit.get("rows", []))
+        if not audit_rows.empty:
+            show_cols = [
+                c for c in ["task", "scope", "input", "expected_tool", "actual_tool",
+                            "expected_route", "actual_route", "tool_evidence"]
+                if c in audit_rows.columns
+            ]
+            st.dataframe(audit_rows[show_cols], width="stretch", hide_index=True)
         per_tool = pd.DataFrame([
             {"tool": k, **v} for k, v in audit.get("per_tool", {}).items()
         ])
