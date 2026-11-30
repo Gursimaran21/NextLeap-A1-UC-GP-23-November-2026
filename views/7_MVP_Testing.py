@@ -229,7 +229,38 @@ def render() -> None:
             "user": "R_T7",
             "task": "Save the guided-intake and continuity leading checks, then explain what they can and cannot show.",
             "expected_evidence": "insta_talk_leading_indicator for guided_intake_check and continuity_loop_check; leading indicators only",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Saved the guided-intake three-question check after the routine AC care "
+                "plan: \"Could you name a plausible next need?\" = Yes, \"Is the review "
+                "window clear?\" = Yes, and \"How confident do you feel now?\" = 3/5. The "
+                "trace record used `chosen_tool` `insta_talk_leading_indicator` with "
+                "`reason` `guided_intake_check`, `flow` guided_intake, "
+                "`user_input_length` 0, and fields `next_need_recall` Yes, "
+                "`review_window_clarity` Yes, `confidence_rating` 3. An \"Intake check "
+                "snapshot for the session\" table appeared with Next Need, Review Window "
+                "and Confident Now columns, local XLSX and CSV download buttons, and the "
+                "confirmation \"Intake check details saved.\" Saved the continuity check "
+                "after the continuity loop: \"Could you name what to monitor?\" = Yes, "
+                "\"Is the review window clear?\" = Yes, and \"How useful is this private "
+                "summary?\" = 3/5. Its trace record also used "
+                "`insta_talk_leading_indicator`, with `reason` `continuity_loop_check`, "
+                "`flow` continuity_loop, `user_input_length` 0, and fields "
+                "`monitor_clarity` Yes, `review_window_clarity` Yes, "
+                "`usefulness_rating` 3. A \"Saved continuity check snapshot for the "
+                "session\" table appeared with Monitor, Review Window and Private Summary "
+                "columns, local XLSX and CSV downloads, and the confirmation "
+                "\"Continuity check details saved.\" Both records sat in the same "
+                "anonymous session as the earlier `guided_intake_built` and "
+                "`continuity_loop_built` indicators (AC Service, confidence 0.77, public "
+                "basis, Partial public basis coverage). Reset controls were available for "
+                "both checks and clear the saved local record. These indicators can show "
+                "self-reported recall, clarity, confidence and usefulness, that a plan or "
+                "loop was built, and that snapshots were exported locally, with no "
+                "personal text stored (`user_input_length` 0) and no account linkage. "
+                "They cannot show whether a need actually arose later, whether the user "
+                "returned and booked within 90 days, or any measured outcome; no booking, "
+                "message, upload, or account action occurred."
+            ),
         },
         {
             "user": "R_T8",
