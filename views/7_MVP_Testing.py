@@ -68,30 +68,7 @@ def render() -> None:
         """
     )
 
-    st.subheader("Test evidence template")
-    st.caption(
-        f"Fill `{MVP_TESTS_PATH.relative_to(config.ROOT)}`. "
-        "Rows with TO_FILL are templates, not completed tests. No names or contact details."
-    )
-    test_log = _load_mvp_tests()
-    completed = _completed_tests(test_log)
-    if test_log.empty:
-        st.warning(f"Template missing: {MVP_TESTS_PATH}")
-    else:
-        show_cols = [
-            c for c in [
-                "test_id", "participant_id", "test_date", "segment", "task_id",
-                "observed", "time_on_task_min", "task_success",
-                "feedback_useful", "feedback_relevance", "change_next_iteration",
-            ] if c in test_log.columns
-        ]
-        st.dataframe(test_log[show_cols], width="stretch", hide_index=True)
-        st.metric("Completed test rows", f"{len(completed)}/3")
-        if len(completed) < 3:
-            st.warning(
-                "Fewer than 3 completed tests. Keep the synthesis below pending until real "
-                "observations are entered; do not fabricate task outcomes."
-            )
+    completed = _completed_tests(_load_mvp_tests())
 
     st.subheader("3-user test plan (task design)")
     tests = [
