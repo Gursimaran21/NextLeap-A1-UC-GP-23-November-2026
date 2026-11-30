@@ -307,7 +307,25 @@ def render() -> None:
             "user": "R_T9",
             "task": "Save an anonymous home profile, open the saved home snapshot and download XLSX and CSV.",
             "expected_evidence": "S. No. home snapshot; side-by-side XLSX/CSV; no name, phone, address or invoice",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Saved an anonymous home profile in Step 1 with \"Save home details\"; the "
+                "confirmation \"Home details saved. Step 2 is ready.\" appeared. The "
+                "\"Saved home snapshot for the session\" expander then showed a table "
+                "with columns S. No., Section, Field and Value and 14 numbered rows: 7 "
+                "Profile questions and 7 Household history fields. The values in this "
+                "check were Metro, Apartment, Family, AC Service, AC Service, 2-3, "
+                "Reactive, 4-6 months, 7-12 months, Not sure, Not sure, None, Bathroom "
+                "cleaning, and a blank for the optional no-need field. No name, phone, "
+                "address, flat number or invoice field or value appeared; the only "
+                "free-text field was the optional upcoming-need note, filled here with "
+                "\"Bathroom cleaning\". Below the table, \"Download home snapshot (XLSX)\" "
+                "and \"Download home snapshot (CSV)\" sat side by side in one horizontal "
+                "row, producing home_snapshot_2026-11-30.xlsx and "
+                "home_snapshot_2026-11-30.csv. Clicking each produced the confirmation "
+                "\"Home snapshot (XLSX) is downloaded.\" or \"Home snapshot (CSV) is "
+                "downloaded.\" The save wrote only to session state and the exports were "
+                "local file downloads; no upload, booking, message, or account action occurred."
+            ),
         },
         {
             "user": "R_T10",
