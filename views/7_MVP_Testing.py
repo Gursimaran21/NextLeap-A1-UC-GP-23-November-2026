@@ -331,7 +331,44 @@ def render() -> None:
             "user": "R_T10",
             "task": "Run guided intake, build a next-cycle care plan, then open the Intake check snapshot and explain one confidence badge.",
             "expected_evidence": "guided_intake_plan -> CARE_PLAN; intake check snapshot; why/basis/source/confidence visible",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Ran guided intake in Step 2 with recently completed service AC Service, "
+                "change \"filter still looks dusty\", and timing Routine, then clicked "
+                "\"Build guided care plan\". The build returned \"Care plan for AC Service\" "
+                "with the caption \"Built from your answers: Routine · filter still looks "
+                "dusty\", a route hint of CARE_PLAN, and the reason \"A single route today is "
+                "less useful than a private care plan built from public guidance.\" The build "
+                "emitted a leading-indicator trace with reason guided_intake_built, flow "
+                "guided_intake, category AC Service, timing Routine, paused false, confidence "
+                "0.77, source_class public_guidance, freshness search_indexed_2026-11, "
+                "match_strength partial and user_input_length 0; no separate chosen_tool "
+                "guided_intake_plan trace record was emitted. The plan showed the 90-day plan, "
+                "Need cues, Category awareness, Decision confidence, Route choice and \"Why "
+                "this guidance?\" tabs, review windows of about 30 days for AC filter cleaning "
+                "and 180 days for AC servicing, and a \"Download Next-cycle care plan (PDF)\" "
+                "button. The \"Why this guidance?\" tab showed source class public_guidance, "
+                "freshness search_indexed_2026-11, partial match, confidence moderate 0.77 from "
+                "source class weight 0.86, freshness weight 0.68 and match weight 0.72, plus "
+                "the public source https://www.energy.gov/energysaver/maintaining-your-air-conditioner "
+                "and the note that the service name stays in session only. One badge, \"Partial "
+                "public basis\", appeared next to the 30-day AC filter cleaning cue and the "
+                "\"Dusty airflow or reduced cooling\" need cue; its note read \"Source found "
+                "in a public search index; direct fetch was not confirmed.\" That badge explains "
+                "the public-basis strength of the item, not a verified live fetch, measured "
+                "outcome or provider quality. In the Quick check, \"Could you name a plausible "
+                "next need?\" = Yes, \"Is the review window clear?\" = Yes and \"How confident "
+                "do you feel now?\" = 4/5, then \"Save intake check\" produced \"Intake check "
+                "details saved.\" The \"Intake check snapshot for the session\" expander showed "
+                "a table with columns S. No., Next Need, Review Window and Confident Now and the "
+                "row 1 / Yes / Yes / 4/5, with side-by-side \"Download Intake check (XLSX)\" and "
+                "\"Download Intake check (CSV)\" buttons producing intake_check_2026-11-30.xlsx "
+                "and intake_check_2026-11-30.csv; a \"Reset intake check\" control was available. "
+                "The save added a second trace record with reason guided_intake_check, "
+                "next_need_recall Yes, review_window_clarity Yes, confidence_rating 4 and "
+                "user_input_length 0 in the same anonymous session. These are self-reported "
+                "leading indicators and local exports only; no booking, message, upload, or "
+                "account action occurred."
+            ),
         },
         {
             "user": "R_T11",
