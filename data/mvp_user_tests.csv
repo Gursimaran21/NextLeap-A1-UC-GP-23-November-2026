@@ -1,4 +1,0 @@
-test_id,participant_id,test_date,segment,task_id,task,expected_evidence,observed,time_on_task_min,task_success,feedback_useful,feedback_relevance,tool_evidence,pii_check,no_account_action,change_next_iteration
-U01,TO_FILL,TO_FILL,TO_FILL,T1,Build a 90-day home-care plan from profile and identify one upcoming need.,build_calendar -> public_reference_lookup/show_public_info,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL
-U02,TO_FILL,TO_FILL,TO_FILL,T2,Use Need Decider for a vague issue and a clear AC issue.,ask_clarifying_question for vague; route_need/public_reference_lookup for clear AC issue,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL
-U03,TO_FILL,TO_FILL,TO_FILL,T3,Complete post-service reflection and download the private checklist.,capture_reflection -> local checklist download; no upload,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL,TO_FILL
