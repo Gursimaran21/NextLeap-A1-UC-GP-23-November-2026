@@ -151,12 +151,29 @@ def render() -> None:
             st.write("**Change for next iteration:**", t["change_next_iteration"])
 
     st.subheader("Iteration 2 task cards (unrun)")
+    st.caption(
+        "R_T4 below is a deterministic dry run, not a participant observation; "
+        "the remaining cards stay [Fill after test] until real tests are run."
+    )
     iteration_2 = [
         {
             "user": "R_T4",
             "task": "Use guided intake with a routine answer, then with Possible urgency.",
             "expected_evidence": "guided_intake_plan route CARE_PLAN for routine; SEEK_IMMEDIATE_HELP for urgency",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Deterministic dry run selected AC Service, entered \"airflow feels weaker\", "
+                "and built the plan with Routine. guided_intake_plan returned a private care "
+                "plan with confidence 0.77, source class public_guidance, freshness "
+                "search_indexed_2026-11, match strength partial, and intake_paused=False. "
+                "It produced review cues for AC filter cleaning in 30 days and AC servicing in "
+                "180 days, plus watch, note-down and decision-check steps. CARE_PLAN appeared "
+                "as plan_item.route_hint and in the reason text, not as a top-level route field. "
+                "Rebuilding with Possible urgency returned route SEEK_IMMEDIATE_HELP, confidence "
+                "0.42, source class customer_input, freshness not_recorded, match strength none, "
+                "and intake_paused=True. Category suggestions were paused and the steps said to "
+                "pause category suggestions, use immediate help if there is a hazard, and return "
+                "for a care plan once stable. No booking, message, or account action occurred."
+            ),
         },
         {
             "user": "R_T5",
