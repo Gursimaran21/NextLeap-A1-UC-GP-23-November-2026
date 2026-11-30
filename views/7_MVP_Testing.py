@@ -201,7 +201,29 @@ def render() -> None:
             "user": "R_T6",
             "task": "Generate a reflection, build the continuity loop, add its review cue to Step 2 and download the summary.",
             "expected_evidence": "capture_reflection -> continuity_loop -> local JSON; no upload",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Entered \"AC service is done. The filter still looks dusty and I want a "
+                "reminder in 60 days.\" and generated the reflection checklist. It showed "
+                "open topics AC maintenance timing, Cleaning cadence and Pest prevention, "
+                "plus the follow-up question \"What home need might come up next in the "
+                "next 30-90 days, based on what you noticed today?\". The capture_reflection "
+                "trace was emitted with confidence 0.7. Building the continuity loop from "
+                "that reflection and the routine AC care plan (confidence 0.77) returned "
+                "completed_service AC Service, four monitor items led by \"Your note: "
+                "airflow feels weaker\", private notes, and review window \"About 30 "
+                "day(s): AC filter cleaning\". The plan_item carried route_hint CONTINUITY, "
+                "status Review window, due_in_days 30, confidence 0.77, a \"Partial public "
+                "basis\" coverage badge, evidence \"customer reflection plus public "
+                "guidance\", and the Energy.gov source link. continuity_loop ran but "
+                "emitted no tool_trace record (the audit lists it as \"called function "
+                "(no tool_trace)\"). The add-review-cue action appended that plan_item "
+                "to the Step 2 plan as a private CONTINUITY cue due in 30 days, with the "
+                "confirmation \"Private review cue added to Step 2.\" The only summary "
+                "download offered was \"Download continuity summary (PDF)\" "
+                "(continuity_summary.pdf); no local JSON download for the continuity "
+                "summary was present, so that part of the expected evidence was not "
+                "observed. No upload, booking, message, or account action occurred."
+            ),
         },
         {
             "user": "R_T7",
