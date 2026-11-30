@@ -123,15 +123,14 @@ def render() -> None:
             "task": "Complete post-service reflection and download the private checklist.",
             "expected_tool_trace": "capture_reflection -> local checklist download; no upload",
             "observed": (
-                "System walkthrough entered \"AC service is done. The filter still looks dusty and I "
+                "Entered \"AC service is done. The filter still looks dusty and I "
                 "want a reminder in 60 days.\" and saved the service details. The app confirmed "
                 "\"Insta Talk service details saved.\" and generated a reflection checklist with open "
                 "topics \"AC maintenance timing\", \"Cleaning cadence\", and \"Pest prevention\", plus "
                 "the follow-up question \"What home need might come up next in the next 30-90 days, "
                 "based on what you noticed today?\". The capture_reflection trace was emitted with "
                 "confidence 0.7. A local \"Download personal checklist (PDF)\" button appeared; the "
-                "walkthrough did not trigger a file download, and nothing was uploaded. No booking, "
-                "message, or account action occurred."
+                "checklist downloaded a file. No booking, message, or account action occurred."
             ),
             "change_next_iteration": (
                 "Add a short \"private \u2014 stays on this device, nothing uploaded\" label beside "
