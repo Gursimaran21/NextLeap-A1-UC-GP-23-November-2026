@@ -218,11 +218,19 @@ def render() -> None:
         "Public-source feedback coding into fixed opportunity themes, now mapped to the implemented "
         "Insta Talk flow. No logged-in UC scraping."
     )
+    # Clear widget-backed inputs before they are instantiated again (Streamlit
+    # forbids writing a widget key after its widget exists in the same run).
+    if st.session_state.pop("discovery_reset_requested", False):
+        for key in ("discovery_use_sample", "discovery_upload", "discovery_paste_text"):
+            st.session_state.pop(key, None)
+        st.session_state["discovery_results"] = None
+        st.session_state["discovery_df"] = None
+        st.rerun()
     with st.container(border=True):
         st.markdown("**Discovery controls**")
         ctrl_left, ctrl_right = st.columns([2, 1])
         with ctrl_left:
-            use_sample = st.toggle("Use bundled illustrative sample", value=False)
+            use_sample = st.toggle("Use bundled illustrative sample", value=False, key="discovery_use_sample")
             use_llm = st.toggle(
                 "Use live LLM coding (slow, network-dependent)",
                 value=False,
@@ -233,6 +241,9 @@ def render() -> None:
                 ),
             )
             run_btn = st.button("Run engine", type="primary", width="stretch")
+            if st.button("Reset to canonical corpus", key="discovery_reset_corpus", width="stretch"):
+                st.session_state["discovery_reset_requested"] = True
+                st.rerun()
         with ctrl_right:
             st.caption("LLM status")
             llm_row_limit = st.number_input(
@@ -265,12 +276,12 @@ def render() -> None:
         )
         st.caption("Current corpus: App Store (India) only — single-source and complaint-heavy. See docs/sources.md.")
 
-    uploaded = st.file_uploader("Upload public corpus CSV", type=["csv"])
+    uploaded = st.file_uploader("Upload public corpus CSV", type=["csv"], key="discovery_upload")
     with st.expander("Paste public text (optional)"):
         paste_source = st.text_input("Source name", value="Pasted public source")
         paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0)
         paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source")
-        paste_text = st.text_area("One item per line", height=120)
+        paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
 
     st.subheader("Source coverage — all sources in the brief")
     st.caption(
@@ -407,9 +418,23 @@ def render() -> None:
     if corpus.get("illustrative"):
         st.warning("Illustrative sample in use. Replace with real public evidence before submission.")
 
-    # Golden agreement if available
+    # Golden agreement is only meaningful when the current run contains the
+    # hand-labelled golden rows. Sample/upload runs use different item IDs, so
+    # comparing them against the golden set would be dishonest.
     golden = eval_mod.load_golden()
-    eval_result = eval_mod.evaluate(coded, golden) if coded is not None else {"status": "incomplete", "agreement_pct": None}
+    golden_ids = set(golden["item_id"].astype(str))
+    run_ids = set(coded["item_id"].astype(str)) if coded is not None else set()
+    overlap_n = len(golden_ids & run_ids)
+    golden_applicable = overlap_n > 0
+    source_file = str(corpus.get("source_file", "") or "")
+    source_name = source_file.replace("\\", "/").split("/")[-1] if source_file else "unknown run"
+
+    if golden_applicable:
+        eval_result = eval_mod.evaluate(coded, golden)
+        golden_display = f"{eval_result.get('agreement_pct', 'N/A')}%"
+    else:
+        eval_result = {"status": "not_applicable", "agreement_pct": None}
+        golden_display = "N/A"
 
     k1, k2, k3, k4, k5 = st.columns(5)
     k1.metric("Items", agg.get("total_items", 0))
@@ -417,7 +442,15 @@ def render() -> None:
     k3.metric("Themes present", sum(1 for r in agg.get("theme_distribution", []) if r.get("count", 0) > 0))
     cve = agg.get("continuity_vs_experience", {})
     k4.metric("Continuity %", f"{cve.get('continuity_pct', 0)}%")
-    k5.metric("Golden agreement", f"{eval_result.get('agreement_pct', 'N/A')}%")
+    k5.metric("Golden agreement", golden_display)
+    st.caption(f"Golden rows in this run: {overlap_n}/{len(golden_ids)} · Source: {source_name}")
+    if not golden_applicable:
+        st.caption(
+            "Golden agreement is shown only for the canonical public-corpus run. "
+            "The illustrative sample or an uploaded corpus uses different item IDs, "
+            "so no honest 20-row comparison is available for that run. "
+            "Use **Reset to canonical corpus** to clear sample/upload/paste inputs."
+        )
 
     st.subheader("Theme distribution")
     dist_df = pd.DataFrame(agg.get("theme_distribution", []))
