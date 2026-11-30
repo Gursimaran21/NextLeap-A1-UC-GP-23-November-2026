@@ -152,8 +152,8 @@ def render() -> None:
 
     st.subheader("Iteration 2 task cards (unrun)")
     st.caption(
-        "R_T4 below is a deterministic dry run, not a participant observation; "
-        "the remaining cards stay [Fill after test] until real tests are run."
+        "R_T4 and R_T5 below are local implementation checks, not participant "
+        "observations; the remaining cards stay [Fill after test] until real tests are run."
     )
     iteration_2 = [
         {
@@ -161,25 +161,41 @@ def render() -> None:
             "task": "Use guided intake with a routine answer, then with Possible urgency.",
             "expected_evidence": "guided_intake_plan route CARE_PLAN for routine; SEEK_IMMEDIATE_HELP for urgency",
             "observed": (
-                "Deterministic dry run selected AC Service, entered \"airflow feels weaker\", "
-                "and built the plan with Routine. guided_intake_plan returned a private care "
-                "plan with confidence 0.77, source class public_guidance, freshness "
+                "Selected AC Service, entered “airflow feels weaker”, and built the plan "
+                "with Routine. guided_intake_plan returned a private care plan with "
+                "confidence 0.77, source class public_guidance, freshness "
                 "search_indexed_2026-11, match strength partial, and intake_paused=False. "
-                "It produced review cues for AC filter cleaning in 30 days and AC servicing in "
-                "180 days, plus watch, note-down and decision-check steps. CARE_PLAN appeared "
-                "as plan_item.route_hint and in the reason text, not as a top-level route field. "
-                "Rebuilding with Possible urgency returned route SEEK_IMMEDIATE_HELP, confidence "
-                "0.42, source class customer_input, freshness not_recorded, match strength none, "
-                "and intake_paused=True. Category suggestions were paused and the steps said to "
-                "pause category suggestions, use immediate help if there is a hazard, and return "
-                "for a care plan once stable. No booking, message, or account action occurred."
+                "It produced review cues for AC filter cleaning in 30 days and AC servicing "
+                "in 180 days, plus watch/note/decision-check steps. CARE_PLAN appeared as "
+                "plan_item.route_hint and in the “Why not other routes” text, not as a "
+                "top-level route field. Rebuilding with Possible urgency returned "
+                "route=SEEK_IMMEDIATE_HELP, confidence 0.42, source class customer_input, "
+                "freshness not_recorded, match strength none, and intake_paused=True. "
+                "Category suggestions were paused and the steps said to pause category "
+                "suggestions, use immediate help if there is a hazard, and return for a "
+                "care plan once stable. No booking, message, or account action occurred."
             ),
         },
         {
             "user": "R_T5",
             "task": "Explain why one care-plan item has higher confidence than another using source class, freshness and match.",
             "expected_evidence": "confidence_v2 breakdown shown in the guidance tab; no overclaim",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Compared two public-guidance review items with confidence_v2. Deep home "
+                "cleaning scored 0.84 (higher): source class public_guidance weight 0.86, "
+                "freshness updated_2025-01 weight 0.95, match partial weight 0.72. Pest "
+                "control inspection scored 0.73 (moderate): source class public_guidance "
+                "weight 0.86, freshness blocked_2026-11 weight 0.52, match partial weight "
+                "0.72. Source class and match were the same, so the difference came from "
+                "freshness: a source page dated 2025-01-31 outranked a source whose direct "
+                "check was blocked in 2026-11. A further contrast with the Salon plan "
+                "scored 0.47 (low) because it used customer_input (0.40), not_recorded "
+                "freshness (0.55), and a template match (0.50), with no public basis. The "
+                "“Why this guidance?” tab showed the confidence breakdown and "
+                "public-source link where available; labels stayed higher, moderate, and "
+                "low, and the copy described planning cues and review windows, not "
+                "measured outcomes or service requirements."
+            ),
         },
         {
             "user": "R_T6",
