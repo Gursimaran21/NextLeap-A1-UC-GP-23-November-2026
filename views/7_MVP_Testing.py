@@ -405,7 +405,32 @@ def render() -> None:
             "user": "R_T12",
             "task": "Choose 'No service needed right now', then separately ask for a care-plan reminder to Step 2.",
             "expected_evidence": "NO_ACTION with no reminder for no-need; care-plan answer offers Add private reminder to Step 2",
-            "observed": "[Fill after test]",
+            "observed": (
+                "Tapped quick_prompt_6 (\"No need right now\") in Step 3. The reply showed "
+                "\"Insta Talk mode: No action\", \"Route: NO_ACTION\", \"Confidence: 0.95\", "
+                "and \"No action added. No reminder created. You can return if the situation "
+                "changes. Why not other routes: A reminder or suggestion would add noise when "
+                "you have said no service is needed.\" The caption read \"Tool used this turn: "
+                "route_need · Route: NO_ACTION · Confidence: 0.95\", and the trace recorded "
+                "chosen_tool route_need, reason \"User explicitly reported no need\", "
+                "user_input_length 28, route NO_ACTION and confidence 0.95. No \"Add private "
+                "reminder to Step 2\" button appeared in that turn. Separately, switched to "
+                "the Care plan mode and sent the typed request \"AC Service\" through "
+                "\"Send to Insta Talk\". That reply used route CARE_PLAN with confidence 0.77 "
+                "and chosen_tool insta_talk_care_plan, with the reason \"Here is a private "
+                "next-cycle care plan for AC Service\" and the why-not note \"A single route "
+                "today is less useful than a private care plan built from public guidance.\" "
+                "Its turn offered the button \"Add private reminder to Step 2\". Clicking it "
+                "produced \"Private cue added to the Step 2 plan.\" and added one session-only "
+                "cue: \"AC filter cleaning\", status \"Review window\", due in 30 days, "
+                "confidence 0.77, route_hint CARE_PLAN, basis \"Clean or replace filters "
+                "regularly to maintain airflow and efficiency.\", public source "
+                "https://www.energy.gov/energysaver/maintaining-your-air-conditioner, and a "
+                "\"Partial public basis\" coverage badge with the note \"Source found in a "
+                "public search index; direct fetch was not confirmed.\" The no-need turn "
+                "created no reminder, and the care-plan reminder was only a local planning "
+                "cue in session state; no upload, booking, message, or account action occurred."
+            ),
         },
         {
             "user": "R_T13",
