@@ -173,21 +173,48 @@ def evaluate(themed_df: pd.DataFrame, golden_df: pd.DataFrame) -> dict[str, Any]
 
 
 def corrections() -> list[dict[str, str]]:
-    """Seed correction placeholders. Replace with real disagreements after labelling."""
+    """Real AI-output corrections from the hand-labelled golden set (C10)."""
     return [
         {
-            "item_id": "TODO_1",
-            "ai_output": "TODO: engine label/output",
-            "human_correction": "TODO: human-corrected label",
-            "why_it_was_wrong": "TODO: explain the mismatch from the text.",
-            "what_we_changed_in_the_prompt": "TODO: prompt/taxonomy/rule change.",
+            "item_id": "AS_14756309264",
+            "ai_output": "T11_UNCLASSIFIED (engine)",
+            "human_correction": "T8_EXPERIENCE_QUALITY",
+            "why_it_was_wrong": (
+                "Payment was deducted, no booking was shown and customer-care numbers were unreachable. "
+                "The engine missed this because the text does not use obvious complaint keywords; it is "
+                "an experience/support failure, not insufficient signal."
+            ),
+            "what_we_changed_in_the_prompt": (
+                "No prompt/code change yet. Logged rule candidate: treat payment-without-booking and "
+                "unreachable-support reports as T8_EXPERIENCE_QUALITY rather than T11_UNCLASSIFIED."
+            ),
         },
         {
-            "item_id": "TODO_2",
-            "ai_output": "TODO: engine label/output",
-            "human_correction": "TODO: human-corrected label",
-            "why_it_was_wrong": "TODO: explain the mismatch from the text.",
-            "what_we_changed_in_the_prompt": "TODO: prompt/taxonomy/rule change.",
+            "item_id": "AS_14712634466",
+            "ai_output": "T10_REDO_REFUND (engine)",
+            "human_correction": "T8_EXPERIENCE_QUALITY",
+            "why_it_was_wrong": (
+                "The review describes an unfinished installation, a safety concern and repeated delays. "
+                "The engine over-read this as a redo/refund case; no redo, refund or warranty was requested."
+            ),
+            "what_we_changed_in_the_prompt": (
+                "No prompt/code change yet. Logged rule candidate: require an explicit redo/refund/warranty "
+                "request before coding T10; unresolved execution and safety complaints belong under T8."
+            ),
+        },
+        {
+            "item_id": "AS_14703984678",
+            "ai_output": "T11_UNCLASSIFIED (engine)",
+            "human_correction": "T6_DECISION_CONFIDENCE",
+            "why_it_was_wrong": (
+                "The customer could not tell that internal water pipes were excluded, so they booked the "
+                "wrong scope and paid visitation charges. That is a service-definition/decision-information "
+                "gap, not insufficient signal."
+            ),
+            "what_we_changed_in_the_prompt": (
+                "No prompt/code change yet. Logged rule candidate: code unclear service scope at booking "
+                "as T6_DECISION_CONFIDENCE, not T11_UNCLASSIFIED."
+            ),
         },
     ]
 

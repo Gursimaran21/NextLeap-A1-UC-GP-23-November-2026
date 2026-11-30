@@ -37,24 +37,58 @@
 
 ## Golden Set Agreement
 
-- Status: **incomplete**
-- Labelled rows: **0 / 20**
-- Overall agreement: **None%**
-- Return-signal agreement: **None%**
+- Status: **ok**
+- Labelled rows: **20 / 20**
+- Overall agreement: **65.0%**
+- Return-signal agreement: **80.0%**
+
+### Disagreements
+
+| Item | Engine | Human | Note |
+|---|---|---|---|
+| AS_14756309264 | T11_UNCLASSIFIED | T8_EXPERIENCE_QUALITY | Payment deducted, no booking shown, customer-care numbers unreachable; clear experience/support friction, not a continuity gap. No explicit return decision. |
+| AS_14728453249 | T11_UNCLASSIFIED | T8_EXPERIENCE_QUALITY | Unauthorized auto-rescheduling, no human support, forced cancellation and failed rebooking; clear experience/friction failure and no completed second booking. |
+| AS_14712634466 | T10_REDO_REFUND | T8_EXPERIENCE_QUALITY | Serious unresolved installation and safety complaint with repeated delays and accountability failure; mentions possible switch to a competitor but still requests an appointment, so return outcome is unresolved. |
+| AS_14703984678 | T11_UNCLASSIFIED | T6_DECISION_CONFIDENCE | Unclear plumbing scope at booking (internal water pipes excluded) led to visitation charges; service-definition/decision-information gap, not a discount request. No explicit rebooking evidence. |
+| AS_14694517436 | T11_UNCLASSIFIED | T8_EXPERIENCE_QUALITY | Repeated appointment inaccuracy, unavailability and late/no-show waiting over two months; clear reliability experience failure, but no explicit return or switch decision stated. |
+| AS_14684426684 | T11_UNCLASSIFIED | T8_EXPERIENCE_QUALITY | Pack booking cancelled last minute with chatbot-only support; explicit intent to stop using UC and escalate legally. Clear experience/support failure, not a continuity gap. |
+| AS_14665866831 | T11_UNCLASSIFIED | T8_EXPERIENCE_QUALITY | Unauthorized rescheduling without customer approval; experience/friction complaint, not a continuity gap. No explicit rebooking decision stated. |
+
+### Confusion Matrix (rows=human, cols=engine)
+
+| Human \ Engine | T1_POST_SERVICE_CLOSURE | T2_NEED_RECOGNITION | T3_MENTAL_AVAILABILITY | T4_CATEGORY_AWARENESS | T5_LOCAL_WHATSAPP_DEFAULT | T6_DECISION_CONFIDENCE | T7_PLANNING_SEASONALITY | T8_EXPERIENCE_QUALITY | T9_PRICE_OFFER | T10_REDO_REFUND | T11_UNCLASSIFIED |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T1_POST_SERVICE_CLOSURE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T2_NEED_RECOGNITION | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T3_MENTAL_AVAILABILITY | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T4_CATEGORY_AWARENESS | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T5_LOCAL_WHATSAPP_DEFAULT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T6_DECISION_CONFIDENCE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| T7_PLANNING_SEASONALITY | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T8_EXPERIENCE_QUALITY | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 |
+| T9_PRICE_OFFER | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| T10_REDO_REFUND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| T11_UNCLASSIFIED | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11 |
 
 ## Corrections (AI output rejected/corrected)
 
-### TODO_1
-- **AI output:** TODO: engine label/output
-- **Human correction:** TODO: human-corrected label
-- **Why it was wrong:** TODO: explain the mismatch from the text.
-- **What changed:** TODO: prompt/taxonomy/rule change.
+### AS_14756309264
+- **AI output:** T11_UNCLASSIFIED (engine)
+- **Human correction:** T8_EXPERIENCE_QUALITY
+- **Why it was wrong:** Payment was deducted, no booking was shown and customer-care numbers were unreachable. The engine missed this because the text does not use obvious complaint keywords; it is an experience/support failure, not insufficient signal.
+- **What changed:** No prompt/code change yet. Logged rule candidate: treat payment-without-booking and unreachable-support reports as T8_EXPERIENCE_QUALITY rather than T11_UNCLASSIFIED.
 
-### TODO_2
-- **AI output:** TODO: engine label/output
-- **Human correction:** TODO: human-corrected label
-- **Why it was wrong:** TODO: explain the mismatch from the text.
-- **What changed:** TODO: prompt/taxonomy/rule change.
+### AS_14712634466
+- **AI output:** T10_REDO_REFUND (engine)
+- **Human correction:** T8_EXPERIENCE_QUALITY
+- **Why it was wrong:** The review describes an unfinished installation, a safety concern and repeated delays. The engine over-read this as a redo/refund case; no redo, refund or warranty was requested.
+- **What changed:** No prompt/code change yet. Logged rule candidate: require an explicit redo/refund/warranty request before coding T10; unresolved execution and safety complaints belong under T8.
+
+### AS_14703984678
+- **AI output:** T11_UNCLASSIFIED (engine)
+- **Human correction:** T6_DECISION_CONFIDENCE
+- **Why it was wrong:** The customer could not tell that internal water pipes were excluded, so they booked the wrong scope and paid visitation charges. That is a service-definition/decision-information gap, not insufficient signal.
+- **What changed:** No prompt/code change yet. Logged rule candidate: code unclear service scope at booking as T6_DECISION_CONFIDENCE, not T11_UNCLASSIFIED.
 
 ## Bias Handling
 
