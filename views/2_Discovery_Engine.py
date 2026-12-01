@@ -212,7 +212,7 @@ def _feedback_table_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
     return base[ordered]
 
 
-def _html_table(df: pd.DataFrame, height: int | None = None) -> None:
+def _html_table(df: pd.DataFrame, height: int | None = None, border_color: str = "#E6D9EA", bold_first: bool = False) -> None:
     """Render a DataFrame as an HTML table with a guaranteed #EBDFF0 header row.
 
     Streamlit 1.64 renders st.dataframe as a canvas-based grid (Glide Data
@@ -229,19 +229,19 @@ def _html_table(df: pd.DataFrame, height: int | None = None) -> None:
         if height
         else "border: 1px solid #E6D9EA; border-radius: 8px;"
     )
-    html = f'<div style="{wrap_style}"><table style="width:100%; border-collapse:collapse; font-size:0.85rem;">'
+    html = f'<div style="{wrap_style}"><table style="width:100%; border-collapse:collapse; font-size:0.85rem; border:1px solid {border_color};">'
     html += "<thead><tr>"
     for c in cols:
         esc = c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         html += (
             f'<th style="background-color:#EBDFF0; color:#12212B; padding:8px 10px; '
-            f'text-align:left; border-bottom:1px solid #D9C6E0; position:sticky; top:0; '
+            f'text-align:left; border-bottom:1px solid {border_color}; position:sticky; top:0; '
             f'white-space:nowrap; font-weight:600;">{esc}</th>'
         )
     html += "</tr></thead><tbody>"
     for _, row in df.iterrows():
         html += "<tr>"
-        for c in cols:
+        for idx, c in enumerate(cols):
             val = row[c]
             if isinstance(val, float) and pd.isna(val):
                 val = ""
@@ -250,13 +250,90 @@ def _html_table(df: pd.DataFrame, height: int | None = None) -> None:
             else:
                 val = str(val)
             val = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-            html += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5;">{val}</td>'
+            bold = "font-weight:700;" if (bold_first and idx == 0) else ""
+            html += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5; {bold}">{val}</td>'
         html += "</tr>"
     html += "</tbody></table></div>"
     st.markdown(html, unsafe_allow_html=True)
 
 
+def _build_source_coverage_xlsx(df: pd.DataFrame) -> bytes:
+    """Build a styled XLSX (openpyxl) for the source coverage table.
+
+    Header + data cells: background #EBDFF0, text #500C6B; header bold; thin
+    borders in #500C6B.
+    """
+    import io
+
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Source coverage"
+
+    thin = Side(style="thin", color="500C6B")
+    border = Border(left=thin, right=thin, top=thin, bottom=thin)
+    fill = PatternFill(start_color="EBDFF0", end_color="EBDFF0", fill_type="solid")
+    header_font = Font(bold=True, color="500C6B")
+    data_font = Font(color="500C6B")
+
+    for j, col in enumerate(df.columns, start=1):
+        cell = ws.cell(row=1, column=j, value=str(col))
+        cell.fill = fill
+        cell.font = header_font
+        cell.border = border
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+    sno_cols = {j for j, col in enumerate(df.columns, start=1) if str(col) == "S.No."}
+    for i, row in enumerate(df.itertuples(index=False), start=2):
+        for j, val in enumerate(row, start=1):
+            cell = ws.cell(row=i, column=j, value=val)
+            cell.fill = fill
+            cell.font = Font(bold=True, color="500C6B") if j in sno_cols else data_font
+            cell.border = border
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+
+    for j, col in enumerate(df.columns, start=1):
+        ws.column_dimensions[get_column_letter(j)].width = max(12, min(42, len(str(col)) + 6))
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
 def render() -> None:
+    st.markdown(
+        """
+        <style>
+          [data-testid="stButton"]:has([title="Reset engine"]) > button,
+          [data-testid="stButton"]:has([title="Reset engine"]) > button:hover {
+            background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
+            width: auto !important; min-width: max-content !important;
+          }
+          [data-testid="stButton"]:has([title="Reset engine"]) > button,
+          [data-testid="stButton"]:has([title="Reset engine"]) > button * { color: #500C6B !important; }
+
+          [data-testid="stButton"]:has([title="Save public text"]) > button,
+          [data-testid="stButton"]:has([title="Save public text"]) > button:hover {
+            background-color: #500C6B !important; border: 1px solid #500C6B !important;
+            width: auto !important; min-width: max-content !important;
+          }
+          [data-testid="stButton"]:has([title="Save public text"]) > button,
+          [data-testid="stButton"]:has([title="Save public text"]) > button * { color: #FFFFFF !important; }
+
+          [data-testid="stButton"]:has([title="Reset public text"]) > button,
+          [data-testid="stButton"]:has([title="Reset public text"]) > button:hover {
+            background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
+            width: auto !important; min-width: max-content !important;
+          }
+          [data-testid="stButton"]:has([title="Reset public text"]) > button,
+          [data-testid="stButton"]:has([title="Reset public text"]) > button * { color: #500C6B !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption(
         "Public-source feedback coding into fixed opportunity themes, now mapped to the implemented "
@@ -282,54 +359,49 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         st.markdown("**Discovery controls**")
-        ctrl_left, ctrl_right = st.columns([2, 1])
-        with ctrl_left:
-            use_sample = st.toggle("Use bundled illustrative sample", value=False, key="discovery_use_sample")
-            use_llm = st.toggle(
-                "Use live LLM coding (slow, network-dependent)",
-                value=False,
-                key="discovery_use_live_llm",
-                help=(
-                    "Off = fast deterministic coding. On = the first N rows use Gemini; "
-                    "the remaining rows use deterministic rules so large uploads cannot stall."
-                ),
-            )
-            run_btn = st.button("Run engine", type="primary", width="stretch")
-            if st.button("Reset to canonical corpus", key="discovery_reset_corpus", width="stretch"):
+        use_sample = False
+        use_llm = False
+        llm_row_limit = None
+        uploaded = None
+        coding_llm = None
+
+        st.markdown('<div class="btn-pair">', unsafe_allow_html=True)
+        btn_col1, btn_col2, _ = st.columns([2, 2, 6], gap="small")
+        with btn_col1:
+            run_btn = st.button("Run engine", type="primary", width="content")
+        with btn_col2:
+            if st.button("Reset engine", key="discovery_reset_corpus", width="content"):
                 st.session_state["discovery_reset_requested"] = True
                 st.rerun()
-        with ctrl_right:
-            st.caption("LLM status")
-            llm_row_limit = st.number_input(
-                "Max rows via live LLM",
-                min_value=1,
-                max_value=500,
-                value=50,
-                disabled=not use_llm,
-                help="Only the first N rows are sent to the model. The rest use the offline coder.",
-            )
-            if use_llm and llm.available():
-                st.success(f"Live LLM: {llm.active_model()}")
-            elif use_llm:
-                st.warning("Live LLM unavailable or failed; deterministic coding will be used.")
-                if llm.last_error():
-                    st.caption(f"Reason: {llm.last_error()}")
-                if st.button("Retry LLM", key="discovery_retry_llm"):
-                    llm.reset()
-                    st.rerun()
-            else:
-                st.info("Deterministic coding (fast). Enable live LLM for slower model coding.")
+        st.markdown('</div>', unsafe_allow_html=True)
 
     # ============================================================
     # Card 2 — corpus intake + source coverage
     # ============================================================
     with st.container(border=True):
-        uploaded = st.file_uploader("Upload public corpus CSV", type=["csv"], key="discovery_upload")
         with st.expander("Paste public text (optional)"):
             paste_source = st.text_input("Source name", value="Pasted public source")
             paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0)
             paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source")
             paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
+            _pasted_lines = [ln.strip() for ln in str(paste_text or "").splitlines() if ln.strip()]
+            if _pasted_lines:
+                st.caption("Pasted items (numbered):")
+                for _i, _ln in enumerate(_pasted_lines, start=1):
+                    st.markdown(f"{_i}. {_ln}")
+            st.markdown('<div class="btn-pair">', unsafe_allow_html=True)
+            sp1, sp2, _ = st.columns([3, 3, 4], gap="small")
+            with sp1:
+                if st.button("Save public text", type="primary", width="content", key="save_public_text"):
+                    st.session_state["public_text_saved"] = True
+            with sp2:
+                if st.button("Reset public text", key="reset_public_text", width="content"):
+                    st.session_state.pop("discovery_paste_text", None)
+                    st.session_state["public_text_saved"] = False
+                    st.rerun()
+            st.markdown('</div>', unsafe_allow_html=True)
+            if st.session_state.get("public_text_saved"):
+                st.success("Public text is saved.")
 
         st.subheader("Source coverage — all sources in the brief")
         st.caption(
@@ -337,13 +409,56 @@ def render() -> None:
             "no rows are invented, and no logged-in or private source is used (C3)."
         )
         coverage_df = _source_coverage_dataframe(st.session_state.get("discovery_df"))
-        _html_table(coverage_df)
-        missing_sources = coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
+        if not coverage_df.empty:
+            coverage_df = coverage_df.copy()
+            coverage_df.insert(0, "S.No.", range(1, len(coverage_df) + 1))
+        _html_table(coverage_df, border_color="#500C6B", bold_first=True)
+        missing_sources = (
+            coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
+            if (not coverage_df.empty and "Status" in coverage_df.columns)
+            else []
+        )
         if missing_sources:
             st.warning(
                 "Not collected yet: " + ", ".join(missing_sources) + ". "
                 "Add permitted public rows through upload/paste or a new collector with provenance."
             )
+
+        st.write("")
+
+        xlsx_bytes = _build_source_coverage_xlsx(coverage_df)
+        csv_bytes = coverage_df.to_csv(index=False).encode("utf-8-sig")
+        st.markdown('<div class="btn-pair">', unsafe_allow_html=True)
+        d1, d2, _ = st.columns([4, 4, 2], gap="small")
+        with d1:
+            if st.download_button(
+                "Download Source coverage (XLSX)",
+                data=xlsx_bytes,
+                file_name="source_coverage.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key="dl_xlsx",
+            ):
+                st.session_state["xlsx_downloaded"] = True
+                st.session_state["csv_downloaded"] = False
+            if st.session_state.get("xlsx_downloaded"):
+                st.success("Source coverage (XLSX) is downloaded.")
+        with d2:
+            if st.download_button(
+                "Download Source coverage (CSV)",
+                data=csv_bytes,
+                file_name="source_coverage.csv",
+                mime="text/csv",
+                type="primary",
+                key="dl_csv",
+            ):
+                st.session_state["csv_downloaded"] = True
+                st.session_state["xlsx_downloaded"] = False
+            if st.session_state.get("csv_downloaded"):
+                st.success("Source coverage (CSV) is downloaded.")
+        st.markdown('</div>', unsafe_allow_html=True)
+
+        st.write("")
 
     if run_btn:
         try:
