@@ -214,19 +214,23 @@ def _feedback_table_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
 
 def render() -> None:
     # Page-scoped styling: header row background for every dataframe on this page.
+    # Streamlit 1.64 renders st.dataframe as a canvas-based grid (Glide Data
+    # Grid) whose header fill is driven by the --gdg-bg-header CSS variable, so
+    # we override that variable (and the focused variant) on the dataframe container.
     st.markdown(
         """
         <style>
-          [data-testid="stDataFrame"] th,
-          [data-testid="stDataFrame"] thead th,
-          div.stDataFrame th,
-          .stDataFrame thead th {
-            background-color: #EBDFF0 !important;
-            color: #12212B !important;
+          [data-testid="stDataFrame"],
+          [data-testid="stDataFrame"] > div,
+          div.stDataFrame,
+          .stDataFrame {
+            --gdg-bg-header: #EBDFF0 !important;
+            --gdg-bg-header-has-focus: #EBDFF0 !important;
+            --gdg-text-group-header: #12212B !important;
           }
-          [data-testid="stDataFrame"] thead,
-          div.stDataFrame thead {
-            background-color: #EBDFF0 !important;
+          [data-testid="stDataFrame"] * {
+            --gdg-bg-header: #EBDFF0 !important;
+            --gdg-bg-header-has-focus: #EBDFF0 !important;
           }
         </style>
         """,
