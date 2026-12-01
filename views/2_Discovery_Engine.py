@@ -355,14 +355,6 @@ def render() -> None:
           }
           [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button,
           [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button * { color: #FFFFFF !important; }
-
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button,
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button:hover {
-            background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
-            width: auto !important; min-width: max-content !important;
-          }
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button,
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button * { color: #500C6B !important; }
         </style>
         """,
         unsafe_allow_html=True,
@@ -641,9 +633,6 @@ def render() -> None:
                 else feedback_df[feedback_df["source"].astype(str) == chosen_source]
             )
             search = st.text_input("Search feedback text", key="feedback_text_search")
-            def _clear_feedback_text():
-                st.session_state["feedback_text_search"] = ""
-            st.button("Clear feedback text", key="clear_feedback_text", width="content", on_click=_clear_feedback_text)
             if search.strip():
                 shown = shown[
                     shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
