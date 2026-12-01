@@ -403,9 +403,15 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         with st.expander("Paste public text (optional)"):
-            paste_source = st.text_input("Source name", value="Pasted public source", key="paste_source")
-            paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0, key="paste_class")
-            paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source", key="paste_url")
+            if "paste_source" not in st.session_state:
+                st.session_state["paste_source"] = "Pasted public source"
+            if "paste_class" not in st.session_state:
+                st.session_state["paste_class"] = config.SOURCE_CLASSES[0]
+            if "paste_url" not in st.session_state:
+                st.session_state["paste_url"] = "https://example.com/public-source"
+            paste_source = st.text_input("Source name", key="paste_source")
+            paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, key="paste_class")
+            paste_url = st.text_input("Source URL (public)", key="paste_url")
             paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
             _pasted_lines = [ln.strip() for ln in str(paste_text or "").splitlines() if ln.strip()]
             if _pasted_lines:
