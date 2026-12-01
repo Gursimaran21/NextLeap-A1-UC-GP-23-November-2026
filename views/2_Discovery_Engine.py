@@ -315,7 +315,8 @@ def render() -> None:
           /* Pack button pairs tightly: shrink columns to content width */
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]),
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) {
             display: flex !important;
             gap: 4px !important;
             flex-wrap: nowrap !important;
@@ -323,7 +324,8 @@ def render() -> None:
           }
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -662,7 +664,7 @@ def render() -> None:
             _html_table(shown, height=520, bold_first=True)
             fb_xlsx_bytes = _build_xlsx(shown, sheet_title="Collected feedback")
             fb_csv_bytes = shown.to_csv(index=False).encode("utf-8-sig")
-            fb1, fb2, _ = st.columns([1, 1, 6], gap="small")
+            fb1, fb2, _ = st.columns([4, 4, 2], gap="small")
             with fb1:
                 st.download_button(
                     "Download shown rows as (XLSX)",
@@ -674,7 +676,7 @@ def render() -> None:
                 )
             with fb2:
                 st.download_button(
-                    "Download shown rows as CSV",
+                    "Download shown rows as (CSV)",
                     data=fb_csv_bytes,
                     file_name="collected_feedback.csv",
                     mime="text/csv",
