@@ -463,6 +463,8 @@ def render() -> None:
                 st.session_state["csv_downloaded"] = False
             if st.session_state.get("xlsx_downloaded"):
                 st.success("Source coverage (XLSX) is downloaded.")
+            elif st.session_state.get("csv_downloaded"):
+                st.success("Source coverage (CSV) is downloaded.")
         with d2:
             if st.download_button(
                 "Download Source coverage (CSV)",
@@ -474,8 +476,6 @@ def render() -> None:
             ):
                 st.session_state["csv_downloaded"] = True
                 st.session_state["xlsx_downloaded"] = False
-            if st.session_state.get("csv_downloaded"):
-                st.success("Source coverage (CSV) is downloaded.")
 
         st.write("")
 
