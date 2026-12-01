@@ -314,7 +314,7 @@ def render() -> None:
             display: flex !important;
             gap: 4px !important;
             flex-wrap: nowrap !important;
-            align-items: center !important;
+            align-items: flex-start !important;
           }
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]) [data-testid="stColumn"],
@@ -461,10 +461,6 @@ def render() -> None:
             ):
                 st.session_state["xlsx_downloaded"] = True
                 st.session_state["csv_downloaded"] = False
-            if st.session_state.get("xlsx_downloaded"):
-                st.success("Source coverage (XLSX) is downloaded.")
-            elif st.session_state.get("csv_downloaded"):
-                st.success("Source coverage (CSV) is downloaded.")
         with d2:
             if st.download_button(
                 "Download Source coverage (CSV)",
@@ -476,6 +472,13 @@ def render() -> None:
             ):
                 st.session_state["csv_downloaded"] = True
                 st.session_state["xlsx_downloaded"] = False
+
+        m1, _ = st.columns([2, 6], gap="small")
+        with m1:
+            if st.session_state.get("xlsx_downloaded"):
+                st.success("Source coverage (XLSX) is downloaded.")
+            elif st.session_state.get("csv_downloaded"):
+                st.success("Source coverage (CSV) is downloaded.")
 
         st.write("")
 
