@@ -655,8 +655,11 @@ def render() -> None:
                 shown = shown[
                     shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
                 ]
+            if not shown.empty:
+                shown = shown.copy()
+                shown.insert(0, "S.No.", range(1, len(shown) + 1))
             st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
-            _html_table(shown, height=520)
+            _html_table(shown, height=520, bold_first=True)
             st.download_button(
                 "Download shown rows as CSV",
                 data=shown.to_csv(index=False).encode("utf-8-sig"),
