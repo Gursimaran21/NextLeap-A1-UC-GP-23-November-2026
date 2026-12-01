@@ -213,6 +213,25 @@ def _feedback_table_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
 
 
 def render() -> None:
+    # Page-scoped styling: header row background for every dataframe on this page.
+    st.markdown(
+        """
+        <style>
+          [data-testid="stDataFrame"] th,
+          [data-testid="stDataFrame"] thead th,
+          div.stDataFrame th,
+          .stDataFrame thead th {
+            background-color: #EBDFF0 !important;
+            color: #12212B !important;
+          }
+          [data-testid="stDataFrame"] thead,
+          div.stDataFrame thead {
+            background-color: #EBDFF0 !important;
+          }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption(
         "Public-source feedback coding into fixed opportunity themes, now mapped to the implemented "
