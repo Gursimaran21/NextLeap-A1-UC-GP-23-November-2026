@@ -27,6 +27,32 @@ SCHEMA_KEYS = {
     "exact_quote",
 }
 SENTIMENTS = {"positive", "neutral", "negative", "mixed"}
+HUMAN_PREFIX = "human_"
+
+
+def _is_blank(value: Any) -> bool:
+    """True for None/NaN/empty-string — the encoding used for 'not captured'."""
+    if value is None:
+        return True
+    if isinstance(value, float) and pd.isna(value):
+        return True
+    return str(value).strip() == ""
+
+
+def _human_overrides_from_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Collect human-authored coding overrides from corpus rows.
+
+    Any corpus column named ``human_<field>`` (e.g. ``human_return_signal``) is
+    treated as a human label for that coding field. Blank values are ignored so
+    the deterministic coder / LLM stays in control for unlabelled rows.
+    """
+    overrides: dict[str, Any] = {}
+    for field in SCHEMA_KEYS:
+        raw_val = row.get(f"{HUMAN_PREFIX}{field}")
+        if _is_blank(raw_val):
+            continue
+        overrides[field] = raw_val
+    return overrides
 
 
 def _clean_quote(text: str, max_len: int = 140) -> str:
@@ -155,13 +181,26 @@ def _validate_item(item: dict[str, Any], text: str, source_class: str) -> dict[s
         out["confidence"] = base["confidence"]
     out["confidence"] = max(0.0, min(1.0, out["confidence"]))
     out["rationale"] = str(out.get("rationale", base["rationale"])).strip() or base["rationale"]
-    out["quote_worthy"] = bool(out.get("quote_worthy", False))
+    quote_worthy = out.get("quote_worthy", False)
+    if isinstance(quote_worthy, str):
+        quote_worthy = quote_worthy.strip().lower() in {"1", "true", "yes", "y"}
+    out["quote_worthy"] = bool(quote_worthy)
     out["exact_quote"] = _clean_quote(out.get("exact_quote", "")) if out["quote_worthy"] else ""
     return out
 
 
-def code_item(text: str, llm: Any = None, source_class: str = "other") -> dict[str, Any]:
-    """Code a single text item into the fixed schema."""
+def code_item(
+    text: str,
+    llm: Any = None,
+    source_class: str = "other",
+    overrides: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Code a single text item into the fixed schema.
+
+    ``overrides`` carries human-authored values (keys already stripped of the
+    ``human_`` prefix, e.g. ``return_signal``). Human values take precedence over
+    LLM and deterministic output; the deterministic coder stays as fallback.
+    """
     system = (
         "You are a rigorous qualitative coding assistant. "
         "Use only the provided theme codes. Do not invent themes. "
@@ -194,8 +233,13 @@ ITEM:
         llm.generate_json(system, prompt, temperature=0.0, retry_on_invalid=False)
         if llm and hasattr(llm, "generate_json")
         else None
-    )
-    return _validate_item(raw or {}, text, source_class)
+    ) or {}
+    payload = dict(overrides or {})
+    for k in SCHEMA_KEYS:
+        # Human overrides win; the model only fills gaps it is asked about.
+        if k in raw and k not in (overrides or {}):
+            payload[k] = raw[k]
+    return _validate_item(payload, text, source_class)
 
 
 def code_corpus(
@@ -220,7 +264,20 @@ def code_corpus(
         row_llm = llm
         if llm_row_limit is not None and i > llm_row_limit:
             row_llm = None
-        coded = code_item(text, llm=row_llm, source_class=source_class)
+        coded = code_item(
+            text,
+            llm=row_llm,
+            source_class=source_class,
+            overrides=_human_overrides_from_row(row),
+        )
+        # A captured return signal on the coded row backfills the (optional,
+        # often blank) corpus-level return_signal_hint so the field is never left
+        # empty when the coder produced a usable signal. Source-provided hints win
+        # when present; blanks are filled from the effective return signal.
+        if _is_blank(row.get("return_signal_hint")):
+            coded["return_signal_hint"] = str(coded.get("return_signal") or "unclear")
+        else:
+            coded["return_signal_hint"] = str(row.get("return_signal_hint"))
         records.append(coded)
         if progress:
             try:
@@ -231,7 +288,12 @@ def code_corpus(
     for col in SCHEMA_KEYS:
         if col not in coded_df.columns:
             coded_df[col] = ""
-    return pd.concat([out.reset_index(drop=True), coded_df.reset_index(drop=True)], axis=1)
+    coded_df = pd.concat([out.reset_index(drop=True), coded_df.reset_index(drop=True)], axis=1)
+    # Corpus frames may already carry coding/hint columns (e.g. uploaded
+    # ``return_signal_hint`` or hand-made coding columns). Drop duplicated labels
+    # so overlapping names never surface as phantom/empty duplicate columns.
+    coded_df = coded_df.loc[:, ~coded_df.columns.duplicated(keep="last")]
+    return coded_df
 
 
 def _segmentation(df: pd.DataFrame, col: str, total: int) -> dict[str, Any]:
