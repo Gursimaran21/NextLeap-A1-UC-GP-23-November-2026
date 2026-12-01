@@ -542,13 +542,66 @@ def render() -> None:
     st.subheader("How it works (1-slide block)")
     st.markdown(
         """
-        1. **Ingest public sources** — load public feedback from the public corpus or pasted public text, then keep public-only source provenance.  
-        2. **Redact & clean** — clean quotes, redact PII, dedupe, and preserve provenance.  
-        3. **Code with fixed taxonomy** — assign T1–T11 themes, return signal, sentiment, bias flag, confidence, rationale, and quote using the LLM when available or deterministic fallback otherwise.  
-        4. **Validate, aggregate & report** — validate coded fields, aggregate theme/return/bias findings, and build the discovery output.  
-        5. **Validate & publish** — evaluate against the golden set, apply human corrections, generate the evidence log, and publish the discovery result.
+        The AI Discovery Engine in this project is the part of the system that turns public feedback/corpus text into structured qualitative discovery findings, then writes those findings into the discovery output JSON.
 
-        **Inputs:** public reviews/posts/transcripts. **Outputs:** coded items, theme table, bias report, aggregate metrics, and evidence log.
+        What it does
+        src/engine.py builds and runs the discovery pipeline on the public corpus. It answers questions like:
+
+        What themes appear in public feedback?
+        How strong is each theme?
+        What return signals are present?
+        What sentiment is attached?
+        Where is the bias or sampling limitation?
+        What are the top quote-worthy quotes?
+        The final result is stored in outputs/discovery_results.json and is used by the AI Evidence Log view.
+
+        How it works
+        Load corpus
+        Uses data/public_corpus_merged.csv (or a sample fallback).
+        Public corpus rows are loaded, redacted as needed, and filtered.
+        Code each feedback item
+        Each row is coded into a fixed schema:
+        primary_theme
+        secondary_theme
+        return_signal
+        sentiment
+        bias_flag
+        confidence
+        rationale
+        quote_worthy
+        exact_quote
+        The coding can use:
+        An optional LLM via llm.generate_json(...).
+        A deterministic fallback coder (deterministic_code) when no LLM key is available or when llm_row_limit is exceeded.
+        Deterministic coding behavior
+        Uses the theme keyword rules from config.THEMES.
+        Applies phase-specific rules for later themes, e.g. post-service closure, need recognition, mental availability, category awareness, local/whatsapp default, decision confidence, planning seasonality, experience quality, price, redo/refund.
+        Ranks themes by score.
+        Derives sentiment, return signal, bias flag, confidence, rationale, and quote.
+        LLM coding behavior
+        Sends the item text and theme definitions to the LLM.
+        Asks for JSON with only valid fixed theme codes.
+        Validates and cleans the LLM output before using it.
+        Validation and aggregation
+        Validates coded fields against allowed values.
+        Normalizes confidence to 0–1.
+        Aggregates:
+        theme distribution
+        by source class and category
+        segmentation coverage
+        return-signal cross-tab
+        bias counts
+        top quotes by theme
+        continuity vs experience split
+        Bias reporting
+        Reports source mix, complaint-heavy source share, and silent non-returner proxy count.
+        Notes that public posts may over-represent vocal/negative experiences and that quiet non-returners may leave little public trace.
+        Write output
+        Writes the full result to outputs/discovery_results.json.
+        In plain terms
+        The AI Discovery Engine is a structured qualitative-coding layer over the public corpus. It codes public feedback into the fixed problem themes, return behavior, sentiment, and bias signals, then aggregates those codes into a discovery report. The local/default path is deterministic and grounded in keywords/phrases; the LLM is used when available for richer coding, with validation and fallback logic.
+
+        It connects to the rest of the project through outputs/discovery_results.json, which the AI Evidence Log view reads, along with golden-set evaluation and corrections, to produce the evidence story for discovery.
         """
     )
 
