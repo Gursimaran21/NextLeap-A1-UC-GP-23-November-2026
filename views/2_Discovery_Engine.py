@@ -212,30 +212,51 @@ def _feedback_table_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
     return base[ordered]
 
 
-def render() -> None:
-    # Page-scoped styling: header row background for every dataframe on this page.
-    # Streamlit 1.64 renders st.dataframe as a canvas-based grid (Glide Data
-    # Grid) whose header fill is driven by the --gdg-bg-header CSS variable, so
-    # we override that variable (and the focused variant) on the dataframe container.
-    st.markdown(
-        """
-        <style>
-          [data-testid="stDataFrame"],
-          [data-testid="stDataFrame"] > div,
-          div.stDataFrame,
-          .stDataFrame {
-            --gdg-bg-header: #EBDFF0 !important;
-            --gdg-bg-header-has-focus: #EBDFF0 !important;
-            --gdg-text-group-header: #12212B !important;
-          }
-          [data-testid="stDataFrame"] * {
-            --gdg-bg-header: #EBDFF0 !important;
-            --gdg-bg-header-has-focus: #EBDFF0 !important;
-          }
-        </style>
-        """,
-        unsafe_allow_html=True,
+def _html_table(df: pd.DataFrame, height: int | None = None) -> None:
+    """Render a DataFrame as an HTML table with a guaranteed #EBDFF0 header row.
+
+    Streamlit 1.64 renders st.dataframe as a canvas-based grid (Glide Data
+    Grid) whose header fill cannot be reliably overridden with CSS, so this
+    HTML path guarantees the requested header styling (at the cost of
+    sorting/interactivity).
+    """
+    if df is None or (hasattr(df, "empty") and df.empty):
+        st.info("No rows to display.")
+        return
+    cols = [str(c) for c in df.columns]
+    wrap_style = (
+        f"max-height: {height}px; overflow: auto; border: 1px solid #E6D9EA; border-radius: 8px;"
+        if height
+        else "border: 1px solid #E6D9EA; border-radius: 8px;"
     )
+    html = f'<div style="{wrap_style}"><table style="width:100%; border-collapse:collapse; font-size:0.85rem;">'
+    html += "<thead><tr>"
+    for c in cols:
+        esc = c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        html += (
+            f'<th style="background-color:#EBDFF0; color:#12212B; padding:8px 10px; '
+            f'text-align:left; border-bottom:1px solid #D9C6E0; position:sticky; top:0; '
+            f'white-space:nowrap; font-weight:600;">{esc}</th>'
+        )
+    html += "</tr></thead><tbody>"
+    for _, row in df.iterrows():
+        html += "<tr>"
+        for c in cols:
+            val = row[c]
+            if isinstance(val, float) and pd.isna(val):
+                val = ""
+            elif val is None:
+                val = ""
+            else:
+                val = str(val)
+            val = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            html += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5;">{val}</td>'
+        html += "</tr>"
+    html += "</tbody></table></div>"
+    st.markdown(html, unsafe_allow_html=True)
+
+
+def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption(
         "Public-source feedback coding into fixed opportunity themes, now mapped to the implemented "
@@ -316,7 +337,7 @@ def render() -> None:
             "no rows are invented, and no logged-in or private source is used (C3)."
         )
         coverage_df = _source_coverage_dataframe(st.session_state.get("discovery_df"))
-        st.dataframe(coverage_df, width="stretch", hide_index=True)
+        _html_table(coverage_df)
         missing_sources = coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
         if missing_sources:
             st.warning(
@@ -507,7 +528,7 @@ def render() -> None:
                     shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
                 ]
             st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
-            st.dataframe(shown, width="stretch", hide_index=True, height=520)
+            _html_table(shown, height=520)
             st.download_button(
                 "Download shown rows as CSV",
                 data=shown.to_csv(index=False).encode("utf-8-sig"),
@@ -528,7 +549,7 @@ def render() -> None:
                 quote_rows.append({"theme": code, **q})
         if quote_rows:
             st.markdown("**Top quotes by theme**")
-            st.dataframe(pd.DataFrame(quote_rows), width="stretch", hide_index=True)
+            _html_table(pd.DataFrame(quote_rows))
         else:
             st.info("No quotes available yet.")
 
@@ -560,7 +581,7 @@ def render() -> None:
             st.altair_chart(bias_chart, width="stretch")
 
         st.markdown("**Part 1 discovery questions — evidence status**")
-        st.dataframe(discovery_questions.question_report_dataframe(results), width="stretch", hide_index=True)
+        _html_table(discovery_questions.question_report_dataframe(results))
         for q in discovery_questions.build_question_report(results):
             with st.expander(f"{q['id']} · {q['question']}"):
                 st.write("**Status:**", q["status"])
@@ -591,7 +612,7 @@ def render() -> None:
         if not opp.empty:
             opp_cols = ["rank", "theme_code", "share_pct", "stage", "reach_0_5", "influenceability_0_5",
                         "metric_link_0_5", "evidence_strength_0_5", "score", "status"]
-            st.dataframe(opp[opp_cols], width="stretch", hide_index=True)
+            _html_table(opp[opp_cols])
             eligible = opp[~opp["excluded"]]
             if not eligible.empty:
                 chart_opp = alt.Chart(eligible).mark_bar().encode(
@@ -613,7 +634,7 @@ def render() -> None:
                 for code, implemented_in, detail in IMPLEMENTATION_MAP
             ]
         )
-        st.dataframe(impl_df, width="stretch", hide_index=True)
+        _html_table(impl_df)
         st.caption(
             "Routes and decision events are written to the tool trace. Grounded summaries use the instant local path; "
             "safety and routing stay local. See About Insta Talk & Steps for the full four-step walkthrough."
