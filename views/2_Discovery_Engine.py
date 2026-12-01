@@ -632,7 +632,11 @@ def render() -> None:
                 if chosen_source == "All sources"
                 else feedback_df[feedback_df["source"].astype(str) == chosen_source]
             )
-            search = ""
+            search = st.text_input("Search feedback text", key="feedback_text_search")
+            if search.strip():
+                shown = shown[
+                    shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
+                ]
             st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
             _html_table(shown, height=520)
             st.download_button(
