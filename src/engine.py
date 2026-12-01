@@ -348,7 +348,7 @@ def bias_report(df: pd.DataFrame) -> dict[str, Any]:
         "silent_nonreturner_proxy_count": int(silent_proxy),
         "limitation": (
             "Public posts over-represent vocal/negative experiences, and customers who quietly never "
-            "return leave little or no public trace. Interview evidence is required to correct this blind spot."
+            "return leave little or no public trace. Anonymized interview evidence (User Research page) is used to correct this blind spot."
         ),
     }
 
