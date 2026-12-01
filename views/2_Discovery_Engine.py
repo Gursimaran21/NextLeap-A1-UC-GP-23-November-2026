@@ -303,6 +303,11 @@ def _build_source_coverage_xlsx(df: pd.DataFrame) -> bytes:
     return buf.getvalue()
 
 
+def _clear_text_box(key: str) -> None:
+    """Reset a text-input widget before it is instantiated on the next run."""
+    st.session_state[key] = ""
+
+
 def render() -> None:
     st.markdown(
         """
@@ -353,8 +358,13 @@ def render() -> None:
           [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button:hover {
             background-color: #500C6B !important; border: 1px solid #500C6B !important;
           }
-          [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button,
-          [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button * { color: #FFFFFF !important; }
+          [data-testid="stButton"]:has([title="Clear feedback text"]) > button,
+          [data-testid="stButton"]:has([title="Clear feedback text"]) > button:hover {
+            background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
+            width: auto !important; min-width: max-content !important;
+          }
+          [data-testid="stButton"]:has([title="Clear feedback text"]) > button,
+          [data-testid="stButton"]:has([title="Clear feedback text"]) > button * { color: #500C6B !important; }
         </style>
         """,
         unsafe_allow_html=True,
@@ -633,6 +643,14 @@ def render() -> None:
                 else feedback_df[feedback_df["source"].astype(str) == chosen_source]
             )
             search = st.text_input("Search feedback text", key="feedback_text_search")
+            st.button(
+                "Clear feedback text",
+                key="clear_feedback_text",
+                type="secondary",
+                width="content",
+                on_click=_clear_text_box,
+                args=("feedback_text_search",),
+            )
             if search.strip():
                 shown = shown[
                     shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
