@@ -403,9 +403,9 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         with st.expander("Paste public text (optional)"):
-            paste_source = st.text_input("Source name", value="Pasted public source")
-            paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0)
-            paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source")
+            paste_source = st.text_input("Source name", value="Pasted public source", key="paste_source")
+            paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0, key="paste_class")
+            paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source", key="paste_url")
             paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
             _pasted_lines = [ln.strip() for ln in str(paste_text or "").splitlines() if ln.strip()]
             if _pasted_lines:
@@ -414,13 +414,19 @@ def render() -> None:
                     st.markdown(f"{_i}. {_ln}")
             sp1, sp2, _ = st.columns([1, 1, 6], gap="small")
             with sp1:
-                if st.button("Save public text", type="primary", width="content", key="save_public_text"):
+                def _save_paste():
                     st.session_state["public_text_saved"] = True
+                if st.button("Save public text", type="primary", width="content", key="save_public_text", on_click=_save_paste):
+                    pass
             with sp2:
-                if st.button("Reset public text", key="reset_public_text", width="content"):
-                    st.session_state.pop("discovery_paste_text", None)
+                def _reset_paste():
+                    st.session_state["discovery_paste_text"] = ""
+                    st.session_state["paste_source"] = "Pasted public source"
+                    st.session_state["paste_class"] = config.SOURCE_CLASSES[0]
+                    st.session_state["paste_url"] = "https://example.com/public-source"
                     st.session_state["public_text_saved"] = False
-                    st.rerun()
+                if st.button("Reset public text", key="reset_public_text", width="content", on_click=_reset_paste):
+                    pass
             if st.session_state.get("public_text_saved"):
                 st.success("Public text is saved.")
 
