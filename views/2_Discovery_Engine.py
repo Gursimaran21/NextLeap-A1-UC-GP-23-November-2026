@@ -358,13 +358,13 @@ def render() -> None:
           [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button:hover {
             background-color: #500C6B !important; border: 1px solid #500C6B !important;
           }
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button,
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button:hover {
+          [data-testid="stElementContainer"].st-key-clear_feedback_text [data-testid="stButton"] > button,
+          [data-testid="stElementContainer"].st-key-clear_feedback_text [data-testid="stButton"] > button:hover {
             background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
             width: auto !important; min-width: max-content !important;
           }
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button,
-          [data-testid="stButton"]:has([title="Clear feedback text"]) > button * { color: #500C6B !important; }
+          [data-testid="stElementContainer"].st-key-clear_feedback_text [data-testid="stButton"] > button,
+          [data-testid="stElementContainer"].st-key-clear_feedback_text [data-testid="stButton"] > button * { color: #500C6B !important; }
         </style>
         """,
         unsafe_allow_html=True,
