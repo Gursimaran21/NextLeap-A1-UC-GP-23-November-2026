@@ -257,7 +257,7 @@ def _html_table(df: pd.DataFrame, height: int | None = None, border_color: str =
     st.markdown(html, unsafe_allow_html=True)
 
 
-def _build_source_coverage_xlsx(df: pd.DataFrame) -> bytes:
+def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
     """Build a styled XLSX (openpyxl) for the source coverage table.
 
     Header + data cells: background #EBDFF0, text #500C6B; header bold; thin
@@ -271,7 +271,7 @@ def _build_source_coverage_xlsx(df: pd.DataFrame) -> bytes:
 
     wb = Workbook()
     ws = wb.active
-    ws.title = "Source coverage"
+    ws.title = sheet_title
 
     thin = Side(style="thin", color="500C6B")
     border = Border(left=thin, right=thin, top=thin, bottom=thin)
@@ -435,7 +435,7 @@ def render() -> None:
 
         st.write("")
 
-        xlsx_bytes = _build_source_coverage_xlsx(coverage_df)
+        xlsx_bytes = _build_xlsx(coverage_df, sheet_title="Source coverage")
         csv_bytes = coverage_df.to_csv(index=False).encode("utf-8-sig")
         d1, d2, _ = st.columns([1, 1, 6], gap="small")
         with d1:
@@ -660,12 +660,27 @@ def render() -> None:
                 shown.insert(0, "S.No.", range(1, len(shown) + 1))
             st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
             _html_table(shown, height=520, bold_first=True)
-            st.download_button(
-                "Download shown rows as CSV",
-                data=shown.to_csv(index=False).encode("utf-8-sig"),
-                file_name="collected_feedback.csv",
-                mime="text/csv",
-            )
+            fb_xlsx_bytes = _build_xlsx(shown, sheet_title="Collected feedback")
+            fb_csv_bytes = shown.to_csv(index=False).encode("utf-8-sig")
+            fb1, fb2, _ = st.columns([1, 1, 6], gap="small")
+            with fb1:
+                st.download_button(
+                    "Download shown rows as (XLSX)",
+                    data=fb_xlsx_bytes,
+                    file_name="collected_feedback.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                    key="dl_fb_xlsx",
+                )
+            with fb2:
+                st.download_button(
+                    "Download shown rows as CSV",
+                    data=fb_csv_bytes,
+                    file_name="collected_feedback.csv",
+                    mime="text/csv",
+                    type="primary",
+                    key="dl_fb_csv",
+                )
 
     # ============================================================
     # Card 6 — quotes, bias, questions, segmentation, opportunity, implementation
