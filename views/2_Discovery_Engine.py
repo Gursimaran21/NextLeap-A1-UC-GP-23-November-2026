@@ -9,7 +9,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src import config, discovery_questions, engine, eval as eval_mod, ingest, llm, opportunity
+from src import config, discovery_questions, engine, eval as eval_mod, ingest, llm, opportunity, taxonomy
 
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-7.png"
@@ -511,7 +511,30 @@ def render() -> None:
 
         st.markdown("**Bias report**")
         st.warning(bias.get("limitation", "Bias limitation unavailable."))
-        st.json({k: v for k, v in bias.items() if k != "limitation"})
+        b1, b2, b3 = st.columns(3)
+        b1.metric("Total items", bias.get("total_items", 0))
+        b2.metric("Complaint-heavy share", f"{bias.get('complaint_heavy_pct', 0)}%")
+        b3.metric("Silent non-returner proxy", bias.get("silent_nonreturner_proxy_count", 0))
+        source_mix = bias.get("source_mix", {}) or {}
+        if source_mix:
+            mix_df = pd.DataFrame(
+                {
+                    "source_class": list(source_mix.keys()),
+                    "count": list(source_mix.values()),
+                    "complaint_heavy": [s in taxonomy.COMPLAINT_HEAVY_SOURCES for s in source_mix.keys()],
+                }
+            )
+            bias_chart = alt.Chart(mix_df).mark_bar().encode(
+                x=alt.X("count:Q", title="Items"),
+                y=alt.Y("source_class:N", sort="-x", title="Source class"),
+                color=alt.Color(
+                    "complaint_heavy:N",
+                    scale=alt.Scale(domain=[True, False], range=["#E08A00", "#6B7A83"]),
+                    legend=alt.Legend(title="Complaint-heavy"),
+                ),
+                tooltip=["source_class", "count", "complaint_heavy"],
+            ).properties(height=280)
+            st.altair_chart(bias_chart, width="stretch")
 
         st.markdown("**Part 1 discovery questions — evidence status**")
         st.dataframe(discovery_questions.question_report_dataframe(results), width="stretch", hide_index=True)
@@ -526,7 +549,18 @@ def render() -> None:
                     st.info("No verbatim evidence for this question in the current corpus.")
 
         st.markdown("**Segmentation coverage**")
-        st.json(agg.get("segmentation_coverage", {}))
+        seg_cov = agg.get("segmentation_coverage", {}) or {}
+        if seg_cov:
+            seg_df = pd.DataFrame(
+                {"segment_field": list(seg_cov.keys()), "coverage_pct": list(seg_cov.values())}
+            )
+            seg_chart = alt.Chart(seg_df).mark_bar().encode(
+                x=alt.X("coverage_pct:Q", title="Coverage (%)", scale=alt.Scale(domain=[0, 100])),
+                y=alt.Y("segment_field:N", sort="-x", title="Segment field"),
+                color=alt.Color("coverage_pct:Q", scale=alt.Scale(scheme="blues"), legend=None),
+                tooltip=["segment_field", "coverage_pct"],
+            ).properties(height=220)
+            st.altair_chart(seg_chart, width="stretch")
         st.caption("Empty fields are reported as zero coverage — never treated as evidence.")
 
         st.markdown("**Opportunity ranking**")
