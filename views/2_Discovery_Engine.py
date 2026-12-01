@@ -402,40 +402,6 @@ def render() -> None:
     # Card 2 — corpus intake + source coverage
     # ============================================================
     with st.container(border=True):
-        with st.expander("Paste public text (optional)"):
-            if "paste_source" not in st.session_state:
-                st.session_state["paste_source"] = "Pasted public source"
-            if "paste_class" not in st.session_state:
-                st.session_state["paste_class"] = config.SOURCE_CLASSES[0]
-            if "paste_url" not in st.session_state:
-                st.session_state["paste_url"] = "https://example.com/public-source"
-            paste_source = st.text_input("Source name", key="paste_source")
-            paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, key="paste_class")
-            paste_url = st.text_input("Source URL (public)", key="paste_url")
-            paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
-            _pasted_lines = [ln.strip() for ln in str(paste_text or "").splitlines() if ln.strip()]
-            if _pasted_lines:
-                st.caption("Pasted items (numbered):")
-                for _i, _ln in enumerate(_pasted_lines, start=1):
-                    st.markdown(f"{_i}. {_ln}")
-            sp1, sp2, _ = st.columns([1, 1, 6], gap="small")
-            with sp1:
-                def _save_paste():
-                    st.session_state["public_text_saved"] = True
-                if st.button("Save public text", type="primary", width="content", key="save_public_text", on_click=_save_paste):
-                    pass
-            with sp2:
-                def _reset_paste():
-                    st.session_state["discovery_paste_text"] = ""
-                    st.session_state["paste_source"] = "Pasted public source"
-                    st.session_state["paste_class"] = config.SOURCE_CLASSES[0]
-                    st.session_state["paste_url"] = "https://example.com/public-source"
-                    st.session_state["public_text_saved"] = False
-                if st.button("Reset public text", key="reset_public_text", width="content", on_click=_reset_paste):
-                    pass
-            if st.session_state.get("public_text_saved"):
-                st.success("Public text is saved.")
-
         st.subheader("Source coverage — all sources in the brief")
         st.caption(
             "Counts come from the active real corpus. Sources with zero rows are shown as not collected — "
@@ -506,11 +472,6 @@ def render() -> None:
                 upload_used = True
             else:
                 df, src_path, sample_used = _load_default_corpus(use_sample)
-
-            if paste_text.strip():
-                pasted = ingest.paste_corpus(paste_text, paste_source, paste_url, paste_class)
-                if not pasted.empty:
-                    df = pd.concat([df, pasted], ignore_index=True).drop_duplicates(subset=["text"])
 
             coding_llm = llm if use_llm and llm.available() else None
             progress_bar = st.progress(0.0, text="Preparing corpus...")
