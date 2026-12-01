@@ -542,13 +542,13 @@ def render() -> None:
     st.subheader("How it works (1-slide block)")
     st.markdown(
         """
-        1. **Ingest public sources** — the Source coverage table lists all nine sources from the brief; load public CSV or pasted public text; log source URL/class/date; block logged-in UC/app paths.  
-        2. **Redact & clean** — remove PII, dedupe, keep provenance.  
-        3. **Code with fixed taxonomy** — assign T1–T11, return signal, bias flag; LLM when available, deterministic fallback otherwise.  
-        4. **Aggregate & score** — theme shares, continuity vs experience split, bias report, opportunity ranking.  
-        5. **Validate & publish** — golden-set agreement, human corrections, evidence log, and Streamlit deliverable.  
+        1. **Ingest public sources** — load public feedback from the public corpus or pasted public text, then keep public-only source provenance.  
+        2. **Redact & clean** — clean quotes, redact PII, dedupe, and preserve provenance.  
+        3. **Code with fixed taxonomy** — assign T1–T11 themes, return signal, sentiment, bias flag, confidence, rationale, and quote using the LLM when available or deterministic fallback otherwise.  
+        4. **Validate, aggregate & report** — validate coded fields, aggregate theme/return/bias findings, and build the discovery output.  
+        5. **Validate & publish** — evaluate against the golden set, apply human corrections, generate the evidence log, and publish the discovery result.
 
-        **Inputs:** public reviews/posts/transcripts. **Outputs:** coded items, theme table, bias report, evidence log.
+        **Inputs:** public reviews/posts/transcripts. **Outputs:** coded items, theme table, bias report, aggregate metrics, and evidence log.
         """
     )
 
