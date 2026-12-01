@@ -218,6 +218,7 @@ def render() -> None:
         "Public-source feedback coding into fixed opportunity themes, now mapped to the implemented "
         "Insta Talk flow. No logged-in UC scraping."
     )
+
     # Clear widget-backed inputs before they are instantiated again (Streamlit
     # forbids writing a widget key after its widget exists in the same run).
     if st.session_state.pop("discovery_reset_requested", False):
@@ -226,6 +227,15 @@ def render() -> None:
         st.session_state["discovery_results"] = None
         st.session_state["discovery_df"] = None
         st.rerun()
+
+    # Default run state for first paint (Streamlit has no session until a run).
+    if "discovery_results" not in st.session_state:
+        st.session_state["discovery_results"] = None
+        st.session_state["discovery_df"] = None
+
+    # ============================================================
+    # Card 1 — run controls
+    # ============================================================
     with st.container(border=True):
         st.markdown("**Discovery controls**")
         ctrl_left, ctrl_right = st.columns([2, 1])
@@ -266,68 +276,30 @@ def render() -> None:
             else:
                 st.info("Deterministic coding (fast). Enable live LLM for slower model coding.")
 
-    with st.expander("Eligible public sources and current coverage"):
-        st.markdown(
-            """
-            Eligible: Apple App Store, Google Play, Trustpilot/consumer forums, Reddit (Indian city/household communities),
-            public social conversations, YouTube comments, UC public shareholder letters, public earnings-call transcripts,
-            and other public home-service conversations. No logged-in or private UC surfaces.
-            """
-        )
-        st.caption("Current corpus: App Store (India) only — single-source and complaint-heavy. See docs/sources.md.")
+    # ============================================================
+    # Card 2 — corpus intake + source coverage
+    # ============================================================
+    with st.container(border=True):
+        uploaded = st.file_uploader("Upload public corpus CSV", type=["csv"], key="discovery_upload")
+        with st.expander("Paste public text (optional)"):
+            paste_source = st.text_input("Source name", value="Pasted public source")
+            paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0)
+            paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source")
+            paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
 
-    uploaded = st.file_uploader("Upload public corpus CSV", type=["csv"], key="discovery_upload")
-    with st.expander("Paste public text (optional)"):
-        paste_source = st.text_input("Source name", value="Pasted public source")
-        paste_class = st.selectbox("Source class", config.SOURCE_CLASSES, index=0)
-        paste_url = st.text_input("Source URL (public)", value="https://example.com/public-source")
-        paste_text = st.text_area("One item per line", height=120, key="discovery_paste_text")
-
-    st.subheader("Source coverage — all sources in the brief")
-    st.caption(
-        "Counts come from the active real corpus. Sources with zero rows are shown as not collected — "
-        "no rows are invented, and no logged-in or private source is used (C3)."
-    )
-    coverage_df = _source_coverage_dataframe(st.session_state.get("discovery_df"))
-    st.dataframe(coverage_df, width="stretch", hide_index=True)
-    missing_sources = coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
-    if missing_sources:
-        st.warning(
-            "Not collected yet: " + ", ".join(missing_sources) + ". "
-            "Add permitted public rows through upload/paste or a new collector with provenance."
+        st.subheader("Source coverage — all sources in the brief")
+        st.caption(
+            "Counts come from the active real corpus. Sources with zero rows are shown as not collected — "
+            "no rows are invented, and no logged-in or private source is used (C3)."
         )
-
-    st.subheader("Collected feedback — all rows")
-    feedback_df = _feedback_table_dataframe(st.session_state.get("discovery_df"))
-    if feedback_df.empty:
-        st.info("No collected feedback rows are available yet.")
-    else:
-        source_options = ["All sources"] + sorted(
-            feedback_df["source"].dropna().astype(str).unique().tolist()
-        )
-        chosen_source = st.selectbox("Filter by source", source_options, key="feedback_source_filter")
-        shown = (
-            feedback_df
-            if chosen_source == "All sources"
-            else feedback_df[feedback_df["source"].astype(str) == chosen_source]
-        )
-        search = st.text_input("Search feedback text", key="feedback_text_search")
-        if search.strip():
-            shown = shown[
-                shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
-            ]
-        st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
-        st.dataframe(shown, width="stretch", hide_index=True, height=520)
-        st.download_button(
-            "Download shown rows as CSV",
-            data=shown.to_csv(index=False).encode("utf-8-sig"),
-            file_name="collected_feedback.csv",
-            mime="text/csv",
-        )
-
-    if "discovery_results" not in st.session_state:
-        st.session_state.discovery_results = None
-        st.session_state.discovery_df = None
+        coverage_df = _source_coverage_dataframe(st.session_state.get("discovery_df"))
+        st.dataframe(coverage_df, width="stretch", hide_index=True)
+        missing_sources = coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
+        if missing_sources:
+            st.warning(
+                "Not collected yet: " + ", ".join(missing_sources) + ". "
+                "Add permitted public rows through upload/paste or a new collector with provenance."
+            )
 
     if run_btn:
         try:
@@ -415,8 +387,6 @@ def render() -> None:
     corpus = results.get("corpus", {})
     agg = results.get("aggregate", {})
     bias = results.get("bias_report", {})
-    if corpus.get("illustrative"):
-        st.warning("Illustrative sample in use. Replace with real public evidence before submission.")
 
     # Golden agreement is only meaningful when the current run contains the
     # hand-labelled golden rows. Sample/upload runs use different item IDs, so
@@ -436,112 +406,169 @@ def render() -> None:
         eval_result = {"status": "not_applicable", "agreement_pct": None}
         golden_display = "N/A"
 
-    k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Items", agg.get("total_items", 0))
-    k2.metric("Sources", corpus.get("sources_count", 0))
-    k3.metric("Themes present", sum(1 for r in agg.get("theme_distribution", []) if r.get("count", 0) > 0))
-    cve = agg.get("continuity_vs_experience", {})
-    k4.metric("Continuity %", f"{cve.get('continuity_pct', 0)}%")
-    k5.metric("Golden agreement", golden_display)
-    st.caption(f"Golden rows in this run: {overlap_n}/{len(golden_ids)} · Source: {source_name}")
-    if not golden_applicable:
+    # ============================================================
+    # Card 3 — run summary (KPIs)
+    # ============================================================
+    with st.container(border=True):
+        st.markdown("### Run summary")
+        st.caption(f"Golden rows in this run: {overlap_n}/{len(golden_ids)} · Source: {source_name}")
+        k1, k2, k3, k4, k5 = st.columns(5)
+        k1.metric("Items", agg.get("total_items", 0))
+        k2.metric("Sources", corpus.get("sources_count", 0))
+        k3.metric("Themes present", sum(1 for r in agg.get("theme_distribution", []) if r.get("count", 0) > 0))
+        cve = agg.get("continuity_vs_experience", {})
+        k4.metric("Continuity %", f"{cve.get('continuity_pct', 0)}%")
+        k5.metric("Golden agreement", golden_display)
+        if not golden_applicable:
+            st.caption(
+                "Golden agreement is shown only for the canonical public-corpus run. "
+                "The illustrative sample or an uploaded corpus uses different item IDs, "
+                "so no honest 20-row comparison is available for that run. "
+                "Use **Reset to canonical corpus** to clear sample/upload/paste inputs."
+            )
+
+    # ============================================================
+    # Card 4 — coded insights (charts side by side)
+    # ============================================================
+    with st.container(border=True):
+        st.markdown("### Coded insights")
+        left, right = st.columns(2)
+        with left:
+            st.subheader("Theme distribution")
+            dist_df = pd.DataFrame(agg.get("theme_distribution", []))
+            if not dist_df.empty:
+                chart = alt.Chart(dist_df).mark_bar().encode(
+                    x=alt.X("share_pct:Q", title="Share (%)"),
+                    y=alt.Y("code:N", sort="-x", title="Theme"),
+                    color=alt.Color("code:N", legend=None),
+                    tooltip=["code", "name", "count", "share_pct"],
+                ).properties(height=320)
+                st.altair_chart(chart, width="stretch")
+        with right:
+            st.subheader("Share by source class")
+            src_df = pd.DataFrame(agg.get("by_source_class", []))
+            if not src_df.empty:
+                chart2 = alt.Chart(src_df).mark_bar().encode(
+                    x=alt.X("count:Q", title="Items"),
+                    y=alt.Y("source_class:N", title="Source class"),
+                    color=alt.Color("primary_theme:N", title="Theme"),
+                    tooltip=["source_class", "primary_theme", "count"],
+                ).properties(height=320)
+                st.altair_chart(chart2, width="stretch")
+
+    # ============================================================
+    # Card 5 — collected feedback rows
+    # ============================================================
+    with st.container(border=True):
+        st.markdown("### Collected feedback — all rows")
         st.caption(
-            "Golden agreement is shown only for the canonical public-corpus run. "
-            "The illustrative sample or an uploaded corpus uses different item IDs, "
-            "so no honest 20-row comparison is available for that run. "
-            "Use **Reset to canonical corpus** to clear sample/upload/paste inputs."
+            "Every collected public feedback row with its coding columns (theme, return signal, sentiment, "
+            "bias, confidence, rationale, quote). Empty coding cells are reported honestly, never invented."
+        )
+        feedback_df = _feedback_table_dataframe(coded)
+        if feedback_df.empty:
+            st.info("No collected feedback rows are available yet.")
+        else:
+            source_options = ["All sources"] + sorted(
+                feedback_df["source"].dropna().astype(str).unique().tolist()
+            )
+            chosen_source = st.selectbox("Filter by source", source_options, key="feedback_source_filter")
+            shown = (
+                feedback_df
+                if chosen_source == "All sources"
+                else feedback_df[feedback_df["source"].astype(str) == chosen_source]
+            )
+            search = st.text_input("Search feedback text", key="feedback_text_search")
+            if search.strip():
+                shown = shown[
+                    shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
+                ]
+            st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
+            st.dataframe(shown, width="stretch", hide_index=True, height=520)
+            st.download_button(
+                "Download shown rows as CSV",
+                data=shown.to_csv(index=False).encode("utf-8-sig"),
+                file_name="collected_feedback.csv",
+                mime="text/csv",
+            )
+
+    # ============================================================
+    # Card 6 — quotes, bias, questions, segmentation, opportunity, implementation
+    # ============================================================
+    with st.container(border=True):
+        st.markdown("### Quotes, bias and discovery questions")
+
+        quotes = agg.get("top_quotes_by_theme", {})
+        quote_rows = []
+        for code, qlist in quotes.items():
+            for q in qlist:
+                quote_rows.append({"theme": code, **q})
+        if quote_rows:
+            st.markdown("**Top quotes by theme**")
+            st.dataframe(pd.DataFrame(quote_rows), width="stretch", hide_index=True)
+        else:
+            st.info("No quotes available yet.")
+
+        st.markdown("**Bias report**")
+        st.warning(bias.get("limitation", "Bias limitation unavailable."))
+        st.json({k: v for k, v in bias.items() if k != "limitation"})
+
+        st.markdown("**Part 1 discovery questions — evidence status**")
+        st.dataframe(discovery_questions.question_report_dataframe(results), width="stretch", hide_index=True)
+        for q in discovery_questions.build_question_report(results):
+            with st.expander(f"{q['id']} · {q['question']}"):
+                st.write("**Status:**", q["status"])
+                st.write("**Detail:**", q["detail"] or "—")
+                st.caption(q["note"])
+                for ex in q["example_quotes"]:
+                    st.markdown(f"> “{ex['quote']}” — {ex['item_id']} ({ex['source']})")
+                if not q["example_quotes"]:
+                    st.info("No verbatim evidence for this question in the current corpus.")
+
+        st.markdown("**Segmentation coverage**")
+        st.json(agg.get("segmentation_coverage", {}))
+        st.caption("Empty fields are reported as zero coverage — never treated as evidence.")
+
+        st.markdown("**Opportunity ranking**")
+        opp = opportunity.opportunities_dataframe(results)
+        if not opp.empty:
+            opp_cols = ["rank", "theme_code", "share_pct", "stage", "reach_0_5", "influenceability_0_5",
+                        "metric_link_0_5", "evidence_strength_0_5", "score", "status"]
+            st.dataframe(opp[opp_cols], width="stretch", hide_index=True)
+            eligible = opp[~opp["excluded"]]
+            if not eligible.empty:
+                chart_opp = alt.Chart(eligible).mark_bar().encode(
+                    x=alt.X("score:Q", title="Heuristic score"),
+                    y=alt.Y("label:N", sort="-x", title="Theme"),
+                    tooltip=["theme_code", "share_pct", "score", "stage"],
+                ).properties(height=300)
+                st.altair_chart(chart_opp, width="stretch")
+            st.caption("Weights are hand-set heuristics, not data-derived; price themes are excluded under C1. Not validated until interviews are complete.")
+
+        st.markdown("**From discovery themes to the implemented experience**")
+        impl_df = pd.DataFrame(
+            [
+                {
+                    "theme": code,
+                    "implemented_in": implemented_in,
+                    "what_the_user_sees": detail,
+                }
+                for code, implemented_in, detail in IMPLEMENTATION_MAP
+            ]
+        )
+        st.dataframe(impl_df, width="stretch", hide_index=True)
+        st.caption(
+            "Routes and decision events are written to the tool trace. Grounded summaries use the instant local path; "
+            "safety and routing stay local. See About Insta Talk & Steps for the full four-step walkthrough."
         )
 
-    st.subheader("Theme distribution")
-    dist_df = pd.DataFrame(agg.get("theme_distribution", []))
-    if not dist_df.empty:
-        chart = alt.Chart(dist_df).mark_bar().encode(
-            x=alt.X("share_pct:Q", title="Share (%)"),
-            y=alt.Y("code:N", sort="-x", title="Theme"),
-            color=alt.Color("code:N", legend=None),
-            tooltip=["code", "name", "count", "share_pct"],
-        ).properties(height=320)
-        st.altair_chart(chart, width="stretch")
-
-    st.subheader("Share by source class")
-    src_df = pd.DataFrame(agg.get("by_source_class", []))
-    if not src_df.empty:
-        chart2 = alt.Chart(src_df).mark_bar().encode(
-            x=alt.X("count:Q", title="Items"),
-            y=alt.Y("source_class:N", title="Source class"),
-            color=alt.Color("primary_theme:N", title="Theme"),
-            tooltip=["source_class", "primary_theme", "count"],
-        ).properties(height=260)
-        st.altair_chart(chart2, width="stretch")
-
-    st.subheader("Top quotes by theme")
-    quotes = agg.get("top_quotes_by_theme", {})
-    quote_rows = []
-    for code, qlist in quotes.items():
-        for q in qlist:
-            quote_rows.append({"theme": code, **q})
-    if quote_rows:
-        st.dataframe(pd.DataFrame(quote_rows), width="stretch", hide_index=True)
-    else:
-        st.info("No quotes available yet.")
-
-    st.subheader("Bias report")
-    st.warning(bias.get("limitation", "Bias limitation unavailable."))
-    st.json({k: v for k, v in bias.items() if k != "limitation"})
-
-    st.subheader("Part 1 discovery questions — evidence status")
-    st.dataframe(discovery_questions.question_report_dataframe(results), width="stretch", hide_index=True)
-    for q in discovery_questions.build_question_report(results):
-        with st.expander(f"{q['id']} · {q['question']}"):
-            st.write("**Status:**", q["status"])
-            st.write("**Detail:**", q["detail"] or "—")
-            st.caption(q["note"])
-            for ex in q["example_quotes"]:
-                st.markdown(f"> “{ex['quote']}” — {ex['item_id']} ({ex['source']})")
-            if not q["example_quotes"]:
-                st.info("No verbatim evidence for this question in the current corpus.")
-
-    st.subheader("Segmentation coverage")
-    st.json(agg.get("segmentation_coverage", {}))
-    st.caption("Empty fields are reported as zero coverage — never treated as evidence.")
-
-    st.subheader("Opportunity ranking")
-    opp = opportunity.opportunities_dataframe(results)
-    if not opp.empty:
-        cols = ["rank", "theme_code", "share_pct", "stage", "reach_0_5", "influenceability_0_5",
-                "metric_link_0_5", "evidence_strength_0_5", "score", "status"]
-        st.dataframe(opp[cols], width="stretch", hide_index=True)
-        eligible = opp[~opp["excluded"]]
-        if not eligible.empty:
-            chart_opp = alt.Chart(eligible).mark_bar().encode(
-                x=alt.X("score:Q", title="Heuristic score"),
-                y=alt.Y("label:N", sort="-x", title="Theme"),
-                tooltip=["theme_code", "share_pct", "score", "stage"],
-            ).properties(height=300)
-            st.altair_chart(chart_opp, width="stretch")
-        st.caption("Weights are hand-set heuristics, not data-derived; price themes are excluded under C1. Not validated until interviews are complete.")
-
-    st.subheader("From discovery themes to the implemented experience")
-    st.caption("How the coded themes map to what is now built in Insta Talk. This is a design response, not proof of impact.")
-    impl_df = pd.DataFrame(
-        [
-            {
-                "theme": code,
-                "implemented_in": implemented_in,
-                "what_the_user_sees": detail,
-            }
-            for code, implemented_in, detail in IMPLEMENTATION_MAP
-        ]
-    )
-    st.dataframe(impl_df, width="stretch", hide_index=True)
-    st.caption(
-        "Routes and decision events are written to the tool trace. Grounded summaries use the instant local path; "
-        "safety and routing stay local. See About Insta Talk & Steps for the full four-step walkthrough."
-    )
-
-    st.subheader("How it works (1-slide block)")
-    st.markdown(
-        """
+    # ============================================================
+    # Card 7 — how it works + export
+    # ============================================================
+    with st.container(border=True):
+        st.subheader("How it works (1-slide block)")
+        st.markdown(
+            """
         The AI Discovery Engine in this project is the part of the system that turns public feedback/corpus text into structured qualitative discovery findings, then writes those findings into the discovery output JSON.
 
         What it does
@@ -553,12 +580,14 @@ def render() -> None:
         What sentiment is attached?
         Where is the bias or sampling limitation?
         What are the top quote-worthy quotes?
+
         The final result is stored in outputs/discovery_results.json and is used by the AI Evidence Log view.
 
         How it works
         Load corpus
         Uses data/public_corpus_merged.csv (or a sample fallback).
         Public corpus rows are loaded, redacted as needed, and filtered.
+
         Code each feedback item
         Each row is coded into a fixed schema:
         primary_theme
@@ -573,44 +602,50 @@ def render() -> None:
         The coding can use:
         An optional LLM via llm.generate_json(...).
         A deterministic fallback coder (deterministic_code) when no LLM key is available or when llm_row_limit is exceeded.
+
         Deterministic coding behavior
         Uses the theme keyword rules from config.THEMES.
         Applies phase-specific rules for later themes, e.g. post-service closure, need recognition, mental availability, category awareness, local/whatsapp default, decision confidence, planning seasonality, experience quality, price, redo/refund.
         Ranks themes by score.
         Derives sentiment, return signal, bias flag, confidence, rationale, and quote.
+
         LLM coding behavior
         Sends the item text and theme definitions to the LLM.
         Asks for JSON with only valid fixed theme codes.
         Validates and cleans the LLM output before using it.
+
         Validation and aggregation
         Validates coded fields against allowed values.
         Normalizes confidence to 0–1.
         Aggregates:
         theme distribution
         by source class and category
-        segmentation coverage
         return-signal cross-tab
         bias counts
         top quotes by theme
         continuity vs experience split
+
         Bias reporting
         Reports source mix, complaint-heavy source share, and silent non-returner proxy count.
-        Notes that public posts may over-represent vocal/negative experiences and that quiet non-returners may leave little public trace.
+
+        Notes that public posts may over-represent vocal and negative experiences and that quiet non-returners may leave little public trace.
+
         Write output
         Writes the full result to outputs/discovery_results.json.
+
         In plain terms
         The AI Discovery Engine is a structured qualitative-coding layer over the public corpus. It codes public feedback into the fixed problem themes, return behavior, sentiment, and bias signals, then aggregates those codes into a discovery report. The local/default path is deterministic and grounded in keywords/phrases; the LLM is used when available for richer coding, with validation and fallback logic.
 
         It connects to the rest of the project through outputs/discovery_results.json, which the AI Evidence Log view reads, along with golden-set evaluation and corrections, to produce the evidence story for discovery.
         """
-    )
+        )
 
-    st.download_button(
-        "Download discovery_results.json",
-        data=json.dumps(results, indent=2, ensure_ascii=False).encode("utf-8"),
-        file_name="discovery_results.json",
-        mime="application/json",
-    )
+        st.download_button(
+            "Download discovery_results.json",
+            data=json.dumps(results, indent=2, ensure_ascii=False).encode("utf-8"),
+            file_name="discovery_results.json",
+            mime="application/json",
+        )
 
 
 render()
