@@ -307,6 +307,24 @@ def render() -> None:
     st.markdown(
         """
         <style>
+          /* Pack button pairs tightly: shrink columns to content width */
+          [data-testid="stHorizontalBlock"]:has([title="Run engine"]),
+          [data-testid="stHorizontalBlock"]:has([title="Save public text"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) {
+            display: flex !important;
+            gap: 4px !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+          }
+          [data-testid="stHorizontalBlock"]:has([title="Run engine"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Save public text"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"] {
+            width: auto !important;
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+          }
           [data-testid="stButton"]:has([title="Reset engine"]) > button,
           [data-testid="stButton"]:has([title="Reset engine"]) > button:hover {
             background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
@@ -330,6 +348,13 @@ def render() -> None:
           }
           [data-testid="stButton"]:has([title="Reset public text"]) > button,
           [data-testid="stButton"]:has([title="Reset public text"]) > button * { color: #500C6B !important; }
+
+          [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button,
+          [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button:hover {
+            background-color: #500C6B !important; border: 1px solid #500C6B !important;
+          }
+          [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button,
+          [data-testid="stDownloadButton"]:has(button[kind="primary"]) > button * { color: #FFFFFF !important; }
         </style>
         """,
         unsafe_allow_html=True,
@@ -365,15 +390,13 @@ def render() -> None:
         uploaded = None
         coding_llm = None
 
-        st.markdown('<div class="btn-pair">', unsafe_allow_html=True)
-        btn_col1, btn_col2, _ = st.columns([2, 2, 6], gap="small")
+        btn_col1, btn_col2, _ = st.columns([1, 1, 8], gap="small")
         with btn_col1:
             run_btn = st.button("Run engine", type="primary", width="content")
         with btn_col2:
             if st.button("Reset engine", key="discovery_reset_corpus", width="content"):
                 st.session_state["discovery_reset_requested"] = True
                 st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
 
     # ============================================================
     # Card 2 — corpus intake + source coverage
@@ -389,8 +412,7 @@ def render() -> None:
                 st.caption("Pasted items (numbered):")
                 for _i, _ln in enumerate(_pasted_lines, start=1):
                     st.markdown(f"{_i}. {_ln}")
-            st.markdown('<div class="btn-pair">', unsafe_allow_html=True)
-            sp1, sp2, _ = st.columns([3, 3, 4], gap="small")
+            sp1, sp2, _ = st.columns([1, 1, 6], gap="small")
             with sp1:
                 if st.button("Save public text", type="primary", width="content", key="save_public_text"):
                     st.session_state["public_text_saved"] = True
@@ -399,7 +421,6 @@ def render() -> None:
                     st.session_state.pop("discovery_paste_text", None)
                     st.session_state["public_text_saved"] = False
                     st.rerun()
-            st.markdown('</div>', unsafe_allow_html=True)
             if st.session_state.get("public_text_saved"):
                 st.success("Public text is saved.")
 
@@ -428,8 +449,7 @@ def render() -> None:
 
         xlsx_bytes = _build_source_coverage_xlsx(coverage_df)
         csv_bytes = coverage_df.to_csv(index=False).encode("utf-8-sig")
-        st.markdown('<div class="btn-pair">', unsafe_allow_html=True)
-        d1, d2, _ = st.columns([4, 4, 2], gap="small")
+        d1, d2, _ = st.columns([1, 1, 6], gap="small")
         with d1:
             if st.download_button(
                 "Download Source coverage (XLSX)",
@@ -456,7 +476,6 @@ def render() -> None:
                 st.session_state["xlsx_downloaded"] = False
             if st.session_state.get("csv_downloaded"):
                 st.success("Source coverage (CSV) is downloaded.")
-        st.markdown('</div>', unsafe_allow_html=True)
 
         st.write("")
 
