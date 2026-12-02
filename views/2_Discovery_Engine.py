@@ -864,11 +864,11 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         st.markdown(
-            '### <span style="color:#500C6B;">Source coverage — all sources in the brief</span>',
+            '### <span style="color:#500C6B;">Source coverage - all sources in the brief</span>',
             unsafe_allow_html=True,
         )
         st.caption(
-            "Counts come from the active real corpus. Sources with zero rows are shown as not collected — "
+            "Counts come from the active real corpus. Sources with zero rows are shown as not collected - "
             "no rows are invented, and no logged-in or private source is used (C3)."
         )
         coverage_df = _source_coverage_dataframe(st.session_state.get("discovery_df"))
@@ -992,7 +992,7 @@ def render() -> None:
                 st.warning("Illustrative sample results saved separately; canonical evidence outputs unchanged.")
             elif upload_used:
                 st.warning("Uploaded-corpus results saved separately; canonical evidence outputs unchanged.")
-            st.success(f"Discovery engine run complete — saved to {out_path.name}.")
+            st.success(f"Discovery engine run complete - saved to {out_path.name}.")
         except Exception as e:
             st.error(f"Run failed: {e}")
 
@@ -1084,7 +1084,7 @@ def render() -> None:
     # Card 5 — collected feedback rows
     # ============================================================
     with st.container(border=True):
-        st.markdown('### <span style="color:#500C6B;">Collected feedback — all rows</span>', unsafe_allow_html=True)
+        st.markdown('### <span style="color:#500C6B;">Collected feedback - all rows</span>', unsafe_allow_html=True)
         st.caption(
             "Every collected public feedback row with its coding columns (theme, return signal, sentiment, "
             "bias, confidence, rationale, quote). Empty coding cells are reported honestly, never invented."
@@ -1184,7 +1184,7 @@ def render() -> None:
             st.altair_chart(bias_chart, width="stretch")
 
         st.markdown(
-            '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions — evidence status</span>',
+            '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions -evidence status</span>',
             unsafe_allow_html=True,
         )
         question_df = discovery_questions.question_report_dataframe(results)
@@ -1216,7 +1216,7 @@ def render() -> None:
                 tooltip=["segment_field", "coverage_pct"],
             ).properties(height=220)
             st.altair_chart(seg_chart, width="stretch")
-        st.caption("Empty fields are reported as zero coverage — never treated as evidence.")
+        st.caption("Empty fields are reported as zero coverage - never treated as evidence.")
 
         st.markdown(
             '<span style="color:#500C6B; font-weight:600;">Opportunity ranking</span>',
