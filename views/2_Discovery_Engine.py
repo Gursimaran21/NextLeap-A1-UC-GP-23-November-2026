@@ -687,8 +687,6 @@ def render() -> None:
                     type="primary",
                     key="dl_fb_xlsx",
                 )
-                if fb_xlsx_clicked:
-                    st.success("Feedback rows as (XLSX) is downloaded.")
             with fb2:
                 st.download_button(
                     "Download Feedback rows as (CSV)",
@@ -698,6 +696,12 @@ def render() -> None:
                     type="primary",
                     key="dl_fb_csv",
                 )
+            if fb_xlsx_clicked:
+                # Render the confirmation in its own row so the message cannot
+                # widen the XLSX column or push the CSV button out of place.
+                msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+                with msg_col:
+                    st.success("Feedback rows as (XLSX) is downloaded.")
 
     # ============================================================
     # Card 6 — quotes, bias, questions, segmentation, opportunity, implementation
