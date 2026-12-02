@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import html as html_lib
 import json
 
 import altair as alt
@@ -262,6 +263,70 @@ def _html_table(
         html += "</tr>"
     html += "</tbody></table></div>"
     st.markdown(html, unsafe_allow_html=True)
+
+
+def _question_answer_html(q: dict) -> str:
+    """Render one discovery-question answer as a compact evidence card."""
+    status = str(q.get("status", ""))
+    found = status == "Evidence found"
+    status_bg = "#EAF7EE" if found else "#FFF4E5"
+    status_fg = "#1E7A3C" if found else "#9A5B00"
+    dot = "#2F9E5B" if found else "#E08A00"
+    items = int(q.get("matching_items", 0) or 0)
+    share = q.get("share_pct", 0)
+    item_word = "item" if items == 1 else "items"
+    detail = html_lib.escape(str(q.get("detail") or "No additional detail available for this question."))
+    note = html_lib.escape(str(q.get("note") or "No reading note provided for this question."))
+
+    parts = [
+        '<div class="dq-card">',
+        '<div class="dq-top">',
+        (
+            f'<span class="dq-pill" style="background:{status_bg}; color:{status_fg};">'
+            f'<span class="dq-dot" style="background:{dot};"></span>'
+            f"{html_lib.escape(status)}</span>"
+        ),
+        (
+            f'<span class="dq-meta"><strong>{items}</strong> matching {item_word} · '
+            f"<strong>{share}%</strong> of corpus</span>"
+        ),
+        "</div>",
+        '<div class="dq-grid">',
+        '<div class="dq-panel dq-panel-main">',
+        '<div class="dq-kicker" style="color:#500C6B;">What the coded corpus shows</div>',
+        f'<div class="dq-copy">{detail}</div>',
+        "</div>",
+        '<div class="dq-panel dq-panel-note">',
+        '<div class="dq-kicker" style="color:#6B7A83;">Reading note</div>',
+        f'<div class="dq-note">{note}</div>',
+        "</div>",
+        "</div>",
+    ]
+
+    quotes = q.get("example_quotes") or []
+    if quotes:
+        parts.append('<div class="dq-quotes-title">Verbatim signals</div>')
+        for ex in quotes:
+            quote = html_lib.escape(str(ex.get("quote", "")))
+            meta = " · ".join(
+                bit for bit in (
+                    html_lib.escape(str(ex.get("item_id", ""))),
+                    html_lib.escape(str(ex.get("source", ""))),
+                    html_lib.escape(str(ex.get("theme", ""))),
+                ) if bit
+            )
+            parts.append(
+                '<div class="dq-quote">'
+                f'<div class="dq-quote-text">“{quote}”</div>'
+                f'<div class="dq-quote-meta">{meta}</div>'
+                "</div>"
+            )
+    else:
+        parts.append(
+            '<div class="dq-empty">No verbatim evidence for this question in the current corpus.</div>'
+        )
+    parts.append("</div>")
+    return "".join(parts)
 
 
 def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
@@ -562,6 +627,47 @@ def render() -> None:
           [data-testid="stMetricValue"], [data-testid="stMetricValue"] *,
           [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] * {
             color: #500C6B !important;
+          }
+
+          /* Discovery question answers: evidence card layout. */
+          .dq-card {
+            border: 1px solid #E6D9EA; border-radius: 12px; padding: 14px 16px;
+            background: #FFFFFF;
+          }
+          .dq-top {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+            margin-bottom: 12px;
+          }
+          .dq-pill {
+            display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+            padding: 4px 10px; font-size: 0.74rem; font-weight: 700;
+          }
+          .dq-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+          .dq-meta { font-size: 0.78rem; color: #6B7A83; }
+          .dq-meta strong { color: #500C6B; }
+          .dq-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+          .dq-panel { flex: 1 1 260px; border-radius: 8px; padding: 10px 12px; }
+          .dq-panel-main { background: #FAF6FC; border: 1px solid #EFE3F3; }
+          .dq-panel-note { background: #FBFBFC; border: 1px solid #E9EDF0; }
+          .dq-kicker {
+            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+            font-weight: 700; margin-bottom: 4px;
+          }
+          .dq-copy { font-size: 0.85rem; line-height: 1.5; color: #3A2A42; }
+          .dq-note { font-size: 0.8rem; line-height: 1.5; color: #55636B; }
+          .dq-quotes-title {
+            margin-top: 14px; font-size: 0.68rem; text-transform: uppercase;
+            letter-spacing: 0.06em; color: #500C6B; font-weight: 700;
+          }
+          .dq-quote {
+            margin-top: 8px; border-left: 3px solid #500C6B; background: #FAF6FC;
+            border-radius: 0 8px 8px 0; padding: 9px 12px;
+          }
+          .dq-quote-text { font-size: 0.86rem; line-height: 1.5; color: #2C2333; }
+          .dq-quote-meta { margin-top: 4px; font-size: 0.72rem; color: #500C6B; }
+          .dq-empty {
+            margin-top: 12px; background: #FFF4E5; border: 1px solid #F2D8B3;
+            color: #7A4A00; border-radius: 8px; padding: 9px 12px; font-size: 0.8rem;
           }
         </style>
         """,
@@ -948,13 +1054,7 @@ def render() -> None:
             )
         for q in discovery_questions.build_question_report(results):
             with st.expander(f"{q['id']} · {q['question']}"):
-                st.write("**Status:**", q["status"])
-                st.write("**Detail:**", q["detail"] or "—")
-                st.caption(q["note"])
-                for ex in q["example_quotes"]:
-                    st.markdown(f"> “{ex['quote']}” — {ex['item_id']} ({ex['source']})")
-                if not q["example_quotes"]:
-                    st.info("No verbatim evidence for this question in the current corpus.")
+                st.markdown(_question_answer_html(q), unsafe_allow_html=True)
 
         st.markdown(
             '<span style="color:#500C6B; font-weight:600;">Segmentation coverage</span>',
