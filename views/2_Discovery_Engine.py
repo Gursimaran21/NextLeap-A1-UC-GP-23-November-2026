@@ -611,7 +611,7 @@ def _how_it_works_html() -> str:
     inputs_outputs = _clean_html(
         f"""
         <div style="margin-top:18px; padding:16px; background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;">
-          <div style="font-size:14px; font-weight:700; color:#12212B;">Inputs and outputs</div>
+          <div style="font-size:14px; font-weight:700; color:#500C6B;">Inputs and outputs</div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:10px; padding:12px;">
               <div style="font-size:11px; font-weight:700; color:#500C6B; letter-spacing:0.06em; text-transform:uppercase;">Inputs</div>
@@ -663,7 +663,7 @@ def _how_it_works_html() -> str:
               The finished result is written to outputs/discovery_results.json and is used by the AI Evidence Log view.
             </p>
           </div>
-          <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+          <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
             Your AI Discovery Engine in Simple Steps
           </h2>
           <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#52606A;">
@@ -674,7 +674,7 @@ def _how_it_works_html() -> str:
           </div>
           {inputs_outputs}
           <div style="margin-top:18px; padding:16px; background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;">
-            <div style="font-size:14px; font-weight:700; color:#12212B;">In plain terms</div>
+            <div style="font-size:14px; font-weight:700; color:#500C6B;">In plain terms</div>
             <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">{plain_terms}</div>
           </div>
           <div style="margin-top:16px; padding-top:14px; border-top:1px solid #E6D9EA; font-size:11px; line-height:1.6; color:#52606A;">
