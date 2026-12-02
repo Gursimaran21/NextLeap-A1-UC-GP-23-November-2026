@@ -638,6 +638,26 @@ def _how_it_works_html() -> str:
           <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:12px;">How it works</div>
+          <div style="margin:0 0 18px 0;">
+            <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
+              The AI Discovery Engine in Urban Company is the part of the system that turns public feedback/corpus text into structured qualitative discovery findings, then writes those findings into the discovery output JSON.
+            </p>
+            <div style="margin-top:10px; font-size:0.85rem; font-weight:700; color:#500C6B;">What it does</div>
+            <p style="margin:8px 0 0 0; font-size:0.85rem; line-height:1.6; color:#52606A;">
+              src/engine.py builds and runs the discovery pipeline on the public corpus. It answers questions like:
+            </p>
+            <ul style="margin:6px 0 0 18px; padding:0; font-size:0.85rem; line-height:1.7; color:#52606A;">
+              <li>What themes appear in public feedback?</li>
+              <li>How strong is each theme?</li>
+              <li>What return signals are present?</li>
+              <li>What sentiment is attached?</li>
+              <li>Where is the bias or sampling limitation?</li>
+              <li>What are the top quote-worthy quotes?</li>
+            </ul>
+            <p style="margin:8px 0 0 0; font-size:0.85rem; line-height:1.6; color:#52606A;">
+              The final result is stored in outputs/discovery_results.json and is used by the AI Evidence Log view.
+            </p>
+          </div>
           <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
             Your AI Discovery Engine in Simple Steps
           </h2>
