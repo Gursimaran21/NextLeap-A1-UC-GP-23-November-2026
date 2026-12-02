@@ -212,7 +212,13 @@ def _feedback_table_dataframe(coded: pd.DataFrame | None) -> pd.DataFrame:
     return base[ordered]
 
 
-def _html_table(df: pd.DataFrame, height: int | None = None, border_color: str = "#E6D9EA", bold_first: bool = False) -> None:
+def _html_table(
+    df: pd.DataFrame,
+    height: int | None = None,
+    border_color: str = "#E6D9EA",
+    bold_first: bool = False,
+    body_color: str | None = None,
+) -> None:
     """Render a DataFrame as an HTML table with a guaranteed #EBDFF0 header row.
 
     Streamlit 1.64 renders st.dataframe as a canvas-based grid (Glide Data
@@ -251,7 +257,8 @@ def _html_table(df: pd.DataFrame, height: int | None = None, border_color: str =
                 val = str(val)
             val = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             bold = "font-weight:700;" if (bold_first and idx == 0) else ""
-            html += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5; {bold}">{val}</td>'
+            color = f"color:{body_color};" if body_color else ""
+            html += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5; {bold}{color}">{val}</td>'
         html += "</tr>"
     html += "</tbody></table></div>"
     st.markdown(html, unsafe_allow_html=True)
@@ -503,7 +510,7 @@ def render() -> None:
         if not coverage_df.empty:
             coverage_df = coverage_df.copy()
             coverage_df.insert(0, "S.No.", range(1, len(coverage_df) + 1))
-        _html_table(coverage_df, border_color="#500C6B", bold_first=True)
+        _html_table(coverage_df, border_color="#500C6B", bold_first=True, body_color="#500C6B")
         missing_sources = (
             coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
             if (not coverage_df.empty and "Status" in coverage_df.columns)
