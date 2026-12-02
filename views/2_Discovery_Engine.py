@@ -412,6 +412,38 @@ def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
                 st.success("Evidence status as (CSV) is downloaded.")
 
 
+@st.fragment
+def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
+    """Isolated Opportunity ranking download row so clicking keeps the page scroll."""
+    o1, o2, _ = st.columns([4, 4, 2], gap="small")
+    with o1:
+        xlsx_clicked = st.download_button(
+            "Download Opportunity ranking as (XLSX)",
+            data=xlsx_bytes,
+            file_name="opportunity_ranking.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="dl_or_xlsx",
+        )
+    with o2:
+        csv_clicked = st.download_button(
+            "Download Opportunity ranking as (CSV)",
+            data=csv_bytes,
+            file_name="opportunity_ranking.csv",
+            mime="text/csv",
+            type="primary",
+            key="dl_or_csv",
+        )
+    if xlsx_clicked or csv_clicked:
+        # Keep both confirmations in the same row under the XLSX button.
+        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        with msg_col:
+            if xlsx_clicked:
+                st.success("Opportunity ranking as (XLSX) is downloaded.")
+            else:
+                st.success("Opportunity ranking as (CSV) is downloaded.")
+
+
 def render() -> None:
     st.markdown(
         """
@@ -437,7 +469,8 @@ def render() -> None:
           /* Keep download buttons clear of their tables and of each other. */
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) {
             display: flex !important;
             gap: 16px !important;
             flex-wrap: nowrap !important;
@@ -446,7 +479,8 @@ def render() -> None:
           }
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -914,7 +948,12 @@ def render() -> None:
         if not opp.empty:
             opp_cols = ["rank", "theme_code", "share_pct", "stage", "reach_0_5", "influenceability_0_5",
                         "metric_link_0_5", "evidence_strength_0_5", "score", "status"]
-            _html_table(opp[opp_cols])
+            opp_table_df = opp[opp_cols]
+            _html_table(opp_table_df)
+            _opportunity_ranking_download_row(
+                _build_xlsx(opp_table_df, sheet_title="Opportunity ranking"),
+                opp_table_df.to_csv(index=False).encode("utf-8-sig"),
+            )
             eligible = opp[~opp["excluded"]]
             if not eligible.empty:
                 chart_opp = alt.Chart(eligible).mark_bar().encode(
