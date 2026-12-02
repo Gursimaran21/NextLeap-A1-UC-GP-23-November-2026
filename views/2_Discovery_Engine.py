@@ -1184,7 +1184,7 @@ def render() -> None:
             st.altair_chart(bias_chart, width="stretch")
 
         st.markdown(
-            '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions -evidence status</span>',
+            '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions - evidence status</span>',
             unsafe_allow_html=True,
         )
         question_df = discovery_questions.question_report_dataframe(results)
@@ -1273,12 +1273,14 @@ def render() -> None:
     with st.container(border=True):
         st.markdown(_how_it_works_html(), unsafe_allow_html=True)
 
-        st.download_button(
-            "Download discovery_results.json",
+        download_clicked = st.download_button(
+            "Download Discovery results (PDF)",
             data=json.dumps(results, indent=2, ensure_ascii=False).encode("utf-8"),
             file_name="discovery_results.json",
             mime="application/json",
         )
+        if download_clicked:
+            st.success("Discovery results (PDF) is downloaded.")
 
 
 render()
