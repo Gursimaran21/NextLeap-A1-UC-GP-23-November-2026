@@ -643,7 +643,7 @@ def _how_it_works_html() -> str:
           <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:12px;">How it works</div>
-          <div style="margin:0 0 18px 0;">
+          <div style="margin:18px 0 18px 0;">
             <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#52606A;">
               The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.
             </p>
@@ -667,7 +667,7 @@ def _how_it_works_html() -> str:
             Your AI Discovery Engine in Simple Steps
           </h2>
           <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#52606A;">
-            From public feedback to a grounded discovery report - in five simple steps.
+            From public feedback to a grounded discovery report - in six simple steps.
           </p>
           <div style="display:grid; grid-template-columns:1fr; gap:14px;">
             {''.join(step_cards)}
