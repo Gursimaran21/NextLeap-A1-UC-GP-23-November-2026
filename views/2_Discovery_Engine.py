@@ -510,7 +510,7 @@ def render() -> None:
         if not coverage_df.empty:
             coverage_df = coverage_df.copy()
             coverage_df.insert(0, "S.No.", range(1, len(coverage_df) + 1))
-        _html_table(coverage_df, border_color="#500C6B", bold_first=True, body_color="#500C6B")
+        _html_table(coverage_df, bold_first=True, body_color="#500C6B")
         missing_sources = (
             coverage_df.loc[coverage_df["Status"] == "Not collected", "Requested source"].tolist()
             if (not coverage_df.empty and "Status" in coverage_df.columns)
