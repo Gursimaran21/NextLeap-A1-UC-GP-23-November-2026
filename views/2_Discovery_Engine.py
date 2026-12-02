@@ -1272,6 +1272,7 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         st.markdown(_how_it_works_html(), unsafe_allow_html=True)
+        st.markdown('<div style="height:18px;"></div>', unsafe_allow_html=True)
 
         how_it_works_md = "\n\n".join(
             [
