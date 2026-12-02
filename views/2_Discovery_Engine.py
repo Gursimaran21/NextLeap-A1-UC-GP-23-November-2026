@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import html as html_lib
 import json
+import textwrap
 
 import altair as alt
 import pandas as pd
@@ -45,6 +46,36 @@ IMPLEMENTATION_MAP = [
         "T6_DECISION_CONFIDENCE",
         "Step 3 modes, clarifications and why-not",
         "Seven modes, quick prompts, clarifying questions, route confidence and why-not explanation.",
+    ),
+]
+
+# One-slide "How it works" content: five numbered steps + inputs/outputs, mirroring the
+# "Your Insta Talk in Simple Steps" slide block in views/12_About_Insta_Talk.py.
+HOW_IT_STEPS = [
+    (
+        "01",
+        "Load the public corpus",
+        "Uses data/public_corpus_merged.csv or a sample fallback. Public rows are loaded, redacted as needed, and filtered.",
+    ),
+    (
+        "02",
+        "Code each feedback item",
+        "Each row is coded into the fixed schema: primary_theme, secondary_theme, return_signal, sentiment, bias_flag, confidence, rationale, quote_worthy, exact_quote. The optional LLM codes via llm.generate_json(...); the deterministic fallback coder (deterministic_code) runs when no LLM key is available or the LLM row limit is exceeded.",
+    ),
+    (
+        "03",
+        "Score themes deterministically",
+        "Applies the theme keyword rules from config.THEMES plus phase-specific rules, ranks themes by score, and derives sentiment, return signal, bias flag, confidence, rationale and quote.",
+    ),
+    (
+        "04",
+        "Code with the LLM when available",
+        "Sends the item text and theme definitions to the LLM, asks for JSON with only valid fixed theme codes, and validates and cleans the LLM output before it is used.",
+    ),
+    (
+        "05",
+        "Validate, aggregate and export",
+        "Validates the coded fields, normalises confidence to 0-1, aggregates theme distribution, source and continuity splits, return signals, bias counts and top quotes, then writes outputs/discovery_results.json for the AI Evidence Log view.",
     ),
 ]
 
@@ -131,6 +162,11 @@ def _header_html() -> str:
         "AI Discovery Engine</h1>"
         "</div>"
     )
+
+
+def _clean_html(value: str) -> str:
+    """Strip indentation from small inline-HTML fragments."""
+    return "\n".join(line.strip() for line in textwrap.dedent(value).strip().splitlines())
 
 
 def _load_default_corpus(use_sample: bool = False):
@@ -539,6 +575,89 @@ def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
                 st.success("Discovery themes as (XLSX) is downloaded.")
             else:
                 st.success("Discovery themes as (CSV) is downloaded.")
+
+
+def _how_it_works_html() -> str:
+    """Render the How it works (1-slide block) as a slide-style card.
+
+    Mirrors the "Your Insta Talk in Simple Steps" block in views/12_About_Insta_Talk.py
+    so the deck and in-app copy share one visual language: badge, title, numbered step
+    cards, inputs/outputs strip and a plain-terms footer.
+    """
+    step_cards = []
+    for num, title, detail in HOW_IT_STEPS:
+        step_cards.append(
+            _clean_html(
+                f"""
+                <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;
+                            padding:18px; display:flex; gap:14px; align-items:flex-start;">
+                  <span style="flex:0 0 34px; height:34px; border-radius:50%; background:#500C6B;
+                               color:#ffffff; font-size:12px; font-weight:700; display:flex;
+                               align-items:center; justify-content:center;">{num}</span>
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:700; color:#12212B; line-height:1.35;">{title}</div>
+                    <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">{detail}</div>
+                  </div>
+                </div>
+                """
+            )
+        )
+
+    inputs_outputs = _clean_html(
+        f"""
+        <div style="margin-top:18px; padding:16px; background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;">
+          <div style="font-size:14px; font-weight:700; color:#12212B;">Inputs and outputs</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:700; color:#500C6B; letter-spacing:0.06em; text-transform:uppercase;">Inputs</div>
+              <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">
+                Public corpus rows with source + URL, plus an optional LLM key. The deterministic fallback always runs when no LLM key is available.
+              </div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:700; color:#500C6B; letter-spacing:0.06em; text-transform:uppercase;">Outputs</div>
+              <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">
+                The coded result is written to outputs/discovery_results.json and read by the AI Evidence Log view.
+              </div>
+            </div>
+          </div>
+        </div>
+        """
+    )
+
+    plain_terms = (
+        "The AI Discovery Engine codes public feedback into fixed problem themes, return behaviour, "
+        "sentiment and bias signals, then aggregates those codes into a discovery report. The local/default "
+        "path is deterministic and keyword-grounded; the LLM is used when available with validation and fallback logic."
+    )
+
+    return _clean_html(
+        f"""
+        <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px;
+                    padding:26px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:12px;">How it works</div>
+          <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+            Your AI Discovery Engine in Simple Steps
+          </h2>
+          <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
+            From public feedback to a grounded discovery report - in five simple steps.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr; gap:14px;">
+            {''.join(step_cards)}
+          </div>
+          {inputs_outputs}
+          <div style="margin-top:18px; padding:16px; background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;">
+            <div style="font-size:14px; font-weight:700; color:#12212B;">In plain terms</div>
+            <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">{plain_terms}</div>
+          </div>
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid #E6D9EA; font-size:11px; line-height:1.6; color:#52606A;">
+            Runs on deterministic coding with an optional LLM and validation/fallback logic. Outputs and evidence stay in the project; no logged-in or private source is used.
+          </div>
+        </div>
+        """
+    )
 
 
 def render() -> None:
@@ -1127,79 +1246,7 @@ def render() -> None:
     # Card 7 — how it works + export
     # ============================================================
     with st.container(border=True):
-        st.subheader("How it works (1-slide block)")
-        st.markdown(
-            """
-        The AI Discovery Engine in this project is the part of the system that turns public feedback/corpus text into structured qualitative discovery findings, then writes those findings into the discovery output JSON.
-
-        What it does
-        src/engine.py builds and runs the discovery pipeline on the public corpus. It answers questions like:
-
-        What themes appear in public feedback?
-        How strong is each theme?
-        What return signals are present?
-        What sentiment is attached?
-        Where is the bias or sampling limitation?
-        What are the top quote-worthy quotes?
-
-        The final result is stored in outputs/discovery_results.json and is used by the AI Evidence Log view.
-
-        How it works
-        Load corpus
-        Uses data/public_corpus_merged.csv (or a sample fallback).
-        Public corpus rows are loaded, redacted as needed, and filtered.
-
-        Code each feedback item
-        Each row is coded into a fixed schema:
-        primary_theme
-        secondary_theme
-        return_signal
-        sentiment
-        bias_flag
-        confidence
-        rationale
-        quote_worthy
-        exact_quote
-        The coding can use:
-        An optional LLM via llm.generate_json(...).
-        A deterministic fallback coder (deterministic_code) when no LLM key is available or when llm_row_limit is exceeded.
-
-        Deterministic coding behavior
-        Uses the theme keyword rules from config.THEMES.
-        Applies phase-specific rules for later themes, e.g. post-service closure, need recognition, mental availability, category awareness, local/whatsapp default, decision confidence, planning seasonality, experience quality, price, redo/refund.
-        Ranks themes by score.
-        Derives sentiment, return signal, bias flag, confidence, rationale, and quote.
-
-        LLM coding behavior
-        Sends the item text and theme definitions to the LLM.
-        Asks for JSON with only valid fixed theme codes.
-        Validates and cleans the LLM output before using it.
-
-        Validation and aggregation
-        Validates coded fields against allowed values.
-        Normalizes confidence to 0–1.
-        Aggregates:
-        theme distribution
-        by source class and category
-        return-signal cross-tab
-        bias counts
-        top quotes by theme
-        continuity vs experience split
-
-        Bias reporting
-        Reports source mix, complaint-heavy source share, and silent non-returner proxy count.
-
-        Notes that public posts may over-represent vocal and negative experiences and that quiet non-returners may leave little public trace.
-
-        Write output
-        Writes the full result to outputs/discovery_results.json.
-
-        In plain terms
-        The AI Discovery Engine is a structured qualitative-coding layer over the public corpus. It codes public feedback into the fixed problem themes, return behavior, sentiment, and bias signals, then aggregates those codes into a discovery report. The local/default path is deterministic and grounded in keywords/phrases; the LLM is used when available for richer coding, with validation and fallback logic.
-
-        It connects to the rest of the project through outputs/discovery_results.json, which the AI Evidence Log view reads, along with golden-set evaluation and corrections, to produce the evidence story for discovery.
-        """
-        )
+        st.markdown(_how_it_works_html(), unsafe_allow_html=True)
 
         st.download_button(
             "Download discovery_results.json",
