@@ -331,14 +331,14 @@ def render() -> None:
             margin: 0 !important;
           }
           /* Keep the feedback download buttons clear of the table and of each other. */
-          [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) {
             display: flex !important;
             gap: 16px !important;
             flex-wrap: nowrap !important;
             align-items: flex-start !important;
             margin-top: 16px !important;
           }
-          [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -679,17 +679,19 @@ def render() -> None:
             fb_csv_bytes = shown.to_csv(index=False).encode("utf-8-sig")
             fb1, fb2, _ = st.columns([4, 4, 2], gap="small")
             with fb1:
-                st.download_button(
-                    "Download shown rows as (XLSX)",
+                fb_xlsx_clicked = st.download_button(
+                    "Download Feedback rows as (XLSX)",
                     data=fb_xlsx_bytes,
                     file_name="collected_feedback.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     type="primary",
                     key="dl_fb_xlsx",
                 )
+                if fb_xlsx_clicked:
+                    st.success("Feedback rows as (XLSX) is downloaded.")
             with fb2:
                 st.download_button(
-                    "Download shown rows as (CSV)",
+                    "Download Feedback rows as (CSV)",
                     data=fb_csv_bytes,
                     file_name="collected_feedback.csv",
                     mime="text/csv",
