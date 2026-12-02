@@ -805,11 +805,10 @@ def render() -> None:
           }
 
           /* Filter by source dropdown text color */
-          [data-testid="stSelectbox"] label,
-          [data-testid="stSelectbox"] div {
-            color: #500C6B !important;
-          }
-/* Discovery question answers: evidence card layout. */
+[data-testid="stSelectbox"] label,
+[data-testid="stSelectbox"] div {
+  color: #500C6B !important;
+}
           .dq-card {
             border: 1px solid #E6D9EA; border-radius: 12px; padding: 14px 16px;
             background: #FFFFFF;
