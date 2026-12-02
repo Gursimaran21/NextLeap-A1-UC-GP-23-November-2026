@@ -768,7 +768,7 @@ def render() -> None:
             st.markdown("**Top quotes by theme**")
             quote_df = pd.DataFrame(quote_rows)
             quote_df.insert(0, "S.No.", range(1, len(quote_df) + 1))
-            _html_table(quote_df)
+            _html_table(quote_df, bold_first=True, body_color="#500C6B")
             _top_quotes_download_row(
                 _build_xlsx(quote_df, sheet_title="Top quotes"),
                 quote_df.to_csv(index=False).encode("utf-8-sig"),
