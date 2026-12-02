@@ -600,7 +600,7 @@ def _how_it_works_html() -> str:
                                color:#ffffff; font-size:12px; font-weight:700; display:flex;
                                align-items:center; justify-content:center;">{num}</span>
                   <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:#12212B; line-height:1.35;">{title}</div>
+                    <div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{title}</div>
                     <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">{detail}</div>
                   </div>
                 </div>
@@ -666,7 +666,7 @@ def _how_it_works_html() -> str:
           <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
             Your AI Discovery Engine in Simple Steps
           </h2>
-          <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
+          <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#52606A;">
             From public feedback to a grounded discovery report - in five simple steps.
           </p>
           <div style="display:grid; grid-template-columns:1fr; gap:14px;">
