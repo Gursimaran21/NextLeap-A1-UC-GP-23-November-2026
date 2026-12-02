@@ -315,8 +315,7 @@ def render() -> None:
           /* Pack button pairs tightly: shrink columns to content width */
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]),
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) {
             display: flex !important;
             gap: 4px !important;
             flex-wrap: nowrap !important;
@@ -324,7 +323,21 @@ def render() -> None:
           }
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"] {
+            width: auto !important;
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+          }
+          /* Keep the feedback download buttons clear of the table and of each other. */
+          [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) {
+            display: flex !important;
+            gap: 16px !important;
+            flex-wrap: nowrap !important;
+            align-items: flex-start !important;
+            margin-top: 16px !important;
+          }
           [data-testid="stHorizontalBlock"]:has([title="Download shown rows as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
