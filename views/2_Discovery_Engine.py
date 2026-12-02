@@ -582,6 +582,12 @@ def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
                 st.success("Discovery themes as (CSV) is downloaded.")
 
 
+@st.cache_data(show_spinner=False)
+def _how_it_works_pdf_bytes(md_text: str) -> bytes:
+    """Build the How it works PDF once per content, not again on every widget click."""
+    return export.md_to_pdf_bytes(md_text)
+
+
 def _how_it_works_html() -> str:
     """Render the How it works (1-slide block) as a slide-style card.
 
@@ -1302,7 +1308,7 @@ def render() -> None:
         )
         works_downloaded = st.download_button(
             "Download Discovery works (PDF)",
-            data=export.md_to_pdf_bytes(how_it_works_md),
+            data=_how_it_works_pdf_bytes(how_it_works_md),
             file_name="discovery_how_it_works.pdf",
             mime="application/pdf",
             type="primary",
