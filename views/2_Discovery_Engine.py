@@ -804,7 +804,10 @@ def render() -> None:
             st.altair_chart(bias_chart, width="stretch")
 
         st.markdown("**Part 1 discovery questions — evidence status**")
-        _html_table(discovery_questions.question_report_dataframe(results))
+        question_df = discovery_questions.question_report_dataframe(results)
+        if not question_df.empty:
+            question_df.insert(0, "S.No.", range(1, len(question_df) + 1))
+        _html_table(question_df, bold_first=True, body_color="#500C6B")
         for q in discovery_questions.build_question_report(results):
             with st.expander(f"{q['id']} · {q['question']}"):
                 st.write("**Status:**", q["status"])
