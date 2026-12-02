@@ -341,6 +341,38 @@ def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
                 st.success("Feedback rows as (CSV) is downloaded.")
 
 
+@st.fragment
+def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
+    """Isolated Top quotes download row so clicking a button keeps the page scroll."""
+    q1, q2, _ = st.columns([4, 4, 2], gap="small")
+    with q1:
+        xlsx_clicked = st.download_button(
+            "Download Top quotes as (XLSX)",
+            data=xlsx_bytes,
+            file_name="top_quotes.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="dl_tq_xlsx",
+        )
+    with q2:
+        csv_clicked = st.download_button(
+            "Download Top quotes as (CSV)",
+            data=csv_bytes,
+            file_name="top_quotes.csv",
+            mime="text/csv",
+            type="primary",
+            key="dl_tq_csv",
+        )
+    if xlsx_clicked or csv_clicked:
+        # Keep both confirmations in the same row under the XLSX button.
+        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        with msg_col:
+            if xlsx_clicked:
+                st.success("Top quotes as (XLSX) is downloaded.")
+            else:
+                st.success("Top quotes as (CSV) is downloaded.")
+
+
 def render() -> None:
     st.markdown(
         """
@@ -363,15 +395,17 @@ def render() -> None:
             padding: 0 !important;
             margin: 0 !important;
           }
-          /* Keep the feedback download buttons clear of the table and of each other. */
-          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) {
+          /* Keep download buttons clear of their tables and of each other. */
+          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) {
             display: flex !important;
             gap: 16px !important;
             flex-wrap: nowrap !important;
             align-items: flex-start !important;
             margin-top: 16px !important;
           }
-          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -725,7 +759,13 @@ def render() -> None:
                 quote_rows.append({"theme": code, **q})
         if quote_rows:
             st.markdown("**Top quotes by theme**")
-            _html_table(pd.DataFrame(quote_rows))
+            quote_df = pd.DataFrame(quote_rows)
+            quote_df.insert(0, "S.No.", range(1, len(quote_df) + 1))
+            _html_table(quote_df)
+            _top_quotes_download_row(
+                _build_xlsx(quote_df, sheet_title="Top quotes"),
+                quote_df.to_csv(index=False).encode("utf-8-sig"),
+            )
         else:
             st.info("No quotes available yet.")
 
