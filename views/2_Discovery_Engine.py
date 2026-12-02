@@ -653,8 +653,8 @@ def render() -> None:
             font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
             font-weight: 700; margin-bottom: 4px;
           }
-          .dq-copy { font-size: 0.85rem; line-height: 1.5; color: #3A2A42; }
-          .dq-note { font-size: 0.8rem; line-height: 1.5; color: #55636B; }
+          .dq-copy { font-size: 0.85rem; line-height: 1.5; color: #500C6B; }
+          .dq-note { font-size: 0.8rem; line-height: 1.5; color: #500C6B; }
           .dq-quotes-title {
             margin-top: 14px; font-size: 0.68rem; text-transform: uppercase;
             letter-spacing: 0.06em; color: #500C6B; font-weight: 700;
@@ -663,11 +663,11 @@ def render() -> None:
             margin-top: 8px; border-left: 3px solid #500C6B; background: #FAF6FC;
             border-radius: 0 8px 8px 0; padding: 9px 12px;
           }
-          .dq-quote-text { font-size: 0.86rem; line-height: 1.5; color: #2C2333; }
+          .dq-quote-text { font-size: 0.86rem; line-height: 1.5; color: #500C6B; }
           .dq-quote-meta { margin-top: 4px; font-size: 0.72rem; color: #500C6B; }
           .dq-empty {
             margin-top: 12px; background: #FFF4E5; border: 1px solid #F2D8B3;
-            color: #7A4A00; border-radius: 8px; padding: 9px 12px; font-size: 0.8rem;
+            color: #500C6B; border-radius: 8px; padding: 9px 12px; font-size: 0.8rem;
           }
         </style>
         """,
