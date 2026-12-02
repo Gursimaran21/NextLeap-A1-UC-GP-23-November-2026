@@ -297,7 +297,7 @@ def _question_answer_html(q: dict) -> str:
         f'<div class="dq-copy">{detail}</div>',
         "</div>",
         '<div class="dq-panel dq-panel-note">',
-        '<div class="dq-kicker" style="color:#6B7A83;">Reading note</div>',
+        '<div class="dq-kicker" style="color:#500C6B;">Reading note</div>',
         f'<div class="dq-note">{note}</div>',
         "</div>",
         "</div>",
