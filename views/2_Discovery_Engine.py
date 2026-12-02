@@ -488,6 +488,13 @@ def render() -> None:
           }
           [data-testid="stElementContainer"].st-key-clear_feedback_text [data-testid="stButton"] > button,
           [data-testid="stElementContainer"].st-key-clear_feedback_text [data-testid="stButton"] > button * { color: #500C6B !important; }
+
+          /* Purple labels for Discovery page headings, widget labels and metrics. */
+          [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
+          [data-testid="stMetricValue"], [data-testid="stMetricValue"] *,
+          [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] * {
+            color: #500C6B !important;
+          }
         </style>
         """,
         unsafe_allow_html=True,
@@ -516,7 +523,10 @@ def render() -> None:
     # Card 1 — run controls
     # ============================================================
     with st.container(border=True):
-        st.markdown("**Discovery controls**")
+        st.markdown(
+            '<span style="color:#500C6B; font-weight:600;">Discovery controls</span>',
+            unsafe_allow_html=True,
+        )
         use_sample = False
         use_llm = False
         llm_row_limit = None
@@ -535,7 +545,10 @@ def render() -> None:
     # Card 2 — corpus intake + source coverage
     # ============================================================
     with st.container(border=True):
-        st.subheader("Source coverage — all sources in the brief")
+        st.markdown(
+            '### <span style="color:#500C6B;">Source coverage — all sources in the brief</span>',
+            unsafe_allow_html=True,
+        )
         st.caption(
             "Counts come from the active real corpus. Sources with zero rows are shown as not collected — "
             "no rows are invented, and no logged-in or private source is used (C3)."
@@ -697,7 +710,7 @@ def render() -> None:
     # Card 3 — run summary (KPIs)
     # ============================================================
     with st.container(border=True):
-        st.markdown("### Run summary")
+        st.markdown('### <span style="color:#500C6B;">Run summary</span>', unsafe_allow_html=True)
         st.caption(f"Golden rows in this run: {overlap_n}/{len(golden_ids)} · Source: {source_name}")
         k1, k2, k3, k4, k5 = st.columns(5)
         k1.metric("Items", agg.get("total_items", 0))
@@ -718,10 +731,13 @@ def render() -> None:
     # Card 4 — coded insights (charts side by side)
     # ============================================================
     with st.container(border=True):
-        st.markdown("### Coded insights")
+        st.markdown('### <span style="color:#500C6B;">Coded insights</span>', unsafe_allow_html=True)
         left, right = st.columns(2)
         with left:
-            st.subheader("Theme distribution")
+            st.markdown(
+                '### <span style="color:#500C6B;">Theme distribution</span>',
+                unsafe_allow_html=True,
+            )
             dist_df = pd.DataFrame(agg.get("theme_distribution", []))
             if not dist_df.empty:
                 chart = alt.Chart(dist_df).mark_bar().encode(
@@ -732,7 +748,10 @@ def render() -> None:
                 ).properties(height=320)
                 st.altair_chart(chart, width="stretch")
         with right:
-            st.subheader("Share by source class")
+            st.markdown(
+                '### <span style="color:#500C6B;">Share by source class</span>',
+                unsafe_allow_html=True,
+            )
             src_df = pd.DataFrame(agg.get("by_source_class", []))
             if not src_df.empty:
                 chart2 = alt.Chart(src_df).mark_bar().encode(
@@ -747,7 +766,7 @@ def render() -> None:
     # Card 5 — collected feedback rows
     # ============================================================
     with st.container(border=True):
-        st.markdown("### Collected feedback — all rows")
+        st.markdown('### <span style="color:#500C6B;">Collected feedback — all rows</span>', unsafe_allow_html=True)
         st.caption(
             "Every collected public feedback row with its coding columns (theme, return signal, sentiment, "
             "bias, confidence, rationale, quote). Empty coding cells are reported honestly, never invented."
@@ -791,7 +810,10 @@ def render() -> None:
     # Card 6 — quotes, bias, questions, segmentation, opportunity, implementation
     # ============================================================
     with st.container(border=True):
-        st.markdown("### Quotes, bias and discovery questions")
+        st.markdown(
+            '### <span style="color:#500C6B;">Quotes, bias and discovery questions</span>',
+            unsafe_allow_html=True,
+        )
 
         quotes = agg.get("top_quotes_by_theme", {})
         quote_rows = []
@@ -799,7 +821,10 @@ def render() -> None:
             for q in qlist:
                 quote_rows.append({"theme": code, **q})
         if quote_rows:
-            st.markdown("**Top quotes by theme**")
+            st.markdown(
+                '<span style="color:#500C6B; font-weight:600;">Top quotes by theme</span>',
+                unsafe_allow_html=True,
+            )
             quote_df = pd.DataFrame(quote_rows)
             quote_df.insert(0, "S.No.", range(1, len(quote_df) + 1))
             _html_table(quote_df, bold_first=True, body_color="#500C6B")
@@ -810,7 +835,10 @@ def render() -> None:
         else:
             st.info("No quotes available yet.")
 
-        st.markdown("**Bias report**")
+        st.markdown(
+            '<span style="color:#500C6B; font-weight:600;">Bias report</span>',
+            unsafe_allow_html=True,
+        )
         st.warning(bias.get("limitation", "Bias limitation unavailable."))
         b1, b2, b3 = st.columns(3)
         b1.metric("Total items", bias.get("total_items", 0))
@@ -837,7 +865,10 @@ def render() -> None:
             ).properties(height=280)
             st.altair_chart(bias_chart, width="stretch")
 
-        st.markdown("**Part 1 discovery questions — evidence status**")
+        st.markdown(
+            '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions — evidence status</span>',
+            unsafe_allow_html=True,
+        )
         question_df = discovery_questions.question_report_dataframe(results)
         if not question_df.empty:
             question_df.insert(0, "S.No.", range(1, len(question_df) + 1))
@@ -857,7 +888,10 @@ def render() -> None:
                 if not q["example_quotes"]:
                     st.info("No verbatim evidence for this question in the current corpus.")
 
-        st.markdown("**Segmentation coverage**")
+        st.markdown(
+            '<span style="color:#500C6B; font-weight:600;">Segmentation coverage</span>',
+            unsafe_allow_html=True,
+        )
         seg_cov = agg.get("segmentation_coverage", {}) or {}
         if seg_cov:
             seg_df = pd.DataFrame(
@@ -872,7 +906,10 @@ def render() -> None:
             st.altair_chart(seg_chart, width="stretch")
         st.caption("Empty fields are reported as zero coverage — never treated as evidence.")
 
-        st.markdown("**Opportunity ranking**")
+        st.markdown(
+            '<span style="color:#500C6B; font-weight:600;">Opportunity ranking</span>',
+            unsafe_allow_html=True,
+        )
         opp = opportunity.opportunities_dataframe(results)
         if not opp.empty:
             opp_cols = ["rank", "theme_code", "share_pct", "stage", "reach_0_5", "influenceability_0_5",
@@ -888,7 +925,10 @@ def render() -> None:
                 st.altair_chart(chart_opp, width="stretch")
             st.caption("Weights are hand-set heuristics, not data-derived; price themes are excluded under C1. Not validated until interviews are complete.")
 
-        st.markdown("**From discovery themes to the implemented experience**")
+        st.markdown(
+            '<span style="color:#500C6B; font-weight:600;">From discovery themes to the implemented experience</span>',
+            unsafe_allow_html=True,
+        )
         impl_df = pd.DataFrame(
             [
                 {
