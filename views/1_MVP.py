@@ -1231,9 +1231,15 @@ def _render_calendar(profile: dict) -> None:
                     st.success(f"Added review cue to Step 2 plan: {continuity_notice}")
                 _render_plan_details(plan, profile, history)
             st.divider()
+            # Cache the own-care-plan PDF bytes in session_state so they are computed once
+            # and not re-generated on every download-button click (which triggers a rerun).
+            if "own_care_plan_pdf_bytes" not in st.session_state:
+                st.session_state.own_care_plan_pdf_bytes = export.md_to_pdf_bytes(
+                    _own_plan_pdf_markdown(plan)
+                )
             own_pdf_downloaded = st.download_button(
                 "Download own care plan (PDF)",
-                data=export.md_to_pdf_bytes(_own_plan_pdf_markdown(plan)),
+                data=st.session_state.own_care_plan_pdf_bytes,
                 file_name="own_care_plan.pdf",
                 mime="application/pdf",
                 type="primary",
@@ -2210,10 +2216,14 @@ def _render_decider(profile: dict) -> None:
         st.divider()
         st.markdown("**Session export**")
         st.caption("Download this Insta Talk conversation as a private PDF file.")
-        session_md = _insta_talk_session_markdown()
+        # Cache the Insta Talk session PDF bytes in session_state so they are computed once
+        # and not re-generated on every download-button click (which triggers a rerun).
+        if "insta_talk_session_pdf_bytes" not in st.session_state:
+            session_md = _insta_talk_session_markdown()
+            st.session_state.insta_talk_session_pdf_bytes = export.md_to_pdf_bytes(session_md)
         session_downloaded = st.download_button(
             "Download Insta Talk session (PDF)",
-            data=export.md_to_pdf_bytes(session_md),
+            data=st.session_state.insta_talk_session_pdf_bytes,
             file_name="insta_talk_session.pdf",
             mime="application/pdf",
             type="primary",
