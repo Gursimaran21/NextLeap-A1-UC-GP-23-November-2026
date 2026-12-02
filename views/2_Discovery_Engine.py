@@ -380,6 +380,38 @@ def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
                 st.success("Top quotes as (CSV) is downloaded.")
 
 
+@st.fragment
+def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
+    """Isolated Evidence status download row so clicking a button keeps the page scroll."""
+    e1, e2, _ = st.columns([4, 4, 2], gap="small")
+    with e1:
+        xlsx_clicked = st.download_button(
+            "Download Evidence status as (XLSX)",
+            data=xlsx_bytes,
+            file_name="evidence_status.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="dl_es_xlsx",
+        )
+    with e2:
+        csv_clicked = st.download_button(
+            "Download Evidence status as (CSV)",
+            data=csv_bytes,
+            file_name="evidence_status.csv",
+            mime="text/csv",
+            type="primary",
+            key="dl_es_csv",
+        )
+    if xlsx_clicked or csv_clicked:
+        # Keep both confirmations in the same row under the XLSX button.
+        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        with msg_col:
+            if xlsx_clicked:
+                st.success("Evidence status as (XLSX) is downloaded.")
+            else:
+                st.success("Evidence status as (CSV) is downloaded.")
+
+
 def render() -> None:
     st.markdown(
         """
@@ -404,7 +436,8 @@ def render() -> None:
           }
           /* Keep download buttons clear of their tables and of each other. */
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) {
             display: flex !important;
             gap: 16px !important;
             flex-wrap: nowrap !important;
@@ -412,7 +445,8 @@ def render() -> None:
             margin-top: 16px !important;
           }
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -808,6 +842,11 @@ def render() -> None:
         if not question_df.empty:
             question_df.insert(0, "S.No.", range(1, len(question_df) + 1))
         _html_table(question_df, bold_first=True, body_color="#500C6B")
+        if not question_df.empty:
+            _evidence_status_download_row(
+                _build_xlsx(question_df, sheet_title="Evidence status"),
+                question_df.to_csv(index=False).encode("utf-8-sig"),
+            )
         for q in discovery_questions.build_question_report(results):
             with st.expander(f"{q['id']} · {q['question']}"):
                 st.write("**Status:**", q["status"])
