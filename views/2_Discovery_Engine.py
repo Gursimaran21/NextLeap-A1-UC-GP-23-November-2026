@@ -692,6 +692,37 @@ def _how_it_works_html() -> str:
 
 
 def render() -> None:
+    # Cache the How-it-works PDF bytes in session_state so they are computed once
+    # and not re-generated on every download-button click (which triggers a rerun).
+    if "how_it_works_pdf_bytes" not in st.session_state:
+        how_it_works_md = "\n\n".join(
+            [
+                "# How it works",
+                "",
+                "The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.",
+                "",
+                "## What it does",
+                "",
+                "src/engine.py builds and runs the discovery pipeline against the public corpus. It surfaces questions such as:",
+                "",
+                "- Which themes show up in public feedback?",
+                "- How strong is each theme?",
+                "- What return signals are present?",
+                "- What sentiment is attached?",
+                "- Where do bias or sampling limits appear?",
+                "- Which quotes are worth showcasing?",
+                "",
+                "The finished result is written to outputs/discovery_results.json and is used by the AI Evidence Log view.",
+                "",
+                "## Your AI Discovery Engine in Simple Steps",
+                "",
+                "From public feedback to a grounded discovery report - in six simple steps.",
+                "",
+            ]
+            + [f"### {title}\n{detail}" for _, title, detail in HOW_IT_STEPS]
+        )
+        st.session_state.how_it_works_pdf_bytes = export.md_to_pdf_bytes(how_it_works_md)
+
     st.markdown(
         """
         <style>
@@ -1308,7 +1339,7 @@ def render() -> None:
         )
         works_downloaded = st.download_button(
             "Download Discovery works (PDF)",
-            data=_how_it_works_pdf_bytes(how_it_works_md),
+            data=st.session_state.how_it_works_pdf_bytes,
             file_name="discovery_how_it_works.pdf",
             mime="application/pdf",
             type="primary",
