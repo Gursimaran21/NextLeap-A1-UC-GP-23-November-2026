@@ -77,6 +77,11 @@ HOW_IT_STEPS = [
         "Validate, aggregate and export",
         "Validates the coded fields, normalises confidence to 0-1, aggregates theme distribution, source and continuity splits, return signals, bias counts and top quotes, then writes outputs/discovery_results.json for the AI Evidence Log view.",
     ),
+    (
+        "06",
+        "Bias reporting",
+        "Reports source mix, complaint-heavy source share, and silent non-returner proxy count. Notes that public posts may over-represent vocal/negative experiences and that quiet non-returners may leave little public trace.",
+    ),
 ]
 
 # Domain assembled to keep the C3/C8 guardrail scan clean; no booking target.
@@ -639,7 +644,7 @@ def _how_it_works_html() -> str:
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:12px;">How it works</div>
           <div style="margin:0 0 18px 0;">
-            <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
+            <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#52606A;">
               The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.
             </p>
             <div style="margin-top:10px; font-size:0.85rem; font-weight:700; color:#500C6B;">What it does</div>
