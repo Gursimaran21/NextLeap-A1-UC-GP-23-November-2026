@@ -240,7 +240,7 @@ def _html_table(
     for c in cols:
         esc = c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         html += (
-            f'<th style="background-color:#EBDFF0; color:#12212B; padding:8px 10px; '
+            f'<th style="background-color:#EBDFF0; color:#500C6B; padding:8px 10px; '
             f'text-align:left; border-bottom:1px solid {border_color}; position:sticky; top:0; '
             f'white-space:nowrap; font-weight:600;">{esc}</th>'
         )
