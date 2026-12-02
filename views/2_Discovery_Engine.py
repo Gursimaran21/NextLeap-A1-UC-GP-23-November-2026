@@ -444,6 +444,38 @@ def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> No
                 st.success("Opportunity ranking as (CSV) is downloaded.")
 
 
+@st.fragment
+def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
+    """Isolated Discovery themes download row so clicking keeps the page scroll."""
+    d1, d2, _ = st.columns([4, 4, 2], gap="small")
+    with d1:
+        xlsx_clicked = st.download_button(
+            "Download Discovery themes as (XLSX)",
+            data=xlsx_bytes,
+            file_name="discovery_themes.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="dl_dt_xlsx",
+        )
+    with d2:
+        csv_clicked = st.download_button(
+            "Download Discovery themes as (CSV)",
+            data=csv_bytes,
+            file_name="discovery_themes.csv",
+            mime="text/csv",
+            type="primary",
+            key="dl_dt_csv",
+        )
+    if xlsx_clicked or csv_clicked:
+        # Keep both confirmations in the same row under the XLSX button.
+        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        with msg_col:
+            if xlsx_clicked:
+                st.success("Discovery themes as (XLSX) is downloaded.")
+            else:
+                st.success("Discovery themes as (CSV) is downloaded.")
+
+
 def render() -> None:
     st.markdown(
         """
@@ -470,7 +502,8 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) {
             display: flex !important;
             gap: 16px !important;
             flex-wrap: nowrap !important;
@@ -480,7 +513,8 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -978,7 +1012,12 @@ def render() -> None:
                 for code, implemented_in, detail in IMPLEMENTATION_MAP
             ]
         )
-        _html_table(impl_df)
+        impl_df.insert(0, "S.No.", range(1, len(impl_df) + 1))
+        _html_table(impl_df, bold_first=True, body_color="#500C6B")
+        _discovery_themes_download_row(
+            _build_xlsx(impl_df, sheet_title="Discovery themes"),
+            impl_df.to_csv(index=False).encode("utf-8-sig"),
+        )
         st.caption(
             "Routes and decision events are written to the tool trace. Grounded summaries use the instant local path; "
             "safety and routing stay local. See About Insta Talk & Steps for the full four-step walkthrough."
