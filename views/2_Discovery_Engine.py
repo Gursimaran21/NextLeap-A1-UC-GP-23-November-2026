@@ -748,7 +748,7 @@ def render() -> None:
                 shown = shown.copy()
                 shown.insert(0, "S.No.", range(1, len(shown) + 1))
             st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
-            _html_table(shown, height=520, bold_first=True)
+            _html_table(shown, height=520, bold_first=True, body_color="#500C6B")
             fb_xlsx_bytes = _build_xlsx(shown, sheet_title="Collected feedback")
             fb_csv_bytes = shown.to_csv(index=False).encode("utf-8-sig")
             _feedback_download_row(fb_xlsx_bytes, fb_csv_bytes)
