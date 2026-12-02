@@ -11,7 +11,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src import config, discovery_questions, engine, eval as eval_mod, ingest, llm, opportunity, taxonomy
+from src import config, discovery_questions, engine, eval as eval_mod, export, ingest, llm, opportunity, taxonomy
 
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-7.png"
@@ -1273,14 +1273,42 @@ def render() -> None:
     with st.container(border=True):
         st.markdown(_how_it_works_html(), unsafe_allow_html=True)
 
-        download_clicked = st.download_button(
-            "Download Discovery results (PDF)",
-            data=json.dumps(results, indent=2, ensure_ascii=False).encode("utf-8"),
-            file_name="discovery_results.json",
-            mime="application/json",
+        how_it_works_md = "\n\n".join(
+            [
+                "# How it works",
+                "",
+                "The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.",
+                "",
+                "## What it does",
+                "",
+                "src/engine.py builds and runs the discovery pipeline against the public corpus. It surfaces questions such as:",
+                "",
+                "- Which themes show up in public feedback?",
+                "- How strong is each theme?",
+                "- What return signals are present?",
+                "- What sentiment is attached?",
+                "- Where do bias or sampling limits appear?",
+                "- Which quotes are worth showcasing?",
+                "",
+                "The finished result is written to outputs/discovery_results.json and is used by the AI Evidence Log view.",
+                "",
+                "## Your AI Discovery Engine in Simple Steps",
+                "",
+                "From public feedback to a grounded discovery report - in six simple steps.",
+                "",
+            ]
+            + [f"### {title}\n{detail}" for _, title, detail in HOW_IT_STEPS]
         )
-        if download_clicked:
-            st.success("Discovery results (PDF) is downloaded.")
+        works_downloaded = st.download_button(
+            "Download Discovery works (PDF)",
+            data=export.md_to_pdf_bytes(how_it_works_md),
+            file_name="discovery_how_it_works.pdf",
+            mime="application/pdf",
+            type="primary",
+            width="content",
+        )
+        if works_downloaded:
+            st.success("Discovery works (PDF) is downloaded.")
 
 
 render()
