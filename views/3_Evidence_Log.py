@@ -32,8 +32,8 @@ def _header_html() -> str:
 
 def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
-    st.success("Anyone with the link can view - no login.")
     st.caption("Public evidence log: sources, golden-set evaluation, corrections, and bias handling.")
+    st.success("Anyone with the link can view - no login.")
 
     config.ensure_dirs()
     sample_path = config.DATA_DIR / "public_corpus_sample.csv"
