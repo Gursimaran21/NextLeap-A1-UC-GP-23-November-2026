@@ -419,7 +419,7 @@ def render() -> None:
 
     cov_path = config.OUTPUTS_DIR / "source_availability.json"
     if cov_path.exists():
-        st.subheader("Public source availability")
+        st.markdown('<h3 style="color:#500C6B;">Public source availability</h3>', unsafe_allow_html=True)
         cov = json.loads(cov_path.read_text(encoding="utf-8"))
         cov_df = pd.DataFrame(cov.get("rows", []))
         if not cov_df.empty:
