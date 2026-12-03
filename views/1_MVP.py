@@ -1111,7 +1111,7 @@ def _render_calendar(profile: dict) -> None:
     )
 
     with st.expander("1. Guided intake - 3 quick questions", expanded=bool(st.session_state.get("mvp_intake_edit"))):
-        st.markdown('<p style="color:#500C6B;">Next-cycle care plan (guidance only)</p>', unsafe_allow_html=True)
+        st.markdown('<h3 style="color:#500C6B;">Next-cycle care plan (guidance only)</h3>', unsafe_allow_html=True)
         st.caption(
             "Based only on the service you say you completed and public guidance. "
             "No prices, availability, messages, or account access."
