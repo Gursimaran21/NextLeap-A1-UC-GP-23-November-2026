@@ -191,7 +191,7 @@ def render() -> None:
             st.markdown(
                 f"""<div style="color:#500C6B;">
                     <div style="font-size:0.875rem; line-height:1.4;">{label}</div>
-                    <div style="font-size:2rem; font-weight:600; line-height:1.2;">{html.escape(str(value))}</div>
+                    <div style="font-size:2rem; font-weight:400; line-height:1.2;">{html.escape(str(value))}</div>
                 </div>""",
                 unsafe_allow_html=True,
             )
@@ -393,7 +393,7 @@ def render() -> None:
             st.markdown(
                 f"""<div style="color:#500C6B;">
                     <div style="font-size:0.8rem; line-height:1.4;">{html.escape(str(label))}</div>
-                    <div style="font-size:1.6rem; font-weight:600; line-height:1.2;">{html.escape(str(value))}</div>
+                    <div style="font-size:1.6rem; font-weight:400; line-height:1.2;">{html.escape(str(value))}</div>
                 </div>""",
                 unsafe_allow_html=True,
             )
