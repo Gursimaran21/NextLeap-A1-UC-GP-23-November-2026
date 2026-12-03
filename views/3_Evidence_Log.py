@@ -415,6 +415,43 @@ def render() -> None:
         )
         st.altair_chart(mix_chart, use_container_width=True)
 
+        bias_view_df = mix_df.copy()
+        if not bias_view_df.empty:
+            bias_view_df.insert(0, "S.No.", range(1, len(bias_view_df) + 1))
+        _html_table(bias_view_df, bold_first=True, body_color="#500C6B")
+        st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+        bias_xlsx_bytes = _build_xlsx(bias_view_df, sheet_title="Bias handling")
+        bias_csv_bytes = bias_view_df.to_csv(index=False).encode("utf-8-sig")
+        with st.container(horizontal=True, gap="small"):
+            if st.download_button(
+                "Download Bias handling (XLSX)",
+                data=bias_xlsx_bytes,
+                file_name="bias_handling.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key="bias_dl_xlsx",
+            ):
+                st.session_state["bias_xlsx_downloaded"] = True
+                st.session_state["bias_csv_downloaded"] = False
+            if st.download_button(
+                "Download Bias handling (CSV)",
+                data=bias_csv_bytes,
+                file_name="bias_handling.csv",
+                mime="text/csv",
+                type="primary",
+                key="bias_dl_csv",
+            ):
+                st.session_state["bias_csv_downloaded"] = True
+                st.session_state["bias_xlsx_downloaded"] = False
+
+        mbias, _ = st.columns([3, 5], gap="small")
+        with mbias:
+            if st.session_state.get("bias_xlsx_downloaded"):
+                st.success("Bias handling (XLSX) is downloaded.")
+            elif st.session_state.get("bias_csv_downloaded"):
+                st.success("Bias handling (CSV) is downloaded.")
+
     st.warning(bias.get("limitation", ""))
 
     cov_path = config.OUTPUTS_DIR / "source_availability.json"
