@@ -1336,7 +1336,7 @@ def _render_calendar(profile: dict) -> None:
 
 
     with st.expander("2. Build your own care plan", expanded=bool(st.session_state.get("mvp_continuity_review_notice"))):
-        st.markdown("### Build your own care plan")
+        st.markdown('<h3 style="color:#500C6B;">Build your own care plan</h3>', unsafe_allow_html=True)
         st.caption(
             "Use your saved home details and public timing guidance to build private planning cues. "
             "No prices, availability, messages, or account access."
