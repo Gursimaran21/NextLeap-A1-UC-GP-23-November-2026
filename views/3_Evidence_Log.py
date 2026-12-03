@@ -139,32 +139,16 @@ def render() -> None:
     st.markdown('<h3 style="color:#500C6B;">Golden set</h3>', unsafe_allow_html=True)
 
     st.caption("20 rows. Choose a fixed theme and return signal for every row, then save. Nothing is auto-labelled.")
-    editor = st.data_editor(
-        golden,
-        key="golden_editor",
-        width="stretch",
-        hide_index=True,
-        column_config={
-            "item_id": st.column_config.TextColumn("item_id", disabled=True),
-            "text": st.column_config.TextColumn("text", disabled=True, width="large"),
-            "human_primary_theme": st.column_config.SelectboxColumn(
-                "human_primary_theme", options=["TODO"] + [str(c) for c in config.THEME_CODES]
-            ),
-            "human_return_signal": st.column_config.SelectboxColumn(
-                "human_return_signal", options=["TODO"] + [str(s) for s in config.RETURN_SIGNALS]
-            ),
-            "human_note": st.column_config.TextColumn("human_note"),
-        },
-    )
 
-    golden_view_df = editor.copy()
+    golden_view_df = golden.copy()
     if not golden_view_df.empty:
         golden_view_df.insert(0, "S.No.", range(1, len(golden_view_df) + 1))
     _html_table(golden_view_df, bold_first=True, body_color="#500C6B")
+    st.write("")
 
     xlsx_bytes = _build_xlsx(golden_view_df, sheet_title="Golden set")
     csv_bytes = golden_view_df.to_csv(index=False).encode("utf-8-sig")
-    d1, d2, _ = st.columns([1, 1, 6], gap="small")
+    d1, d2, _ = st.columns([2, 2, 4], gap="small")
     with d1:
         if st.download_button(
             "Download Golden set (XLSX)",
@@ -195,14 +179,14 @@ def render() -> None:
         elif st.session_state.get("golden_csv_downloaded"):
             st.success("Golden set (CSV) is downloaded.")
     if st.button("Save golden labels"):
-        bad = editor[
-            (~editor["human_primary_theme"].isin(set(config.THEME_CODES)))
-            | (~editor["human_return_signal"].isin(set(config.RETURN_SIGNALS)))
+        bad = golden[
+            (~golden["human_primary_theme"].isin(set(config.THEME_CODES)))
+            | (~golden["human_return_signal"].isin(set(config.RETURN_SIGNALS)))
         ]
-        if len(editor) != config.GOLDEN_N or not bad.empty:
+        if len(golden) != config.GOLDEN_N or not bad.empty:
             st.error(f"Need all {config.GOLDEN_N} rows labelled with valid codes; {len(bad)} rows are still invalid.")
         else:
-            editor.to_csv(config.GOLDEN, index=False)
+            golden.to_csv(config.GOLDEN, index=False)
             st.session_state.pop("eval_result", None)
             st.success("Golden labels saved. Agreement metrics are now computed from real human labels.")
             st.rerun()
