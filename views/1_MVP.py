@@ -1407,6 +1407,7 @@ def _reset_leading_check(keys: tuple[str, str, str], event: str) -> None:
     st.session_state.get("mvp_leading", {}).pop(event, None)
     st.session_state.pop(f"{event}_answers", None)
     st.session_state.pop("mvp_continuity_check_answers", None)
+    st.rerun()
 
 
 def _leading_check(
