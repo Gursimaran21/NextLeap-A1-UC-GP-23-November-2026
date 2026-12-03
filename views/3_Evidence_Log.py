@@ -181,9 +181,19 @@ def render() -> None:
     corr = eval_mod.corrections()
 
     c1, c2, c3 = st.columns(3)
-    c1.metric("Labelled rows", f"{eval_result.get('n_labelled', 0)}/{eval_result.get('n_required', config.GOLDEN_N)}")
-    c2.metric("Agreement", f"{eval_result.get('agreement_pct', 'N/A')}%")
-    c3.metric("Return-signal agreement", f"{eval_result.get('return_signal_agreement_pct', 'N/A')}%")
+    for col, label, value in [
+        (c1, "Labelled rows", f"{eval_result.get('n_labelled', 0)}/{eval_result.get('n_required', config.GOLDEN_N)}"),
+        (c2, "Agreement", f"{eval_result.get('agreement_pct', 'N/A')}%"),
+        (c3, "Return-signal agreement", f"{eval_result.get('return_signal_agreement_pct', 'N/A')}%"),
+    ]:
+        with col:
+            st.markdown(
+                f"""<div style="color:#500C6B;">
+                    <div style="font-size:0.875rem; line-height:1.4;">{label}</div>
+                    <div style="font-size:2rem; font-weight:600; line-height:1.2;">{html.escape(str(value))}</div>
+                </div>""",
+                unsafe_allow_html=True,
+            )
     st.info(eval_result.get("message", "Evaluation computed from available golden labels."))
 
     st.subheader("Sources & volume")
