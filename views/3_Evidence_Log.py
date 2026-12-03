@@ -345,7 +345,7 @@ def render() -> None:
     else:
         st.warning("Confusion matrix will appear after golden set is fully labelled.")
 
-    st.subheader("Corrections")
+    st.markdown('<h3 style="color:#500C6B;">Corrections</h3>', unsafe_allow_html=True)
     for c in corr:
         with st.container(border=True):
             st.markdown(f"**{c.get('item_id')}**")
