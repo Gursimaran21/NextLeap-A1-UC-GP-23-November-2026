@@ -538,22 +538,20 @@ def render() -> None:
     )
 
     md = eval_mod.render_evidence_md(results, eval_result, corr)
-    st.download_button(
-        "Download evidence_log.md",
-        data=md.encode("utf-8"),
-        file_name="evidence_log.md",
-        mime="text/markdown",
-    )
     try:
         pdf_bytes = md_to_pdf_bytes(md)
-        st.download_button(
-            "Download evidence_log.pdf",
+        if st.download_button(
+            "Download Evidence log (PDF)",
             data=pdf_bytes,
             file_name="evidence_log.pdf",
             mime="application/pdf",
-        )
+            type="primary",
+        ):
+            st.session_state["evidence_pdf_downloaded"] = True
+        if st.session_state.get("evidence_pdf_downloaded"):
+            st.success("Evidence log (PDF) is downloaded.")
     except Exception as e:
-        st.info(f"PDF export unavailable in this environment: {e}. MD download is available.")
+        st.info(f"PDF export unavailable in this environment: {e}.")
 
 
 render()
