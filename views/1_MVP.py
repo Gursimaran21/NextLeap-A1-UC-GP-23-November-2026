@@ -811,6 +811,88 @@ def _own_plan_pdf_markdown(plan: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _html_table(
+    df: pd.DataFrame,
+    height: int | None = None,
+    border_color: str = "#E6D9EA",
+    bold_first: bool = False,
+    body_color: str | None = None,
+) -> None:
+    """Render a DataFrame as an HTML table with a guaranteed #EBDFF0 header row."""
+    if df is None or (hasattr(df, "empty") and df.empty):
+        st.info("No rows to display.")
+        return
+    cols = [str(c) for c in df.columns]
+    wrap_style = (
+        f"max-height: {height}px; overflow: auto; border: 1px solid #E6D9EA; border-radius: 8px;"
+        if height
+        else "border: 1px solid #E6D9EA; border-radius: 8px;"
+    )
+    html_table = f'<div style="{wrap_style}"><table style="width:100%; border-collapse:collapse; font-size:0.85rem; border:1px solid {border_color};">'
+    html_table += "<thead><tr>"
+    for c in cols:
+        esc = html.escape(c)
+        html_table += (
+            f'<th style="background-color:#EBDFF0; color:#500C6B; padding:8px 10px; '
+            f'text-align:left; border-bottom:1px solid {border_color}; position:sticky; top:0; '
+            f'white-space:nowrap; font-weight:600;">{esc}</th>'
+        )
+    html_table += "</tr></thead><tbody>"
+    for _, row in df.iterrows():
+        html_table += "<tr>"
+        for idx, c in enumerate(cols):
+            val = row[c]
+            if isinstance(val, float) and pd.isna(val):
+                val = ""
+            elif val is None:
+                val = ""
+            else:
+                val = str(val)
+            val = html.escape(val)
+            bold = "font-weight:700;" if (bold_first and idx == 0) else ""
+            color = f"color:{body_color};" if body_color else ""
+            html_table += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5; {bold}{color}">{val}</td>'
+        html_table += "</tr>"
+    html_table += "</tbody></table></div>"
+    st.markdown(html_table, unsafe_allow_html=True)
+
+
+def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
+    """Build a simple XLSX file from a DataFrame."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = sheet_title[:31]
+    header_fill = PatternFill("solid", fgColor="EBDFF0")
+    header_font = Font(color="500C6B", bold=True)
+    border = Border(
+        left=Side(style="thin", color="E6D9EA"),
+        right=Side(style="thin", color="E6D9EA"),
+        top=Side(style="thin", color="E6D9EA"),
+        bottom=Side(style="thin", color="E6D9EA"),
+    )
+    for col_idx, col in enumerate(df.columns, start=1):
+        cell = ws.cell(row=1, column=col_idx, value=str(col))
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+        cell.border = border
+    for row_idx, row in enumerate(df.itertuples(index=False), start=2):
+        for col_idx, val in enumerate(row, start=1):
+            cell = ws.cell(row=row_idx, column=col_idx, value="" if pd.isna(val) else val)
+            cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+            cell.border = border
+            cell.font = Font(color="500C6B")
+    for col in ws.columns:
+        max_len = max((len(str(c.value)) for c in col if c.value), default=10)
+        ws.column_dimensions[col[0].column_letter].width = min(max(max_len + 2, 12), 40)
+    buf = BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
 def _render_plan_details(
     plan: list[dict],
     profile: dict,
@@ -905,9 +987,47 @@ def _render_plan_details(
 
     with st.expander("Understand service categories", key=f"understand_categories_{summary_key}"):
         guide_df = pd.DataFrame(mvp.category_guide())
-        st.dataframe(guide_df, width="stretch", hide_index=True)
+        guide_df.insert(0, "S.No.", range(1, len(guide_df) + 1))
+        _html_table(guide_df, bold_first=True, body_color="#500C6B")
         if summary_key != "mvp_plan_summary":
             st.caption("Category descriptions use public information. No external action is taken from this page.")
+
+        st.write("")
+        xlsx_bytes = _build_xlsx(guide_df, sheet_title="Service categories")
+        csv_bytes = guide_df.to_csv(index=False).encode("utf-8-sig")
+        d1, d2, _ = st.columns([1, 1, 6], gap="small")
+        xlsx_key = f"svc_xlsx_{summary_key}"
+        csv_key = f"svc_csv_{summary_key}"
+        with d1:
+            if st.download_button(
+                "Download service categories (XLSX)",
+                data=xlsx_bytes,
+                file_name="service_categories.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key=f"dl_svc_xlsx_{summary_key}",
+                width="content",
+            ):
+                st.session_state[xlsx_key] = True
+                st.session_state[csv_key] = False
+        with d2:
+            if st.download_button(
+                "Download service categories (CSV)",
+                data=csv_bytes,
+                file_name="service_categories.csv",
+                mime="text/csv",
+                type="primary",
+                key=f"dl_svc_csv_{summary_key}",
+                width="content",
+            ):
+                st.session_state[csv_key] = True
+                st.session_state[xlsx_key] = False
+        m1, _ = st.columns([2, 6], gap="small")
+        with m1:
+            if st.session_state.get(xlsx_key):
+                st.success("Service categories (XLSX) is downloaded.")
+            elif st.session_state.get(csv_key):
+                st.success("Service categories (CSV) is downloaded.")
 
 
 def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
