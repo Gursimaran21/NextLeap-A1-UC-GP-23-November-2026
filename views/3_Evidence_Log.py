@@ -379,7 +379,7 @@ def render() -> None:
             unsafe_allow_html=True,
         )
 
-    st.subheader("Bias handling")
+    st.markdown('<h3 style="color:#500C6B;">Bias handling</h3>', unsafe_allow_html=True)
     bias = results.get("bias_report", {})
     st.write(bias)
     st.warning(bias.get("limitation", ""))
