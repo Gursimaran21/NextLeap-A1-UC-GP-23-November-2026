@@ -240,12 +240,23 @@ def render() -> None:
         elif st.session_state.get("src_vol_csv_downloaded"):
             st.success("Source & volume (CSV) is downloaded.")
 
-    st.write({
-        "rows_loaded": corpus.get("rows_loaded"),
-        "rows_kept": corpus.get("rows_kept"),
-        "redactions": corpus.get("redactions"),
-        "illustrative": corpus.get("illustrative"),
-    })
+    summary_df = pd.DataFrame([
+        {"Metric": "Rows loaded", "Value": int(corpus.get("rows_loaded") or 0)},
+        {"Metric": "Rows kept", "Value": int(corpus.get("rows_kept") or 0)},
+        {"Metric": "Redactions", "Value": int(corpus.get("redactions") or 0)},
+    ])
+    chart = (
+        alt.Chart(summary_df)
+        .mark_bar(color="#500C6B")
+        .encode(
+            x=alt.X("Metric:N", sort=None, title=None, axis=alt.Axis(labelColor="#500C6B", titleColor="#500C6B")),
+            y=alt.Y("Value:Q", title="Count", axis=alt.Axis(labelColor="#500C6B", titleColor="#500C6B")),
+            tooltip=["Metric", "Value"],
+        )
+        .properties(height=260)
+    )
+    st.altair_chart(chart, use_container_width=True)
+    st.caption(f"Illustrative: {corpus.get('illustrative')}")
 
     st.subheader("MVP implementation evidence (local, session-only)")
     st.markdown(
