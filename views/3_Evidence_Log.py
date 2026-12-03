@@ -398,6 +398,8 @@ def render() -> None:
                 unsafe_allow_html=True,
             )
 
+    st.markdown("<div style='height:48px'></div>", unsafe_allow_html=True)
+
     source_mix = bias.get("source_mix", {}) or {}
     if source_mix:
         mix_df = pd.DataFrame([{"Source": k, "Count": v} for k, v in source_mix.items()])
