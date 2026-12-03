@@ -1020,12 +1020,11 @@ def _render_plan_details(
             ):
                 st.session_state[csv_key] = True
                 st.session_state[xlsx_key] = False
-        m1, _ = st.columns([2, 6], gap="small")
-        with m1:
-            if st.session_state.get(xlsx_key):
-                st.success("Service categories (XLSX) is downloaded.")
-            elif st.session_state.get(csv_key):
-                st.success("Service categories (CSV) is downloaded.")
+        svc_download_message = st.empty()
+        if st.session_state.get(xlsx_key):
+            svc_download_message.success("Service categories (XLSX) is downloaded.")
+        elif st.session_state.get(csv_key):
+            svc_download_message.success("Service categories (CSV) is downloaded.")
 
 
 def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
