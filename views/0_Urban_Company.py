@@ -91,7 +91,7 @@ def _header_html() -> str:
         '<div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">'
         f'<img src="data:image/jpeg;base64,{encoded}" alt="Urban Company logo" '
         'style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" />'
-        '<h1 style="margin:0; line-height:1.2; font-size:2.25rem;">'
+        '<h1 style="margin:0; line-height:1.2; font-size:2.25rem; color:#500C6B;">'
         "Urban Company</h1>"
         "</div>"
     )
@@ -138,7 +138,7 @@ def _about_html() -> str:
         <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                     padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                     text-transform:uppercase; font-weight:700; margin-bottom:12px;">Urban Company</div>
-        <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+        <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
           About Us
         </h2>
         <p style="margin:0 0 10px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
@@ -152,7 +152,7 @@ def _about_html() -> str:
         </p>
         <div style="margin-bottom:14px;">{positioning_html}</div>
         <div style="margin-bottom:12px;">
-          <div style="font-size:12px; font-weight:700; color:#12212B;">Core consumer service categories</div>
+          <div style="font-size:12px; font-weight:700; color:#500C6B;">Core consumer service categories</div>
           <ul style="margin:6px 0 0 18px; padding:0; font-size:12px; line-height:1.55; color:#52606A;">
             {service_point_html}
           </ul>
@@ -192,7 +192,7 @@ def _our_business_html() -> str:
                         <span style="display:inline-flex; align-items:center; justify-content:center;
                                      padding:4px 10px; border-radius:999px; background:#500C6B; color:#ffffff;
                                      font-size:11px; font-weight:700;">{i + 1:02d}</span>
-                        <div style="margin-top:6px; font-size:13px; font-weight:700; color:#12212B;">
+                        <div style="margin-top:6px; font-size:13px; font-weight:700; color:#500C6B;">
                           {title}
                         </div>
                         <div style="margin-top:6px; font-size:12px; line-height:1.5; color:#52606A;">
@@ -213,7 +213,7 @@ def _our_business_html() -> str:
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                           text-transform:uppercase; font-weight:700; margin-bottom:12px;">Business Units</div>
-              <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+              <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
                 Our Business
               </h2>
               <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;">
@@ -243,7 +243,7 @@ def _home_services_html() -> str:
                           <img src="data:image/svg+xml;base64,{encoded}" alt="{alt}"
                                style="width:30px; height:30px; object-fit:contain;" />
                         </div>
-                        <div style="font-size:13px; font-weight:700; color:#12212B; line-height:1.35;">
+                        <div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">
                           {title}
                         </div>
                       </div>
@@ -264,7 +264,7 @@ def _home_services_html() -> str:
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                           text-transform:uppercase; font-weight:700; margin-bottom:12px;">Home Services</div>
-              <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+              <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
                 Home Services at your Doorstep
               </h2>
               <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
@@ -298,7 +298,7 @@ def _at_a_glance_html() -> str:
                     <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;
                                 padding:18px; text-align:center;">
                       <div style="font-size:2rem; font-weight:700; color:#500C6B; line-height:1.1;">{value}</div>
-                      <div style="margin-top:8px; font-size:13px; font-weight:700; color:#12212B;">{label}</div>
+                      <div style="margin-top:8px; font-size:13px; font-weight:700; color:#500C6B;">{label}</div>
                     </div>
                     """
                 ).strip().splitlines()
@@ -313,7 +313,7 @@ def _at_a_glance_html() -> str:
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                           text-transform:uppercase; font-weight:700; margin-bottom:12px;">Key Figures</div>
-              <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+              <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
                 At a Glance
               </h2>
               <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
