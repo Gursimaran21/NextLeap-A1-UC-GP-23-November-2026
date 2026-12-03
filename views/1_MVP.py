@@ -1125,7 +1125,7 @@ def _render_calendar(profile: dict) -> None:
     """,
     unsafe_allow_html=True,
 )
-st.markdown('<h3 style="color:#500C6B;">Next-cycle care plan (guidance only)</h3>', unsafe_allow_html=True)
+        st.markdown('<h3 style="color:#500C6B;">Next-cycle care plan (guidance only)</h3>', unsafe_allow_html=True)
         st.caption(
             "Based only on the service you say you completed and public guidance. "
             "No prices, availability, messages, or account access."
