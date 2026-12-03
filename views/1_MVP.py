@@ -522,15 +522,6 @@ def _render_profile() -> dict:
                         default=[d for d in default_list if d in opts],
                         key=widget_key,
                     )
-                else:
-                    default_list = default if isinstance(default, list) else []
-                    profile[qid] = st.multiselect(
-                        label,
-                        opts,
-                        default=[d for d in default_list if d in opts],
-                        key=widget_key,
-                    )
-
         st.markdown("---")
         st.markdown('<h3 style="color:#500C6B;">02 - Household service history</h3>', unsafe_allow_html=True)
         st.caption("Relative timing only. Leave as 'Not sure' if you do not remember.")
