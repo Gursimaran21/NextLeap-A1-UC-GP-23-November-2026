@@ -50,7 +50,6 @@ def render() -> None:
 
     st.subheader("Golden set")
 
-    st.subheader("Label the golden set here")
     st.caption("20 rows. Choose a fixed theme and return signal for every row, then save. Nothing is auto-labelled.")
     editor = st.data_editor(
         golden,
