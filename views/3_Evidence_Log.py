@@ -194,6 +194,7 @@ def render() -> None:
                 </div>""",
                 unsafe_allow_html=True,
             )
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     st.info(eval_result.get("message", "Evaluation computed from available golden labels."))
 
     st.subheader("Sources & volume")
