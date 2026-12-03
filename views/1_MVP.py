@@ -2718,12 +2718,16 @@ def _render_reflection() -> None:
 
     aftercare = st.session_state.get("mvp_aftercare_result")
     if aftercare:
+        st.markdown(
+            '<style>div[data-testid="stElementContainer"]:has(.aftercare-marker) + div[data-testid="stExpander"] summary p { color:#500C6B !important; }</style><span class="aftercare-marker"></span>',
+            unsafe_allow_html=True,
+        )
         with st.expander("Aftercare check result", expanded=True):
             st.info(insta_talk.guard(str(aftercare.get("reason", ""))))
             if aftercare.get("steps"):
-                st.markdown("**Private aftercare checklist:**")
+                st.markdown('<span style="color:#500C6B;"><strong>Private aftercare checklist:</strong></span>', unsafe_allow_html=True)
                 for step in aftercare["steps"]:
-                    st.markdown(f"- {step}")
+                    st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(step))}</span>", unsafe_allow_html=True)
 
     ref = st.session_state.get("mvp_reflection")
     cont = st.session_state.get("mvp_continuity")
