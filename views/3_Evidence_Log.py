@@ -480,7 +480,44 @@ def render() -> None:
                     </div>""",
                     unsafe_allow_html=True,
                 )
-        st.dataframe(pd.DataFrame(audit.get("rows", [])), width="stretch", hide_index=True)
+        audit_df = pd.DataFrame(audit.get("rows", []))
+        audit_view_df = audit_df.copy()
+        if not audit_view_df.empty:
+            audit_view_df.insert(0, "S.No.", range(1, len(audit_view_df) + 1))
+        audit_height = 520 if len(audit_view_df.columns) > 11 else None
+        _html_table(audit_view_df, height=audit_height, bold_first=True, body_color="#500C6B")
+        st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+        audit_xlsx_bytes = _build_xlsx(audit_view_df, sheet_title="AI tool-choice audit")
+        audit_csv_bytes = audit_view_df.to_csv(index=False).encode("utf-8-sig")
+        with st.container(horizontal=True, gap="small"):
+            if st.download_button(
+                "Download AI tool-choice audit (XLSX)",
+                data=audit_xlsx_bytes,
+                file_name="ai_tool_choice_audit.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key="audit_dl_xlsx",
+            ):
+                st.session_state["audit_xlsx_downloaded"] = True
+                st.session_state["audit_csv_downloaded"] = False
+            if st.download_button(
+                "Download AI tool-choice audit (CSV)",
+                data=audit_csv_bytes,
+                file_name="ai_tool_choice_audit.csv",
+                mime="text/csv",
+                type="primary",
+                key="audit_dl_csv",
+            ):
+                st.session_state["audit_csv_downloaded"] = True
+                st.session_state["audit_xlsx_downloaded"] = False
+
+        maudit, _ = st.columns([3, 5], gap="small")
+        with maudit:
+            if st.session_state.get("audit_xlsx_downloaded"):
+                st.success("AI tool-choice audit (XLSX) is downloaded.")
+            elif st.session_state.get("audit_csv_downloaded"):
+                st.success("AI tool-choice audit (CSV) is downloaded.")
         st.caption(audit.get("limitation", ""))
 
     st.subheader("Limitations")
