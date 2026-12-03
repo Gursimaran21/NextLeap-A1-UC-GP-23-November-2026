@@ -1257,6 +1257,28 @@ def _render_calendar(profile: dict) -> None:
         plan = list(st.session_state.get("mvp_plan", []))
         continuity_notice = str(st.session_state.get("mvp_continuity_review_notice", "") or "").strip()
         if plan:
+            # Planning cues display with #500C6B text color
+            st.markdown(
+                """
+                <style>
+                /* Planning cues expander styling */
+                .planning-cues-expander .streamlit-expanderContent {
+                    color:#500C6B !important;
+                }
+                .planning-cues-expander .streamlit-expanderHeader {
+                    color:#500C6B !important;
+                    font-weight:600;
+                }
+                .planning-cues-expander .stMetric label {
+                    color:#500C6B !important;
+                }
+                .planning-cues-expander .stMetric value {
+                    color:#500C6B !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
             with st.expander("Planning cues", expanded=True):
                 if continuity_notice:
                     st.success(f"Added review cue to Step 2 plan: {continuity_notice}")
