@@ -176,25 +176,6 @@ def render() -> None:
             st.success("Golden set (XLSX) is downloaded.")
         elif st.session_state.get("golden_csv_downloaded"):
             st.success("Golden set (CSV) is downloaded.")
-    if st.button("Save golden labels"):
-        bad = golden[
-            (~golden["human_primary_theme"].isin(set(config.THEME_CODES)))
-            | (~golden["human_return_signal"].isin(set(config.RETURN_SIGNALS)))
-        ]
-        if len(golden) != config.GOLDEN_N or not bad.empty:
-            st.error(f"Need all {config.GOLDEN_N} rows labelled with valid codes; {len(bad)} rows are still invalid.")
-        else:
-            golden.to_csv(config.GOLDEN, index=False)
-            st.session_state.pop("eval_result", None)
-            st.success("Golden labels saved. Agreement metrics are now computed from real human labels.")
-            st.rerun()
-
-    if st.button("Recompute agreement"):
-        if not config.DISCOVERY_JSON.exists():
-            engine.run(sample_path, llm=None, out_path=config.OUTPUTS_DIR / "discovery_results_sample.json")
-        coded = pd.DataFrame(results.get("items", []))
-        golden = eval_mod.load_golden()
-        st.session_state["eval_result"] = eval_mod.evaluate(coded, golden)
 
     eval_result = st.session_state.get("eval_result") or eval_mod.evaluate(coded, golden)
     corr = eval_mod.corrections()
