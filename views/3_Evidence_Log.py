@@ -463,7 +463,7 @@ def render() -> None:
 
     audit_path = config.OUTPUTS_DIR / "audit_results.json"
     if audit_path.exists():
-        st.subheader("AI tool-choice audit (system self-check)")
+        st.markdown('<h3 style="color:#500C6B;">AI tool-choice audit (system self-check)</h3>', unsafe_allow_html=True)
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         a1, a2, a3, a4 = st.columns(4)
         a1.metric("Tool accuracy", f"{audit.get('tool_accuracy_pct')}%")
