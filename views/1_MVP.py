@@ -2483,15 +2483,20 @@ def _render_decider(profile: dict) -> None:
                         f"Route: {m.get('route','')} · Confidence: {m.get('confidence','')}"
                     )
                     if m.get("clarifying_questions"):
-                        st.markdown("**Clarifying questions:**")
+                        st.markdown('<span style="color:#500C6B;"><strong>Clarifying questions:</strong></span>', unsafe_allow_html=True)
                         for q in m["clarifying_questions"]:
-                            st.markdown(f"- {q}")
+                            st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(q))}</span>", unsafe_allow_html=True)
                         pending = st.session_state.get("mvp_pending_clarification")
                         if pending and idx == len(st.session_state.mvp_chat) - 1:
+                            st.markdown(
+                                '<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">Your answer (in your own words)</div>',
+                                unsafe_allow_html=True,
+                            )
                             answer = st.text_input(
                                 "Your answer (in your own words)",
                                 key="clarify_answer",
                                 placeholder="e.g., Kitchen socket needs fixing",
+                                label_visibility="collapsed",
                             )
                             with st.container(horizontal=True, gap="small"):
                                 if st.button(
