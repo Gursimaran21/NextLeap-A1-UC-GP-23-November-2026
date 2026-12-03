@@ -1098,7 +1098,7 @@ def _build_own_plan(profile: dict, history: dict) -> None:
 
 
 def _render_calendar(profile: dict) -> None:
-    st.subheader("Step 2: Your next 90 days")
+    st.markdown('<h3 style="color:#500C6B;">Step 2: Your next 90 days</h3>', unsafe_allow_html=True)
     st.caption("A private plan built from your household history and public guidance. Planning cues only; no service is required by this plan.")
 
     care = st.session_state.get("mvp_care_plan")
