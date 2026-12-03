@@ -1262,6 +1262,7 @@ def render() -> None:
             opp_cols = ["rank", "theme_code", "share_pct", "stage", "reach_0_5", "influenceability_0_5",
                         "metric_link_0_5", "evidence_strength_0_5", "score", "status"]
             opp_table_df = opp[opp_cols]
+            opp_table_df.insert(0, "S.No.", range(1, len(opp_table_df) + 1))
             _html_table(opp_table_df, bold_first=True, body_color="#500C6B")
             _opportunity_ranking_download_row(
                 _build_xlsx(opp_table_df, sheet_title="Opportunity ranking"),
