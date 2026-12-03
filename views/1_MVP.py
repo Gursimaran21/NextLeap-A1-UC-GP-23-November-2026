@@ -300,6 +300,7 @@ def _init_state() -> None:
         "mvp_edit_guided_notice": False,
         "intake_service": insta_talk.CARE_PLAN_CATEGORIES[0],
         "mvp_leading": {},
+        "mvp_leading_versions": {},
         "mvp_reflection_text": "",
         "mvp_reflection_seq": 0,
         "mvp_saved_service_details": None,
@@ -1402,8 +1403,13 @@ def _log_leading_indicator(event: str, flow: str, fields: dict, quiet: bool = Fa
 
 def _reset_leading_check(keys: tuple[str, str, str], event: str) -> None:
     """Reset one quick check's answers and its saved local record."""
+    versions = st.session_state.setdefault("mvp_leading_versions", {})
+    versions[event] = versions.get(event, 0) + 1
     for key in keys:
         st.session_state.pop(key, None)
+        # also pop any versioned keys
+        for i in range(versions[event]):
+            st.session_state.pop(f"{key}_v{i}", None)
     st.session_state.get("mvp_leading", {}).pop(event, None)
     st.session_state.pop(f"{event}_answers", None)
     st.session_state.pop("mvp_continuity_check_answers", None)
@@ -1434,10 +1440,12 @@ def _leading_check(
             unsafe_allow_html=True,
         )
         st.markdown('<span style="color:#500C6B;"><b>Quick intake check</b></span>', unsafe_allow_html=True)
+        ver = st.session_state.setdefault("mvp_leading_versions", {}).get(event, 0)
+        vkeys = tuple(f"{k}_v{ver}" for k in keys)
         numbered_labels = tuple(f"{i}. {label}" for i, label in enumerate(labels, 1))
-        first = st.radio(numbered_labels[0], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[0])
-        second = st.radio(numbered_labels[1], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[1])
-        third = st.slider(numbered_labels[2], 1, 5, 3, key=keys[2])
+        first = st.radio(numbered_labels[0], ["Select", "Yes", "Partly", "No"], horizontal=True, key=vkeys[0])
+        second = st.radio(numbered_labels[1], ["Select", "Yes", "Partly", "No"], horizontal=True, key=vkeys[1])
+        third = st.slider(numbered_labels[2], 1, 5, 3, key=vkeys[2])
         answers_key = (
             "mvp_continuity_check_answers"
             if button_label != "Save intake check"
