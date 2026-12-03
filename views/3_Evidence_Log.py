@@ -346,13 +346,38 @@ def render() -> None:
         st.warning("Confusion matrix will appear after golden set is fully labelled.")
 
     st.markdown('<h3 style="color:#500C6B;">Corrections</h3>', unsafe_allow_html=True)
-    for c in corr:
-        with st.container(border=True):
-            st.markdown(f"**{c.get('item_id')}**")
-            st.write("AI output:", c.get("ai_output"))
-            st.write("Human correction:", c.get("human_correction"))
-            st.write("Why it was wrong:", c.get("why_it_was_wrong"))
-            st.write("What changed:", c.get("what_we_changed_in_the_prompt"))
+    if not corr:
+        st.info("No corrections logged.")
+    for i, c in enumerate(corr, start=1):
+        st.markdown(
+            f"""
+            <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">{i:02d}</span>
+                <span style="color:#500C6B; font-size:1rem; font-weight:700;">{html.escape(str(c.get('item_id', '')))}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">AI output</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(c.get('ai_output', '')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Human correction</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(c.get('human_correction', '')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Why it was wrong</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(c.get('why_it_was_wrong', '')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What changed</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(c.get('what_we_changed_in_the_prompt', '')))}</div>
+                </div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.subheader("Bias handling")
     bias = results.get("bias_report", {})
