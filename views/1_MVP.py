@@ -1648,17 +1648,18 @@ def _leading_check(
     button_label: str,
 ) -> None:
     """Render and save a short leading-indicator check for one flow."""
-    check_ctx = st.container() if button_label == "Save intake check" else st.container(border=True)
+    check_key = f"leading_check_{flow}_{event}"
+    check_ctx = st.container(key=check_key) if button_label == "Save intake check" else st.container(border=True, key=check_key)
     with check_ctx:
         st.markdown(
-            """
+            f"""
             <style>
-            .stRadio label, .stSlider label { color: #500C6B !important; }
-            div[data-testid="stHorizontalBlock"] button[kind="secondary"] {
+            .st-key-{check_key} .stRadio label, .st-key-{check_key} .stSlider label {{ color: #500C6B !important; }}
+            .st-key-{check_key} div[data-testid="stHorizontalBlock"] button[kind="secondary"] {{
                 background-color: #EBDFF0 !important;
                 color: #500C6B !important;
                 border: 1px solid #500C6B !important;
-            }
+            }}
             </style>
             """,
             unsafe_allow_html=True,
