@@ -423,10 +423,42 @@ def render() -> None:
         cov = json.loads(cov_path.read_text(encoding="utf-8"))
         cov_df = pd.DataFrame(cov.get("rows", []))
         if not cov_df.empty:
-            st.dataframe(
-                cov_df[["source", "source_class", "http_status", "reachable", "error"]],
-                width="stretch", hide_index=True,
-            )
+            cols = [c for c in ["source", "source_class", "http_status", "reachable", "error"] if c in cov_df.columns]
+            cov_view_df = cov_df[cols].copy() if cols else cov_df.copy()
+            cov_view_df.insert(0, "S.No.", range(1, len(cov_view_df) + 1))
+            _html_table(cov_view_df, bold_first=True, body_color="#500C6B")
+            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+            cov_xlsx_bytes = _build_xlsx(cov_view_df, sheet_title="Public source availability")
+            cov_csv_bytes = cov_view_df.to_csv(index=False).encode("utf-8-sig")
+            with st.container(horizontal=True, gap="small"):
+                if st.download_button(
+                    "Download Public source availability (XLSX)",
+                    data=cov_xlsx_bytes,
+                    file_name="public_source_availability.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                    key="cov_dl_xlsx",
+                ):
+                    st.session_state["cov_xlsx_downloaded"] = True
+                    st.session_state["cov_csv_downloaded"] = False
+                if st.download_button(
+                    "Download Public source availability (CSV)",
+                    data=cov_csv_bytes,
+                    file_name="public_source_availability.csv",
+                    mime="text/csv",
+                    type="primary",
+                    key="cov_dl_csv",
+                ):
+                    st.session_state["cov_csv_downloaded"] = True
+                    st.session_state["cov_xlsx_downloaded"] = False
+
+            mcov, _ = st.columns([3, 5], gap="small")
+            with mcov:
+                if st.session_state.get("cov_xlsx_downloaded"):
+                    st.success("Public source availability (XLSX) is downloaded.")
+                elif st.session_state.get("cov_csv_downloaded"):
+                    st.success("Public source availability (CSV) is downloaded.")
         st.caption("Availability probe only. Unreachable sources contributed no data; nothing was invented.")
 
     audit_path = config.OUTPUTS_DIR / "audit_results.json"
