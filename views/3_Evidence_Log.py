@@ -355,6 +355,7 @@ def render() -> None:
         elif st.session_state.get("src_vol_csv_downloaded"):
             st.success("Source & volume (CSV) is downloaded.")
 
+    st.markdown('<h3 style="color:#500C6B;">Corpus processing summary</h3>', unsafe_allow_html=True)
     summary_df = pd.DataFrame([
         {"Metric": "Rows loaded", "Value": int(corpus.get("rows_loaded") or 0)},
         {"Metric": "Rows kept", "Value": int(corpus.get("rows_kept") or 0)},
@@ -371,6 +372,73 @@ def render() -> None:
         .properties(height=260)
     )
     st.altair_chart(chart, use_container_width=True)
+
+    corpus_png_bytes = _bar_chart_png(summary_df, "Metric", "Value", title="Corpus processing summary", fmt="PNG")
+    corpus_jpg_bytes = _bar_chart_png(summary_df, "Metric", "Value", title="Corpus processing summary", fmt="JPEG")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Corpus processing summary chart (PNG)",
+            data=corpus_png_bytes,
+            file_name="corpus_processing_summary_chart.png",
+            mime="image/png",
+            type="primary",
+            key="corpus_chart_dl_png",
+        ):
+            st.session_state["corpus_chart_png_downloaded"] = True
+            st.session_state["corpus_chart_jpg_downloaded"] = False
+        if st.download_button(
+            "Download Corpus processing summary chart (JPG)",
+            data=corpus_jpg_bytes,
+            file_name="corpus_processing_summary_chart.jpg",
+            mime="image/jpeg",
+            type="primary",
+            key="corpus_chart_dl_jpg",
+        ):
+            st.session_state["corpus_chart_jpg_downloaded"] = True
+            st.session_state["corpus_chart_png_downloaded"] = False
+
+    if st.session_state.get("corpus_chart_png_downloaded"):
+        st.success("Corpus processing summary chart (PNG) is downloaded.")
+    elif st.session_state.get("corpus_chart_jpg_downloaded"):
+        st.success("Corpus processing summary chart (JPG) is downloaded.")
+
+    summary_view_df = summary_df.copy()
+    if not summary_view_df.empty:
+        summary_view_df.insert(0, "S.No.", range(1, len(summary_view_df) + 1))
+    _html_table(summary_view_df, bold_first=True, body_color="#500C6B")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+    summary_xlsx_bytes = _build_xlsx(summary_view_df, sheet_title="Corpus processing")
+    summary_csv_bytes = summary_view_df.to_csv(index=False).encode("utf-8-sig")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Corpus processing summary (XLSX)",
+            data=summary_xlsx_bytes,
+            file_name="corpus_processing_summary.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="corpus_summary_dl_xlsx",
+        ):
+            st.session_state["corpus_summary_xlsx_downloaded"] = True
+            st.session_state["corpus_summary_csv_downloaded"] = False
+        if st.download_button(
+            "Download Corpus processing summary (CSV)",
+            data=summary_csv_bytes,
+            file_name="corpus_processing_summary.csv",
+            mime="text/csv",
+            type="primary",
+            key="corpus_summary_dl_csv",
+        ):
+            st.session_state["corpus_summary_csv_downloaded"] = True
+            st.session_state["corpus_summary_xlsx_downloaded"] = False
+
+    msum, _ = st.columns([3, 5], gap="small")
+    with msum:
+        if st.session_state.get("corpus_summary_xlsx_downloaded"):
+            st.success("Corpus processing summary (XLSX) is downloaded.")
+        elif st.session_state.get("corpus_summary_csv_downloaded"):
+            st.success("Corpus processing summary (CSV) is downloaded.")
+
     st.caption(f"Illustrative: {corpus.get('illustrative')}")
 
     st.markdown('<h3 style="color:#500C6B;">MVP implementation evidence (local, session-only)</h3>', unsafe_allow_html=True)
