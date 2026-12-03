@@ -25,7 +25,7 @@ def _header_html() -> str:
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
           <img src="data:image/png;base64,{encoded}" alt="Project logo"
                style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" />
-          <h1 style="margin:0; line-height:1.2; font-size:2.25rem;">Urban Company Competitors</h1>
+          <h1 style="margin:0; line-height:1.2; font-size:2.25rem; color:#500C6B;">Urban Company Competitors</h1>
         </div>
         """
     )
@@ -50,7 +50,7 @@ def _card(title: str, body: str, *, tag: str = "") -> str:
         <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:16px;
                     padding:18px; height:100%; box-shadow:0 12px 28px rgba(15,27,38,0.06);">
           {pill}
-          <div style="font-size:14px; font-weight:700; color:#12212B; line-height:1.35;">{title}</div>
+          <div style="font-size:14px; font-weight:700; color:#500C6B; line-height:1.35;">{title}</div>
           <div style="margin-top:7px; font-size:12px; line-height:1.6; color:#52606A;">{body}</div>
         </div>
         """
@@ -244,11 +244,11 @@ def _snapshot_html() -> str:
           <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:12px;">Market snapshot</div>
-          <h2 style="margin:0 0 12px 0; font-size:1.45rem; color:#12212B;">Two instant-help challengers</h2>
+          <h2 style="margin:0 0 12px 0; font-size:1.45rem; color:#500C6B;">Two instant-help challengers</h2>
           <div style="overflow-x:auto;">
             <table style="border-collapse:collapse; width:100%; min-width:920px; font-size:12px; line-height:1.55; color:#3B4C57;">
               <thead>
-                <tr style="background:#EBDFF0; color:#12212B; text-align:left;">
+                <tr style="background:#EBDFF0; color:#500C6B; text-align:left;">
                   <th style="padding:12px;">Company</th><th style="padding:12px;">Founded / base</th>
                   <th style="padding:12px;">Core promise</th><th style="padding:12px;">Categories</th>
                   <th style="padding:12px;">Scale signal</th><th style="padding:12px;">Funding position</th>
@@ -282,7 +282,7 @@ def _facts_html(title: str, facts: list[tuple[str, str]], source_label: str) -> 
           <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:10px;">{source_label}</div>
-          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#12212B;">{title}</h2>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">{title}</h2>
           {items}
         </div>
         """
@@ -301,7 +301,7 @@ def render() -> None:
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                           text-transform:uppercase; font-weight:700; margin-bottom:12px;">Competitive Landscape</div>
-              <h2 style="margin:0 0 10px 0; font-size:1.45rem; color:#12212B;">Reading the instant-help wave</h2>
+              <h2 style="margin:0 0 10px 0; font-size:1.45rem; color:#500C6B;">Reading the instant-help wave</h2>
               <div style="font-size:13px; line-height:1.7; color:#3B4C57;">
                 <p style="margin:0 0 10px 0;">
                   Two shifts are converging in urban India. Households have become used to on-demand
@@ -350,7 +350,7 @@ def render() -> None:
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                           text-transform:uppercase; font-weight:700; margin-bottom:12px;">Comparison</div>
-              <h2 style="margin:0 0 14px 0; font-size:1.45rem; color:#12212B;">How they compare with Urban Company</h2>
+              <h2 style="margin:0 0 14px 0; font-size:1.45rem; color:#500C6B;">How they compare with Urban Company</h2>
             </div>
             """
         ),
@@ -363,7 +363,7 @@ def render() -> None:
         _clean(
             f"""
             <div style="background:#FFFFFF; border:1px solid #D9C6E0; border-radius:14px; padding:16px;">
-              <div style="font-size:13px; font-weight:700; color:#12212B;">
+              <div style="font-size:13px; font-weight:700; color:#500C6B;">
                 {i:02d} · {label}
               </div>
               <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">{body}</div>
@@ -379,7 +379,7 @@ def render() -> None:
                         padding:22px;">
               <div style="font-size:11px; font-weight:700; color:#500C6B; letter-spacing:0.08em;
                           text-transform:uppercase;">Implication for Insta Talk</div>
-              <h2 style="margin:6px 0 14px 0; font-size:1.45rem; color:#12212B;">What implication for Insta Talk means</h2>
+              <h2 style="margin:6px 0 14px 0; font-size:1.45rem; color:#500C6B;">What implication for Insta Talk means</h2>
               <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;">
                 {implication_cards}
               </div>
@@ -410,7 +410,7 @@ def render() -> None:
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                           text-transform:uppercase; font-weight:700; margin-bottom:12px;">Signals to watch</div>
-              <h2 style="margin:0 0 14px 0; font-size:1.45rem; color:#12212B;">What to watch next</h2>
+              <h2 style="margin:0 0 14px 0; font-size:1.45rem; color:#500C6B;">What to watch next</h2>
               <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;">
                 {watch_cards}
               </div>
