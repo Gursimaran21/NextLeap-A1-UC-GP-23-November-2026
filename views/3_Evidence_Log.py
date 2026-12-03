@@ -171,6 +171,17 @@ def _bar_chart_png(df: pd.DataFrame, label_col: str, value_col: str, title: str 
 
 
 def render() -> None:
+    st.markdown(
+        """
+        <style>
+        [data-testid="stElementToolbar"],
+        .stElementToolbarButtonContainer {
+            display: none !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("Public evidence log: sources, golden-set evaluation, corrections, and bias handling.")
     st.success("Anyone with the link can view - no login.")
