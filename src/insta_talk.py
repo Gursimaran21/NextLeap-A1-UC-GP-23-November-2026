@@ -456,7 +456,7 @@ def confidence_v2(source_class: str = "", freshness: str = "", match_strength: s
 
 _COVERAGE_STYLES = {
     "exact": ("Strong public basis", "#EAF6EE", "#1F5130", "#BFE3C8"),
-    "partial": ("Partial public basis", "#FFF4E5", "#7A4B00", "#F0D9A8"),
+    "partial": ("Partial public basis", "#FFF4E5", "#9A5B00", "#F0D9A8"),
     "category": ("Category-level basis", "#EBDFF0", "#500C6B", "#D9C6E0"),
     "template": ("No public basis", "#F8F9FA", "#7A858D", "#E3E6E8"),
     "none": ("No public basis", "#F8F9FA", "#7A858D", "#E3E6E8"),
