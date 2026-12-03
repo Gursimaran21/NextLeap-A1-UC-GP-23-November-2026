@@ -197,7 +197,7 @@ def render() -> None:
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     st.info(eval_result.get("message", "Evaluation computed from available golden labels."))
 
-    st.subheader("Sources & volume")
+    st.markdown('<h3 style="color:#500C6B;">Sources &amp; volume</h3>', unsafe_allow_html=True)
     corpus = results.get("corpus", {})
     by_src = {}
     for it in results.get("items", []):
