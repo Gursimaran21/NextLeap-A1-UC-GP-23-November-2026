@@ -203,7 +203,43 @@ def render() -> None:
     for it in results.get("items", []):
         by_src[str(it.get("source", "unknown"))] = by_src.get(str(it.get("source", "unknown")), 0) + 1
     src_df = pd.DataFrame([{"source": k, "count": v} for k, v in sorted(by_src.items())])
-    st.dataframe(src_df, width="stretch", hide_index=True)
+    src_view_df = src_df.copy()
+    if not src_view_df.empty:
+        src_view_df.insert(0, "S.No.", range(1, len(src_view_df) + 1))
+    _html_table(src_view_df, bold_first=True, body_color="#500C6B")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+    src_xlsx_bytes = _build_xlsx(src_view_df, sheet_title="Source & volume")
+    src_csv_bytes = src_view_df.to_csv(index=False).encode("utf-8-sig")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Source & volume (XLSX)",
+            data=src_xlsx_bytes,
+            file_name="source_volume.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="src_vol_dl_xlsx",
+        ):
+            st.session_state["src_vol_xlsx_downloaded"] = True
+            st.session_state["src_vol_csv_downloaded"] = False
+        if st.download_button(
+            "Download Source & volume (CSV)",
+            data=src_csv_bytes,
+            file_name="source_volume.csv",
+            mime="text/csv",
+            type="primary",
+            key="src_vol_dl_csv",
+        ):
+            st.session_state["src_vol_csv_downloaded"] = True
+            st.session_state["src_vol_xlsx_downloaded"] = False
+
+    msrc, _ = st.columns([2, 6], gap="small")
+    with msrc:
+        if st.session_state.get("src_vol_xlsx_downloaded"):
+            st.success("Source & volume (XLSX) is downloaded.")
+        elif st.session_state.get("src_vol_csv_downloaded"):
+            st.success("Source & volume (CSV) is downloaded.")
+
     st.write({
         "rows_loaded": corpus.get("rows_loaded"),
         "rows_kept": corpus.get("rows_kept"),
