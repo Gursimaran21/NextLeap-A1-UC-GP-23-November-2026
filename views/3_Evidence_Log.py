@@ -536,6 +536,7 @@ def render() -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
     md = eval_mod.render_evidence_md(results, eval_result, corr)
     try:
