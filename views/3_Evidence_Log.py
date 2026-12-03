@@ -119,6 +119,58 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
     return buf.getvalue()
 
 
+def _matrix_chart_img(labels: list[str], matrix: list[list[int]], title: str = "", fmt: str = "PNG") -> bytes:
+    """Render a simple confusion-matrix heatmap image using Pillow."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    fmt = fmt.upper()
+    if fmt not in {"PNG", "JPEG"}:
+        fmt = "PNG"
+
+    font = ImageFont.load_default()
+    n = len(labels)
+    cell = 70
+    margin_l, margin_t, margin_r, margin_b = 140, 70, 40, 90
+    width = margin_l + margin_r + max(n, 1) * cell
+    height = margin_t + margin_b + max(n, 1) * cell
+    img = Image.new("RGB", (width, height), "white")
+    draw = ImageDraw.Draw(img)
+
+    if title:
+        draw.text((margin_l, 20), title, fill="#500C6B", font=font)
+
+    max_v = max((int(v) for row in matrix for v in row), default=0) or 1
+    for i in range(n):
+        for j in range(n):
+            val = int(matrix[i][j]) if i < len(matrix) and j < len(matrix[i]) else 0
+            intensity = val / max_v
+            # light-to-deep purple/blue tint
+            r = int(235 - 155 * intensity)
+            g = int(223 - 143 * intensity)
+            b = int(240 - 129 * intensity)
+            x0 = margin_l + j * cell
+            y0 = margin_t + i * cell
+            x1, y1 = x0 + cell, y0 + cell
+            draw.rectangle([x0, y0, x1, y1], fill=(r, g, b), outline="#D9C6E0")
+            txt = str(val)
+            tw, th = draw.textbbox((0, 0), txt, font=font)[2:]
+            draw.text((x0 + (cell - tw) / 2, y0 + (cell - th) / 2), txt, fill="#12212B", font=font)
+
+    for idx, lab in enumerate(labels):
+        short = (lab[:12] + "…") if len(lab) > 13 else lab
+        # y labels (human)
+        draw.text((10, margin_t + idx * cell + cell / 2 - 5), short, fill="#500C6B", font=font)
+        # x labels (engine)
+        draw.text((margin_l + idx * cell + 8, margin_t + n * cell + 10), short, fill="#500C6B", font=font)
+
+    draw.text((10, margin_t - 20), "Human", fill="#500C6B", font=font)
+    draw.text((margin_l, height - 25), "Engine", fill="#500C6B", font=font)
+
+    buf = io.BytesIO()
+    img.save(buf, format=fmt)
+    return buf.getvalue()
+
+
 def _bar_chart_png(df: pd.DataFrame, label_col: str, value_col: str, title: str = "", fmt: str = "PNG") -> bytes:
     """Render a simple bar chart image using Pillow."""
     from PIL import Image, ImageDraw, ImageFont
@@ -394,16 +446,82 @@ def render() -> None:
         cm_rows = []
         for i, row in enumerate(cm):
             for j, val in enumerate(row):
-                cm_rows.append({"human": labels[i], "engine": labels[j], "count": val})
+                cm_rows.append({"Human": labels[i], "Engine": labels[j], "Count": val})
         cm_df = pd.DataFrame(cm_rows)
         heat = alt.Chart(cm_df).mark_rect().encode(
-            x=alt.X("engine:N", title="Engine"),
-            y=alt.Y("human:N", title="Human"),
-            color=alt.Color("count:Q", scale=alt.Scale(scheme="blues")),
-            tooltip=["human", "engine", "count"],
+            x=alt.X("Engine:N", title="Engine"),
+            y=alt.Y("Human:N", title="Human"),
+            color=alt.Color("Count:Q", scale=alt.Scale(scheme="blues")),
+            tooltip=["Human", "Engine", "Count"],
         ).properties(height=360)
-        text = heat.mark_text(baseline="middle").encode(text="count:Q", color=alt.value("#12212B"))
+        text = heat.mark_text(baseline="middle").encode(text="Count:Q", color=alt.value("#12212B"))
         st.altair_chart(heat + text, width="stretch")
+
+        cm_png_bytes = _matrix_chart_img(labels, cm, title="Confusion matrix", fmt="PNG")
+        cm_jpg_bytes = _matrix_chart_img(labels, cm, title="Confusion matrix", fmt="JPEG")
+        with st.container(horizontal=True, gap="small"):
+            if st.download_button(
+                "Download Confusion matrix chart (PNG)",
+                data=cm_png_bytes,
+                file_name="confusion_matrix_chart.png",
+                mime="image/png",
+                type="primary",
+                key="cm_chart_dl_png",
+            ):
+                st.session_state["cm_chart_png_downloaded"] = True
+                st.session_state["cm_chart_jpg_downloaded"] = False
+            if st.download_button(
+                "Download Confusion matrix chart (JPG)",
+                data=cm_jpg_bytes,
+                file_name="confusion_matrix_chart.jpg",
+                mime="image/jpeg",
+                type="primary",
+                key="cm_chart_dl_jpg",
+            ):
+                st.session_state["cm_chart_jpg_downloaded"] = True
+                st.session_state["cm_chart_png_downloaded"] = False
+
+        if st.session_state.get("cm_chart_png_downloaded"):
+            st.success("Confusion matrix chart (PNG) is downloaded.")
+        elif st.session_state.get("cm_chart_jpg_downloaded"):
+            st.success("Confusion matrix chart (JPG) is downloaded.")
+
+        cm_view_df = cm_df.copy()
+        if not cm_view_df.empty:
+            cm_view_df.insert(0, "S.No.", range(1, len(cm_view_df) + 1))
+        _html_table(cm_view_df, bold_first=True, body_color="#500C6B")
+        st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+        cm_xlsx_bytes = _build_xlsx(cm_view_df, sheet_title="Confusion matrix")
+        cm_csv_bytes = cm_view_df.to_csv(index=False).encode("utf-8-sig")
+        with st.container(horizontal=True, gap="small"):
+            if st.download_button(
+                "Download Confusion matrix (XLSX)",
+                data=cm_xlsx_bytes,
+                file_name="confusion_matrix.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key="cm_dl_xlsx",
+            ):
+                st.session_state["cm_xlsx_downloaded"] = True
+                st.session_state["cm_csv_downloaded"] = False
+            if st.download_button(
+                "Download Confusion matrix (CSV)",
+                data=cm_csv_bytes,
+                file_name="confusion_matrix.csv",
+                mime="text/csv",
+                type="primary",
+                key="cm_dl_csv",
+            ):
+                st.session_state["cm_csv_downloaded"] = True
+                st.session_state["cm_xlsx_downloaded"] = False
+
+        mcm, _ = st.columns([3, 5], gap="small")
+        with mcm:
+            if st.session_state.get("cm_xlsx_downloaded"):
+                st.success("Confusion matrix (XLSX) is downloaded.")
+            elif st.session_state.get("cm_csv_downloaded"):
+                st.success("Confusion matrix (CSV) is downloaded.")
     else:
         st.warning("Confusion matrix will appear after golden set is fully labelled.")
 
