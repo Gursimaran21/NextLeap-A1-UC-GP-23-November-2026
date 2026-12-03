@@ -1363,7 +1363,7 @@ def _render_calendar(profile: dict) -> None:
 
         if care:
             category = care.get("category", "Care plan")
-            with st.expander(f"Q1 \u00b7 {category} - Guided care plan", expanded=True):
+            with st.expander(f"{category} - Guided care plan", expanded=True):
                 _render_care_plan(care, profile, history)
         else:
             _render_care_plan(care, profile, history)
