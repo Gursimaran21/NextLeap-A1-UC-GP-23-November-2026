@@ -381,7 +381,38 @@ def render() -> None:
 
     st.markdown('<h3 style="color:#500C6B;">Bias handling</h3>', unsafe_allow_html=True)
     bias = results.get("bias_report", {})
-    st.write(bias)
+
+    b1, b2, b3, b4 = st.columns(4)
+    for col, label, value in [
+        (b1, "Total items", bias.get("total_items", 0)),
+        (b2, "Complaint-heavy count", bias.get("complaint_heavy_count", 0)),
+        (b3, "Complaint-heavy %", f"{bias.get('complaint_heavy_pct', 0)}%"),
+        (b4, "Silent non-returner proxy", bias.get("silent_nonreturner_proxy_count", 0)),
+    ]:
+        with col:
+            st.markdown(
+                f"""<div style="color:#500C6B;">
+                    <div style="font-size:0.8rem; line-height:1.4;">{html.escape(str(label))}</div>
+                    <div style="font-size:1.6rem; font-weight:600; line-height:1.2;">{html.escape(str(value))}</div>
+                </div>""",
+                unsafe_allow_html=True,
+            )
+
+    source_mix = bias.get("source_mix", {}) or {}
+    if source_mix:
+        mix_df = pd.DataFrame([{"Source": k, "Count": v} for k, v in source_mix.items()])
+        mix_chart = (
+            alt.Chart(mix_df)
+            .mark_bar(color="#500C6B")
+            .encode(
+                x=alt.X("Source:N", sort="-y", title=None, axis=alt.Axis(labelColor="#500C6B", titleColor="#500C6B")),
+                y=alt.Y("Count:Q", title="Items", axis=alt.Axis(labelColor="#500C6B", titleColor="#500C6B")),
+                tooltip=["Source", "Count"],
+            )
+            .properties(height=280)
+        )
+        st.altair_chart(mix_chart, use_container_width=True)
+
     st.warning(bias.get("limitation", ""))
 
     cov_path = config.OUTPUTS_DIR / "source_availability.json"
