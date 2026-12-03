@@ -972,6 +972,29 @@ def _render_plan_details(
             "route": "PLAN",
             "confidence": 1.0,
         })
+    st.markdown(
+        """
+        <style>
+        [class*="st-key-grounded_summary_"] div[data-testid="stExpander"] details summary p,
+        [class*="st-key-grounded_summary_"] div[data-testid="stExpander"] details summary span,
+        [class*="st-key-understand_categories_"] div[data-testid="stExpander"] details summary p,
+        [class*="st-key-understand_categories_"] div[data-testid="stExpander"] details summary span {
+            color: white !important;
+        }
+        [class*="st-key-grounded_summary_"] div[data-testid="stExpander"] details summary,
+        [class*="st-key-understand_categories_"] div[data-testid="stExpander"] details summary {
+            background-color: #500C6B !important;
+            border-radius: 4px;
+        }
+        [class*="st-key-grounded_summary_"] div[data-testid="stExpander"] details summary svg,
+        [class*="st-key-understand_categories_"] div[data-testid="stExpander"] details summary svg {
+            fill: white !important;
+            color: white !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     if st.session_state.get(summary_key):
         with st.expander(
             "Grounded summary",
@@ -1052,6 +1075,9 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
             .stTabs [data-testid="stMarkdownContainer"] span,
             .stTabs [data-testid="stMarkdownContainer"] strong { color:#500C6B !important; }
             .stTabs .stCaption, .stTabs [data-testid="stCaptionContainer"] { color:#500C6B !important; }
+            /* Primary buttons white text */
+            button[kind="primary"] { color: white !important; }
+            button[kind="primary"] p, button[kind="primary"] span, button[kind="primary"] div { color: white !important; }
             </style>
             """,
             unsafe_allow_html=True,
@@ -1137,15 +1163,40 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 st.session_state.mvp_review_cues = cues
                 st.session_state.mvp_review_summary = ""
             if st.session_state.get("mvp_review_cues"):
-                with st.expander("First review cue", expanded=True):
-                    if add_cue_clicked:
-                        st.success("Private cue added below.")
-                    _render_plan_details(
-                        st.session_state.mvp_review_cues,
-                        profile,
-                        history,
-                        summary_key="mvp_review_summary",
-                    )
+                st.markdown(
+                    """
+                    <style>
+                    /* Expander headers in white for specific sections */
+                    .st-key-first_review_cue_container div[data-testid="stExpander"] details summary p,
+                    .st-key-first_review_cue_container div[data-testid="stExpander"] summary span {
+                        color: white !important;
+                    }
+                    .st-key-first_review_cue_container div[data-testid="stExpander"] details summary {
+                        background-color: #500C6B !important;
+                        border-radius: 4px;
+                    }
+                    .st-key-first_review_cue_container div[data-testid="stExpander"] details summary svg {
+                        fill: white !important;
+                        color: white !important;
+                    }
+                    </style>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                with st.container(key="first_review_cue_container"):
+                    with st.expander("First review cue", expanded=True):
+                        if add_cue_clicked:
+                            st.markdown(
+                                '<div style="background:#D4EDDA; color:#155724; border:1px solid #C3E6CB; '
+                                'border-radius:4px; padding:8px 12px; font-size:14px;">Private cue added below.</div>',
+                                unsafe_allow_html=True,
+                            )
+                        _render_plan_details(
+                            st.session_state.mvp_review_cues,
+                            profile,
+                            history,
+                            summary_key="mvp_review_summary",
+                        )
                 st.divider()
             pdf_col, none_col, note_col, _pdf_spacer = st.columns([0.313, 0.18, 0.387, 0.12])
             with pdf_col:
