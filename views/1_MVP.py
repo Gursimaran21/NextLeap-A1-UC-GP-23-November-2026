@@ -895,7 +895,10 @@ def _render_plan_details(
             expanded=True,
             key=f"grounded_summary_{summary_key}",
         ):
-            st.markdown(st.session_state[summary_key])
+            st.markdown(
+                f'<div style="color:#500C6B;">{st.session_state[summary_key]}</div>',
+                unsafe_allow_html=True,
+            )
     else:
         st.caption("Generate a short summary grounded only in the items above.")
     _vertical_space()
