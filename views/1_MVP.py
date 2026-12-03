@@ -2323,7 +2323,7 @@ def _insta_talk_session_markdown() -> str:
 
 
 def _talk_mode_selector(profile: dict) -> str:
-    st.markdown("**Insta Talk modes**")
+    st.markdown('<span style="color:#500C6B;"><b>Insta Talk modes</b></span>', unsafe_allow_html=True)
     pending = st.session_state.get("mvp_pending_clarification")
     st.caption(
         "Tap a mode to run a sample turn. Use the context box below to send your own details."
@@ -2341,10 +2341,15 @@ def _talk_mode_selector(profile: dict) -> str:
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, _mode_default_text(mode), profile, replace=True, source="mode")
     st.caption(f"Active mode: {active}")
+    st.markdown(
+        '<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">Add context for this mode (optional)</div>',
+        unsafe_allow_html=True,
+    )
     context = st.text_input(
         "Add context for this mode (optional)",
         key=f"talk_context_{active}",
         placeholder="e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago",
+        label_visibility="collapsed",
     )
     with st.container(horizontal=True, gap="small"):
         if st.button(
@@ -2403,7 +2408,7 @@ def _quick_prompt_preview():
 
 
 def _render_decider(profile: dict) -> None:
-    st.subheader("Step 3: Insta Talk — Need Decider")
+    st.markdown('<h3 style="color:#500C6B;">Step 3: Insta Talk - Need Decider</h3>', unsafe_allow_html=True)
     st.caption(
         "Type or speak a home issue. Insta Talk gives public-information guidance, a clear "
         "route, confidence, and why other routes were not preferred. No booking or account action."
@@ -2411,7 +2416,7 @@ def _render_decider(profile: dict) -> None:
 
     active_mode = str(st.session_state.get("mvp_talk_mode", "Decide"))
 
-    st.markdown("**Quick prompts**")
+    st.markdown('<span style="color:#500C6B;"><b>Quick prompts</b></span>', unsafe_allow_html=True)
     st.caption("Tap an example to send it, or type your own below. Examples are not instructions.")
     compact_labels = {
         "AC not cooling",
