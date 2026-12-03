@@ -1219,24 +1219,24 @@ def _render_calendar(profile: dict) -> None:
             "No prices, availability, messages, or account access."
         )
         history = st.session_state.get("mvp_history", {})
+        st.markdown(
+            """
+            <style>
+            button[kind="tertiary"], [data-testid="stBaseButton-tertiary"] {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
         build_col, refresh_col, _build_spacer = st.columns([0.205, 0.205, 0.59])
         with build_col:
             if st.button("Build own care plan", type="primary", width="content"):
                 _build_own_plan(profile, history)
                 st.rerun()
         with refresh_col:
-            st.markdown(
-                """
-                <style>
-                button[kind="tertiary"], [data-testid="stBaseButton-tertiary"] {
-                    padding-left: 16px !important;
-                    padding-right: 16px !important;
-                }
-                </style>
-                """,
-                unsafe_allow_html=True,
-            )
-            if st.button("Refresh own care plan", key="own_plan_refresh", width="stretch", type="tertiary"):
+            if st.button("Refresh own care plan", key="own_plan_refresh", width="content", type="tertiary"):
                 st.session_state.mvp_plan = []
                 st.session_state.mvp_plan_summary = ""
                 st.session_state.mvp_continuity_review_notice = ""
