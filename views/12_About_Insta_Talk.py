@@ -27,7 +27,7 @@ def _header_html() -> str:
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
           <img src="data:image/png;base64,{encoded}" alt="Insta Talk logo"
                style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" />
-          <h1 style="margin:0; line-height:1.2; font-size:2.25rem;">
+          <h1 style="margin:0; line-height:1.2; font-size:2.25rem; color:#500C6B;">
             About Insta Talk &amp; Steps
           </h1>
         </div>
@@ -159,7 +159,7 @@ def _about_html() -> str:
             <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                         padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                         text-transform:uppercase; font-weight:700; margin-bottom:12px;">Insta Talk</div>
-            <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+            <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
               About Insta Talk
             </h2>
             <p style="margin:0 0 10px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">
@@ -412,7 +412,7 @@ def _steps_html() -> str:
                                color:#ffffff; font-size:12px; font-weight:700; display:flex;
                                align-items:center; justify-content:center;">{i:02d}</span>
                   <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:#12212B; line-height:1.35;">
+                    <div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">
                       Step {i} - {title}
                     </div>
                     {body_html}
@@ -454,20 +454,20 @@ def _steps_html() -> str:
           <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:12px;">How it works</div>
-          <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+          <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
             Your Insta Talk in Simple Steps
           </h2>
           <div style="display:grid; grid-template-columns:1fr; gap:14px;">
             {''.join(step_cards)}
           </div>
           <div style="margin-top:22px; padding-top:18px; border-top:1px solid #E6D9EA;">
-            <div style="font-size:14px; font-weight:700; color:#12212B;">How it works end-to-end</div>
+            <div style="font-size:14px; font-weight:700; color:#500C6B;">How it works end-to-end</div>
             <ol style="margin:10px 0 0 18px; padding:0; font-size:12px; line-height:1.65; color:#52606A;">
               {end_items}
             </ol>
           </div>
           <div style="margin-top:18px; padding:16px; background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;">
-            <div style="font-size:14px; font-weight:700; color:#12212B;">Safety and guardrails</div>
+            <div style="font-size:14px; font-weight:700; color:#500C6B;">Safety and guardrails</div>
             <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:10px;">
               <div>
                 <div style="font-size:12px; font-weight:700; color:#500C6B;">Insta Talk can</div>
@@ -484,7 +484,7 @@ def _steps_html() -> str:
             </div>
           </div>
           <div style="margin-top:18px; padding:16px; background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px;">
-            <div style="font-size:14px; font-weight:700; color:#12212B;">Simple examples</div>
+            <div style="font-size:14px; font-weight:700; color:#500C6B;">Simple examples</div>
             <div style="display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px;">
               {''.join(example_cards)}
             </div>
