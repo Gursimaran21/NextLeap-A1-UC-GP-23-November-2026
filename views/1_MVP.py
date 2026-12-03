@@ -1850,18 +1850,18 @@ def _append_decider_result(result: dict, mode: str = "", followup_answer: str = 
     trace = result.get("tool_trace", {})
     parts = []
     if followup_answer:
-        parts.append(f"Thanks — you clarified: **{followup_answer}**")
+        parts.append(f"<div><strong>Thanks &mdash; you clarified:</strong> {html.escape(str(followup_answer))}</div>")
     if mode:
-        parts.append(f"**Insta Talk mode:** {mode}")
-    parts.append(f"**Route:** {result.get('route')}")
-    parts.append(f"**Confidence:** {result.get('confidence')}")
-    parts.append(f"**Reason:** {insta_talk.guard(str(result.get('reason', '')))}")
+        parts.append(f"<div><strong>Insta Talk mode:</strong> {html.escape(str(mode))}</div>")
+    parts.append(f"<div><strong>Route:</strong> {html.escape(str(result.get('route', '')))}</div>")
+    parts.append(f"<div><strong>Confidence:</strong> {html.escape(str(result.get('confidence', '')))}</div>")
+    parts.append(f"<div><strong>Reason:</strong> {html.escape(insta_talk.guard(str(result.get('reason', ''))))}</div>")
     if result.get("category_info"):
-        parts.append(f"**Category info:** {result['category_info']}")
+        parts.append(f"<div><strong>Category info:</strong> {html.escape(str(result['category_info']))}</div>")
     if result.get("steps"):
-        parts.append("**Steps to keep in mind:**")
-        parts.extend([f"- {s}" for s in result["steps"]])
-    answer = "\n\n".join(parts)
+        steps = "".join(f"<li>{html.escape(str(s))}</li>" for s in result["steps"])
+        parts.append(f"<div><strong>Steps to keep in mind:</strong><ul style='margin:4px 0 0 18px; padding:0;color:#500C6B;'>{steps}</ul></div>")
+    answer = f"<div style='color:#500C6B; line-height:1.6;'>{''.join(f"<div style='margin-bottom:8px;'>{p}</div>" for p in parts)}</div>"
     st.session_state.mvp_chat.append({
         "role": "assistant",
         "content": answer,
@@ -2453,8 +2453,8 @@ def _render_decider(profile: dict) -> None:
     if preview:
         user_msg, assistant_msg, meta = preview
         with st.container(border=True):
-            st.markdown(str(user_msg.get("content", "")))
-            st.markdown(str(assistant_msg.get("content", "")))
+            st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap;'>{html.escape(str(user_msg.get('content', '')))}</div>", unsafe_allow_html=True)
+            st.markdown(str(assistant_msg.get("content", "")), unsafe_allow_html=True)
             st.caption(
                 f"Tool used this turn: `{meta.get('chosen_tool','')}` · "
                 f"Route: {meta.get('route','')} · Confidence: {meta.get('confidence','')}"
@@ -2471,7 +2471,11 @@ def _render_decider(profile: dict) -> None:
     if not preview:
         for idx, msg in enumerate(list(st.session_state.mvp_chat)):
             with st.chat_message(msg["role"]):
-                st.markdown(msg["content"])
+                content = msg.get("content", "")
+                if msg.get("role") == "user":
+                    st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap;'>{html.escape(str(content))}</div>", unsafe_allow_html=True)
+                else:
+                    st.markdown(content, unsafe_allow_html=True)
                 if msg.get("meta"):
                     m = msg["meta"]
                     st.caption(
