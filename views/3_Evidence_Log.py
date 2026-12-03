@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import html
+import io
 import json
 from pathlib import Path
 
@@ -28,6 +30,92 @@ def _header_html() -> str:
         "AI Evidence Log</h1>"
         "</div>"
     )
+
+
+def _html_table(
+    df: pd.DataFrame,
+    height: int | None = None,
+    border_color: str = "#E6D9EA",
+    bold_first: bool = False,
+    body_color: str | None = None,
+) -> None:
+    """Render a DataFrame as an HTML table with a guaranteed #EBDFF0 header row."""
+    if df is None or (hasattr(df, "empty") and df.empty):
+        st.info("No rows to display.")
+        return
+    cols = [str(c) for c in df.columns]
+    wrap_style = (
+        f"max-height: {height}px; overflow: auto; border: 1px solid #E6D9EA; border-radius: 8px;"
+        if height
+        else "border: 1px solid #E6D9EA; border-radius: 8px;"
+    )
+    html_out = f'<div style="{wrap_style}"><table style="width:100%; border-collapse:collapse; font-size:0.85rem; border:1px solid {border_color};">'
+    html_out += "<thead><tr>"
+    for c in cols:
+        esc = c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        html_out += (
+            f'<th style="background-color:#EBDFF0; color:#500C6B; padding:8px 10px; '
+            f'text-align:left; border-bottom:1px solid {border_color}; position:sticky; top:0; '
+            f'white-space:nowrap; font-weight:600;">{esc}</th>'
+        )
+    html_out += "</tr></thead><tbody>"
+    for _, row in df.iterrows():
+        html_out += "<tr>"
+        for idx, c in enumerate(cols):
+            val = row[c]
+            if isinstance(val, float) and pd.isna(val):
+                val = ""
+            elif val is None:
+                val = ""
+            else:
+                val = str(val)
+            val = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            bold = "font-weight:700;" if (bold_first and idx == 0) else ""
+            color = f"color:{body_color};" if body_color else ""
+            html_out += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5; {bold}{color}">{val}</td>'
+        html_out += "</tr>"
+    html_out += "</tbody></table></div>"
+    st.markdown(html_out, unsafe_allow_html=True)
+
+
+def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
+    """Build a styled XLSX (openpyxl)."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = sheet_title
+
+    thin = Side(style="thin", color="500C6B")
+    border = Border(left=thin, right=thin, top=thin, bottom=thin)
+    fill = PatternFill(start_color="EBDFF0", end_color="EBDFF0", fill_type="solid")
+    header_font = Font(bold=True, color="500C6B")
+    data_font = Font(color="500C6B")
+
+    for j, col in enumerate(df.columns, start=1):
+        cell = ws.cell(row=1, column=j, value=str(col))
+        cell.fill = fill
+        cell.font = header_font
+        cell.border = border
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+    sno_cols = {j for j, col in enumerate(df.columns, start=1) if str(col) == "S.No."}
+    for i, row in enumerate(df.itertuples(index=False), start=2):
+        for j, val in enumerate(row, start=1):
+            cell = ws.cell(row=i, column=j, value=val)
+            cell.fill = fill
+            cell.font = Font(bold=True, color="500C6B") if j in sno_cols else data_font
+            cell.border = border
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+
+    for j, col in enumerate(df.columns, start=1):
+        ws.column_dimensions[get_column_letter(j)].width = max(12, min(42, len(str(col)) + 6))
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
 
 
 def render() -> None:
@@ -68,6 +156,44 @@ def render() -> None:
             "human_note": st.column_config.TextColumn("human_note"),
         },
     )
+
+    golden_view_df = editor.copy()
+    if not golden_view_df.empty:
+        golden_view_df.insert(0, "S.No.", range(1, len(golden_view_df) + 1))
+    _html_table(golden_view_df, bold_first=True, body_color="#500C6B")
+
+    xlsx_bytes = _build_xlsx(golden_view_df, sheet_title="Golden set")
+    csv_bytes = golden_view_df.to_csv(index=False).encode("utf-8-sig")
+    d1, d2, _ = st.columns([1, 1, 6], gap="small")
+    with d1:
+        if st.download_button(
+            "Download Golden set (XLSX)",
+            data=xlsx_bytes,
+            file_name="golden_set.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="golden_dl_xlsx",
+        ):
+            st.session_state["golden_xlsx_downloaded"] = True
+            st.session_state["golden_csv_downloaded"] = False
+    with d2:
+        if st.download_button(
+            "Download Golden set (CSV)",
+            data=csv_bytes,
+            file_name="golden_set.csv",
+            mime="text/csv",
+            type="primary",
+            key="golden_dl_csv",
+        ):
+            st.session_state["golden_csv_downloaded"] = True
+            st.session_state["golden_xlsx_downloaded"] = False
+
+    m1, _ = st.columns([2, 6], gap="small")
+    with m1:
+        if st.session_state.get("golden_xlsx_downloaded"):
+            st.success("Golden set (XLSX) is downloaded.")
+        elif st.session_state.get("golden_csv_downloaded"):
+            st.success("Golden set (CSV) is downloaded.")
     if st.button("Save golden labels"):
         bad = editor[
             (~editor["human_primary_theme"].isin(set(config.THEME_CODES)))
