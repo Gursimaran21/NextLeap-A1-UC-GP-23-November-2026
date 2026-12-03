@@ -477,7 +477,7 @@ def _back_to_step1() -> None:
 
 def _render_profile() -> dict:
     """Collect profile and household history in one combined Step 1 form."""
-    st.subheader("Step 1: Tell me about your home")
+    st.markdown('<h3 style="color:#500C6B;">Step 1: Tell me about your home</h3>', unsafe_allow_html=True)
     st.markdown(
         '<div style="background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; '
         'border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.5; margin-bottom:12px;">'
@@ -501,7 +501,7 @@ def _render_profile() -> dict:
     history: dict[str, Any] = {}
 
     with st.form("home_intake_form", clear_on_submit=False):
-        st.markdown("### 01 - About your home")
+        st.markdown('<h3 style="color:#500C6B;">01 - About your home</h3>', unsafe_allow_html=True)
         st.caption("Broad context only. This helps the plan avoid guesses about your space and habits.")
         profile_cols = st.columns(2)
         for idx, q in enumerate(mvp.PROFILE_QUESTIONS, start=1):
@@ -524,7 +524,7 @@ def _render_profile() -> dict:
                     )
 
         st.markdown("---")
-        st.markdown("### 02 - Household service history")
+        st.markdown('<h3 style="color:#500C6B;">02 - Household service history</h3>', unsafe_allow_html=True)
         st.caption("Relative timing only. Leave as 'Not sure' if you do not remember.")
 
         history_cols = st.columns(2)
