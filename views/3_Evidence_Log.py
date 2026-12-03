@@ -480,6 +480,7 @@ def render() -> None:
                     </div>""",
                     unsafe_allow_html=True,
                 )
+        st.markdown("<div style='height:48px'></div>", unsafe_allow_html=True)
         audit_df = pd.DataFrame(audit.get("rows", []))
         audit_view_df = audit_df.copy()
         if not audit_view_df.empty:
