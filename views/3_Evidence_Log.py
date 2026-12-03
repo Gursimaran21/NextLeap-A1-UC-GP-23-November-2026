@@ -278,7 +278,7 @@ def render() -> None:
         "account, and they do not demonstrate a booking-rate lift."
     )
 
-    st.subheader("Per-theme precision/recall")
+    st.markdown('<h3 style="color:#500C6B;">Per-theme precision/recall</h3>', unsafe_allow_html=True)
     per_theme = eval_result.get("per_theme", {})
     if per_theme:
         pt_df = pd.DataFrame([
