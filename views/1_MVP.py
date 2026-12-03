@@ -2568,7 +2568,7 @@ def _render_decider(profile: dict) -> None:
 
 
 def _render_reflection() -> None:
-    st.subheader("Step 4: Insta Talk after a service")
+    st.markdown('<h3 style="color:#500C6B;">Step 4: Insta Talk after a service</h3>', unsafe_allow_html=True)
     st.caption(
         "What should I remember for next time? Capture a private continuity note. "
         "Speak or type; nothing is uploaded."
@@ -2589,11 +2589,16 @@ def _render_reflection() -> None:
         st.session_state.mvp_reflection_seq = reflection_seq + 1
         st.rerun()
 
+    st.markdown(
+        '<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">What should I remember for next time? (optional, no personal details)</div>',
+        unsafe_allow_html=True,
+    )
     text = st.text_area(
         "What should I remember for next time? (optional, no personal details)",
         value=str(st.session_state.get("mvp_reflection_text", "") or ""),
         key=reflection_key,
         height=120,
+        label_visibility="collapsed",
     )
     st.session_state.mvp_reflection_text = text
 
