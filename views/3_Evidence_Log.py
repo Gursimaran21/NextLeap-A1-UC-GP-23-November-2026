@@ -86,7 +86,8 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
 
     wb = Workbook()
     ws = wb.active
-    ws.title = sheet_title
+    safe_title = "".join("-" if c in '[]:*?/\\' else c for c in str(sheet_title))[:31]
+    ws.title = safe_title
 
     thin = Side(style="thin", color="500C6B")
     border = Border(left=thin, right=thin, top=thin, bottom=thin)
@@ -285,7 +286,42 @@ def render() -> None:
             {"theme": k, "precision": v.get("precision"), "recall": v.get("recall"), "f1": v.get("f1-score"), "support": v.get("support")}
             for k, v in per_theme.items()
         ])
-        st.dataframe(pt_df, width="stretch", hide_index=True)
+        pt_view_df = pt_df.copy()
+        if not pt_view_df.empty:
+            pt_view_df.insert(0, "S.No.", range(1, len(pt_view_df) + 1))
+        _html_table(pt_view_df, bold_first=True, body_color="#500C6B")
+        st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+        pt_xlsx_bytes = _build_xlsx(pt_view_df, sheet_title="Per-theme precision-recall")
+        pt_csv_bytes = pt_view_df.to_csv(index=False).encode("utf-8-sig")
+        with st.container(horizontal=True, gap="small"):
+            if st.download_button(
+                "Download Per-theme precision/recall (XLSX)",
+                data=pt_xlsx_bytes,
+                file_name="per_theme_precision_recall.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key="pt_dl_xlsx",
+            ):
+                st.session_state["pt_xlsx_downloaded"] = True
+                st.session_state["pt_csv_downloaded"] = False
+            if st.download_button(
+                "Download Per-theme precision/recall (CSV)",
+                data=pt_csv_bytes,
+                file_name="per_theme_precision_recall.csv",
+                mime="text/csv",
+                type="primary",
+                key="pt_dl_csv",
+            ):
+                st.session_state["pt_csv_downloaded"] = True
+                st.session_state["pt_xlsx_downloaded"] = False
+
+        mpt, _ = st.columns([3, 5], gap="small")
+        with mpt:
+            if st.session_state.get("pt_xlsx_downloaded"):
+                st.success("Per-theme precision/recall (XLSX) is downloaded.")
+            elif st.session_state.get("pt_csv_downloaded"):
+                st.success("Per-theme precision/recall (CSV) is downloaded.")
     else:
         st.warning("Per-theme metrics will appear after golden set is fully labelled.")
 
