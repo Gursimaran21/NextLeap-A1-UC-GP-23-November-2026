@@ -1078,6 +1078,9 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
             /* Primary buttons white text */
             button[kind="primary"] { color: white !important; }
             button[kind="primary"] p, button[kind="primary"] span, button[kind="primary"] div { color: white !important; }
+            .stTabs button[kind="primary"] [data-testid="stMarkdownContainer"] p,
+            .stTabs button[kind="primary"] [data-testid="stMarkdownContainer"] span,
+            .stTabs button[kind="primary"] [data-testid="stMarkdownContainer"] strong { color: white !important; }
             </style>
             """,
             unsafe_allow_html=True,
