@@ -15,6 +15,9 @@ from typing import Any
 
 import pandas as pd
 import streamlit as st
+import os
+# Force bytecode cache to check file modification time
+os.environ['STREAMLIT_SERVER_FILE_WATCHER_TYPE'] = 'search'
 
 from src import config, export, insta_talk, mvp
 
@@ -123,7 +126,7 @@ def _header_html() -> str:
         '<div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">'
         f'<img src="data:image/png;base64,{encoded}" alt="Insta Talk logo" '
         'style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" />'
-        '<h1 style="margin:0; line-height:1.2; font-size:2.25rem;">'
+        '<h1 style="margin:0; line-height:1.2; font-size:2.25rem; color:#500C6B;">'
         "Insta Talk</h1>"
         "</div>"
     )
@@ -242,7 +245,7 @@ def _demo_tasks_html() -> str:
                                    color:#ffffff; font-size:12px; font-weight:700; display:flex;
                                    align-items:center; justify-content:center;">{i}</span>
                       <div style="min-width:0;">
-                        <div style="font-size:13px; font-weight:700; color:#12212B; line-height:1.35;">
+                        <div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">
                           {title}
                         </div>
                         <div style="margin-top:6px; font-size:12px; line-height:1.55; color:#52606A;">
@@ -263,8 +266,8 @@ def _demo_tasks_html() -> str:
                         box-shadow:0 16px 36px rgba(15,27,38,0.08);">
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
-                          text-transform:uppercase; font-weight:700; margin-bottom:12px;">Insta Talk Demo</div>
-              <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#12212B;">
+                          text-transform:uppercase; font-weight:700; color:#500C6B; margin-bottom:12px;">Insta Talk Demo</div>
+              <h2 style="margin:0 0 18px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">
                 Insta Talk Demo
               </h2>
               <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;">
