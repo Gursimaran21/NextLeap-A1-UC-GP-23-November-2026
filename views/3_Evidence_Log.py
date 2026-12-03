@@ -521,15 +521,20 @@ def render() -> None:
                 st.success("AI tool-choice audit (CSV) is downloaded.")
         st.caption(audit.get("limitation", ""))
 
-    st.subheader("Limitations")
+    st.markdown('<h3 style="color:#500C6B;">Limitations</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - Public data over-represents vocal and negative experiences; quiet non-returners are under-observed.
-        - Illustrative sample data, if used, is for workflow demonstration only and must be replaced before submission.
-        - LLM coding is probabilistic; golden-set review and human corrections are required.
-        - No PII, screenshots, invoices, addresses, phone numbers, or personal documents are included.
-        - MVP snapshots and exports stay in the current session; they are implementation evidence, not booked outcomes.
-        """
+        <div style="color:#500C6B; line-height:1.7;">
+          <ul style="margin:0 0 0 1.2rem; padding:0;">
+            <li>Public data over-represents vocal and negative experiences; quiet non-returners are under-observed.</li>
+            <li>Illustrative sample data, if used, is for workflow demonstration only and must be replaced before submission.</li>
+            <li>LLM coding is probabilistic; golden-set review and human corrections are required.</li>
+            <li>No PII, screenshots, invoices, addresses, phone numbers, or personal documents are included.</li>
+            <li>MVP snapshots and exports stay in the current session; they are implementation evidence, not booked outcomes.</li>
+          </ul>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     md = eval_mod.render_evidence_md(results, eval_result, corr)
