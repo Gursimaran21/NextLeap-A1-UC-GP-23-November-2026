@@ -868,10 +868,10 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
     header_fill = PatternFill("solid", fgColor="EBDFF0")
     header_font = Font(color="500C6B", bold=True)
     border = Border(
-        left=Side(style="thin", color="E6D9EA"),
-        right=Side(style="thin", color="E6D9EA"),
-        top=Side(style="thin", color="E6D9EA"),
-        bottom=Side(style="thin", color="E6D9EA"),
+        left=Side(style="thin", color="500C6B"),
+        right=Side(style="thin", color="500C6B"),
+        top=Side(style="thin", color="500C6B"),
+        bottom=Side(style="thin", color="500C6B"),
     )
     for col_idx, col in enumerate(df.columns, start=1):
         cell = ws.cell(row=1, column=col_idx, value=str(col))
@@ -884,7 +884,8 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
             cell = ws.cell(row=row_idx, column=col_idx, value="" if pd.isna(val) else val)
             cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
             cell.border = border
-            cell.font = Font(color="500C6B")
+            col_name = str(df.columns[col_idx - 1])
+            cell.font = Font(color="500C6B", bold=(col_name == "S.No."))
     for col in ws.columns:
         max_len = max((len(str(c.value)) for c in col if c.value), default=10)
         ws.column_dimensions[col[0].column_letter].width = min(max(max_len + 2, 12), 40)
