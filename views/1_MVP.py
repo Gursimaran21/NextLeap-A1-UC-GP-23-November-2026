@@ -1031,12 +1031,47 @@ def _render_plan_details(
 def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
     """Render the care plan display inside the guided intake expander."""
     if care:
-        st.markdown(f"**Care plan for {care['category']}**")
-        if care.get("intake"):
-            st.caption(
-                f"Built from your answers: {care['intake'].get('timing', 'Routine')} · "
-                f"{care['intake'].get('change') or 'no extra detail'}"
-            )
+        # Discovery Engine Q-card style
+        st.markdown(
+            """
+            <style>
+            .dq-card { border:1px solid #E6D9EA; border-radius:12px; padding:14px 16px; background:#FFFFFF; margin:8px 0; }
+            .dq-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:12px; }
+            .dq-pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:4px 10px; font-size:0.74rem; font-weight:700; }
+            .dq-dot { width:7px; height:7px; border-radius:50%; display:inline-block; }
+            .dq-meta { font-size:0.78rem; color:#6B7A83; }
+            .dq-meta strong { color:#500C6B; }
+            .dq-kicker { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:4px; color:#500C6B; }
+            .dq-copy { font-size:0.85rem; line-height:1.5; color:#500C6B; }
+            .dq-panel { border-radius:8px; padding:10px 12px; background:#FAF6FC; border:1px solid #EFE3F3; margin-top:8px; }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        category = care.get("category", "Care plan")
+        intake = care.get("intake", {}) or {}
+        timing = intake.get("timing", "Routine")
+        change = intake.get("change") or "no extra detail"
+        confidence = float(care.get("confidence", 0))
+        st.markdown(
+            f"""
+            <div class="dq-card">
+              <div class="dq-top">
+                <span class="dq-pill" style="background:#F3E8F7; color:#500C6B;">
+                  <span class="dq-dot" style="background:#500C6B;"></span>
+                  Guided care plan
+                </span>
+                <span class="dq-meta"><strong>Confidence:</strong> {confidence:.2f} &nbsp;\u00b7&nbsp; <strong>Timing:</strong> {timing}</span>
+              </div>
+              <div class="dq-panel">
+                <div class="dq-kicker">What the plan shows</div>
+                <div class="dq-copy"><strong>Care plan for {category}</strong><br>
+                Built from your answers: {timing} \u00b7 {change}</div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         if care.get("intake_paused"):
             st.warning(insta_talk.guard(str(care.get("reason", ""))))
         care_tabs = st.tabs([
@@ -1318,7 +1353,12 @@ def _render_calendar(profile: dict) -> None:
                 on_click=_reset_guided_care_plan,
             )
 
-        _render_care_plan(care, profile, history)
+        if care:
+            category = care.get("category", "Care plan")
+            with st.expander(f"Q1 \u00b7 {category} - Guided care plan", expanded=True):
+                _render_care_plan(care, profile, history)
+        else:
+            _render_care_plan(care, profile, history)
 
         if care and care.get("intake") and not care.get("intake_paused"):
             _leading_check(
