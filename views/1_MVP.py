@@ -1840,7 +1840,7 @@ def _leading_check(
 def _coverage_html(badge: dict) -> str:
     """Inline a small public-basis badge next to one cue."""
     return (
-        f'<span style="display:inline-block; background:{badge["bg"]}; color:{badge["fg"]}; '
+        f'<span style="display:inline-block; background:{badge["bg"]}; color:{badge["fg"]} !important; '
         f'border:1px solid {badge["border"]}; border-radius:999px; padding:2px 8px; '
         f'font-size:10px; font-weight:700; white-space:nowrap;">{badge["label"]}</span>'
     )
