@@ -2864,7 +2864,7 @@ def _render_reflection() -> None:
 
 
     st.divider()
-    st.markdown("**Quick feedback**")
+    st.markdown('<span style="color:#500C6B;"><b>Quick feedback</b></span>', unsafe_allow_html=True)
     feedback_seq = int(st.session_state.get("mvp_feedback_seq", 0))
     radio_keys = {
         "useful": f"fb_useful_{feedback_seq}",
@@ -2872,20 +2872,25 @@ def _render_reflection() -> None:
         "clear": f"fb_clear_{feedback_seq}",
         "revisit": f"fb_revisit_{feedback_seq}",
     }
+    st.markdown('<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">1. Was this useful?</div>', unsafe_allow_html=True)
     useful = st.radio(
-        "1. Was this useful?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["useful"]
+        "1. Was this useful?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["useful"], label_visibility="collapsed"
     )
+    st.markdown('<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">2. Did this match a real need?</div>', unsafe_allow_html=True)
     matched = st.radio(
-        "2. Did this match a real need?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["match"]
+        "2. Did this match a real need?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["match"], label_visibility="collapsed"
     )
+    st.markdown('<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">3. Was the route clear?</div>', unsafe_allow_html=True)
     clear = st.radio(
-        "3. Was the route clear?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["clear"]
+        "3. Was the route clear?", ["Select", "Yes", "Partly", "No"], horizontal=True, key=radio_keys["clear"], label_visibility="collapsed"
     )
+    st.markdown('<div style="color:#500C6B; font-size:0.875rem; line-height:1.6; margin-bottom:0.25rem;">4. Will you revisit this assistant later?</div>', unsafe_allow_html=True)
     revisit = st.radio(
         "4. Will you revisit this assistant later?",
         ["Select", "Yes", "Maybe", "No"],
         horizontal=True,
         key=radio_keys["revisit"],
+        label_visibility="collapsed",
     )
 
     with st.container(horizontal=True, gap="small"):
