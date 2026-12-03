@@ -325,7 +325,7 @@ def render() -> None:
     else:
         st.warning("Per-theme metrics will appear after golden set is fully labelled.")
 
-    st.subheader("Confusion matrix")
+    st.markdown('<h3 style="color:#500C6B;">Confusion matrix</h3>', unsafe_allow_html=True)
     cm = eval_result.get("confusion_matrix", [])
     labels = eval_result.get("labels", [])
     if cm and labels:
