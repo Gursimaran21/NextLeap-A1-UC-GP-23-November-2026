@@ -2548,7 +2548,7 @@ def _render_decider(profile: dict) -> None:
 
     if st.session_state.get("mvp_chat"):
         st.divider()
-        st.markdown("**Session export**")
+        st.markdown('<span style="color:#500C6B;"><b>Session export</b></span>', unsafe_allow_html=True)
         st.caption("Download this Insta Talk conversation as a private PDF file.")
         # Cache the Insta Talk session PDF bytes in session_state so they are computed once
         # and not re-generated on every download-button click (which triggers a rerun).
