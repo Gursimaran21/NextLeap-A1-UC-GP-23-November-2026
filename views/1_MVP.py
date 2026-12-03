@@ -2623,6 +2623,7 @@ def _render_reflection() -> None:
             key="reset_service_details",
             on_click=_reset_service_details,
             width="content",
+            type="tertiary",
         )
 
     notice = st.session_state.get("mvp_save_notice")
@@ -2703,7 +2704,7 @@ def _render_reflection() -> None:
             st.session_state.mvp_continuity = None
             st.session_state.mvp_aftercare_result = result
             st.rerun()
-        if st.button("Clear Aftercare check", key="clear_aftercare_check"):
+        if st.button("Clear Aftercare check", key="clear_aftercare_check", type="tertiary"):
             st.session_state.mvp_aftercare_result = None
             st.rerun()
         if st.button("Generate reflection checklist", key="generate_reflection_checklist", type="primary"):
@@ -2711,7 +2712,7 @@ def _render_reflection() -> None:
             st.session_state.mvp_aftercare_result = None
             st.session_state.mvp_reflection = ref
             st.rerun()
-        if st.button("Clear Generate reflection checklist", key="clear_reflection_checklist"):
+        if st.button("Clear Generate reflection checklist", key="clear_reflection_checklist", type="tertiary"):
             st.session_state.mvp_reflection = None
             st.session_state.mvp_continuity = None
             st.rerun()
