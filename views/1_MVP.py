@@ -1225,6 +1225,19 @@ def _render_calendar(profile: dict) -> None:
                 _build_own_plan(profile, history)
                 st.rerun()
         with refresh_col:
+            st.markdown(
+                """
+                <style>
+                button[kind="tertiary"], [data-testid="stBaseButton-tertiary"] {
+                    padding-left: 16px !important;
+                    padding-right: 16px !important;
+                    margin-top: 4px !important;
+                    margin-bottom: 4px !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
             if st.button("Refresh own care plan", key="own_plan_refresh", width="stretch", type="tertiary"):
                 st.session_state.mvp_plan = []
                 st.session_state.mvp_plan_summary = ""
