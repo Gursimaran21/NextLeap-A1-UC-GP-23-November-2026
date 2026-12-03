@@ -466,10 +466,20 @@ def render() -> None:
         st.markdown('<h3 style="color:#500C6B;">AI tool-choice audit (system self-check)</h3>', unsafe_allow_html=True)
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         a1, a2, a3, a4 = st.columns(4)
-        a1.metric("Tool accuracy", f"{audit.get('tool_accuracy_pct')}%")
-        a2.metric("Route accuracy", f"{audit.get('route_accuracy_pct')}%")
-        a3.metric("No-action routes", f"{audit.get('no_action_route_pct')}%")
-        a4.metric("Incorrect routes", f"{audit.get('incorrect_route_pct')}%")
+        for col, label, value in [
+            (a1, "Tool accuracy", f"{audit.get('tool_accuracy_pct')}%"),
+            (a2, "Route accuracy", f"{audit.get('route_accuracy_pct')}%"),
+            (a3, "No-action routes", f"{audit.get('no_action_route_pct')}%"),
+            (a4, "Incorrect routes", f"{audit.get('incorrect_route_pct')}%"),
+        ]:
+            with col:
+                st.markdown(
+                    f"""<div style="color:#500C6B;">
+                        <div style="font-size:0.875rem; line-height:1.4;">{html.escape(str(label))}</div>
+                        <div style="font-size:2rem; font-weight:400; line-height:1.2;">{html.escape(str(value))}</div>
+                    </div>""",
+                    unsafe_allow_html=True,
+                )
         st.dataframe(pd.DataFrame(audit.get("rows", [])), width="stretch", hide_index=True)
         st.caption(audit.get("limitation", ""))
 
