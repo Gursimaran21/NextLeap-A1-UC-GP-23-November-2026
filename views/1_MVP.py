@@ -594,6 +594,7 @@ def _render_profile() -> dict:
             key=f"hist_no_need_{history_version}",
         )
 
+        # Gap after 14th question
         st.markdown("---")
         save_col, reset_col, _ = st.columns([1, 1, 4])
         with save_col:
