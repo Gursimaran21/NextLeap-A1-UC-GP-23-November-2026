@@ -1104,7 +1104,7 @@ def _render_calendar(profile: dict) -> None:
     care = st.session_state.get("mvp_care_plan")
     history = st.session_state.get("mvp_history", {})
 
-    st.subheader("Choose your home care plan")
+    st.markdown('<h3 style="color:#500C6B;">Choose any home care plan</h3>', unsafe_allow_html=True)
     st.caption(
         "Choose a guided next-cycle plan or build your own private plan from home details. "
         "Planning cues only; no bookings, messages, or account access."
