@@ -510,6 +510,20 @@ def _render_profile() -> dict:
             default = saved_profile.get(qid)
             widget_key = f"prof_{qid}_{profile_version}"
             label = f"{idx}. {q['question']}"
+            # Apply #500C6B text color to form element labels (no <span> tags in main page)
+            st.markdown(
+                """
+                <style>
+                /* Try to color profile question labels */
+                .stSelectbox label,
+                .stMultiSelect label,
+                .stForm label {
+                    color: #500C6B !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
             with profile_cols[(idx - 1) % 2]:
                 if q["type"] == "single":
                     selected = opts.index(default) if default in opts else 0
