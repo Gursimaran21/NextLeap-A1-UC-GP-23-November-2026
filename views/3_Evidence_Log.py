@@ -49,12 +49,6 @@ def render() -> None:
     golden = eval_mod.load_golden()
 
     st.subheader("Golden set")
-    uploaded = st.file_uploader("Upload golden_set.csv (optional)", type=["csv"], key="golden_upload")
-    if uploaded is not None:
-        gdf = pd.read_csv(uploaded)
-        gdf.to_csv(config.GOLDEN, index=False)
-        golden = eval_mod.load_golden()
-        st.success("Golden set uploaded.")
 
     st.subheader("Label the golden set here")
     st.caption("20 rows. Choose a fixed theme and return signal for every row, then save. Nothing is auto-labelled.")
