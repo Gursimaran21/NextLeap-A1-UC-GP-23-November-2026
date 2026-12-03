@@ -1112,8 +1112,8 @@ def _render_calendar(profile: dict) -> None:
 
     with st.expander("1. Guided intake - 3 quick questions", expanded=bool(st.session_state.get("mvp_intake_edit"))):
         # Apply #500C6B text color to intake question labels
-st.markdown(
-    """
+        st.markdown(
+            """
     <style>
     /* Color intake question labels */
     .stSelectbox label,
