@@ -2739,10 +2739,11 @@ def _render_reflection() -> None:
             "note": "Private checklist generated locally in your session. No upload. No booking action.",
         }
         with st.expander("Generated reflection checklist", expanded=True):
-            st.markdown("**Open topics to keep in mind**")
+            st.markdown('<span style="color:#500C6B;"><strong>Open topics to keep in mind</strong></span>', unsafe_allow_html=True)
             for t in ref.get("open_topics", []):
-                st.markdown(f"- {t}")
-            st.write("**Follow-up question:**", ref.get("followup_question", ""))
+                st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(t))}</span>", unsafe_allow_html=True)
+            followup_q = html.escape(str(ref.get("followup_question", "")))
+            st.markdown(f"<span style='color:#500C6B;'><strong>Follow-up question:</strong> {followup_q}</span>", unsafe_allow_html=True)
             personal_pdf_downloaded = st.download_button(
                 "Download personal checklist (PDF)",
                 data=_personal_checklist_pdf_bytes(checklist),
