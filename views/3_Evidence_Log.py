@@ -258,18 +258,20 @@ def render() -> None:
     st.altair_chart(chart, use_container_width=True)
     st.caption(f"Illustrative: {corpus.get('illustrative')}")
 
-    st.subheader("MVP implementation evidence (local, session-only)")
+    st.markdown('<h3 style="color:#500C6B;">MVP implementation evidence (local, session-only)</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **Tool trace:** route and decision events from all four Insta Talk steps in `outputs/tool_trace.jsonl`.
-        - **Local snapshots:** home, intake check, continuity check, service and feedback S. No. tables with
-          side-by-side XLSX and CSV downloads.
-        - **Private exports:** session PDF, own-care plan PDF, next-cycle care plan PDF, Markdown, .ics, JSON
-          and checklist files generated in the browser session.
-        - **Feedback:** two-question MVP feedback and the four-question Quick feedback snapshot in
-          `outputs/mvp_feedback.jsonl`.
-        - **Self-check:** tool-choice audit results in `outputs/audit_results.json`.
-        """
+        <div style="color:#500C6B; line-height:1.7;">
+          <ul style="margin:0 0 0 1.2rem; padding:0;">
+            <li><strong>Tool trace:</strong> route and decision events from all four Insta Talk steps in <code>outputs/tool_trace.jsonl</code>.</li>
+            <li><strong>Local snapshots:</strong> home, intake check, continuity check, service and feedback S. No. tables with side-by-side XLSX and CSV downloads.</li>
+            <li><strong>Private exports:</strong> session PDF, own-care plan PDF, next-cycle care plan PDF, Markdown, .ics, JSON and checklist files generated in the browser session.</li>
+            <li><strong>Feedback:</strong> two-question MVP feedback and the four-question Quick feedback snapshot in <code>outputs/mvp_feedback.jsonl</code>.</li>
+            <li><strong>Self-check:</strong> tool-choice audit results in <code>outputs/audit_results.json</code>.</li>
+          </ul>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
     st.caption(
         "These artifacts show what the implemented experience can produce. Nothing is uploaded or linked to an "
