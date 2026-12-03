@@ -1231,8 +1231,6 @@ def _render_calendar(profile: dict) -> None:
                 button[kind="tertiary"], [data-testid="stBaseButton-tertiary"] {
                     padding-left: 16px !important;
                     padding-right: 16px !important;
-                    margin-top: 4px !important;
-                    margin-bottom: 4px !important;
                 }
                 </style>
                 """,
