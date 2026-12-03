@@ -1044,6 +1044,14 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
             .dq-kicker { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:4px; color:#500C6B; }
             .dq-copy { font-size:0.85rem; line-height:1.5; color:#500C6B; }
             .dq-panel { border-radius:8px; padding:10px 12px; background:#FAF6FC; border:1px solid #EFE3F3; margin-top:8px; }
+            /* Care plan tabs & content - #500C6B */
+            .stTabs [data-baseweb="tab-list"] button [data-testid="stMarkdownContainer"] p { color:#500C6B !important; }
+            .stTabs [data-baseweb="tab"] { color:#500C6B !important; }
+            .stTabs [data-testid="stMarkdownContainer"] p, 
+            .stTabs [data-testid="stMarkdownContainer"] li,
+            .stTabs [data-testid="stMarkdownContainer"] span,
+            .stTabs [data-testid="stMarkdownContainer"] strong { color:#500C6B !important; }
+            .stTabs .stCaption, .stTabs [data-testid="stCaptionContainer"] { color:#500C6B !important; }
             </style>
             """,
             unsafe_allow_html=True,
