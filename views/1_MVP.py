@@ -1664,7 +1664,7 @@ def _leading_check(
             """,
             unsafe_allow_html=True,
         )
-        st.markdown('<span style="color:#500C6B;"><b>Quick intake check</b></span>', unsafe_allow_html=True)
+        st.markdown('<span style="color:#500C6B;"><b>Quick continuity check</b></span>', unsafe_allow_html=True)
         ver = st.session_state.setdefault("mvp_leading_versions", {}).get(event, 0)
         vkeys = tuple(f"{k}_v{ver}" for k in keys)
         numbered_labels = tuple(f"{i}. {label}" for i, label in enumerate(labels, 1))
