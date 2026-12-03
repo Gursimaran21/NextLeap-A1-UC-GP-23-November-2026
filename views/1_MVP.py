@@ -818,7 +818,17 @@ def _render_plan_details(
 ) -> None:
     """Render planning cues and the grounded summary for one cue list."""
     plan = list(plan or [])
-    st.markdown("**Planning cues**")
+    # Color confidence metric with #500C6B
+    st.markdown(
+        """
+        <style>
+        [data-testid="stMetricLabel"] { color: #500C6B !important; }
+        [data-testid="stMetricValue"] { color: #500C6B !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown('<span style="color:#500C6B;"><b>Planning cues</b></span>', unsafe_allow_html=True)
     for item in plan:
         conf = float(item.get("confidence", 0))
         conf_label = "High" if conf >= 0.75 else ("Medium" if conf >= 0.5 else "Low")
@@ -826,26 +836,26 @@ def _render_plan_details(
         with st.container(border=True):
             head_left, head_right = st.columns([4, 1])
             with head_left:
-                st.markdown(f"**{item.get('need', 'Cue')}**")
-                st.caption(f"Status: {status} · Evidence: {item.get('evidence', 'not stated')}")
+                st.markdown(f'<span style="color:#500C6B;"><b>{item.get("need", "Cue")}</b></span>', unsafe_allow_html=True)
+                st.markdown(f'<span style="color:#500C6B; font-size:12px;">Status: {status} · Evidence: {item.get("evidence", "not stated")}</span>', unsafe_allow_html=True)
             with head_right:
                 st.metric("Confidence", f"{conf:.2f}")
             if item.get("due_in_days") is not None:
-                st.write(f"**When:** about {int(item['due_in_days'])} day(s) from today")
-            st.write(f"**Why:** {item.get('why', '')}")
-            st.write(f"**Basis:** {item.get('basis', '')}")
+                st.markdown(f'<span style="color:#500C6B;"><b>When:</b> about {int(item["due_in_days"])} day(s) from today</span>', unsafe_allow_html=True)
+            st.markdown(f'<span style="color:#500C6B;"><b>Why:</b> {item.get("why", "")}</span>', unsafe_allow_html=True)
+            st.markdown(f'<span style="color:#500C6B;"><b>Basis:</b> {item.get("basis", "")}</span>', unsafe_allow_html=True)
             src = item.get("source_url", "")
             if src:
-                st.markdown(f"**Public source:** [{src}]({src})")
+                st.markdown(f'<span style="color:#500C6B;"><b>Public source:</b> <a href="{src}" style="color:#500C6B;">{src}</a></span>', unsafe_allow_html=True)
             if status == "Not needed":
                 st.success("You marked this as not needed. No action is suggested.")
             elif status == "Needs more detail":
                 st.warning("Add more detail if you want a specific timing cue.")
             else:
-                st.caption("Planning cue only — not a service requirement.")
+                st.markdown('<span style="color:#500C6B; font-size:12px;">Planning cue only · not a service requirement.</span>', unsafe_allow_html=True)
 
     st.divider()
-    st.markdown("**Plain-language summary**")
+    st.markdown('<span style="color:#500C6B;"><b>Plain-language summary</b></span>', unsafe_allow_html=True)
     with st.container(horizontal=True, gap="small"):
         generate_clicked = st.button(
             "Generate grounded summary",
