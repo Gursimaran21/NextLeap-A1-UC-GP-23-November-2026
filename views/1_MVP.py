@@ -1225,7 +1225,7 @@ def _render_calendar(profile: dict) -> None:
                 _build_own_plan(profile, history)
                 st.rerun()
         with refresh_col:
-            if st.button("Refresh own care plan", key="own_plan_refresh", width="content"):
+            if st.button("Refresh own care plan", key="own_plan_refresh", width="content", type="tertiary"):
                 st.session_state.mvp_plan = []
                 st.session_state.mvp_plan_summary = ""
                 st.session_state.mvp_continuity_review_notice = ""
@@ -1258,7 +1258,7 @@ def _render_calendar(profile: dict) -> None:
                 st.button(
                     "Clear personal note",
                     key="clear_personal_note",
-                    type="secondary",
+                    type="tertiary",
                     width="content",
                     on_click=_clear_text_box,
                     args=("mvp_custom_need",),
@@ -1450,6 +1450,7 @@ def _leading_check(
                     reset_label,
                     key=f"leading_{flow}_reset",
                     width="content",
+                    type="tertiary",
                     on_click=_reset_leading_check,
                     args=(keys, event),
                 )
