@@ -144,12 +144,11 @@ def render() -> None:
     if not golden_view_df.empty:
         golden_view_df.insert(0, "S.No.", range(1, len(golden_view_df) + 1))
     _html_table(golden_view_df, bold_first=True, body_color="#500C6B")
-    st.write("")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
     xlsx_bytes = _build_xlsx(golden_view_df, sheet_title="Golden set")
     csv_bytes = golden_view_df.to_csv(index=False).encode("utf-8-sig")
-    d1, d2, _ = st.columns([2, 2, 4], gap="small")
-    with d1:
+    with st.container(horizontal=True, gap="small"):
         if st.download_button(
             "Download Golden set (XLSX)",
             data=xlsx_bytes,
@@ -160,7 +159,6 @@ def render() -> None:
         ):
             st.session_state["golden_xlsx_downloaded"] = True
             st.session_state["golden_csv_downloaded"] = False
-    with d2:
         if st.download_button(
             "Download Golden set (CSV)",
             data=csv_bytes,
