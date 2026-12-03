@@ -1409,7 +1409,20 @@ def _leading_check(
     """Render and save a short leading-indicator check for one flow."""
     check_ctx = st.container() if button_label == "Save intake check" else st.container(border=True)
     with check_ctx:
-        st.markdown("**Quick check**")
+        st.markdown(
+            """
+            <style>
+            .stRadio label, .stSlider label { color: #500C6B !important; }
+            div[data-testid="stHorizontalBlock"] button[kind="secondary"] {
+                background-color: #EBDFF0 !important;
+                color: #500C6B !important;
+                border: 1px solid #500C6B !important;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown('<span style="color:#500C6B;"><b>Quick intake check</b></span>', unsafe_allow_html=True)
         numbered_labels = tuple(f"{i}. {label}" for i, label in enumerate(labels, 1))
         first = st.radio(numbered_labels[0], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[0])
         second = st.radio(numbered_labels[1], ["Select", "Yes", "Partly", "No"], horizontal=True, key=keys[1])
