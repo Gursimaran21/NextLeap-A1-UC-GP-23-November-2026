@@ -509,15 +509,15 @@ def _render_profile() -> dict:
             opts = q["options"]
             default = saved_profile.get(qid)
             widget_key = f"prof_{qid}_{profile_version}"
-            label_html = f'<span style="color:#500C6B;">{idx}. {q["question"]}</span>'
+            label = f"{idx}. {q['question']}"
             with profile_cols[(idx - 1) % 2]:
                 if q["type"] == "single":
                     selected = opts.index(default) if default in opts else 0
-                    profile[qid] = st.selectbox(label_html, opts, index=selected, key=widget_key)
+                    profile[qid] = st.selectbox(label, opts, index=selected, key=widget_key)
                 else:
                     default_list = default if isinstance(default, list) else []
                     profile[qid] = st.multiselect(
-                        label_html,
+                        label,
                         opts,
                         default=[d for d in default_list if d in opts],
                         key=widget_key,
