@@ -1314,6 +1314,7 @@ def _render_calendar(profile: dict) -> None:
                 "Reset guided care plan",
                 key="care_plan_reset",
                 width="content",
+                type="tertiary",
                 on_click=_reset_guided_care_plan,
             )
 
