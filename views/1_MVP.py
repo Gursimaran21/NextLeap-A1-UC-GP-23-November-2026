@@ -2754,7 +2754,7 @@ def _render_reflection() -> None:
             if personal_pdf_downloaded:
                 st.success("Personal checklist (PDF) is downloaded.")
 
-        st.markdown("**Post-service continuity loop**")
+        st.markdown('<span style="color:#500C6B;"><b>Post-service continuity loop</b></span>', unsafe_allow_html=True)
         with st.container(horizontal=True, gap="small"):
             if st.button("Build continuity loop", key="continuity_build", type="primary", width="content"):
                 built_cont = insta_talk.continuity_loop(
@@ -2782,19 +2782,19 @@ def _render_reflection() -> None:
                 st.info(insta_talk.guard(str(cont.get("reason", ""))))
                 done_col, watch_col, note_col, review_col = st.columns(4)
                 with done_col:
-                    st.markdown("**Completed service**")
-                    st.markdown(f"- {cont.get('completed_service', '')}")
+                    st.markdown('<span style="color:#500C6B;"><strong>Completed service</strong></span>', unsafe_allow_html=True)
+                    st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(cont.get('completed_service', '')))}</span>", unsafe_allow_html=True)
                 with watch_col:
-                    st.markdown("**What to monitor**")
+                    st.markdown('<span style="color:#500C6B;"><strong>What to monitor</strong></span>', unsafe_allow_html=True)
                     for item in cont.get("monitor", []):
-                        st.markdown(f"- {item}")
+                        st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(item))}</span>", unsafe_allow_html=True)
                 with note_col:
-                    st.markdown("**Private notes**")
+                    st.markdown('<span style="color:#500C6B;"><strong>Private notes</strong></span>', unsafe_allow_html=True)
                     for item in cont.get("private_notes", []):
-                        st.markdown(f"- {item}")
+                        st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(item))}</span>", unsafe_allow_html=True)
                 with review_col:
-                    st.markdown("**Review window**")
-                    st.markdown(f"- {cont.get('review_window', '')}")
+                    st.markdown('<span style="color:#500C6B;"><strong>Review window</strong></span>', unsafe_allow_html=True)
+                    st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(cont.get('review_window', '')))}</span>", unsafe_allow_html=True)
                     coverage = (cont.get("plan_item", {}) or {}).get("coverage") or {}
                     if coverage:
                         st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
