@@ -152,8 +152,8 @@ QUICK_PROMPTS = [
 
 HISTORY_FIELDS = [
     ("last_ac_service", "Last AC servicing"),
-    ("last_deep_clean", "Last deep cleaning"),
     ("last_pest_control", "Last pest control"),
+    ("last_deep_clean", "Last deep cleaning"),
     ("last_plumbing_check", "Last plumbing check"),
     ("plumbing_issue", "Plumbing issue"),
     ("upcoming_need", "Upcoming requirement you already know"),
