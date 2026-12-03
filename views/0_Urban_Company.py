@@ -247,7 +247,7 @@ def _home_services_html() -> str:
                           {title}
                         </div>
                       </div>
-                      <div style="margin-top:10px; font-size:12px; line-height:1.5; color:#52606A;">
+                      <div style="margin-top:10px; font-size:12px; line-height:1.5; color:#52606A;{' text-align:center;' if body in ('AC service, appliance and stove repair', 'Repairs and installation work at home', 'Beauty and wellness services at home', 'Home painting and protection', 'Water purifiers and smart locks') else ''}">
                         {body}
                       </div>
                     </div>
