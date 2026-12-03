@@ -48,7 +48,7 @@ def render() -> None:
     coded = pd.DataFrame(results.get("items", []))
     golden = eval_mod.load_golden()
 
-    st.subheader("Golden set")
+    st.markdown('<h3 style="color:#500C6B;">Golden set</h3>', unsafe_allow_html=True)
 
     st.caption("20 rows. Choose a fixed theme and return signal for every row, then save. Nothing is auto-labelled.")
     editor = st.data_editor(
