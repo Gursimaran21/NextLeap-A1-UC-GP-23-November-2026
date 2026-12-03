@@ -995,7 +995,7 @@ def _render_plan_details(
         st.write("")
         xlsx_bytes = _build_xlsx(guide_df, sheet_title="Service categories")
         csv_bytes = guide_df.to_csv(index=False).encode("utf-8-sig")
-        d1, d2, _ = st.columns([2, 2, 4], gap="small")
+        d1, d2, _ = st.columns([3, 3, 2], gap="small")
         xlsx_key = f"svc_xlsx_{summary_key}"
         csv_key = f"svc_csv_{summary_key}"
         with d1:
