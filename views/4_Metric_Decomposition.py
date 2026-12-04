@@ -33,6 +33,228 @@ def render() -> None:
     st.subheader("Exact metric definition")
     st.info(config.METRIC_DEFINITION)
 
+    st.markdown("#### Formula-style breakdown")
+    formula_df = pd.DataFrame(
+        [
+            {"Component": "Numerator", "Definition": "Eligible anchor customers who complete any later booking, in any category, within 90 days of the anchor booking."},
+            {"Component": "Denominator", "Definition": "Eligible anchor customers whose first completed booking in the selected anchor month was in a core category (counted once)."},
+            {"Component": "Measurement window", "Definition": "90 days from the anchor booking completion."},
+            {"Component": "Anchor month / cohort rule", "Definition": "Pick a month. Every eligible customer with their first completed booking in that month is assigned to that cohort once; that booking is their anchor booking."},
+        ]
+    )
+    st.dataframe(formula_df, width="stretch", hide_index=True)
+
+    st.markdown("#### Inclusions / exclusions")
+    incl_df = pd.DataFrame(
+        [
+            {"Type": "Included", "Rule": "Any later completed booking, in any category, within 90 days of the anchor booking."},
+            {"Type": "Excluded", "Rule": "Quick-service housekeeping (InstaHelp) as anchor booking."},
+            {"Type": "Excluded", "Rule": "Redos, warranty claims, and bookings that end in a refund."},
+        ]
+    )
+    st.dataframe(incl_df, width="stretch", hide_index=True)
+
+    st.markdown("#### Edge cases / clarifications")
+    st.markdown(
+        """
+- **Counted once:** “First completed booking in that month” is counted once per eligible customer.
+- **Category change allowed:** The return booking can be in a different category than the anchor booking.
+- **Anchor scope:** Anchor must be in a core category; InstaHelp is excluded as anchor.
+        """
+    )
+
+    st.markdown("#### Data / measurement note")
+    st.warning(
+        "This is a business metric definition. The app only shows customer self-report or public proxies — no internal Urban Company data."
+    )
+
+    st.markdown("#### Context note")
+    st.caption(
+        "Business context (not the metric itself): About 84% of Urban Company’s net transaction value comes from repeat customers."
+    )
+
+    with st.expander("Example calculation (illustrative)"):
+        st.markdown(
+            """
+**Illustrative example only — not real data.**
+
+| Item | Value |
+|---|---:|
+| Eligible anchor customers in anchor month | 100 |
+| Customers with any qualifying later booking within 90 days | 42 |
+| 90-day repeat completion rate | 42% |
+
+Calculation: `42 / 100 = 42%`.
+            """
+        )
+
+    with st.expander("Cohort view"):
+        st.markdown(
+            "Read the metric by **anchor month/cohort**, not just overall. Each cohort contains eligible customers whose first completed core-category booking in that month is their anchor; track their 90-day return outcome separately to avoid mixing cohorts with different maturity."
+        )
+
+    with st.expander("Segmentation cuts (if data available)"):
+        st.markdown(
+            "Potential reporting dimensions (only if data available): **city, category, new vs repeat, single-service vs multi-service, channel**. Treat as segmentation cuts, not changes to the metric definition."
+        )
+
+    with st.expander("Guardrail / companion metrics"):
+        st.markdown(
+            """
+- Refund rate
+- Redo / warranty rate
+- Time-to-second-booking
+- Category expansion rate
+- Complaint rate
+
+These help avoid optimizing repeat at the cost of quality.
+            """
+        )
+
+    with st.expander("Leading vs lagging map"):
+        st.markdown(
+            "Use **D1–D6 indicators** as leading signals and **90-day repeat completion rate** as the lagging outcome. Leading signals explain behavior movement; the lagging metric confirms business outcome."
+        )
+
+    with st.expander("Decision rules / thresholds"):
+        st.markdown(
+            "What change counts as meaningful movement: **TBD (placeholder)**. Action triggered by movement: **TBD (placeholder)**. Define thresholds before using the metric for decisions."
+        )
+
+    with st.expander("Caveats & bias notes"):
+        st.markdown(
+            "- Self-report bias\n- Public-data coverage gaps\n- Seasonality\n- Promotions/pricing effects\n- Service availability"
+        )
+
+    with st.expander("Ownership / cadence"):
+        st.markdown(
+            "Owner: **TBD**. Review cadence: **weekly/monthly (TBD)**. Reporting location: **TBD**."
+        )
+
+    with st.expander("Data lineage / provenance"):
+        st.markdown(
+            """
+- **Definition source:** `src/config.py` (`METRIC_DEFINITION`) and product PRD/decision log.
+- **Last updated:** TBD
+- **Version / change log:** TBD
+            """
+        )
+
+    with st.expander("Time-boundary rules"):
+        st.markdown(
+            "Define: **completed booking timestamp**, **timezone**, and whether the 90-day window uses **calendar days or 24-hour windows**. Current definition states “within 90 days of the anchor booking”; implementation should make the boundary explicit."
+        )
+
+    with st.expander("Identity / eligibility rules"):
+        st.markdown(
+            "Define how a customer is uniquely counted, and handle merged accounts, duplicate numbers, or household/shared devices (if applicable). For this app, no internal identity data is used."
+        )
+
+    with st.expander("Multiple-return handling"):
+        st.markdown(
+            "Clarify whether the metric uses **first return only**, **any return**, or **number of returns**. Keep the primary 90-day repeat definition separate from secondary return-frequency metrics."
+        )
+
+    with st.expander("Window-sensitivity view"):
+        st.markdown(
+            "Show **30/60/90/120-day repeat** as sensitivity checks (clearly labeled secondary), while keeping **90-day** as the primary metric."
+        )
+
+    with st.expander("Exclusion rationale"):
+        st.markdown(
+            """
+- **InstaHelp anchors excluded:** quick-service housekeeping has different behavior/cadence than core categories.
+- **Redos/warranty claims excluded:** not new demand; they are service recovery.
+- **Refund-ended bookings excluded:** not a completed successful booking outcome.
+
+Rationale: prevent metric gaming/misinterpretation.
+            """
+        )
+
+    with st.expander("Data quality checks"):
+        st.markdown(
+            "- Missing completion dates\n- Negative/invalid intervals\n- Duplicate anchor bookings\n- Refund-status lag"
+        )
+
+    with st.expander("Metric governance"):
+        st.markdown(
+            "Definition owner: **TBD**. Approver: **TBD**. Change-control process: **TBD**. Effective date: **TBD**. Version history: **TBD**."
+        )
+
+    with st.expander("Interpretation guardrails"):
+        st.markdown(
+            "**Correlation, not causation.** This metric shows repeat outcome movement; it does not by itself prove which product change caused the movement."
+        )
+
+    with st.expander("Benchmarking context"):
+        st.markdown(
+            "Use internal baseline/trend first. External benchmarks only if verified; otherwise mark as **TBD**."
+        )
+
+    with st.expander("Visualization spec"):
+        st.markdown(
+            "Recommended views: **cohort trend**, **funnel bridge**, **decomposition tree**. Required annotations: definition version, window, exclusions, and data caveats."
+        )
+
+    with st.expander("Alert / anomaly rules"):
+        st.markdown(
+            "Flag drops/spikes and distinguish **data pipeline issues** (missing data, refund lag, duplicates) from **real behavior change** (seasonality, availability, product changes). Thresholds: **TBD**."
+        )
+
+    with st.expander("Related experiment readout"):
+        st.markdown(
+            """
+- **Primary metric:** 90-day repeat completion rate.
+- **Secondary:** time-to-return, category expansion.
+- **Guardrails:** refunds/complaints, redo/warranty rate.
+            """
+        )
+
+    with st.expander("Not in scope"):
+        st.markdown(
+            "This metric does **not** measure satisfaction, NPS, revenue, margin, or first-booking conversion."
+        )
+
+    with st.expander("Compliance / privacy note"):
+        st.markdown(
+            "If customer-level data is ever used, follow consent/privacy/aggregation requirements. This app keeps evidence to **self-report/public-only** proxies and no internal UC data."
+        )
+
+    with st.expander("Data freshness / SLA"):
+        st.markdown(
+            "Define how late data can arrive (refunds/completions) and when the metric is considered final. SLA: **TBD**."
+        )
+
+    with st.expander("Audit trail"):
+        st.markdown(
+            "Track where the definition lives, who changed it, and links to supporting PRD/decision log. Current canonical definition: `src/config.py`."
+        )
+
+    with st.expander("Deprecation / retirement criteria"):
+        st.markdown(
+            "Replace or sunset the metric if business model, category scope, or booking lifecycle changes make the 90-day anchor definition no longer comparable."
+        )
+
+    with st.expander("Localization / consistency"):
+        st.markdown(
+            "Maintain a canonical name, formula, and translations/labels so teams do not create variant metric definitions."
+        )
+
+    with st.expander("Action playbook link"):
+        st.markdown(
+            "If the metric moves, look first at: **decomposition tree (D1–D6)**, **guardrail metrics**, and **segment/cohort cuts** before attributing cause."
+        )
+
+    with st.expander("Implementation details (this app)"):
+        st.markdown(
+            """
+- **Canonical definition:** `config.METRIC_DEFINITION` in `src/config.py`.
+- **UI location:** `views/4_Metric_Decomposition.py` under “Exact metric definition”.
+- **Data boundary:** customer self-report or public traces only; no internal Urban Company data.
+- **Related views:** Metric decomposition tree, Success Metrics, Evidence Log.
+            """
+        )
+
     st.subheader("Business metric → product outcomes → customer behaviours → measurable indicators")
     chain = [
         ("Business metric", "90-day repeat completion rate for eligible anchor customers"),
