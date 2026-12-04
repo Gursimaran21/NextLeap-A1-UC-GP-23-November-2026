@@ -1100,6 +1100,43 @@ def render() -> None:
                     tooltip=["code", "name", "count", "share_pct"],
                 ).properties(height=320)
                 st.altair_chart(chart, width="stretch")
+
+                theme_view_df = dist_df.copy()
+                if not theme_view_df.empty:
+                    theme_view_df.insert(0, "S.No.", range(1, len(theme_view_df) + 1))
+                _html_table(theme_view_df, bold_first=True, body_color="#500C6B")
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+                theme_xlsx_bytes = _build_xlsx(theme_view_df, sheet_title="Theme distribution")
+                theme_csv_bytes = theme_view_df.to_csv(index=False).encode("utf-8-sig")
+                with st.container(horizontal=True, gap="small"):
+                    if st.download_button(
+                        "Download Theme distribution (XLSX)",
+                        data=theme_xlsx_bytes,
+                        file_name="theme_distribution.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        type="primary",
+                        key="theme_dist_dl_xlsx",
+                    ):
+                        st.session_state["theme_dist_xlsx_downloaded"] = True
+                        st.session_state["theme_dist_csv_downloaded"] = False
+                    if st.download_button(
+                        "Download Theme distribution (CSV)",
+                        data=theme_csv_bytes,
+                        file_name="theme_distribution.csv",
+                        mime="text/csv",
+                        type="primary",
+                        key="theme_dist_dl_csv",
+                    ):
+                        st.session_state["theme_dist_csv_downloaded"] = True
+                        st.session_state["theme_dist_xlsx_downloaded"] = False
+
+                mtheme, _ = st.columns([7, 3], gap="small")
+                with mtheme:
+                    if st.session_state.get("theme_dist_xlsx_downloaded"):
+                        st.success("Theme distribution (XLSX) is downloaded.")
+                    elif st.session_state.get("theme_dist_csv_downloaded"):
+                        st.success("Theme distribution (CSV) is downloaded.")
         with right:
             st.markdown(
                 '### <span style="color:#500C6B;">Share by source class</span>',
