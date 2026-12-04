@@ -1557,6 +1557,42 @@ def render() -> None:
             ).properties(height=220)
             st.altair_chart(seg_chart, width="stretch")
 
+            seg_png_bytes = _bar_chart_png(seg_df, "segment_field", "coverage_pct", title="Segmentation coverage", fmt="PNG")
+            seg_jpg_bytes = _bar_chart_png(seg_df, "segment_field", "coverage_pct", title="Segmentation coverage", fmt="JPEG")
+            with st.container(horizontal=True, gap="small"):
+                if st.download_button(
+                    "Download Segmentation coverage chart (PNG)",
+                    data=seg_png_bytes,
+                    file_name="segmentation_coverage_chart.png",
+                    mime="image/png",
+                    type="primary",
+                    key="seg_cov_chart_dl_png",
+                ):
+                    st.session_state["seg_cov_chart_png_downloaded"] = True
+                    st.session_state["seg_cov_chart_jpg_downloaded"] = False
+                if st.download_button(
+                    "Download Segmentation coverage chart (JPG)",
+                    data=seg_jpg_bytes,
+                    file_name="segmentation_coverage_chart.jpg",
+                    mime="image/jpeg",
+                    type="primary",
+                    key="seg_cov_chart_dl_jpg",
+                ):
+                    st.session_state["seg_cov_chart_jpg_downloaded"] = True
+                    st.session_state["seg_cov_chart_png_downloaded"] = False
+
+            seg_chart_msg = ""
+            if st.session_state.get("seg_cov_chart_png_downloaded"):
+                seg_chart_msg = "Segmentation coverage chart (PNG) is downloaded."
+            elif st.session_state.get("seg_cov_chart_jpg_downloaded"):
+                seg_chart_msg = "Segmentation coverage chart (JPG) is downloaded."
+            if seg_chart_msg:
+                st.success(seg_chart_msg)
+            else:
+                st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
+
+            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
             seg_view_df = seg_df.copy()
             if not seg_view_df.empty:
                 seg_view_df.insert(0, "S.No.", range(1, len(seg_view_df) + 1))
