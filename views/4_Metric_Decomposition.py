@@ -159,48 +159,26 @@ def render() -> None:
             {"Component": "Minimum reportable cohort size", "Definition": "Suppress or flag small cohorts to avoid noisy/misleading rates."},
         ]
     )
-    formula_view_df = formula_df.copy()
-    formula_view_df.insert(0, "S.No.", range(1, len(formula_view_df) + 1))
-    _html_table(formula_view_df, bold_first=True, body_color="#500C6B")
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-
-    formula_xlsx = _build_xlsx(
-        formula_view_df,
-        sheet_title="Formula breakdown",
-        styled=True,
-        text_color="500C6B",
-        bg_color="EBDFF0",
-        border_color="500C6B",
+    formula_cards = "".join(
+        f"""
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(str(r['Component']))}</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(r['Definition']))}</div>
+        </div>
+        """
+        for _, r in formula_df.iterrows()
     )
-    formula_csv = formula_view_df.to_csv(index=False).encode("utf-8-sig")
-    with st.container(horizontal=True, gap="small"):
-        if st.download_button(
-            "Download Formula-style breakdown (XLSX)",
-            data=formula_xlsx,
-            file_name="formula_style_breakdown.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            type="primary",
-            key="formula_dl_xlsx",
-        ):
-            st.session_state["formula_xlsx_downloaded"] = True
-            st.session_state["formula_csv_downloaded"] = False
-        if st.download_button(
-            "Download Formula-style breakdown (CSV)",
-            data=formula_csv,
-            file_name="formula_style_breakdown.csv",
-            mime="text/csv",
-            type="primary",
-            key="formula_dl_csv",
-        ):
-            st.session_state["formula_csv_downloaded"] = True
-            st.session_state["formula_xlsx_downloaded"] = False
+    st.markdown(
+        f"""
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            {formula_cards}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    mformula, _ = st.columns([7, 3], gap="small")
-    with mformula:
-        if st.session_state.get("formula_xlsx_downloaded"):
-            st.success("Formula-style breakdown (XLSX) is downloaded.")
-        elif st.session_state.get("formula_csv_downloaded"):
-            st.success("Formula-style breakdown (CSV) is downloaded.")
 
     st.markdown('<h4 style="color:#500C6B;">Inclusions / exclusions</h4>', unsafe_allow_html=True)
     incl_df = pd.DataFrame(
@@ -227,48 +205,26 @@ def render() -> None:
             {"Type": "Clarify", "Rule": "International/timezone edge cases for 90-day boundary."},
         ]
     )
-    incl_view_df = incl_df.copy()
-    incl_view_df.insert(0, "S.No.", range(1, len(incl_view_df) + 1))
-    _html_table(incl_view_df, bold_first=True, body_color="#500C6B")
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-
-    incl_xlsx = _build_xlsx(
-        incl_view_df,
-        sheet_title="Inclusions exclusions",
-        styled=True,
-        text_color="500C6B",
-        bg_color="EBDFF0",
-        border_color="500C6B",
+    incl_cards = "".join(
+        f"""
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(str(r['Type']))}</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(r['Rule']))}</div>
+        </div>
+        """
+        for _, r in incl_df.iterrows()
     )
-    incl_csv = incl_view_df.to_csv(index=False).encode("utf-8-sig")
-    with st.container(horizontal=True, gap="small"):
-        if st.download_button(
-            "Download Inclusions / exclusions (XLSX)",
-            data=incl_xlsx,
-            file_name="inclusions_exclusions.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            type="primary",
-            key="incl_dl_xlsx",
-        ):
-            st.session_state["incl_xlsx_downloaded"] = True
-            st.session_state["incl_csv_downloaded"] = False
-        if st.download_button(
-            "Download Inclusions / exclusions (CSV)",
-            data=incl_csv,
-            file_name="inclusions_exclusions.csv",
-            mime="text/csv",
-            type="primary",
-            key="incl_dl_csv",
-        ):
-            st.session_state["incl_csv_downloaded"] = True
-            st.session_state["incl_xlsx_downloaded"] = False
+    st.markdown(
+        f"""
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            {incl_cards}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    mincl, _ = st.columns([7, 3], gap="small")
-    with mincl:
-        if st.session_state.get("incl_xlsx_downloaded"):
-            st.success("Inclusions / exclusions (XLSX) is downloaded.")
-        elif st.session_state.get("incl_csv_downloaded"):
-            st.success("Inclusions / exclusions (CSV) is downloaded.")
 
     st.markdown('<h4 style="color:#500C6B;">Edge cases / clarifications</h4>', unsafe_allow_html=True)
     edge_cases = [
