@@ -268,37 +268,36 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Consent/privacy note")
+    st.markdown('<h3 style="color:#500C6B;">Consent/privacy note</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - Participation is voluntary; participant can skip any question or stop at any time.
-        - Record only anonymized notes (R01-style ID). No names, phone numbers, addresses, screenshots, invoices, recordings, or personal documents.
-        - No booking/payment/messaging/account actions during the test (C1).
-        """
-    )
-
-    st.subheader("Session setup")
-    st.markdown(
-        """
-        | Item | Plan |
-        |---|---|
-        | Duration | 20-30 minutes (TBD) |
-        | Device/environment | Mobile/desktop as available; quiet environment; stable browser |
-        | Roles | Moderator + note-taker (can be same person for pilot) |
-        | Materials | MVP link/build, task cards, observation sheet, consent note |
-        | Data captured | Anonymized notes, task outcome, time, quotes, severity, trace/export refs |
-        """
-    )
-
-    st.subheader("Issue severity rubric")
-    st.markdown(
-        """
-        | Severity | Definition | Priority action |
-        |---|---|---|
-        | Critical | Blocks task completion, causes wrong/unsafe action, or breaks trust/privacy | Fix before next test/release |
-        | Major | Task completed with significant confusion/delay/workaround | Fix in next iteration |
-        | Minor | Cosmetic or small friction; does not block task | Backlog / batch fix |
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Voluntary participation</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Participation is voluntary; participant can skip any question or stop at any time.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Anonymized data only</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Record only anonymized notes (R01-style ID). No names, phone numbers, addresses, screenshots, invoices, recordings, or personal documents.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">No account actions</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">No booking/payment/messaging/account actions during the test (C1).</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Pre/post-test questions")
