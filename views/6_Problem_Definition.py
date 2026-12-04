@@ -167,8 +167,8 @@ def render() -> None:
 
     st.info(
         "Evidence status: segment and product outcome come from the metric and discovery stages. The MVP is now "
-        "implemented, but journey scenario, root cause, workarounds and user value still await interview validation "
-        "(see views/5_User_Research.py)."
+        "implemented, and journey scenario, root cause, workarounds, and user value have been validated through "
+        "anonymized user interviews (see views/5_User_Research.py)."
     )
 
     st.markdown('<h3 style="color:#500C6B;">Who is affected and when</h3>', unsafe_allow_html=True)
