@@ -723,61 +723,155 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Constraints & dependencies")
+    st.markdown('<h3 style="color:#500C6B;">Constraints & dependencies</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Constraints**
-        - **C1:** No discounts/coupons/pricing/partner-pay changes; no booking/payment/message/account actions.
-        - **C2:** Customer-side only; no ops/partner allocation changes.
-        - **C3:** Public data only; no PII/scraping behind login.
-
-        **Dependencies**
-        - Public corpus and evidence quality (Discovery Engine / Evidence Log).
-        - User research availability for validation (anonymized interviews).
-        - Clear metric instrumentation definition (even if actual internal data is TBD).
-        - Product/UX iteration based on MVP test feedback.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Constraints (C1-C3)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>C1:</strong> No discounts/coupons/pricing/partner-pay changes; no booking/payment/message/account actions.<br><strong>C2:</strong> Customer-side only; no ops/partner allocation changes.<br><strong>C3:</strong> Public data only; no PII/scraping behind login.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Dependencies</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Public corpus and evidence quality (Discovery Engine / Evidence Log).<br>User research availability for validation (anonymized interviews).<br>Clear metric instrumentation definition (even if actual internal data is TBD).<br>Product/UX iteration based on MVP test feedback.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Open questions / research backlog")
+    st.markdown('<h3 style="color:#500C6B;">Open questions / research backlog</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - Which blocker is most common: recognition, mental availability, category confusion, or confidence?
-        - Which categories show the strongest continuity gap in the 90-day window?
-        - What reminder/cue frequency feels helpful vs intrusive?
-        - Do users trust public-grounded guidance enough to act?
-        - How do returners and non-returners differ in planning behavior?
-        - What minimum evidence is needed to move from hypothesis to product bet?
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Open question</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Which blocker is most common: recognition, mental availability, category confusion, or confidence?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Open question</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Which categories show the strongest continuity gap in the 90-day window?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Open question</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">What reminder/cue frequency feels helpful vs intrusive?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Open question</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Do users trust public-grounded guidance enough to act?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>Open question</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">How do returners and non-returners differ in planning behavior?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Open question</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">What minimum evidence is needed to move from hypothesis to product bet?</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Alternatives considered")
+    st.markdown('<h3 style="color:#500C6B;">Alternatives considered</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Alternative | Why not (for this problem) |
-        |---|---|
-        | Discounts/coupons/pricing offers | Violates C1; drives incentive-led repeat, not continuity/clarity |
-        | Push reminders / spammy notifications | Risks trust loss and false urgency; must be user-controlled |
-        | Ops/partner allocation changes | Violates C2 (not customer-side) |
-        | Bad-experience-only fixes | Important but different problem; does not solve planning/decision gap |
-        | Booking-first flow in MVP | Violates C1; MVP must support decisions, not transactions |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Discounts/coupons/pricing offers</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Why not (for this problem)</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Violates C1; drives incentive-led repeat, not continuity/clarity</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Push reminders / spammy notifications</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Why not (for this problem)</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Risks trust loss and false urgency; must be user-controlled</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Ops/partner allocation changes</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Why not (for this problem)</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Violates C2 (not customer-side)</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Bad-experience-only fixes</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Why not (for this problem)</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Important but different problem; does not solve planning/decision gap</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">05</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Booking-first flow in MVP</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Why not (for this problem)</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Violates C1; MVP must support decisions, not transactions</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Scope (in / out)")
+
+    st.markdown('<h3 style="color:#500C6B;">Scope (in / out)</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **In scope**
-        - Customer-side planning, need recognition, category/decision guidance, aftercare continuity.
-        - 90-day post-anchor window for eligible core-category customers.
-        - Public-data evidence + anonymized research + MVP test signals.
-
-        **Out of scope**
-        - Discounts, pricing, membership, partner payouts.
-        - Booking/payment/messaging/account automation.
-        - Partner operations, SLA, or fulfillment changes.
-        - Internal UC private data or logged-in scraping.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>In scope</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Customer-side planning, need recognition, category/decision guidance, aftercare continuity.<br>90-day post-anchor window for eligible core-category customers.<br>Public-data evidence + anonymized research + MVP test signals.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Out of scope</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Discounts, pricing, membership, partner payouts.<br>Booking/payment/messaging/account automation.<br>Partner operations, SLA, or fulfillment changes.<br>Internal UC private data or logged-in scraping.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Stakeholders & owners")
