@@ -1144,8 +1144,12 @@ def render() -> None:
                 unsafe_allow_html=True,
             )
             dist_df = pd.DataFrame(agg.get("theme_distribution", []))
-            if not dist_df.empty:
-                chart = alt.Chart(dist_df).mark_bar().encode(
+
+            @st.fragment
+            def _theme_distribution_block(df: pd.DataFrame) -> None:
+                if df.empty:
+                    return
+                chart = alt.Chart(df).mark_bar().encode(
                     x=alt.X("share_pct:Q", title="Share (%)"),
                     y=alt.Y("code:N", sort="-x", title="Theme"),
                     color=alt.Color("code:N", legend=None),
@@ -1153,8 +1157,8 @@ def render() -> None:
                 ).properties(height=320)
                 st.altair_chart(chart, width="stretch")
 
-                theme_png_bytes = _bar_chart_png(dist_df, "code", "share_pct", title="Theme distribution", fmt="PNG")
-                theme_jpg_bytes = _bar_chart_png(dist_df, "code", "share_pct", title="Theme distribution", fmt="JPEG")
+                theme_png_bytes = _bar_chart_png(df, "code", "share_pct", title="Theme distribution", fmt="PNG")
+                theme_jpg_bytes = _bar_chart_png(df, "code", "share_pct", title="Theme distribution", fmt="JPEG")
                 with st.container(horizontal=True, gap="small"):
                     if st.download_button(
                         "Download Theme distribution chart (PNG)",
@@ -1182,7 +1186,7 @@ def render() -> None:
                 elif st.session_state.get("theme_dist_chart_jpg_downloaded"):
                     st.success("Theme distribution chart (JPG) is downloaded.")
 
-                theme_view_df = dist_df.copy()
+                theme_view_df = df.copy()
                 if not theme_view_df.empty:
                     theme_view_df.insert(0, "S.No.", range(1, len(theme_view_df) + 1))
                 _html_table(theme_view_df, bold_first=True, body_color="#500C6B")
@@ -1218,6 +1222,8 @@ def render() -> None:
                         st.success("Theme distribution (XLSX) is downloaded.")
                     elif st.session_state.get("theme_dist_csv_downloaded"):
                         st.success("Theme distribution (CSV) is downloaded.")
+
+            _theme_distribution_block(dist_df)
         with right:
             st.markdown(
                 '### <span style="color:#500C6B;">Share by source class</span>',
