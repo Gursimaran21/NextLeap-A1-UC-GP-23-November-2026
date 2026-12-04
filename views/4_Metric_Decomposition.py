@@ -698,7 +698,7 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Implemented feature → indicator map")
+    st.markdown('<h3 style="color:#500C6B;">Implemented feature → indicator map</h3>', unsafe_allow_html=True)
     st.caption("How the current Insta Talk implementation maps to D2-D5. Indicators are leading signals only.")
     feature_map = pd.DataFrame([
         {
