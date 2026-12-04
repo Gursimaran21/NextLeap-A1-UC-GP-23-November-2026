@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import html
+import io
 import json
 
 import pandas as pd
@@ -221,7 +222,121 @@ def render() -> None:
         },
     ])
     st.markdown('<h4 style="color:#500C6B;">Metric ladder details (business, leading, and guardrail metrics)</h4>', unsafe_allow_html=True)
-    st.dataframe(metrics, width="stretch", hide_index=True)
+    metrics_df = metrics.copy()
+    metrics_df.insert(0, "S.No.", range(1, len(metrics_df) + 1))
+
+    def _esc(v):
+        return html.escape(str(v))
+
+    header_cells = "".join(
+        f'<th style="background:#EBDFF0;color:#500C6B;text-align:left;padding:10px 10px;border:1px solid #D9C7E2;font-weight:700;">{_esc(c)}</th>'
+        for c in metrics_df.columns
+    )
+    body_rows = []
+    for _, row in metrics_df.iterrows():
+        tds = []
+        for i, c in enumerate(metrics_df.columns):
+            weight = "700" if i == 0 else "400"
+            tds.append(
+                f'<td style="padding:9px 10px;border:1px solid #E6D9EA;color:#500C6B;font-weight:{weight};vertical-align:top;line-height:1.5;">{_esc(row[c])}</td>'
+            )
+        body_rows.append(f"<tr>{''.join(tds)}</tr>")
+    table_html = f'''
+    <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:12px 12px; background:#FFFFFF; margin-bottom:10px; overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.83rem; min-width:1100px;">
+        <thead><tr>{header_cells}</tr></thead>
+        <tbody>{''.join(body_rows)}</tbody>
+      </table>
+    </div>
+    '''
+    st.markdown(table_html, unsafe_allow_html=True)
+
+    xlsx_buf = io.BytesIO()
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+        from openpyxl.utils import get_column_letter
+
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Metric ladder"
+        thin = Side(style="thin", color="500C6B")
+        border = Border(left=thin, right=thin, top=thin, bottom=thin)
+        fill = PatternFill(start_color="EBDFF0", end_color="EBDFF0", fill_type="solid")
+        for col_idx, col_name in enumerate(metrics_df.columns, start=1):
+            cell = ws.cell(row=1, column=col_idx, value=str(col_name))
+            cell.fill = fill
+            cell.font = Font(bold=True, color="500C6B")
+            cell.border = border
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+        for row_idx, row in enumerate(metrics_df.itertuples(index=False), start=2):
+            for col_idx, value in enumerate(row, start=1):
+                cell = ws.cell(row=row_idx, column=col_idx, value=str(value))
+                cell.fill = fill
+                cell.font = Font(bold=(col_idx == 1), color="500C6B")
+                cell.border = border
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+        for col_idx, col_name in enumerate(metrics_df.columns, start=1):
+            max_len = len(str(col_name))
+            for v in metrics_df[col_name].astype(str).head(20):
+                max_len = max(max_len, min(len(v), 60))
+            ws.column_dimensions[get_column_letter(col_idx)].width = min(max(12, max_len + 2), 45)
+        ws.freeze_panes = "A2"
+        wb.save(xlsx_buf)
+    except Exception:
+        with pd.ExcelWriter(xlsx_buf, engine="openpyxl") as writer:
+            metrics_df.to_excel(writer, index=False, sheet_name="Metric ladder")
+    xlsx_bytes = xlsx_buf.getvalue()
+    csv_bytes = metrics_df.to_csv(index=False).encode("utf-8-sig")
+
+    st.markdown(
+        """
+        <style>
+        div.st-key-download_metric_ladder_xlsx button,
+        div.st-key-download_metric_ladder_csv button {
+            background-color: #500C6B !important;
+            color: #FFFFFF !important;
+            border: 1px solid #500C6B !important;
+        }
+        div.st-key-download_metric_ladder_xlsx button:hover,
+        div.st-key-download_metric_ladder_csv button:hover {
+            background-color: #6A2A84 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #6A2A84 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    @st.fragment
+    def _metric_ladder_downloads():
+        d1, d2, _ = st.columns([2, 2, 4], gap="small")
+        with d1:
+            xlsx_clicked = st.download_button(
+                "Download Metric ladder details (XLSX)",
+                data=xlsx_bytes,
+                file_name="metric_ladder_details.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                key="download_metric_ladder_xlsx",
+                use_container_width=True,
+            )
+        with d2:
+            csv_clicked = st.download_button(
+                "Download Metric ladder details (CSV)",
+                data=csv_bytes,
+                file_name="metric_ladder_details.csv",
+                mime="text/csv",
+                key="download_metric_ladder_csv",
+                use_container_width=True,
+            )
+        msg_col, _ = st.columns([2, 6])
+        with msg_col:
+            if xlsx_clicked:
+                st.success("Metric ladder details (XLSX) is downloaded.")
+            if csv_clicked:
+                st.success("Metric ladder details (CSV) is downloaded.")
+
+    _metric_ladder_downloads()
 
     st.subheader("AI performance metrics (R7)")
     st.caption(
