@@ -738,6 +738,17 @@ def _bar_chart_png(df: pd.DataFrame, label_col: str, value_col: str, title: str 
 
 
 def render() -> None:
+    st.markdown(
+        """
+        <style>
+        [data-testid="stElementToolbar"],
+        .stElementToolbarButtonContainer {
+            display: none !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     # Cache the How-it-works PDF bytes in session_state so they are computed once
     # and not re-generated on every download-button click (which triggers a rerun).
     if "how_it_works_pdf_bytes" not in st.session_state:
