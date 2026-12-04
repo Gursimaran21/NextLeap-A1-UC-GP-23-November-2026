@@ -1197,6 +1197,8 @@ def render() -> None:
                 elif st.session_state.get("theme_dist_chart_jpg_downloaded"):
                     st.success("Theme distribution chart (JPG) is downloaded.")
 
+                st.markdown("<div style='height:48px'></div>", unsafe_allow_html=True)
+
                 theme_view_df = df.copy()
                 if not theme_view_df.empty:
                     theme_view_df.insert(0, "S.No.", range(1, len(theme_view_df) + 1))
@@ -1283,6 +1285,8 @@ def render() -> None:
                     st.success("Source class chart (PNG) is downloaded.")
                 elif st.session_state.get("source_class_chart_jpg_downloaded"):
                     st.success("Source class chart (JPG) is downloaded.")
+
+                st.markdown("<div style='height:48px'></div>", unsafe_allow_html=True)
 
                 src_view_df = df.copy()
                 if not src_view_df.empty:
