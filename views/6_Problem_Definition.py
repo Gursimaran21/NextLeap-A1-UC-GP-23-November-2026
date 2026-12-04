@@ -198,14 +198,31 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Why this is a continuity problem (not quality/price)")
+    st.markdown('<h3 style="color:#500C6B;">Why this is a continuity problem (not quality/price)</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **Continuity gap:** The customer may not recognize the next need early, may not remember UC at the right moment, or may not feel confident choosing a category.
-        - **Not quality-only:** A bad experience can block repeat, but this problem focuses on customers whose next need is real and the main blocker is planning/decision friction.
-        - **Not price/offer-led:** The solution must not rely on discounts, coupons, pricing, or spammy nudges (C1/C2).
-        - **Customer-side only:** The MVP supports customer decisions; it does not change partner ops, pricing, or booking systems.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Continuity gap</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">The customer may not recognize the next need early, may not remember UC at the right moment, or may not feel confident choosing a category.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Not quality-only</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">A bad experience can block repeat, but this problem focuses on customers whose next need is real and the main blocker is planning/decision friction.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Not price/offer-led</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">The solution must not rely on discounts, coupons, pricing, or spammy nudges (C1/C2).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Customer-side only</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">The MVP supports customer decisions; it does not change partner ops, pricing, or booking systems.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Decision questions this problem should answer")
