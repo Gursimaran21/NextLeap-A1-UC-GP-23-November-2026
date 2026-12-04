@@ -719,15 +719,47 @@ def render() -> None:
             unsafe_allow_html=True,
         )
 
-    st.subheader("Where to focus")
+    st.markdown('<h3 style="color:#500C6B;">Where to focus</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        Focus on **D2-D5**: recognition, mental availability, category consideration, and choice confidence.  
-        The implemented four-step flow supports these through saved home snapshots, planning cues, guided intake,
-        public-grounded routes, quick prompts and the continuity loop.  
-        **D1** is partly exogenous; **D6** overlaps experience/ops but can include customer-side clarity.  
-        All solutions must stay customer-side and respect C1/C2.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Primary focus (D2-D5)</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Focus on D2-D5: need recognition, mental availability, category consideration, and choice confidence. These are the most customer-side influencable stages in the 90-day repeat journey.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>How the four-step flow supports D2-D5</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Step 1/2 support recognition and mental availability through saved home snapshots, planning cues, and guided intake. Step 3 supports category consideration and choice confidence through public-grounded routes, quick prompts, and why-not explanations. Step 4 supports continuity through reflection and review cues.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>D1 (Pre-purchase)</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Partly exogenous (construction, renovation, move-in, weather). Track as context, not as a primary product-control lever.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>D6 (First experience + aftermath)</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Overlaps experience/ops quality. Customer-side support can improve clarity, aftercare, and next-step confidence, but cannot fix service execution failures.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>What to measure first</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Leading signals: cue recall, plan creation, category clarity, route confidence, continuity-loop completion, and review-cue saves. Lagging outcome: 90-day repeat completion rate.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Guardrails</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">All solutions must stay customer-side and respect C1/C2. No discounts, pricing changes, partner ops changes, spammy reminders, or forced booking flows.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">07</span>Decision use</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">If D2-D5 indicators improve but repeat does not, inspect D1 context, D6 experience/ops issues, and data-quality/cadence gaps before changing the flow.</div>
+        </div>
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">08</span>Evidence standard</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Use self-report/public proxies only. Label claims as observed, inferred, or TBD; do not claim causation from leading indicators alone.</div>
+        </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 
