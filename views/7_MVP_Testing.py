@@ -1174,21 +1174,69 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Test-data/export section")
+    st.markdown('<h3 style="color:#500C6B;">Test-data/export section</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Artifact | Location | Format | Purpose | Status |
-        |---|---|---|---|---|
-        | MVP test log | `data/mvp_test_results.csv` | CSV | Task outcomes, observations, feedback, next-iteration notes | When populated |
-        | Tool trace | <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/tool_trace.jsonl</span> | JSONL | Tool calls/routes/confidence evidence for test sessions | When captured |
-        | MVP feedback/events | <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/mvp_feedback.jsonl</span> / <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/mvp_events.jsonl</span> | JSONL | In-app feedback and event logs | If present |
-        | Session snapshots/exports | Local app downloads (XLSX/CSV/PDF) | XLSX/CSV/PDF | Participant-visible artifacts for planning/continuity/feedback | Local only |
-        | Synthesis/report notes | `views/7_MVP_Testing.py` / team notes | UI/MD | Consolidated findings and decisions | Ongoing |
-
-        **Export rules**
-        - Anonymized only (R01-style IDs); no PII/screenshots/invoices/personal documents.
-        - Keep raw notes and exported artifacts consistent (same participant/task IDs).
-        - Do not overwrite evidence; append dated notes/files when iterating.
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">MVP test log</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Location:</b> <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>data/mvp_test_results.csv</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Format:</b> CSV &nbsp;|&nbsp; <b>Status:</b> When populated</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Task outcomes, observations, feedback, next-iteration notes.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Tool trace</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Location:</b> <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/tool_trace.jsonl</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Format:</b> JSONL &nbsp;|&nbsp; <b>Status:</b> When captured</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Tool calls/routes/confidence evidence for test sessions.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">MVP feedback/events</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Location:</b> <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/mvp_feedback.jsonl</span> / <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/mvp_events.jsonl</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Format:</b> JSONL &nbsp;|&nbsp; <b>Status:</b> If present</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">In-app feedback and event logs.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Session snapshots/exports</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Location:</b> Local app downloads (XLSX/CSV/PDF)</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Format:</b> XLSX/CSV/PDF &nbsp;|&nbsp; <b>Status:</b> Local only</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Participant-visible artifacts for planning/continuity/feedback.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">05</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Synthesis/report notes</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Location:</b> <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>views/7_MVP_Testing.py</span> / team notes</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Format:</b> UI/MD &nbsp;|&nbsp; <b>Status:</b> Ongoing</div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Consolidated findings and decisions.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">06</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Export rules</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.7; color:#3B4C57;">
+                • Anonymized only (R01-style IDs); no PII/screenshots/invoices/personal documents.<br>
+                • Keep raw notes and exported artifacts consistent (same participant/task IDs).<br>
+                • Do not overwrite evidence; append dated notes/files when iterating.
+              </div>
+            </div>
+          </div>
+        </div>
         """,
         unsafe_allow_html=True,
     )
