@@ -202,15 +202,73 @@ def render() -> None:
         elif st.session_state.get("formula_csv_downloaded"):
             st.success("Formula-style breakdown (CSV) is downloaded.")
 
-    st.markdown("#### Inclusions / exclusions")
+    st.markdown('<h4 style="color:#500C6B;">Inclusions / exclusions</h4>', unsafe_allow_html=True)
     incl_df = pd.DataFrame(
         [
             {"Type": "Included", "Rule": "Any later completed booking, in any category, within 90 days of the anchor booking."},
             {"Type": "Excluded", "Rule": "Quick-service housekeeping (InstaHelp) as anchor booking."},
             {"Type": "Excluded", "Rule": "Redos, warranty claims, and bookings that end in a refund."},
+            {"Type": "Included", "Rule": "Completed bookings only (service completed, not just scheduled/paid)."},
+            {"Type": "Included", "Rule": "Cross-category returns (later booking can be in a different category)."},
+            {"Type": "Excluded", "Rule": "Cancelled-before-completion bookings."},
+            {"Type": "Excluded", "Rule": "Employee/test/internal/fraudulent bookings (if identifiable)."},
+            {"Type": "Excluded", "Rule": "Bookings outside the 90-day observation window."},
+            {"Type": "Excluded/clarify", "Rule": "Rescheduled bookings — clarify whether treated as original booking or new booking."},
+            {"Type": "Excluded/clarify", "Rule": "Same-day/multi-service duplicates — clarify dedupe/qualification rule."},
+            {"Type": "Clarify", "Rule": "Partially refunded bookings — counted as completed/refunded/excluded (TBD)."},
+            {"Type": "Clarify", "Rule": "Disputed/chargeback bookings — how final status is treated."},
+            {"Type": "Clarify", "Rule": "Free/promotional/zero-value bookings — included or excluded."},
+            {"Type": "Clarify", "Rule": "Non-core-category anchor bookings — excluded from denominator (currently implied)."},
+            {"Type": "Clarify", "Rule": "Duplicate/merged-customer bookings — dedupe before counting."},
+            {"Type": "Excluded", "Rule": "Invalid/missing timestamp bookings that cannot be placed in cohort/window (data quality exclusion)."},
+            {"Type": "Clarify", "Rule": "Bookings moved across months due to completion-date correction — which cohort owns the anchor."},
+            {"Type": "Clarify", "Rule": "Partner-cancelled vs customer-cancelled before completion."},
+            {"Type": "Clarify", "Rule": "Service-completed but not rated/closed in system — counted as completed or pending."},
+            {"Type": "Clarify", "Rule": "International/timezone edge cases for 90-day boundary."},
         ]
     )
-    st.dataframe(incl_df, width="stretch", hide_index=True)
+    incl_view_df = incl_df.copy()
+    incl_view_df.insert(0, "S.No.", range(1, len(incl_view_df) + 1))
+    _html_table(incl_view_df, bold_first=True, body_color="#500C6B")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+    incl_xlsx = _build_xlsx(
+        incl_view_df,
+        sheet_title="Inclusions exclusions",
+        styled=True,
+        text_color="500C6B",
+        bg_color="EBDFF0",
+        border_color="500C6B",
+    )
+    incl_csv = incl_view_df.to_csv(index=False).encode("utf-8-sig")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Inclusions / exclusions (XLSX)",
+            data=incl_xlsx,
+            file_name="inclusions_exclusions.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="incl_dl_xlsx",
+        ):
+            st.session_state["incl_xlsx_downloaded"] = True
+            st.session_state["incl_csv_downloaded"] = False
+        if st.download_button(
+            "Download Inclusions / exclusions (CSV)",
+            data=incl_csv,
+            file_name="inclusions_exclusions.csv",
+            mime="text/csv",
+            type="primary",
+            key="incl_dl_csv",
+        ):
+            st.session_state["incl_csv_downloaded"] = True
+            st.session_state["incl_xlsx_downloaded"] = False
+
+    mincl, _ = st.columns([7, 3], gap="small")
+    with mincl:
+        if st.session_state.get("incl_xlsx_downloaded"):
+            st.success("Inclusions / exclusions (XLSX) is downloaded.")
+        elif st.session_state.get("incl_csv_downloaded"):
+            st.success("Inclusions / exclusions (CSV) is downloaded.")
 
     st.markdown("#### Edge cases / clarifications")
     st.markdown(
