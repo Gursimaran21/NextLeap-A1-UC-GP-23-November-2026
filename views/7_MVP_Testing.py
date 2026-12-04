@@ -593,14 +593,37 @@ def render() -> None:
 
     _test_plan_downloads()
 
-    st.subheader("Test cards")
-    for t in tests:
-        with st.container(border=True):
-            st.markdown(f"**{t['user']}**")
-            st.write("**Task:**", t["task"])
-            st.write("**Expected tool trace:**", t["expected_tool_trace"])
-            st.write("**Observed:**", t["observed"])
-            st.write("**Change for next iteration:**", t["change_next_iteration"])
+    st.markdown('<h3 style="color:#500C6B;">Test cards</h3>', unsafe_allow_html=True)
+    for i, t in enumerate(tests, start=1):
+        st.markdown(
+            f"""
+            <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.68rem;padding:2px 8px;border-radius:999px;font-weight:700;">{html.escape(str(t['user']))}</span>
+                <span style="font-size:0.92rem; font-weight:700; color:#500C6B;">Test card {i}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Task</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['task']))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Expected tool trace</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['expected_tool_trace']))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Observed</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['observed']))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Change for next iteration</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['change_next_iteration']))}</div>
+                </div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.subheader("Iteration 2 task cards (unrun)")
     st.caption(
