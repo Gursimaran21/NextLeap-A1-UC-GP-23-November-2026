@@ -1241,26 +1241,49 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Evidence capture checklist")
+    st.markdown('<h3 style="color:#500C6B;">Evidence capture checklist</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Before session**
-        - Confirm consent/privacy note and anonymized participant ID (R01-style).
-        - Confirm device/browser and typed-input fallback; note if voice is available.
-        - Prepare task cards, timer, observation sheet, and export locations.
-
-        **During session**
-        - Record task success/partial/fail and time-on-task.
-        - Capture confusion points, errors, help needed, and recovery behavior.
-        - Note trust concerns, false positives/negatives, and "felt pushy?" moments.
-        - Save key anonymized quotes and map them to task IDs.
-
-        **After session**
-        - Capture tool trace (<span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/tool_trace.jsonl</span>) and relevant app exports/snapshots.
-        - Record post-test ratings (clarity, confidence, usefulness, trust, revisit intent).
-        - Tag severity (Critical/Major/Minor) and D2-D5/metric traceability.
-        - Confirm no PII was collected; no booking/payment/messaging/account actions were attempted.
-        - Do not fill placeholders with invented observations.
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Before session</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.7; color:#3B4C57;">
+                • Confirm consent/privacy note and anonymized participant ID (R01-style).<br>
+                • Confirm device/browser and typed-input fallback; note if voice is available.<br>
+                • Prepare task cards, timer, observation sheet, and export locations.
+              </div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">During session</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.7; color:#3B4C57;">
+                • Record task success/partial/fail and time-on-task.<br>
+                • Capture confusion points, errors, help needed, and recovery behavior.<br>
+                • Note trust concerns, false positives/negatives, and "felt pushy?" moments.<br>
+                • Save key anonymized quotes and map them to task IDs.
+              </div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">After session</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.7; color:#3B4C57;">
+                • Capture tool trace (<span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/tool_trace.jsonl</span>) and relevant app exports/snapshots.<br>
+                • Record post-test ratings (clarity, confidence, usefulness, trust, revisit intent).<br>
+                • Tag severity (Critical/Major/Minor) and D2-D5/metric traceability.<br>
+                • Confirm no PII was collected; no booking/payment/messaging/account actions were attempted.<br>
+                • Do not fill placeholders with invented observations.
+              </div>
+            </div>
+          </div>
+        </div>
         """,
         unsafe_allow_html=True,
     )
