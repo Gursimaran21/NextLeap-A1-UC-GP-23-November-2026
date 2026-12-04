@@ -61,7 +61,7 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown("#### Formula-style breakdown")
+    st.markdown('<h4 style="color:#500C6B;">Formula-style breakdown</h4>', unsafe_allow_html=True)
     formula_df = pd.DataFrame(
         [
             {"Component": "Numerator", "Definition": "Eligible anchor customers who complete any later booking, in any category, within 90 days of the anchor booking."},
