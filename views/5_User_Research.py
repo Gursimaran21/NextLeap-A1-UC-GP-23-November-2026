@@ -319,10 +319,11 @@ def render() -> None:
         display_df.insert(0, "S.No.", range(1, len(display_df) + 1))
         st.caption(f"Showing {len(display_df)} anonymized respondent rows.")
         _html_table(display_df, height=520, bold_first=True, body_color="#500C6B")
+        st.write("")
 
         xlsx_bytes = _build_xlsx(display_df, sheet_title="Anonymized respondents")
         csv_bytes = display_df.to_csv(index=False).encode("utf-8-sig")
-        d1, d2, _ = st.columns([1, 1, 6], gap="small")
+        d1, d2, _ = st.columns([2, 2, 6], gap="small")
         with d1:
             if st.download_button(
                 "Download Anonymized respondent (XLSX)",
