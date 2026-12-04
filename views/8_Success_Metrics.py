@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import html
 import json
 
 import pandas as pd
@@ -70,23 +71,55 @@ def render() -> None:
             f"({audit.get('n_router_tasks', 0)} router + {audit.get('n_implementation_tasks', 0)} implementation)"
         )
 
-    st.subheader("Metric ladder")
-    st.info(config.METRIC_DEFINITION)
+    st.markdown('<h3 style="color:#500C6B;">Metric ladder</h3>', unsafe_allow_html=True)
     st.markdown(
-        """
-        **How to read this ladder**
-        - **Business metric (L0):** the outcome we care about (90-day repeat). It is the decision metric, not an MVP vanity metric.
-        - **Leading indicators (L1):** early signals that the continuity/decision-support experience is useful before repeat data is available.
-        - **Guardrails (L2):** constraints that prevent harmful, pushy, or trust-breaking behavior.
-
-        **Usage rule:** A leading indicator can improve only if guardrails stay healthy. If a guardrail fails, pause/iterate even if L1 looks good.
-
-        | Ladder level | Question it answers | Example decision |
-        |---|---|---|
-        | L0 Business metric | Did eligible customers return within 90 days? | Scale only with guardrails stable and directional lift evidence |
-        | L1 Leading indicators | Are users planning/deciding/closing loops better? | Iterate UX/copy/entry points |
-        | L2 Guardrails | Are we avoiding false demand, spam, or unsafe guidance? | Pause/rollback and fix before retest |
-        """
+        f"""
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="background:#F7F1F9; border:1px solid #EBDFF0; border-radius:8px; padding:12px 12px; margin-bottom:12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:8px;">Metric definition</div>
+            <div style="display:grid; gap:8px;">
+              <div style="font-size:0.84rem; line-height:1.6; color:#3B4C57;"><b style="color:#500C6B;">Business metric:</b> Share of customers who complete another booking within 90 days of a completed booking.</div>
+              <div style="font-size:0.84rem; line-height:1.6; color:#3B4C57;"><b style="color:#500C6B;">Anchor booking:</b> Pick a month. Every customer whose first completed booking in that month was in a core category is counted once. That booking is their anchor booking. Quick-service housekeeping (InstaHelp) is excluded.</div>
+              <div style="font-size:0.84rem; line-height:1.6; color:#3B4C57;"><b style="color:#500C6B;">Return / "books another service":</b> Customer completes any later booking, in any category, within 90 days of the anchor booking.</div>
+              <div style="font-size:0.84rem; line-height:1.6; color:#3B4C57;"><b style="color:#500C6B;">Do not count:</b> Redos, warranty claims, and bookings that end in a refund.</div>
+              <div style="font-size:0.84rem; line-height:1.6; color:#3B4C57;"><b style="color:#500C6B;">Business context:</b> About 84% of Urban Company's net transaction value comes from repeat customers.</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">L0</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Business metric</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;">The outcome we care about (90-day repeat). Decision metric, not an MVP vanity metric.</div>
+              <div style="font-size:0.76rem; line-height:1.5; color:#500C6B;"><b>Question:</b> Did eligible customers return within 90 days?</div>
+              <div style="font-size:0.76rem; line-height:1.5; color:#52606A; margin-top:4px;"><b>Decision:</b> Scale only with guardrails stable and directional lift evidence.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">L1</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Leading indicators</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;">Early signals that continuity/decision-support is useful before repeat data is available.</div>
+              <div style="font-size:0.76rem; line-height:1.5; color:#500C6B;"><b>Question:</b> Are users planning/deciding/closing loops better?</div>
+              <div style="font-size:0.76rem; line-height:1.5; color:#52606A; margin-top:4px;"><b>Decision:</b> Iterate UX/copy/entry points.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">L2</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Guardrails</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;">Constraints that prevent harmful, pushy, or trust-breaking behavior.</div>
+              <div style="font-size:0.76rem; line-height:1.5; color:#500C6B;"><b>Question:</b> Are we avoiding false demand, spam, or unsafe guidance?</div>
+              <div style="font-size:0.76rem; line-height:1.5; color:#52606A; margin-top:4px;"><b>Decision:</b> Pause/rollback and fix before retest.</div>
+            </div>
+          </div>
+          <div style="background:#F7F1F9; border:1px solid #EBDFF0; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.76rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Usage rule:</b> A leading indicator can improve only if guardrails stay healthy. If a guardrail fails, pause/iterate even if L1 looks good.</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     metrics = pd.DataFrame([
