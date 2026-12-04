@@ -679,18 +679,45 @@ def render() -> None:
         elif st.session_state.get("metric_tree_csv_downloaded"):
             st.success("Metric decomposition tree (CSV) is downloaded.")
 
-    st.subheader("D1-D6 decomposition")
-    for d in config.DECOMPOSITION:
+    st.markdown('<h3 style="color:#500C6B;">D1-D6 decomposition</h3>', unsafe_allow_html=True)
+    for i, d in enumerate(config.DECOMPOSITION, start=1):
         influ = bool(d.get("influenceable"))
-        badge = "🟢 Influencable" if influ else "⚪ Not directly influencable"
+        badge = "Influencable" if influ else "Not directly influencable"
         meas = "Public/self-report measurable: limited" if not d.get("publicly_measurable") else "Public/self-report measurable"
-        with st.container(border=True):
-            st.markdown(f"### {d['id']} · {d['stage']} {badge}")
-            st.write(f"**Question:** {d['question']}")
-            st.write(f"**Customer can answer:** {d['customer_can_answer']}")
-            st.write(f"**Public proxy:** {d['public_proxy']}")
-            st.write(f"**How we'd measure (self-report/public only):** {d['customer_can_answer']} / {d['public_proxy']}")
-            st.caption(f"{meas} · Notes: {d['notes']}")
+        st.markdown(
+            f"""
+            <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">{i:02d}</span>
+                <span style="color:#500C6B; font-size:1rem; font-weight:700;">{html.escape(str(d.get('id','')))} - {html.escape(str(d.get('stage','')))}</span>
+                <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">{html.escape(badge)}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Question</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(d.get('question','')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Customer can answer</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(d.get('customer_can_answer','')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Public proxy</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(d.get('public_proxy','')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">How we'd measure (self-report/public only)</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(d.get('customer_can_answer','')))} / {html.escape(str(d.get('public_proxy','')))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; grid-column:1 / -1;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Measurability / notes</div>
+                  <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(meas)}. Notes: {html.escape(str(d.get('notes','')))}</div>
+                </div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.subheader("Where to focus")
     st.markdown(
