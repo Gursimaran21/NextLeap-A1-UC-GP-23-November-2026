@@ -625,7 +625,7 @@ def render() -> None:
             unsafe_allow_html=True,
         )
 
-    st.subheader("Iteration 2 task cards (unrun)")
+    st.markdown('<h3 style="color:#500C6B;">Iteration 2 task cards</h3>', unsafe_allow_html=True)
     st.caption(
         "R_T4 through R_T13 below are local implementation checks, not participant "
         "observations; they are useful for verifying the new implementation, but they "
@@ -770,13 +770,32 @@ def render() -> None:
             ),
         },
     ]
-    for t in iteration_2:
-        with st.container(border=True):
-            st.markdown(f"**{t['user']}**")
-            st.write("**Task:**", t["task"])
-            st.write("**Expected evidence:**", t["expected_evidence"])
-            st.write("**Observed:**", t["observed"])
-
+    for i, t in enumerate(iteration_2, start=1):
+        st.markdown(
+            f"""
+            <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.68rem;padding:2px 8px;border-radius:999px;font-weight:700;">{html.escape(str(t['user']))}</span>
+                <span style="font-size:0.92rem; font-weight:700; color:#500C6B;">Iteration 2 test card {i}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Task</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['task']))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Expected evidence</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['expected_evidence']))}</div>
+                </div>
+                <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; grid-column:1 / -1;">
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Observed</div>
+                  <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">{html.escape(str(t['observed']))}</div>
+                </div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
     st.subheader("Iteration 3 task cards (new implementation, unrun)")
     iteration_3 = [
         {
