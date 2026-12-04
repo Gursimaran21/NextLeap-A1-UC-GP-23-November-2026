@@ -1250,6 +1250,36 @@ def render() -> None:
                 ).properties(height=320)
                 st.altair_chart(chart2, width="stretch")
 
+                src_chart_df = src_df.groupby("source_class", as_index=False)["count"].sum()
+                src_png_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="PNG")
+                src_jpg_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="JPEG")
+                with st.container(horizontal=True, gap="small"):
+                    if st.download_button(
+                        "Download Source class chart (PNG)",
+                        data=src_png_bytes,
+                        file_name="source_class_chart.png",
+                        mime="image/png",
+                        type="primary",
+                        key="source_class_chart_dl_png",
+                    ):
+                        st.session_state["source_class_chart_png_downloaded"] = True
+                        st.session_state["source_class_chart_jpg_downloaded"] = False
+                    if st.download_button(
+                        "Download Source class chart (JPG)",
+                        data=src_jpg_bytes,
+                        file_name="source_class_chart.jpg",
+                        mime="image/jpeg",
+                        type="primary",
+                        key="source_class_chart_dl_jpg",
+                    ):
+                        st.session_state["source_class_chart_jpg_downloaded"] = True
+                        st.session_state["source_class_chart_png_downloaded"] = False
+
+                if st.session_state.get("source_class_chart_png_downloaded"):
+                    st.success("Source class chart (PNG) is downloaded.")
+                elif st.session_state.get("source_class_chart_jpg_downloaded"):
+                    st.success("Source class chart (JPG) is downloaded.")
+
                 src_view_df = src_df.copy()
                 if not src_view_df.empty:
                     src_view_df.insert(0, "S.No.", range(1, len(src_view_df) + 1))
