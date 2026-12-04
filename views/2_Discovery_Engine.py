@@ -1241,8 +1241,12 @@ def render() -> None:
                 unsafe_allow_html=True,
             )
             src_df = pd.DataFrame(agg.get("by_source_class", []))
-            if not src_df.empty:
-                chart2 = alt.Chart(src_df).mark_bar().encode(
+
+            @st.fragment
+            def _source_class_block(df: pd.DataFrame) -> None:
+                if df.empty:
+                    return
+                chart2 = alt.Chart(df).mark_bar().encode(
                     x=alt.X("count:Q", title="Items"),
                     y=alt.Y("source_class:N", title="Source class"),
                     color=alt.Color("primary_theme:N", title="Theme"),
@@ -1250,7 +1254,7 @@ def render() -> None:
                 ).properties(height=320)
                 st.altair_chart(chart2, width="stretch")
 
-                src_chart_df = src_df.groupby("source_class", as_index=False)["count"].sum()
+                src_chart_df = df.groupby("source_class", as_index=False)["count"].sum()
                 src_png_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="PNG")
                 src_jpg_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="JPEG")
                 with st.container(horizontal=True, gap="small"):
@@ -1280,7 +1284,7 @@ def render() -> None:
                 elif st.session_state.get("source_class_chart_jpg_downloaded"):
                     st.success("Source class chart (JPG) is downloaded.")
 
-                src_view_df = src_df.copy()
+                src_view_df = df.copy()
                 if not src_view_df.empty:
                     src_view_df.insert(0, "S.No.", range(1, len(src_view_df) + 1))
                 _html_table(src_view_df, bold_first=True, body_color="#500C6B")
@@ -1316,6 +1320,8 @@ def render() -> None:
                         st.success("Source class (XLSX) is downloaded.")
                     elif st.session_state.get("source_class_csv_downloaded"):
                         st.success("Source class (CSV) is downloaded.")
+
+            _source_class_block(src_df)
 
     # ============================================================
     # Card 5 — collected feedback rows
