@@ -1552,6 +1552,43 @@ def render() -> None:
                 tooltip=["segment_field", "coverage_pct"],
             ).properties(height=220)
             st.altair_chart(seg_chart, width="stretch")
+
+            seg_view_df = seg_df.copy()
+            if not seg_view_df.empty:
+                seg_view_df.insert(0, "S.No.", range(1, len(seg_view_df) + 1))
+            _html_table(seg_view_df, bold_first=True, body_color="#500C6B")
+            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+            seg_xlsx_bytes = _build_xlsx(seg_view_df, sheet_title="Segmentation coverage")
+            seg_csv_bytes = seg_view_df.to_csv(index=False).encode("utf-8-sig")
+            with st.container(horizontal=True, gap="small"):
+                if st.download_button(
+                    "Download Segmentation coverage (XLSX)",
+                    data=seg_xlsx_bytes,
+                    file_name="segmentation_coverage.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                    key="seg_cov_dl_xlsx",
+                ):
+                    st.session_state["seg_cov_xlsx_downloaded"] = True
+                    st.session_state["seg_cov_csv_downloaded"] = False
+                if st.download_button(
+                    "Download Segmentation coverage (CSV)",
+                    data=seg_csv_bytes,
+                    file_name="segmentation_coverage.csv",
+                    mime="text/csv",
+                    type="primary",
+                    key="seg_cov_dl_csv",
+                ):
+                    st.session_state["seg_cov_csv_downloaded"] = True
+                    st.session_state["seg_cov_xlsx_downloaded"] = False
+
+            mseg, _ = st.columns([7, 3], gap="small")
+            with mseg:
+                if st.session_state.get("seg_cov_xlsx_downloaded"):
+                    st.success("Segmentation coverage (XLSX) is downloaded.")
+                elif st.session_state.get("seg_cov_csv_downloaded"):
+                    st.success("Segmentation coverage (CSV) is downloaded.")
         st.caption("Empty fields are reported as zero coverage - never treated as evidence.")
 
         st.markdown(
