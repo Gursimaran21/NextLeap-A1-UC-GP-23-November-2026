@@ -171,14 +171,31 @@ def render() -> None:
         "(see views/5_User_Research.py)."
     )
 
-    st.subheader("Who is affected and when")
+    st.markdown('<h3 style="color:#500C6B;">Who is affected and when</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **Who:** Eligible Urban Company customers who completed one core-category anchor service and may have another genuine home need within 90 days.
-        - **When:** In the 90-day window after service completion (post-service closure -> next need recognition -> decision -> booking/no booking).
-        - **Where in journey:** After the first service is done, when the home still needs upkeep but there is no clear next-step plan.
-        - **Exclusions:** InstaHelp, redos/refunds/warranty cases, and bad-experience-only cases (C1).
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Who</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Eligible Urban Company customers who completed one core-category anchor service and may have another genuine home need within 90 days.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>When</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">In the 90-day window after service completion (post-service closure -> next need recognition -> decision -> booking/no booking).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Where in journey</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">After the first service is done, when the home still needs upkeep but there is no clear next-step plan.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Exclusions</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">InstaHelp, redos/refunds/warranty cases, and bad-experience-only cases (C1).</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Why this is a continuity problem (not quality/price)")
