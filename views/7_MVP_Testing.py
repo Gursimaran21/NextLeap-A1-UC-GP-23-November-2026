@@ -403,7 +403,7 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("3-user test plan (task design)")
+    st.markdown('<h3 style="color:#500C6B;">3-user test plan (task design)</h3>', unsafe_allow_html=True)
     st.caption(
         "The R_T1, R_T2, and R_T3 results below are system walkthroughs; they are not "
         "participant observations and are not counted in the synthesis."
