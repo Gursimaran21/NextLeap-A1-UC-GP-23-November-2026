@@ -350,12 +350,12 @@ def render() -> None:
             st.session_state["anon_csv_downloaded"] = True
             st.session_state["anon_xlsx_downloaded"] = False
 
-        m1, _ = st.columns([4, 6], gap="small")
+        m1, _ = st.columns([3, 5], gap="small")
         with m1:
             if st.session_state.get("anon_xlsx_downloaded"):
-                st.markdown('<div style="color:#1E7A3C; background:#EAF7EE; padding:8px 12px; border-radius:6px; white-space:nowrap; display:inline-block; font-size:0.9rem;">Anonymized respondent (XLSX) is downloaded.</div>', unsafe_allow_html=True)
+                st.success("Anonymized respondent (XLSX) is downloaded.")
             elif st.session_state.get("anon_csv_downloaded"):
-                st.markdown('<div style="color:#1E7A3C; background:#EAF7EE; padding:8px 12px; border-radius:6px; white-space:nowrap; display:inline-block; font-size:0.9rem;">Anonymized respondent (CSV) is downloaded.</div>', unsafe_allow_html=True)
+                st.success("Anonymized respondent (CSV) is downloaded.")
 
         st.metric("Respondents", df["respondent_id"].nunique())
         st.metric("Returners (90d)", int((df["returner_90d"] == "yes").sum()) if "returner_90d" in df.columns else 0)
