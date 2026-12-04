@@ -1158,62 +1158,180 @@ def render() -> None:
     )
 
 
-    st.subheader("Decision log")
+    st.markdown('<h3 style="color:#500C6B;">Decision log</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Date | Decision | Rationale | Evidence |
-        |---|---|---|---|
-        | TBD | Focus on customer-side continuity (not price/ops) | Aligns with C1/C2 and 90-day repeat metric | Problem statement + constraints |
-        | TBD | Use four-step Insta Talk MVP | Tests D2-D5 hypotheses with low-risk customer-side flow | MVP page / implementation |
-        | TBD | Keep evidence public/anonymized | Aligns with C3 and project rules | Evidence Log / User Research |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Focus on customer-side continuity (not price/ops)</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Date: TBD</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Rationale</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Aligns with C1/C2 and 90-day repeat metric</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Problem statement + constraints</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Use four-step Insta Talk MVP</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Date: TBD</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Rationale</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Tests D2-D5 hypotheses with low-risk customer-side flow</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">MVP page / implementation</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Keep evidence public/anonymized</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Date: TBD</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Rationale</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Aligns with C3 and project rules</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Evidence Log / User Research</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Links to evidence")
+
+    st.markdown('<h3 style="color:#500C6B;">Links to evidence</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **Discovery Engine:** `views/2_Discovery_Engine.py` / `outputs/discovery_results.json`
-        - **Evidence Log:** `views/3_Evidence_Log.py`
-        - **User Research:** `views/5_User_Research.py` / `data/interviews.csv`
-        - **Metric Breakdown:** `views/4_Metric_Decomposition.py` / `src/config.py`
-        - **MVP:** `views/1_MVP.py`
-        - **MVP Testing:** `views/7_MVP_Testing.py`
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Discovery Engine</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">views/2_Discovery_Engine.py / outputs/discovery_results.json</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Evidence Log</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">views/3_Evidence_Log.py</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>User Research</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">views/5_User_Research.py / data/interviews.csv</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Metric Breakdown</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">views/4_Metric_Decomposition.py / src/config.py</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>MVP</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">views/1_MVP.py</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>MVP Testing</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">views/7_MVP_Testing.py</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Implemented response to this hypothesis")
+    st.markdown('<h3 style="color:#500C6B;">Implemented response to this hypothesis</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        Insta Talk now turns the root-cause hypothesis into a four-step, customer-side experience:
-
-        1. **Step 1 - Tell me about your home:** anonymous profile and optional service history, saved as a
-           local S. No. snapshot with XLSX/CSV downloads.
-        2. **Step 2 - Your next 90 days:** guided intake and own-care plans, planning cues with why/basis/source/
-           confidence, an instant grounded summary, and a Quick check snapshot. "No need right now" returns
-           NO_ACTION with no reminder.
-        3. **Step 3 - Insta Talk (Need Decider):** typed or spoken needs routed by local deterministic rules across
-           seven modes and Quick prompts, with safety first, no-action respect, clarifying questions that keep
-           context, why-not explanations, public sources and an optional private reminder back to Step 2.
-        4. **Step 4 - After a service:** aftercare and reflection, a continuity loop that can add a review cue to
-           Step 2, a four-question Quick feedback snapshot, a Completed state and Back to Step 1.
-
-        This is an implementation of the hypothesis, not validation. Every artifact stays local and no booking,
-        payment, message or account action is taken. See About Insta Talk & Steps for the full walkthrough.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="font-size:0.9rem; line-height:1.6; color:#3B4C57; margin-bottom:12px;">Insta Talk now turns the root-cause hypothesis into a four-step, customer-side experience:</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Step 1 - Tell me about your home</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Anonymous profile and optional service history, saved as a local S. No. snapshot with XLSX/CSV downloads.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Step 2 - Your next 90 days</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Guided intake and own-care plans, planning cues with why/basis/source/confidence, an instant grounded summary, and a Quick check snapshot. "No need right now" returns NO_ACTION with no reminder.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Step 3 - Insta Talk (Need Decider)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Typed or spoken needs routed by local deterministic rules across seven modes and Quick prompts, with safety first, no-action respect, clarifying questions that keep context, why-not explanations, public sources and an optional private reminder back to Step 2.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Step 4 - After a service</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Aftercare and reflection, a continuity loop that can add a review cue to Step 2, a four-question Quick feedback snapshot, a Completed state and Back to Step 1.</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:0.85rem; line-height:1.6; color:#52606A; font-style:italic;">This is an implementation of the hypothesis, not validation. Every artifact stays local and no booking, payment, message or account action is taken. See About Insta Talk &amp; Steps for the full walkthrough.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("What we are not solving")
+    st.markdown('<h3 style="color:#500C6B;">What we are not solving</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **No discounts/offers/pricing levers:** No discounts, coupons, membership, pricing, or professional-pay changes (C1).
-        - **No transaction/booking actions in MVP:** No booking, payment, messaging, calling, or account actions; the MVP is decision support only.
-        - **No bad-experience-only framing:** Service-quality failures matter, but they are guardrail/control signals - not the core continuity wedge.
-        - **No ops/partner-side changes:** No partner allocation, SLA, staffing, routing, or fulfillment workflow changes (C2).
-        - **No spammy engagement tactics:** No forced reminders, dark patterns, or pressure to book; user controls cues and next steps.
-        - **No internal/private-data use:** No logged-in scraping, PII collection, or internal UC data assumptions (C3).
-        - **No InstaHelp/irrelevant-scope expansion:** InstaHelp, redos/refunds/warranty cases stay out of the 90-day repeat metric scope.
-        - **No diagnosis or unsafe advice:** The product does not provide medical/legal/professional diagnosis; safety-first guidance only.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>No discounts/offers/pricing levers</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No discounts, coupons, membership, pricing, or professional-pay changes (C1).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>No transaction/booking actions in MVP</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No booking, payment, messaging, calling, or account actions; the MVP is decision support only.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>No bad-experience-only framing</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Service-quality failures matter, but they are guardrail/control signals - not the core continuity wedge.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>No ops/partner-side changes</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No partner allocation, SLA, staffing, routing, or fulfillment workflow changes (C2).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>No spammy engagement tactics</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No forced reminders, dark patterns, or pressure to book; user controls cues and next steps.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>No internal/private-data use</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No logged-in scraping, PII collection, or internal UC data assumptions (C3).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">07</span>No InstaHelp/irrelevant-scope expansion</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">InstaHelp, redos/refunds/warranty cases stay out of the 90-day repeat metric scope.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">08</span>No diagnosis or unsafe advice</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">The product does not provide medical/legal/professional diagnosis; safety-first guidance only.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 
