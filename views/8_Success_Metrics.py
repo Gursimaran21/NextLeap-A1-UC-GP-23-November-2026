@@ -220,6 +220,7 @@ def render() -> None:
             "measurement_source": "Two-question MVP feedback in outputs/mvp_feedback.jsonl.",
         },
     ])
+    st.markdown('<h4 style="color:#500C6B;">Metric ladder details (business, leading, and guardrail metrics)</h4>', unsafe_allow_html=True)
     st.dataframe(metrics, width="stretch", hide_index=True)
 
     st.subheader("AI performance metrics (R7)")
