@@ -31,20 +31,32 @@ def render() -> None:
 
     st.subheader("Evolution chain")
     steps = [
-        "Business Metric",
-        "Product Outcomes",
-        "AI Discovery",
-        "Primary Research",
-        "Problem Definition",
-        "MVP/Test",
+        ("Business Metric", "Track 90-day repeat completion rate for eligible core-category customers (exclude InstaHelp/redos/warranty/refunds)."),
+        ("Product Outcomes", "Improve D2-D5: need recognition, mental availability, category consideration, and choice confidence."),
+        ("AI Discovery", "Use public corpus signals to identify continuity/decision gaps (directional, not causal)."),
+        ("Primary Research", "Validate/challenge signals with anonymized interviews and real workarounds/barriers."),
+        ("Problem Definition", "Frame the customer-side continuity gap: missed genuine next needs within 90 days (not price/quality-only)."),
+        ("MVP/Test", "Test Insta Talk's four-step customer-side flow for clarity, confidence, and next-step action."),
     ]
-    cols = st.columns(len(steps))
-    for i, (col, s) in enumerate(zip(cols, steps)):
-        col.markdown(f"**{i+1}. {s}**")
-        if i < len(steps) - 1:
-            col.caption("→")
+    title_cols = st.columns(len(steps))
+    for i, (col, (title, _)) in enumerate(zip(title_cols, steps)):
+        col.markdown(f"**{i+1}. {title}**")
+
+    detail_cols = st.columns(len(steps))
+    for col, (_, detail) in zip(detail_cols, steps):
+        col.markdown(
+            f"<div style='min-height:84px; color:#6B7280; font-size:0.85rem; line-height:1.4;'>{detail}</div>",
+            unsafe_allow_html=True,
+        )
+
+    arrow_cols = st.columns(len(steps))
+    for col in arrow_cols:
+        col.markdown(
+            "<div style='color:#500C6B; font-size:1.1rem; font-weight:700; margin-top:0px;'>→</div>",
+            unsafe_allow_html=True,
+        )
     st.info(
-        "Business Metric → Product Outcomes → AI Discovery → Primary Research → Problem Definition → MVP/Test. "
+        "Business Metric -> Product Outcomes -> AI Discovery -> Primary Research -> Problem Definition -> MVP/Test. "
         "Each step narrows from metric movement to a testable customer-side problem."
     )
 
