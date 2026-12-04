@@ -93,16 +93,59 @@ def render() -> None:
 
     completed = _completed_tests(_load_mvp_tests())
 
-    st.subheader("Test objectives & hypotheses (mapped to D2-D5)")
+    st.markdown('<h3 style="color:#500C6B;">Test objectives &amp; hypotheses (mapped to D2-D5)</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Objective | Hypothesis | D2-D5 link | 90-day repeat link |
-        |---|---|---|---|
-        | Validate need recognition support | If users see saved context + planning cues, they can identify a likely next need earlier | D2 Need recognition | Earlier recognition can prevent missed genuine needs |
-        | Validate mental availability/continuity | If users get a calm review cue/plan, UC stays relevant without pressure | D3 Mental availability | Improves return timing when need is real |
-        | Validate category/route clarity | If Need Decider shows route + why-not + sources, users understand what to do next | D4 Category consideration / D5 Choice confidence | Clearer decisions reduce drop-off |
-        | Validate non-pushy continuity | If no-action/reminder controls are user-controlled, users trust the flow | D3/D5 | Trust supports repeat without spam/discounts (C1/C2) |
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Validate need recognition support</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:8px;"><b>Hypothesis:</b> If users see saved context + planning cues, they can identify a likely next need earlier.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span style="background:#EBDFF0;color:#500C6B;padding:2px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;">D2 Need recognition</span>
+                <span style="background:#FFFFFF;color:#500C6B;border:1px solid #D9C7E2;padding:2px 8px;border-radius:999px;font-size:0.68rem;">90-day: earlier recognition prevents missed genuine needs</span>
+              </div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Validate mental availability/continuity</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:8px;"><b>Hypothesis:</b> If users get a calm review cue/plan, UC stays relevant without pressure.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span style="background:#EBDFF0;color:#500C6B;padding:2px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;">D3 Mental availability</span>
+                <span style="background:#FFFFFF;color:#500C6B;border:1px solid #D9C7E2;padding:2px 8px;border-radius:999px;font-size:0.68rem;">90-day: improves return timing when need is real</span>
+              </div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Validate category/route clarity</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:8px;"><b>Hypothesis:</b> If Need Decider shows route + why-not + sources, users understand what to do next.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span style="background:#EBDFF0;color:#500C6B;padding:2px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;">D4 Category consideration / D5 Choice confidence</span>
+                <span style="background:#FFFFFF;color:#500C6B;border:1px solid #D9C7E2;padding:2px 8px;border-radius:999px;font-size:0.68rem;">90-day: clearer decisions reduce drop-off</span>
+              </div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Validate non-pushy continuity</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:8px;"><b>Hypothesis:</b> If no-action/reminder controls are user-controlled, users trust the flow.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span style="background:#EBDFF0;color:#500C6B;padding:2px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;">D3 / D5</span>
+                <span style="background:#FFFFFF;color:#500C6B;border:1px solid #D9C7E2;padding:2px 8px;border-radius:999px;font-size:0.68rem;">90-day: trust supports repeat without spam/discounts (C1/C2)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Participant criteria/screener")
