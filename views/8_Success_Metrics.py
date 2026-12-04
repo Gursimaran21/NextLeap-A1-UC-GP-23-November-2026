@@ -72,6 +72,22 @@ def render() -> None:
 
     st.subheader("Metric ladder")
     st.info(config.METRIC_DEFINITION)
+    st.markdown(
+        """
+        **How to read this ladder**
+        - **Business metric (L0):** the outcome we care about (90-day repeat). It is the decision metric, not an MVP vanity metric.
+        - **Leading indicators (L1):** early signals that the continuity/decision-support experience is useful before repeat data is available.
+        - **Guardrails (L2):** constraints that prevent harmful, pushy, or trust-breaking behavior.
+
+        **Usage rule:** A leading indicator can improve only if guardrails stay healthy. If a guardrail fails, pause/iterate even if L1 looks good.
+
+        | Ladder level | Question it answers | Example decision |
+        |---|---|---|
+        | L0 Business metric | Did eligible customers return within 90 days? | Scale only with guardrails stable and directional lift evidence |
+        | L1 Leading indicators | Are users planning/deciding/closing loops better? | Iterate UX/copy/entry points |
+        | L2 Guardrails | Are we avoiding false demand, spam, or unsafe guidance? | Pause/rollback and fix before retest |
+        """
+    )
 
     metrics = pd.DataFrame([
         {
@@ -489,6 +505,21 @@ def render() -> None:
         1. **Non-UC route rate:** Track % of recommendations that are DIY/local/wait/immediate-help. A healthy system should not push UC for every case.
         2. **No-need rate:** Track % of sessions where the appropriate outcome is no action/wait. System must respect no-need.
         3. **2-week "did I actually need it?" follow-up:** Optional opt-in check (outside MVP transactions) to measure false positives and trust. No booking prompts.
+        """
+    )
+    st.markdown(
+        """
+        | Guardrail | How to measure | Healthy signal (TBD) | Warning signal | Action if breached |
+        |---|---|---|---|---|
+        | Non-UC route rate | `(DIY + local + wait/watch + immediate-help routes) / total routed recommendations` | Meaningful share of non-UC routes when appropriate | Near-100% UC routing; UC pushed for no-need/DIY/safety cases | Review routing rules/copy; add no-action/DIY/safety checks |
+        | No-need rate | `sessions where appropriate outcome is no action/wait / total assessed sessions` | No-need is surfaced honestly (not suppressed) | Zero no-need outcomes or frequent unnecessary actions | Tighten no-need handling, prompts, and audit cases |
+        | 2-week "did I actually need it?" follow-up | Opt-in response: "needed" / "not needed" / "unsure" (no booking prompt) | Low false-positive rate; users feel respected | High "not needed" or "felt pushy" feedback | Pause nudges, revise trigger logic, review trust impact |
+
+        **Guardrail operating notes**
+        - **Non-UC routes are valid outcomes:** DIY, local help, wait/watch, and immediate help are success states when they fit the user's situation.
+        - **No prompts to book:** follow-up is opt-in and informational only (no discounts, no urgency copy, no booking CTA).
+        - **Evidence required:** any guardrail breach should be reviewed with trace + user evidence before changing routing.
+        - **C1/C2/C3 alignment:** no spam, no fake urgency, no PII/account actions.
         """
     )
     st.caption(
