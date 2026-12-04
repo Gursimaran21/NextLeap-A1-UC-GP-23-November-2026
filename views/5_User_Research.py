@@ -65,6 +65,94 @@ def _field(df: pd.DataFrame, respondent_id: str, column: str) -> str:
     return "" if pd.isna(value) else str(value).strip()
 
 
+def _html_table(
+    df: pd.DataFrame,
+    height: int | None = None,
+    border_color: str = "#E6D9EA",
+    bold_first: bool = False,
+    body_color: str | None = None,
+) -> None:
+    """Render a DataFrame as an HTML table with #EBDFF0 header styling."""
+    if df is None or (hasattr(df, "empty") and df.empty):
+        st.info("No rows to display.")
+        return
+    cols = [str(c) for c in df.columns]
+    wrap_style = (
+        f"max-height: {height}px; overflow: auto; border: 1px solid #E6D9EA; border-radius: 8px;"
+        if height
+        else "border: 1px solid #E6D9EA; border-radius: 8px;"
+    )
+    table_html = f'<div style="{wrap_style}"><table style="width:100%; border-collapse:collapse; font-size:0.85rem; border:1px solid {border_color};">'
+    table_html += "<thead><tr>"
+    for c in cols:
+        esc = c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        table_html += (
+            f'<th style="background-color:#EBDFF0; color:#500C6B; padding:8px 10px; '
+            f'text-align:left; border-bottom:1px solid {border_color}; position:sticky; top:0; '
+            f'white-space:nowrap; font-weight:600;">{esc}</th>'
+        )
+    table_html += "</tr></thead><tbody>"
+    for _, row in df.iterrows():
+        table_html += "<tr>"
+        for idx, c in enumerate(cols):
+            val = row[c]
+            if isinstance(val, float) and pd.isna(val):
+                val = ""
+            elif val is None:
+                val = ""
+            else:
+                val = str(val)
+            val = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            bold = "font-weight:700;" if (bold_first and idx == 0) else ""
+            color = f"color:{body_color};" if body_color else ""
+            table_html += f'<td style="padding:6px 10px; border-bottom:1px solid #F1E4F5; {bold}{color}">{val}</td>'
+        table_html += "</tr>"
+    table_html += "</tbody></table></div>"
+    st.markdown(table_html, unsafe_allow_html=True)
+
+
+def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
+    """Build a styled XLSX (openpyxl) with #EBDFF0 fill and #500C6B text."""
+    import io
+
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = sheet_title
+
+    thin = Side(style="thin", color="500C6B")
+    border = Border(left=thin, right=thin, top=thin, bottom=thin)
+    fill = PatternFill(start_color="EBDFF0", end_color="EBDFF0", fill_type="solid")
+    header_font = Font(bold=True, color="500C6B")
+    data_font = Font(color="500C6B")
+
+    for j, col in enumerate(df.columns, start=1):
+        cell = ws.cell(row=1, column=j, value=str(col))
+        cell.fill = fill
+        cell.font = header_font
+        cell.border = border
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+    sno_cols = {j for j, col in enumerate(df.columns, start=1) if str(col) == "S.No."}
+    for i, row in enumerate(df.itertuples(index=False), start=2):
+        for j, val in enumerate(row, start=1):
+            cell = ws.cell(row=i, column=j, value=val)
+            cell.fill = fill
+            cell.font = Font(bold=True, color="500C6B") if j in sno_cols else data_font
+            cell.border = border
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+
+    for j, col in enumerate(df.columns, start=1):
+        ws.column_dimensions[get_column_letter(j)].width = max(12, min(42, len(str(col)) + 6))
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
 def _synthesis(df: pd.DataFrame) -> dict[str, list[str]]:
     """Derive findings only from real rows in data/interviews.csv."""
     if df.empty:
@@ -222,7 +310,44 @@ def render() -> None:
         st.warning("No interviews loaded yet. Add anonymized rows to data/interviews.csv (R01–R06).")
         st.dataframe(research.interview_template(), width="stretch", hide_index=True)
     else:
-        st.dataframe(df, width="stretch", hide_index=True)
+        display_df = df.copy()
+        display_df.insert(0, "S.No.", range(1, len(display_df) + 1))
+        st.caption(f"Showing {len(display_df)} anonymized respondent rows.")
+        _html_table(display_df, height=520, bold_first=True, body_color="#500C6B")
+
+        xlsx_bytes = _build_xlsx(display_df, sheet_title="Anonymized respondents")
+        csv_bytes = display_df.to_csv(index=False).encode("utf-8-sig")
+        d1, d2, _ = st.columns([1, 1, 6], gap="small")
+        with d1:
+            if st.download_button(
+                "Download Anonymized respondent (XLSX)",
+                data=xlsx_bytes,
+                file_name="anonymized_respondent_profiles.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                key="dl_anon_xlsx",
+            ):
+                st.session_state["anon_xlsx_downloaded"] = True
+                st.session_state["anon_csv_downloaded"] = False
+        with d2:
+            if st.download_button(
+                "Download Anonymized respondent (CSV)",
+                data=csv_bytes,
+                file_name="anonymized_respondent_profiles.csv",
+                mime="text/csv",
+                type="primary",
+                key="dl_anon_csv",
+            ):
+                st.session_state["anon_csv_downloaded"] = True
+                st.session_state["anon_xlsx_downloaded"] = False
+
+        m1, _ = st.columns([2, 6], gap="small")
+        with m1:
+            if st.session_state.get("anon_xlsx_downloaded"):
+                st.success("Anonymized respondent (XLSX) is downloaded.")
+            elif st.session_state.get("anon_csv_downloaded"):
+                st.success("Anonymized respondent (CSV) is downloaded.")
+
         st.metric("Respondents", df["respondent_id"].nunique())
         st.metric("Returners (90d)", int((df["returner_90d"] == "yes").sum()) if "returner_90d" in df.columns else 0)
 
