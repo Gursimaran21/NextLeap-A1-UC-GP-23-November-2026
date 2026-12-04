@@ -1420,12 +1420,16 @@ def render() -> None:
         b2.metric("Complaint-heavy share", f"{bias.get('complaint_heavy_pct', 0)}%")
         b3.metric("Silent non-returner proxy", bias.get("silent_nonreturner_proxy_count", 0))
         source_mix = bias.get("source_mix", {}) or {}
-        if source_mix:
+
+        @st.fragment
+        def _bias_report_block(mix: dict) -> None:
+            if not mix:
+                return
             mix_df = pd.DataFrame(
                 {
-                    "source_class": list(source_mix.keys()),
-                    "count": list(source_mix.values()),
-                    "complaint_heavy": [s in taxonomy.COMPLAINT_HEAVY_SOURCES for s in source_mix.keys()],
+                    "source_class": list(mix.keys()),
+                    "count": list(mix.values()),
+                    "complaint_heavy": [s in taxonomy.COMPLAINT_HEAVY_SOURCES for s in mix.keys()],
                 }
             )
             bias_chart = alt.Chart(mix_df).mark_bar().encode(
@@ -1476,6 +1480,8 @@ def render() -> None:
                     st.success("Bias report (XLSX) is downloaded.")
                 elif st.session_state.get("bias_report_csv_downloaded"):
                     st.success("Bias report (CSV) is downloaded.")
+
+        _bias_report_block(source_mix)
 
         st.markdown(
             '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions - evidence status</span>',
