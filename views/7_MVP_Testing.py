@@ -148,15 +148,33 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Participant criteria/screener")
+    st.markdown('<h3 style="color:#500C6B;">Participant criteria/screener</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Include (target):** 3-5 participants who used Urban Company (or similar home services) recently; mix of returners and non-returners within 90 days; varied categories/city contexts.
-
-        **Screener questions (example):** last UC/home-service use, category used, whether they booked again within 90 days, how they handle next home needs (plan/WhatsApp/local/DIY), comfort with phone/web.
-
-        **Exclude:** UC employees/internal stakeholders, participants unable to give consent, anyone asked to share PII/screenshots/invoices/personal documents.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Include (target)
+              </div>
+              <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">3?5 participants who used Urban Company (or similar home services) recently; mix of returners and non-returners within 90 days; varied categories/city contexts.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Screener questions (example)
+              </div>
+              <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">Last UC/home-service use, category used, whether they booked again within 90 days, how they handle next home needs (plan/WhatsApp/local/DIY), comfort with phone/web.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Exclude
+              </div>
+              <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">UC employees/internal stakeholders, participants unable to give consent, anyone asked to share PII/screenshots/invoices/personal documents.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Success metrics / pass criteria per task")
