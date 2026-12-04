@@ -1192,12 +1192,17 @@ def render() -> None:
                         st.session_state["theme_dist_chart_jpg_downloaded"] = True
                         st.session_state["theme_dist_chart_png_downloaded"] = False
 
+                theme_chart_msg = ""
                 if st.session_state.get("theme_dist_chart_png_downloaded"):
-                    st.success("Theme distribution chart (PNG) is downloaded.")
+                    theme_chart_msg = "Theme distribution chart (PNG) is downloaded."
                 elif st.session_state.get("theme_dist_chart_jpg_downloaded"):
-                    st.success("Theme distribution chart (JPG) is downloaded.")
+                    theme_chart_msg = "Theme distribution chart (JPG) is downloaded."
+                if theme_chart_msg:
+                    st.success(theme_chart_msg)
+                else:
+                    st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
 
-                st.markdown("<div style='height:60px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:36px'></div>", unsafe_allow_html=True)
 
                 theme_view_df = df.copy()
                 if not theme_view_df.empty:
@@ -1281,12 +1286,17 @@ def render() -> None:
                         st.session_state["source_class_chart_jpg_downloaded"] = True
                         st.session_state["source_class_chart_png_downloaded"] = False
 
+                src_chart_msg = ""
                 if st.session_state.get("source_class_chart_png_downloaded"):
-                    st.success("Source class chart (PNG) is downloaded.")
+                    src_chart_msg = "Source class chart (PNG) is downloaded."
                 elif st.session_state.get("source_class_chart_jpg_downloaded"):
-                    st.success("Source class chart (JPG) is downloaded.")
+                    src_chart_msg = "Source class chart (JPG) is downloaded."
+                if src_chart_msg:
+                    st.success(src_chart_msg)
+                else:
+                    st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
 
-                st.markdown("<div style='height:60px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:36px'></div>", unsafe_allow_html=True)
 
                 src_view_df = df.copy()
                 if not src_view_df.empty:
