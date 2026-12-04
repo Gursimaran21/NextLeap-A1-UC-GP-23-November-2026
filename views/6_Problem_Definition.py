@@ -397,30 +397,180 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Current journey (as-is) vs desired journey (to-be)")
+    st.markdown('<h3 style="color:#500C6B;">Current journey (as-is) vs desired journey (to-be)</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Stage | As-is (today) | To-be (desired) |
-        |---|---|---|
-        | After service | Service ends; no clear next-step plan | User gets a calm recap and optional next-care cues |
-        | Need recognition | Need is noticed late or only when urgent | User gets help noticing likely next needs (user-controlled) |
-        | Decision | Unclear category/scope; DIY/local/UC confusion | User gets guided route + why-not + confidence/sources |
-        | Follow-up | Reminder is ad hoc (memory/WhatsApp/local) | User can save a review cue/plan and return when relevant |
-        | Outcome | Missed or delayed repeat despite genuine need | Timely, confident next action; repeat happens when appropriate |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">After service</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">As-is (today)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Service ends; no clear next-step plan</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">To-be (desired)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">User gets a calm recap and optional next-care cues</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Need recognition</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">As-is (today)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Need is noticed late or only when urgent</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">To-be (desired)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">User gets help noticing likely next needs (user-controlled)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Decision</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">As-is (today)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Unclear category/scope; DIY/local/UC confusion</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">To-be (desired)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">User gets guided route + why-not + confidence/sources</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Follow-up</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">As-is (today)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Reminder is ad hoc (memory/WhatsApp/local)</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">To-be (desired)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">User can save a review cue/plan and return when relevant</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">05</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Outcome</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">As-is (today)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Missed or delayed repeat despite genuine need</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">To-be (desired)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Timely, confident next action; repeat happens when appropriate</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Impact if unsolved")
+
+    st.markdown('<h3 style="color:#500C6B;">Impact if unsolved</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Impact area | If unsolved | Evidence label |
-        |---|---|---|
-        | Customer pain | Missed maintenance, last-minute stress, low decision confidence, avoidable delay | Observed (interviews) / TBD scale |
-        | Business impact | Lower 90-day repeat completion among eligible customers; missed genuine repeat demand | Observed (metric framing) / TBD magnitude |
-        | Trust/brand | Users may rely on local/DIY defaults; UC becomes less top-of-mind for next need | Inferred / TBD |
-        | Product learning | Team cannot tell if non-repeat is continuity vs quality/price/availability | Inferred |
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Customer pain</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (interviews) / TBD scale</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Missed maintenance, last-minute stress, low decision confidence, avoidable delay</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Business impact</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (metric framing) / TBD magnitude</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Lower 90-day repeat completion among eligible customers; missed genuine repeat demand</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Trust/brand</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Inferred / TBD</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Users may rely on local/DIY defaults; UC becomes less top-of-mind for next need</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Product learning</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Inferred</span>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
+            <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Team cannot tell if non-repeat is continuity vs quality/price/availability</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
     st.subheader("Problem-to-solution mapping")
     st.markdown(
