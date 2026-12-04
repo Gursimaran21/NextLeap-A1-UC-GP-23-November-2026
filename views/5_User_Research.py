@@ -561,28 +561,84 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Sample snapshot table")
+    st.markdown('<h3 style="color:#500C6B;">Sample snapshot table</h3>', unsafe_allow_html=True)
     if not df.empty:
-        snap = pd.DataFrame([
-            {"Segment": "Total respondents", "Count": int(df["respondent_id"].nunique())},
-            {"Segment": "Returners (90d = yes)", "Count": int((df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower() == "yes").sum())},
-            {"Segment": "Non-returners (90d = no)", "Count": int((df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower() == "no").sum())},
-            {"Segment": "Unknown return status", "Count": int((~df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower().isin(["yes", "no"])).sum())},
-            {"Segment": "Categories represented", "Count": int(df.get("category", pd.Series(dtype=str)).astype(str).replace("", pd.NA).dropna().nunique())},
-            {"Segment": "City tiers represented", "Count": int(df.get("city_tier", pd.Series(dtype=str)).astype(str).replace("", pd.NA).dropna().nunique())},
-        ])
-        st.dataframe(snap, width="stretch", hide_index=True)
+        snap_items = [
+            ("Total respondents", int(df["respondent_id"].nunique())),
+            ("Returners (90d = yes)", int((df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower() == "yes").sum())),
+            ("Non-returners (90d = no)", int((df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower() == "no").sum())),
+            ("Unknown return status", int((~df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower().isin(["yes", "no"])).sum())),
+            ("Categories represented", int(df.get("category", pd.Series(dtype=str)).astype(str).replace("", pd.NA).dropna().nunique())),
+            ("City tiers represented", int(df.get("city_tier", pd.Series(dtype=str)).astype(str).replace("", pd.NA).dropna().nunique())),
+        ]
+        cards = []
+        for i, (label, count) in enumerate(snap_items, start=1):
+            cards.append(
+                f'''<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:10px; padding:14px 16px;">
+                      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                        <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                        <span style="font-size:0.78rem; font-weight:700; color:#500C6B; line-height:1.4;">{html.escape(label)}</span>
+                      </div>
+                      <div style="font-size:1.8rem; font-weight:400; color:#500C6B; line-height:1.2;">{count}</div>
+                    </div>'''
+            )
+        # render as 3 columns x 2 rows using grid
+        st.markdown(
+            f'''
+            <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+              <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                          padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                          text-transform:uppercase; font-weight:700; margin-bottom:10px;">Sample snapshot</div>
+              <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Sample snapshot</h2>
+              <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;">
+                {''.join(cards)}
+              </div>
+            </div>
+            ''',
+            unsafe_allow_html=True,
+        )
     else:
         st.info("Sample snapshot will appear when anonymized interview rows are loaded. TBD.")
 
-    st.subheader("Key quotes/evidence table")
+    st.markdown('<h3 style="color:#500C6B;">Key quotes/evidence table</h3>', unsafe_allow_html=True)
     if not df.empty:
         quote_cols = [c for c in ["respondent_id", "theme_code", "quote", "returner_90d", "category"] if c in df.columns]
         quotes = df[quote_cols].copy()
         if "quote" in quotes.columns:
             quotes = quotes[quotes["quote"].astype(str).str.strip() != ""]
-        quotes.insert(0, "S.No.", range(1, len(quotes) + 1))
-        st.dataframe(quotes, width="stretch", hide_index=True)
+        cards = []
+        for i, row in enumerate(quotes.to_dict(orient="records"), start=1):
+            rid = html.escape(str(row.get("respondent_id", "")))
+            theme = html.escape(str(row.get("theme_code", "")))
+            quote = html.escape(str(row.get("quote", "")))
+            ret = html.escape(str(row.get("returner_90d", "")))
+            cat = html.escape(str(row.get("category", "")))
+            cards.append(
+                f'''<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:10px; padding:14px 16px;">
+                      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+                        <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                        <span style="font-size:0.78rem; font-weight:700; color:#500C6B;">{rid}</span>
+                        <span style="font-size:0.72rem; color:#6B7280;">{theme}</span>
+                        <span style="margin-left:auto; font-size:0.72rem; color:#500C6B; font-weight:600;">Returner 90d: {ret}</span>
+                      </div>
+                      <div style="font-size:0.86rem; line-height:1.65; color:#52606A; margin-bottom:8px;"><span style="font-weight:700; color:#500C6B;">Text:</span> {quote.strip('"')}</div>
+                      <div style="font-size:0.72rem; color:#6B7280;"><span style="font-weight:700; color:#500C6B;">Category:</span> {cat}</div>
+                    </div>'''
+            )
+        st.markdown(
+            f'''
+            <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+              <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                          padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                          text-transform:uppercase; font-weight:700; margin-bottom:10px;">Evidence quotes</div>
+              <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Key quotes/evidence table</h2>
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
+                {''.join(cards)}
+              </div>
+            </div>
+            ''',
+            unsafe_allow_html=True,
+        )
         st.caption("Only anonymized quotes from real rows in data/interviews.csv are shown.")
     else:
         st.info("No anonymized quote rows available yet.")
