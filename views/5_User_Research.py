@@ -297,7 +297,12 @@ def render() -> None:
             ''',
             unsafe_allow_html=True,
         )
-    st.info("Anonymity: respondents are labeled R01?R06. No names, phone numbers, addresses, screenshots, invoices, or personal documents.")
+    st.markdown(
+        '<div style="background-color:#EBDFF0; color:#500C6B; padding:12px 16px; border-radius:8px; border-left:4px solid #500C6B; font-size:0.9rem;">'
+        'Anonymity: respondents are labeled R01-R06. No names, phone numbers, addresses, screenshots, invoices, or personal documents.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
     st.markdown('<h3 style="color:#500C6B;">Anonymized respondent profiles</h3>', unsafe_allow_html=True)
     try:
