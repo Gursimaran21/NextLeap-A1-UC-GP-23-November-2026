@@ -31,7 +31,7 @@ def render() -> None:
 
     st.markdown('<h3 style="color:#500C6B;">Evolution chain</h3>', unsafe_allow_html=True)
     steps = [
-        ("Business Metric", "Track 90-day repeat completion rate for eligible core-category customers (exclude InstaHelp/redos/warranty/refunds)."),
+        ("Business Metric", "Track 90-day repeat completion rate for eligible core-category customers (exclude&nbsp;InstaHelp/redos/warranty/refunds)."),
         ("Product Outcomes", "Improve D2-D5: need recognition, mental availability, category consideration, and choice confidence."),
         ("AI Discovery", "Use public corpus signals to identify continuity/decision gaps (directional, not causal)."),
         ("Primary Research", "Validate/challenge signals with anonymized interviews and real workarounds/barriers."),
