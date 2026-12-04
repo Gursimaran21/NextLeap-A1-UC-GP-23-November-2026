@@ -29,7 +29,7 @@ def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("Customer-side continuity problem. Not a bad-experience problem. Not an offer/pricing problem.")
 
-    st.subheader("Evolution chain")
+    st.markdown('<h3 style="color:#500C6B;">Evolution chain</h3>', unsafe_allow_html=True)
     steps = [
         ("Business Metric", "Track 90-day repeat completion rate for eligible core-category customers (exclude InstaHelp/redos/warranty/refunds)."),
         ("Product Outcomes", "Improve D2-D5: need recognition, mental availability, category consideration, and choice confidence."),
@@ -40,12 +40,12 @@ def render() -> None:
     ]
     title_cols = st.columns(len(steps))
     for i, (col, (title, _)) in enumerate(zip(title_cols, steps)):
-        col.markdown(f"**{i+1}. {title}**")
+        col.markdown(f"<div style='color:#500C6B; font-weight:700;'>{i+1}. {title}</div>", unsafe_allow_html=True)
 
     detail_cols = st.columns(len(steps))
     for col, (_, detail) in zip(detail_cols, steps):
         col.markdown(
-            f"<div style='min-height:84px; color:#6B7280; font-size:0.85rem; line-height:1.4;'>{detail}</div>",
+            f"<div style='min-height:84px; color:#500C6B; font-size:0.85rem; line-height:1.4;'>{detail}</div>",
             unsafe_allow_html=True,
         )
 
