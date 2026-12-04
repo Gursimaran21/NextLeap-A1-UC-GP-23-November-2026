@@ -300,23 +300,68 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Pre/post-test questions")
+    st.markdown('<h3 style="color:#500C6B;">Pre/post-test questions</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Pre-test:** How do you usually handle the next home-service need after a booking? (plan/reminder/WhatsApp/local/DIY)
-
-        **Post-test (1-5 / short answer):** How clear was the next step? How confident did you feel? Did this feel useful? Did it feel pushy? Would you use it again? What was confusing?
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Pre-test</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">How do you usually handle the next home-service need after a booking? (plan/reminder/WhatsApp/local/DIY)</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Post-test (1-5 / short answer)</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">How clear was the next step? How confident did you feel? Did this feel useful? Did it feel pushy? Would you use it again? What was confusing?</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Edge-case test scenarios")
+    st.markdown('<h3 style="color:#500C6B;">Edge-case test scenarios</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **No-action case:** user selects "No need right now" / no issue - no reminder created.
-        - **Unclear input:** vague issue triggers clarifying questions, not a confident recommendation.
-        - **Safety case:** urgent/risky symptom routes to SEEK_IMMEDIATE_HELP.
-        - **Missing data:** user skips optional fields; flow still works.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">No-action case</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">User selects "No need right now" / no issue - no reminder created.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Unclear input</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Vague issue triggers clarifying questions, not a confident recommendation.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Safety case</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Urgent/risky symptom routes to SEEK_IMMEDIATE_HELP.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Missing data</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">User skips optional fields; flow still works.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Accessibility/usability checks")
