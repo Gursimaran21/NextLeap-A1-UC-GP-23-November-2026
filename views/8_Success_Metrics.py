@@ -285,6 +285,204 @@ def render() -> None:
     else:
         st.warning("Run `python -m scripts.audit_tool_choice` to compute real tool-choice metrics.")
 
+    st.subheader("Measurement plan (instrumentation map)")
+    st.markdown(
+        """
+        | Metric / signal | Event or field | Source | Cadence | Owner | Notes |
+        |---|---|---|---|---|---|
+        | 90-day repeat completion rate | Eligible anchor cohort + repeat booking within 90 days | Product analytics / warehouse (internal) | Weekly / experiment readout | TBD | Business outcome; MVP does not measure real bookings |
+        | Calendar engagement rate | `build_calendar` / save/add need action | MVP events / tool trace | Per session / weekly | TBD | Proxy for planning value (D2) |
+        | Need Decider resolution rate | Route or useful clarifying question returned | `outputs/tool_trace.jsonl` + feedback | Per session / weekly | TBD | Decision-support quality (D4/D5) |
+        | Reflection checklist download rate | Checklist download click | MVP UI event/log | Per session / weekly | TBD | Post-service closure intent |
+        | Guided-intake check completion | Intake check saved | Intake snapshot + tool trace | Per session / weekly | TBD | Quick-check completion |
+        | Continuity-loop reuse rate | Continuity cue added back to Step 2 | Continuity snapshot + tool trace | Per session / weekly | TBD | Post-service to planning reuse |
+        | Local export use | PDF/XLSX/CSV download event | Anonymous session events | Per session / weekly | TBD | No account linkage |
+        | Quick prompt / voice opt-in rate | Quick prompt or voice used | Tool trace + session events | Per session / weekly | TBD | Typing remains available |
+        | False-urgency / bad-route rate | Wrong route / unsafe suggestion | Golden task audit | Per audit run | TBD | Guardrail |
+        | No-need respect rate | WAIT_AND_WATCH / NO_ACTION on no-need cases | Golden audit + interviews | Per audit / test round | TBD | Guardrail |
+        | Adoption / continued usage | Second planning/decision task | Anonymous session counts | Weekly | TBD | No account linkage |
+        | Customer trust / satisfaction | Useful + real-need match feedback | `outputs/mvp_feedback.jsonl` | Per feedback / weekly | TBD | Guardrail |
+        """
+    )
+
+    st.subheader("Metric calculation notes")
+    st.markdown(
+        """
+        - **90-day repeat completion rate:** `eligible anchor customers with another booking in any category within 90 days / eligible anchor customers in cohort` (exclusions per C1/C2/C3 apply; exact cohort rules TBD with data).
+        - **Leading indicators:** use MVP proxy events only; report as directional signals, not causal impact.
+        - **Rates:** define numerator/denominator per event before pilot; exclude incomplete/corrupted logs from denominator when flagged.
+        - **No-action recognition:** count only explicit no-need cases; do not count vague cases unless resolved as no-action/wait appropriately.
+        - **Segmentation (when data exists):** new vs repeat, category, city tier, device/voice-used vs typed-only, and D2-D5 stage.
+        """
+    )
+
+    st.subheader("Readout & decision rules")
+    st.markdown(
+        """
+        | Signal | What to look for | Action |
+        |---|---|---|
+        | Leading indicators up, guardrails stable | Planning/decision support used without pushing | Continue pilot; prepare experiment design (TBD) |
+        | High usage but low trust/usefulness | Users click but don't find it relevant | Iterate copy/flow; review false positives |
+        | High false-urgency / bad-route rate | Unsafe or pushy recommendations | Stop/rollback affected flow; fix rules/audit before retest |
+        | Low no-need respect | System creates unnecessary actions | Tighten no-action handling and prompts |
+        | No movement in leading indicators | Feature not used/understood | Revisit UX, entry point, and task framing |
+        """
+    )
+
+    st.subheader("Risks, caveats & limitations")
+    st.markdown(
+        """
+        - **Proxy vs outcome:** MVP metrics are leading/proxy signals; they do not prove 90-day repeat lift.
+        - **Small samples:** Pilot/audit counts can be noisy; report denominators and avoid overclaiming.
+        - **Self-reported feedback:** Useful/relevant ratings can be biased; pair with behavioral traces.
+        - **Deterministic audit scope:** Tool-choice audit is a system self-check, not real-user performance.
+        - **Privacy constraint (C3):** No PII/account linkage; this limits longitudinal measurement.
+        - **No dark patterns (C1/C2):** No discounts/spam/forced reminders; growth must come from usefulness.
+        """
+    )
+
+    st.subheader("Metric-to-90-day-repeat hypothesis map")
+    st.markdown(
+        """
+        | Leading indicator | D2-D5 link | How it is expected to influence 90-day repeat | Confidence | Evidence status |
+        |---|---|---|---|---|
+        | Calendar engagement rate | D2 Need recognition | Better planning makes upcoming needs visible earlier | Medium | Hypothesis (TBD with pilot data) |
+        | Need Decider resolution rate | D4/D5 Consideration/Confidence | Clearer route reduces hesitation and drop-off | Medium | Hypothesis |
+        | Reflection checklist download rate | D2/D3 | Post-service reflection creates next-cycle intent | Low-Med | Hypothesis |
+        | Guided-intake check completion | D2/D3 | Quick check creates a tailored plan users can return to | Low-Med | Hypothesis |
+        | Continuity-loop reuse rate | D3 Mental availability | Reminder/cue brings user back at the right moment | Medium | Hypothesis |
+        | Local export use | D3/D5 | Saved artifact increases trust and revisit utility | Low | Hypothesis |
+        | Quick prompt / voice opt-in rate | D4/D5 | Lower effort entry improves completion and clarity | Low | Hypothesis |
+        | No-need respect rate (guardrail) | D5 Trust | Respecting no-action preserves trust needed for repeat | Medium | Hypothesis |
+        """
+    )
+
+    st.subheader("Experiment/readout template")
+    st.markdown(
+        """
+        | Field | Template |
+        |---|---|
+        | Hypothesis | If we [change], then [metric] will improve because [reason]. |
+        | Primary metric | One primary metric (e.g., Need Decider resolution rate). |
+        | Guardrails | No-need respect, false-urgency/bad-route, trust/usefulness. |
+        | Sample size | TBD (minimum N per variant/cohort before readout). |
+        | Duration | TBD (e.g., 2-4 weeks or until minimum sample). |
+        | Segments | New vs repeat, category, city tier, device, voice vs typed. |
+        | Decision rule | Ship / Iterate / Stop based on primary metric + guardrails. |
+        | Owner / date | TBD |
+        """
+    )
+
+    st.subheader("Data quality checks")
+    st.markdown(
+        """
+        | Check | What to validate | Failure signal | Action |
+        |---|---|---|---|
+        | Missing events | Required events/fields present | Null/empty required fields | Fix instrumentation; exclude flagged rows |
+        | Duplicate rows | Same event/session/action logged twice | Duplicate IDs/timestamps/payloads | Deduplicate by event ID |
+        | Trace coverage | Tool calls produce trace records | Missing `tool_trace` for expected actions | Add logging before readout |
+        | Timestamp issues | Valid timezone/order | Negative durations, future timestamps | Normalize timezone; flag bad rows |
+        | Schema checks | Field names/types/enums valid | Unexpected type/value | Version schema; block bad writes |
+        """
+    )
+
+    st.subheader("Alert/rollback thresholds")
+    st.markdown(
+        """
+        | Guardrail/signal | Alert threshold (TBD/default) | Action |
+        |---|---|---|
+        | False-urgency / bad-route rate | >10% or any unsafe case | Pause affected flow; investigate immediately |
+        | No-need respect rate | <90% | Tighten no-action rules; retest before rollout |
+        | Customer trust / usefulness | Negative trend or repeated "pushy" feedback | Pause prompts/copy; review with evidence |
+        | Missing trace coverage | >5% expected actions missing trace | Fix logging before using metrics |
+        | Complaint/spam signal | Any verified spam/unwanted reminder issue | Roll back reminder/prompt behavior |
+        """
+    )
+
+    st.subheader("Segment cuts")
+    st.markdown(
+        """
+        | Segment | Cut | Why it matters |
+        |---|---|---|
+        | User type | New vs repeat | Repeat users may respond differently to continuity cues |
+        | Category | Cleaning / AC / Plumbing / Pest / etc. | Need frequency and urgency differ |
+        | City tier | Metro / Tier 1 / Tier 2 (TBD) | Supply/context differences may affect behavior |
+        | Device | Mobile vs desktop | UX and completion rates may differ |
+        | Input mode | Voice vs typed | Measures low-effort entry without forcing voice |
+        """
+    )
+
+    st.subheader("Stop/pivot/scale criteria")
+    st.markdown(
+        """
+        | Decision | Criteria (examples; TBD thresholds) |
+        |---|---|
+        | Scale | Primary leading indicators improve, guardrails stable, positive trust/usefulness feedback |
+        | Iterate | Mixed signal: usage exists but confusion/trust issues or weak completion |
+        | Pivot | Users don't value continuity flow; another problem (price/ops) dominates |
+        | Stop/Rollback | Guardrail breach (unsafe/pushy/no-need disrespect) or clear harm to trust |
+        """
+    )
+
+    st.subheader("Metric glossary")
+    st.markdown(
+        """
+        | Term | Plain-language meaning |
+        |---|---|
+        | Anchor service | The completed service that starts the 90-day repeat window |
+        | Eligible customer | Customer included in the metric cohort after exclusions |
+        | Leading indicator | Early signal that may predict the business outcome |
+        | Guardrail | Metric that prevents harmful or trust-breaking behavior |
+        | No-action respect | System correctly recommends waiting/no action when no need exists |
+        | Tool trace | Logged record of which tool/route the system used |
+        """
+    )
+
+    st.subheader("Weekly scorecard layout")
+    st.markdown(
+        """
+        | Slot | Metric | Why it is on scorecard |
+        |---|---|---|
+        | Signal 1 | Calendar engagement rate | Shows planning intent (D2) |
+        | Signal 2 | Need Decider resolution rate | Shows decision support quality (D4/D5) |
+        | Signal 3 | Continuity-loop reuse / reflection download | Shows return/closure intent (D3) |
+        | Guardrail 1 | No-need respect rate | Protects against false demand |
+        | Guardrail 2 | False-urgency / bad-route rate | Protects against unsafe/pushy guidance |
+        | Decision | Iterate / hold / escalate | Weekly action based on signals + guardrails |
+        """
+    )
+
+    st.subheader("Event/data dictionary")
+    st.markdown(
+        """
+        | Field | Type | Example | Notes |
+        |---|---|---|---|
+        | event_name | string | `need_decider_resolved` | Canonical event name |
+        | session_id | string | `sess_001` | Anonymous session identifier |
+        | timestamp | datetime/string | `2026-12-04T10:30:00Z` | ISO timestamp |
+        | tool_name | string | `route_need` | From tool trace |
+        | route | string | `WAIT_AND_WATCH` | Final route/outcome |
+        | confidence | float | `0.77` | Model/rule confidence where available |
+        | user_input_length | int | `0` | Used for privacy-safe leading indicators |
+        | export_type | string | `xlsx` | For local export events |
+        """
+    )
+
+    st.subheader("Per-metric evidence confidence")
+    st.markdown(
+        """
+        | Metric | Evidence confidence | Reason |
+        |---|---|---|
+        | 90-day repeat completion rate | Low | No real cohort/readout in MVP; definition only |
+        | Calendar engagement rate | Low-Med | Instrumentable in MVP, but no real pilot baseline yet |
+        | Need Decider resolution rate | Medium | Can be measured from traces; real-user usefulness still TBD |
+        | Reflection checklist download rate | Low-Med | Event is measurable; value interpretation needs user evidence |
+        | No-need respect rate | Medium | Testable via golden audit; real-world validation TBD |
+        | False-urgency / bad-route rate | Medium | Testable via audit; must include safety review |
+        | Customer trust / satisfaction | Low | Requires real user feedback |
+        """
+    )
+
     st.subheader("3 anti-nudge guardrails")
     st.markdown(
         """
