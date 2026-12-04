@@ -30,8 +30,36 @@ def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("Metric decomposition using only customer self-report or public data. No internal UC data.")
 
-    st.subheader("Exact metric definition")
-    st.info(config.METRIC_DEFINITION)
+    st.markdown('<h3 style="color:#500C6B;">Exact metric definition</h3>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Business metric</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Share of customers who complete another booking within 90 days of a completed booking.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Anchor booking</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Pick a month. Every customer whose first completed booking in that month was in a core category is counted once. That booking is their anchor booking. Quick-service housekeeping (InstaHelp) is excluded.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Return / "books another service"</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Customer completes any later booking, in any category, within 90 days of the anchor booking.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Do not count</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Redos, warranty claims, and bookings that end in a refund.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; grid-column:1 / -1;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Business context</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">About 84% of Urban Company's net transaction value comes from repeat customers.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown("#### Formula-style breakdown")
     formula_df = pd.DataFrame(
