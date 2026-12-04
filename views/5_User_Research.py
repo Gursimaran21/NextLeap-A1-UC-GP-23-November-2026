@@ -357,8 +357,25 @@ def render() -> None:
             elif st.session_state.get("anon_csv_downloaded"):
                 st.success("Anonymized respondent (CSV) is downloaded.")
 
-        st.metric("Respondents", df["respondent_id"].nunique())
-        st.metric("Returners (90d)", int((df["returner_90d"] == "yes").sum()) if "returner_90d" in df.columns else 0)
+        respondents_count = df["respondent_id"].nunique()
+        returners_count = int((df["returner_90d"] == "yes").sum()) if "returner_90d" in df.columns else 0
+        mcol1, mcol2, _ = st.columns([1, 1, 6])
+        with mcol1:
+            st.markdown(
+                f'<div style="color:#500C6B;">'
+                f'<div style="font-size:0.875rem; line-height:1.4;">Respondents</div>'
+                f'<div style="font-size:2.25rem; font-weight:400; line-height:1.2;">{respondents_count}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        with mcol2:
+            st.markdown(
+                f'<div style="color:#500C6B;">'
+                f'<div style="font-size:0.875rem; line-height:1.4;">Returners (90d)</div>'
+                f'<div style="font-size:2.25rem; font-weight:400; line-height:1.2;">{returners_count}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
 
     st.subheader("Findings: validates vs challenges AI discovery")
     findings = _synthesis(df)
