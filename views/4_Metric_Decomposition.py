@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import html
+import io
 
 import pandas as pd
 import streamlit as st
@@ -11,6 +13,72 @@ from src import config
 
 
 LOGO_PATH = config.ROOT / "assets" / "HCA-LOGO-9.png"
+
+
+def _html_table(df: pd.DataFrame, bold_first: bool = False, body_color: str = "#500C6B") -> None:
+    if df is None or df.empty:
+        st.info("No data available.")
+        return
+    headers = "".join(
+        f"<th style='text-align:left;padding:8px 10px;border:1px solid #D9C6E0;background:#EBDFF0;color:#500C6B;font-weight:700;'>{html.escape(str(c))}</th>"
+        for c in df.columns
+    )
+    rows = []
+    for _, row in df.iterrows():
+        cells = []
+        for i, col in enumerate(df.columns):
+            val = row[col]
+            txt = "" if pd.isna(val) else str(val)
+            weight = "700" if bold_first and i == 0 else "400"
+            cells.append(
+                f"<td style='text-align:left;padding:8px 10px;border:1px solid #E6D9EA;color:{body_color};font-weight:{weight};vertical-align:top;'>{html.escape(txt)}</td>"
+            )
+        rows.append(f"<tr>{''.join(cells)}</tr>")
+    table = (
+        "<div style='overflow-x:auto;'>"
+        "<table style='border-collapse:collapse;width:100%;font-size:0.9rem;'>"
+        f"<thead><tr>{headers}</tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody>"
+        "</table></div>"
+    )
+    st.markdown(table, unsafe_allow_html=True)
+
+
+def _build_xlsx(
+    df: pd.DataFrame,
+    sheet_title: str = "Data",
+    styled: bool = False,
+    text_color: str = "500C6B",
+    bg_color: str = "EBDFF0",
+    border_color: str = "500C6B",
+) -> bytes:
+    buf = io.BytesIO()
+    safe_title = "".join("-" if ch in "[]:*?/\\\"'" else ch for ch in str(sheet_title))[:31] or "Data"
+    with pd.ExcelWriter(buf, engine="openpyxl") as writer:
+        df.to_excel(writer, index=False, sheet_name=safe_title)
+        if styled:
+            from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+            ws = writer.sheets[safe_title]
+            fill = PatternFill(fill_type="solid", fgColor=bg_color)
+            font = Font(color=text_color)
+            bold_font = Font(color=text_color, bold=True)
+            side = Side(style="thin", color=border_color)
+            border = Border(left=side, right=side, top=side, bottom=side)
+
+            for row in ws.iter_rows(min_row=1, max_row=ws.max_row, min_col=1, max_col=ws.max_column):
+                for cell in row:
+                    is_header = cell.row == 1
+                    is_sno = (not is_header) and cell.column == 1 and str(df.columns[0]).strip().lower() in {"s.no.", "s.no", "sno"}
+                    cell.fill = fill
+                    cell.font = bold_font if (is_header or is_sno) else font
+                    cell.border = border
+                    cell.alignment = Alignment(vertical="top", wrap_text=True)
+
+            for col in ws.columns:
+                max_len = max((len(str(c.value)) if c.value is not None else 0) for c in col)
+                ws.column_dimensions[col[0].column_letter].width = min(max(max_len + 2, 12), 50)
+    return buf.getvalue()
 
 
 def _header_html() -> str:
@@ -70,7 +138,48 @@ def render() -> None:
             {"Component": "Anchor month / cohort rule", "Definition": "Pick a month. Every eligible customer with their first completed booking in that month is assigned to that cohort once; that booking is their anchor booking."},
         ]
     )
-    st.dataframe(formula_df, width="stretch", hide_index=True)
+    formula_view_df = formula_df.copy()
+    formula_view_df.insert(0, "S.No.", range(1, len(formula_view_df) + 1))
+    _html_table(formula_view_df, bold_first=True, body_color="#500C6B")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+    formula_xlsx = _build_xlsx(
+        formula_view_df,
+        sheet_title="Formula breakdown",
+        styled=True,
+        text_color="500C6B",
+        bg_color="EBDFF0",
+        border_color="500C6B",
+    )
+    formula_csv = formula_view_df.to_csv(index=False).encode("utf-8-sig")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Formula-style breakdown (XLSX)",
+            data=formula_xlsx,
+            file_name="formula_style_breakdown.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="formula_dl_xlsx",
+        ):
+            st.session_state["formula_xlsx_downloaded"] = True
+            st.session_state["formula_csv_downloaded"] = False
+        if st.download_button(
+            "Download Formula-style breakdown (CSV)",
+            data=formula_csv,
+            file_name="formula_style_breakdown.csv",
+            mime="text/csv",
+            type="primary",
+            key="formula_dl_csv",
+        ):
+            st.session_state["formula_csv_downloaded"] = True
+            st.session_state["formula_xlsx_downloaded"] = False
+
+    mformula, _ = st.columns([7, 3], gap="small")
+    with mformula:
+        if st.session_state.get("formula_xlsx_downloaded"):
+            st.success("Formula-style breakdown (XLSX) is downloaded.")
+        elif st.session_state.get("formula_csv_downloaded"):
+            st.success("Formula-style breakdown (CSV) is downloaded.")
 
     st.markdown("#### Inclusions / exclusions")
     incl_df = pd.DataFrame(
