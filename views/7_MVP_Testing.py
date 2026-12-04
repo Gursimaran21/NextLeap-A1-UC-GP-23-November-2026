@@ -56,7 +56,7 @@ def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("At least three real tasks with users from the target segment. No PII, no account actions.")
 
-    st.subheader("Testing methodology (R6)")
+    st.markdown('<h3 style="color:#500C6B;">Testing methodology</h3>', unsafe_allow_html=True)
     st.markdown(
         """
         **Study design**
