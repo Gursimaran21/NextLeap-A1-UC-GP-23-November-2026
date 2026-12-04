@@ -347,17 +347,6 @@ def render() -> None:
     )
 
 
-    st.subheader("Assumptions to validate")
-    st.markdown(
-        """
-        - Users have genuine follow-up home needs within 90 days but do not always plan them.
-        - Light planning cues and category guidance are helpful when user-controlled.
-        - Better choice confidence (DIY/local/wait/UC) can reduce drop-off without pushing bookings.
-        - Public-grounded explanations improve trust more than generic advice.
-        - The problem is meaningful enough to affect 90-day repeat for eligible customers.
-        """
-    )
-
     st.subheader("What would change our mind")
     st.markdown(
         """
@@ -365,15 +354,6 @@ def render() -> None:
         - Users perceive planning cues/reminders as intrusive or low value.
         - Users do not need category/decision support; they already know what to do next.
         - MVP tests show no improvement in clarity/confidence/next-step intent for D2-D5.
-        """
-    )
-
-    st.subheader("One-line problem / HMW statement")
-    st.markdown(
-        """
-        **Problem (one line):** Eligible Urban Company customers complete one core-category service but often miss a genuine next home need within 90 days because post-service continuity, need recognition, and decision confidence are weak.
-
-        **HMW:** How might we help eligible post-service customers recognize and plan genuine next home needs within 90 days, with calm, trustworthy guidance, without discounts, spam, or booking pressure (C1/C2)?
         """
     )
 
