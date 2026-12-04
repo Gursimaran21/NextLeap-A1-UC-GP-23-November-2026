@@ -685,6 +685,58 @@ def _how_it_works_html() -> str:
     )
 
 
+def _bar_chart_png(df: pd.DataFrame, label_col: str, value_col: str, title: str = "", fmt: str = "PNG") -> bytes:
+    """Render a simple bar chart image using Pillow."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+
+    fmt = fmt.upper()
+    if fmt not in {"PNG", "JPEG"}:
+        fmt = "PNG"
+
+    labels = [str(x) for x in df[label_col].tolist()] if not df.empty else []
+    values = [float(x or 0) for x in df[value_col].tolist()] if not df.empty else []
+    width, height = 900, 420
+    margin_l, margin_r, margin_t, margin_b = 60, 30, 50, 80
+    img = Image.new("RGB", (width, height), "white")
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.load_default()
+
+    if title:
+        draw.text((margin_l, 15), title, fill="#500C6B", font=font)
+
+    if not values:
+        draw.text((margin_l, height // 2), "No data", fill="#500C6B", font=font)
+        buf = io.BytesIO()
+        img.save(buf, format=fmt)
+        return buf.getvalue()
+
+    max_v = max(values) or 1
+    chart_w = width - margin_l - margin_r
+    chart_h = height - margin_t - margin_b
+    n = len(values)
+    gap = 12
+    bar_w = max(20, int((chart_w - gap * (n + 1)) / max(n, 1)))
+
+    # axes
+    x0, y0 = margin_l, margin_t
+    x1, y1 = width - margin_r, height - margin_b
+    draw.line([(x0, y0), (x0, y1), (x1, y1)], fill="#D9C6E0", width=2)
+
+    for i, (lab, val) in enumerate(zip(labels, values)):
+        x = x0 + gap + i * (bar_w + gap)
+        bar_h = int((val / max_v) * (chart_h - 20))
+        y_top = y1 - bar_h
+        draw.rectangle([x, y_top, x + bar_w, y1], fill="#500C6B")
+        draw.text((x, y_top - 12), str(int(val) if val.is_integer() else val), fill="#500C6B", font=font)
+        lab_short = (lab[:10] + "…") if len(lab) > 11 else lab
+        draw.text((x, y1 + 8), lab_short, fill="#500C6B", font=font)
+
+    buf = io.BytesIO()
+    img.save(buf, format=fmt)
+    return buf.getvalue()
+
+
 def render() -> None:
     # Cache the How-it-works PDF bytes in session_state so they are computed once
     # and not re-generated on every download-button click (which triggers a rerun).
@@ -1100,6 +1152,35 @@ def render() -> None:
                     tooltip=["code", "name", "count", "share_pct"],
                 ).properties(height=320)
                 st.altair_chart(chart, width="stretch")
+
+                theme_png_bytes = _bar_chart_png(dist_df, "code", "share_pct", title="Theme distribution", fmt="PNG")
+                theme_jpg_bytes = _bar_chart_png(dist_df, "code", "share_pct", title="Theme distribution", fmt="JPEG")
+                with st.container(horizontal=True, gap="small"):
+                    if st.download_button(
+                        "Download Theme distribution chart (PNG)",
+                        data=theme_png_bytes,
+                        file_name="theme_distribution_chart.png",
+                        mime="image/png",
+                        type="primary",
+                        key="theme_dist_chart_dl_png",
+                    ):
+                        st.session_state["theme_dist_chart_png_downloaded"] = True
+                        st.session_state["theme_dist_chart_jpg_downloaded"] = False
+                    if st.download_button(
+                        "Download Theme distribution chart (JPG)",
+                        data=theme_jpg_bytes,
+                        file_name="theme_distribution_chart.jpg",
+                        mime="image/jpeg",
+                        type="primary",
+                        key="theme_dist_chart_dl_jpg",
+                    ):
+                        st.session_state["theme_dist_chart_jpg_downloaded"] = True
+                        st.session_state["theme_dist_chart_png_downloaded"] = False
+
+                if st.session_state.get("theme_dist_chart_png_downloaded"):
+                    st.success("Theme distribution chart (PNG) is downloaded.")
+                elif st.session_state.get("theme_dist_chart_jpg_downloaded"):
+                    st.success("Theme distribution chart (JPG) is downloaded.")
 
                 theme_view_df = dist_df.copy()
                 if not theme_view_df.empty:
