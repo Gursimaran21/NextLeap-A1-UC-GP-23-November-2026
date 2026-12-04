@@ -270,24 +270,41 @@ def render() -> None:
         elif st.session_state.get("incl_csv_downloaded"):
             st.success("Inclusions / exclusions (CSV) is downloaded.")
 
-    st.markdown("#### Edge cases / clarifications")
+    st.markdown('<h4 style="color:#500C6B;">Edge cases / clarifications</h4>', unsafe_allow_html=True)
+    edge_cases = [
+        ("Counted once", "“First completed booking in that month” is counted once per eligible customer."),
+        ("Category change allowed", "The return booking can be in a different category than the anchor booking."),
+        ("Anchor scope", "Anchor must be in a core category; InstaHelp is excluded as anchor."),
+        ("90-day boundary", "Clarify if day 90 is inclusive and whether calendar days or 24-hour windows are used."),
+        ("Multiple returns", "Any qualifying return within 90 days counts; additional returns can be tracked as secondary metrics."),
+        ("Same-day bookings", "If multiple eligible bookings occur on same day, define anchor/return selection rule."),
+        ("Refund after return counted", "If a qualifying return is later refunded, define whether it remains counted or is restated."),
+        ("Cohort maturity", "Cohort is only final after the full 90-day window has passed for all anchors."),
+        ("Missing timestamps/status", "Rows with missing completion/refund timestamps need a data-quality rule (exclude/flag)."),
+        ("Category taxonomy changes", "If core-category mapping changes, define which version applies to historical cohorts."),
+        ("Anchor cancelled/rescheduled", "If the first booking is rescheduled or cancelled before completion, the next eligible completed booking in that month becomes anchor (clarify rule)."),
+        ("Late-arriving data", "Refunds/completions posted after cohort close may require restatement; define cutoff."),
+        ("Merged/duplicate identities", "Same customer across accounts should be deduped before “counted once.”"),
+        ("Service completed, status pending", "Clarify whether operationally completed but system-pending bookings qualify."),
+    ]
+    edge_cards = "".join(
+        f"""
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(title)}</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(body)}</div>
+        </div>
+        """
+        for title, body in edge_cases
+    )
     st.markdown(
-        """
-- **Counted once:** “First completed booking in that month” is counted once per eligible customer.
-- **Category change allowed:** The return booking can be in a different category than the anchor booking.
-- **Anchor scope:** Anchor must be in a core category; InstaHelp is excluded as anchor.
-- **90-day boundary:** Clarify if day 90 is inclusive and whether calendar days or 24-hour windows are used.
-- **Multiple returns:** Any qualifying return within 90 days counts; additional returns can be tracked as secondary metrics.
-- **Same-day bookings:** If multiple eligible bookings occur on same day, define anchor/return selection rule.
-- **Refund after return counted:** If a qualifying return is later refunded, define whether it remains counted or is restated.
-- **Cohort maturity:** Cohort is only final after the full 90-day window has passed for all anchors.
-- **Missing timestamps/status:** Rows with missing completion/refund timestamps need a data-quality rule (exclude/flag).
-- **Category taxonomy changes:** If core-category mapping changes, define which version applies to historical cohorts.
-- **Anchor cancelled/rescheduled:** If the first booking is rescheduled or cancelled before completion, the next eligible completed booking in that month becomes anchor (clarify rule).
-- **Late-arriving data:** Refunds/completions posted after cohort close may require restatement; define cutoff.
-- **Merged/duplicate identities:** Same customer across accounts should be deduped before “counted once.”
-- **Service completed, status pending:** Clarify whether operationally completed but system-pending bookings qualify.
-        """
+        f"""
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            {edge_cards}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.markdown("#### Data / measurement note")
