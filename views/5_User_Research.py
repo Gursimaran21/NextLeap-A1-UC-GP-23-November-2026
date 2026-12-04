@@ -27,7 +27,7 @@ def _header_html() -> str:
     )
 
 
-# Mirrors the nine interview areas in docs/ProblemStatement.txt (R3) and
+# Mirrors the nine interview areas in docs/ProblemStatement.txt and
 # docs/interview_guide.md. Findings below are derived only from real rows in
 # data/interviews.csv; no answers are invented.
 PROTOCOL = [
@@ -1023,42 +1023,151 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Insight confidence labels")
+    st.markdown('<h3 style="color:#500C6B;">Insight confidence labels</h3>', unsafe_allow_html=True)
     st.markdown(
-        """
-| Confidence | Rule (evidence-based) |
-|---|---|
-| High | Repeated across multiple respondents/segments with consistent evidence and no major contradiction |
-| Medium | Appears in more than one respondent or supported by interview + discovery evidence, but with gaps |
-| Low | Single mention, weak evidence, or conflicting signals; needs follow-up validation |
-        """
+        '''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">Confidence rule</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Insight confidence labels</h2>
+          <div style="margin-bottom:12px;">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">01</span>
+            <div style="font-size:12px; line-height:1.7; color:#52606A;"><span style="font-weight:700; color:#500C6B;">High:</span> Repeated across multiple respondents/segments with consistent evidence and no major contradiction</div>
+          </div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">02</span>
+            <div style="font-size:12px; line-height:1.7; color:#52606A;"><span style="font-weight:700; color:#500C6B;">Medium:</span> Appears in more than one respondent or supported by interview + discovery evidence, but with gaps</div>
+          </div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">03</span>
+            <div style="font-size:12px; line-height:1.7; color:#52606A;"><span style="font-weight:700; color:#500C6B;">Low:</span> Single mention, weak evidence, or conflicting signals; needs follow-up validation</div>
+          </div>
+        </div>
+        </div>
+        ''',
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Pain points & opportunity areas")
+    st.markdown('<h3 style="color:#500C6B;">Pain points & opportunity areas</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-| Journey stage | Pain points (to validate) | Opportunity areas |
-|---|---|---|
-| Discovery / need recognition | Needs are noticed late or only when urgent | Planning cues, home snapshot, need reminders (user-controlled) |
-| Booking / choice | Unclear category fit, trust/price uncertainty, local alternative easier | Public-grounded guidance, why-not explanation, confidence/sources |
-| Post-service | No clear next step after service; value fades | Aftercare/continuity loop, review window, saved notes |
-| Next need | Repeat need forgotten or handled outside UC | Next-cycle care plan, revisit cues, session summary/export |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Discovery / need recognition</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Pain points (to validate)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Needs are noticed late or only when urgent</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Opportunity areas</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Planning cues, home snapshot, need reminders (user-controlled)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Booking / choice</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Pain points (to validate)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Unclear category fit, trust/price uncertainty, local alternative easier</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Opportunity areas</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Public-grounded guidance, why-not explanation, confidence/sources</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Post-service</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Pain points (to validate)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No clear next step after service; value fades</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Opportunity areas</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Aftercare/continuity loop, review window, saved notes</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Next need</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Pain points (to validate)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Repeat need forgotten or handled outside UC</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Opportunity areas</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Next-cycle care plan, revisit cues, session summary/export</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Expected outputs (R3)")
+    st.markdown('<h3 style="color:#500C6B;">Expected outputs</h3>', unsafe_allow_html=True)
+    expected_items = [
+        ("Interview questionnaire", "Ready above (5 sections, 18 questions)"),
+        ("Anonymized respondent profiles", f"{len(df)} real anonymized rows loaded"),
+        ("Interview findings", "Derived above from the loaded rows"),
+        ("Repeat vs non-repeat comparison", "Derived above from `returner_90d`"),
+        ("Common behavioural patterns", "Derived above from planning, alternatives and decision-information fields"),
+        ("Insights validating/challenging AI discovery", "Derived above from `theme_code` and quotes"),
+        ("MVP four-step feature feedback", "Completed: MVP testing test and task cards for R_T1-R_T13"),
+    ]
+    rows = "".join(
+        f'''<div style="margin-bottom:12px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                <div style="font-size:12px; line-height:1.7; color:#52606A;"><span style="font-weight:700; color:#500C6B;">{html.escape(str(label))}:</span> {html.escape(str(status))}</div>
+              </div>
+            </div>'''
+        for i, (label, status) in enumerate(expected_items, start=1)
+    )
     st.markdown(
-        f"""
-        | Output | Status |
-        |---|---|
-        | Interview questionnaire | Ready above (5 sections, 18 questions) |
-        | Anonymized respondent profiles | {len(df)} real anonymized rows loaded |
-        | Interview findings | Derived above from the loaded rows |
-        | Repeat vs non-repeat comparison | Derived above from `returner_90d` |
-        | Common behavioural patterns | Derived above from planning, alternatives and decision-information fields |
-        | Insights validating/challenging AI discovery | Derived above from `theme_code` and quotes |
-        | MVP four-step feature feedback | Completed: MVP testing test and task cards for R_T1-R_T13 |
-        """
+        f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">OUTPUT</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Expected outputs</h2>
+          {rows}
+        </div>
+        ''',
+        unsafe_allow_html=True,
     )
     st.caption("Interview count target: 5–6. Keep evidence anonymized and public-safe. Do not fill placeholders with invented quotes.")
 
