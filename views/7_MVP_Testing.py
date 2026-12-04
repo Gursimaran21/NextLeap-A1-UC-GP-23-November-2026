@@ -59,12 +59,31 @@ def render() -> None:
     st.subheader("Testing methodology (R6)")
     st.markdown(
         """
-        - Participants: >=3 users from the target segment; no names or contact details recorded.
-        - Method: assign real tasks, observe interaction, note confusion and time-on-task, then ask about usefulness and relevance.
-        - Evidence: task outcome, tool trace from `outputs/tool_trace.jsonl`, and feedback from `outputs/mvp_feedback.jsonl`.
-        - New artifacts: saved home/intake/continuity/feedback snapshots, local XLSX/CSV and PDF exports, and the
-          voice transcript path in Step 3. Voice is optional; typed input must always work.
-        - Safety: confirm no PII was collected and no booking/messaging/account action was attempted.
+        **Study design**
+        - Moderated usability testing (task-based) with think-aloud; mix of guided tasks and one open-ended scenario.
+        - 3-5 target-segment participants (returners + non-returners) across at least 2-3 relevant home-service contexts.
+
+        **Procedure**
+        - Brief (consent/privacy, no PII, no booking actions) -> pre-test context questions -> 3 core tasks -> optional edge-case task -> post-test debrief.
+        - Moderator stays neutral; note-taker captures time, success, confusion, quotes, and severity.
+
+        **What we measure**
+        - Task completion (pass/partial/fail), time-on-task, errors/confusion points, help needed.
+        - Self-reported clarity, confidence, usefulness, trust, and non-pushy perception (1-5 + short reason).
+        - Behavioral evidence: route chosen, whether no-action respected, whether plan/reminder/cue was saved.
+
+        **Evidence sources**
+        - Task outcomes and notes (anonymized), tool trace (`outputs/tool_trace.jsonl`), MVP feedback/events (`outputs/mvp_feedback.jsonl` / `outputs/mvp_events.jsonl` when present).
+        - Local artifacts: saved home/intake/continuity/feedback snapshots, XLSX/CSV/PDF exports, and Step 3 voice transcript path (voice optional; typed input must always work).
+
+        **Analysis**
+        - Synthesize by iteration: what worked / failed / insights / changes.
+        - Tag issues by severity (Critical/Major/Minor) and map findings to D2-D5 and 90-day repeat hypothesis.
+        - Do not count walkthroughs as participant evidence.
+
+        **Safety & ethics**
+        - No PII, no screenshots/invoices/personal documents, no account access.
+        - No booking/payment/messaging/account actions (C1). Participant can stop anytime.
         """
     )
 
@@ -707,20 +726,40 @@ def render() -> None:
     st.subheader("Test-data/export section")
     st.markdown(
         """
-        - Local test log: `data/mvp_test_results.csv` (when populated)
-        - Tool trace: `outputs/tool_trace.jsonl`
-        - MVP feedback/events: `outputs/mvp_feedback.jsonl` / `outputs/mvp_events.jsonl` (if present)
-        - Export rule: anonymized only; no PII/screenshots/invoices/personal documents.
+        | Artifact | Location | Format | Purpose | Status |
+        |---|---|---|---|---|
+        | MVP test log | `data/mvp_test_results.csv` | CSV | Task outcomes, observations, feedback, next-iteration notes | When populated |
+        | Tool trace | `outputs/tool_trace.jsonl` | JSONL | Tool calls/routes/confidence evidence for test sessions | When captured |
+        | MVP feedback/events | `outputs/mvp_feedback.jsonl` / `outputs/mvp_events.jsonl` | JSONL | In-app feedback and event logs | If present |
+        | Session snapshots/exports | Local app downloads (XLSX/CSV/PDF) | XLSX/CSV/PDF | Participant-visible artifacts for planning/continuity/feedback | Local only |
+        | Synthesis/report notes | `views/7_MVP_Testing.py` / team notes | UI/MD | Consolidated findings and decisions | Ongoing |
+
+        **Export rules**
+        - Anonymized only (R01-style IDs); no PII/screenshots/invoices/personal documents.
+        - Keep raw notes and exported artifacts consistent (same participant/task IDs).
+        - Do not overwrite evidence; append dated notes/files when iterating.
         """
     )
 
     st.subheader("Evidence capture checklist")
     st.markdown(
         """
-        - Record task success/failure and time-on-task.
-        - Capture the tool trace from `outputs/tool_trace.jsonl`.
-        - Note confusion, trust concerns, and false positives/negatives.
-        - Confirm no PII was collected; no booking/account actions were attempted.
+        **Before session**
+        - Confirm consent/privacy note and anonymized participant ID (R01-style).
+        - Confirm device/browser and typed-input fallback; note if voice is available.
+        - Prepare task cards, timer, observation sheet, and export locations.
+
+        **During session**
+        - Record task success/partial/fail and time-on-task.
+        - Capture confusion points, errors, help needed, and recovery behavior.
+        - Note trust concerns, false positives/negatives, and "felt pushy?" moments.
+        - Save key anonymized quotes and map them to task IDs.
+
+        **After session**
+        - Capture tool trace (`outputs/tool_trace.jsonl`) and relevant app exports/snapshots.
+        - Record post-test ratings (clarity, confidence, usefulness, trust, revisit intent).
+        - Tag severity (Critical/Major/Minor) and D2-D5/metric traceability.
+        - Confirm no PII was collected; no booking/payment/messaging/account actions were attempted.
         - Do not fill placeholders with invented observations.
         """
     )
