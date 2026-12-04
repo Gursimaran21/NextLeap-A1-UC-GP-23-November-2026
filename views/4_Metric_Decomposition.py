@@ -325,7 +325,7 @@ def render() -> None:
             <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">01</span>
             <div style="min-width:0;">
               <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Example calculation (illustrative)</div>
-              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Illustrative only ? not real data. Eligible anchor customers in anchor month: 100; qualifying returns within 90 days: 42; 90-day repeat completion rate: 42%. Calculation: 42 / 100 = 42%.</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Illustrative only - not real data. Eligible anchor customers in anchor month: 100; qualifying returns within 90 days: 42; 90-day repeat completion rate: 42%. Calculation: 42 / 100 = 42%.</div>
             </div>
           </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
@@ -353,7 +353,7 @@ def render() -> None:
             <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">05</span>
             <div style="min-width:0;">
               <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Leading vs lagging map</div>
-              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Use D1?D6 indicators as leading signals and 90-day repeat completion rate as the lagging outcome. Leading signals explain behavior movement; the lagging metric confirms business outcome.</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Use D1-D6 indicators as leading signals and 90-day repeat completion rate as the lagging outcome. Leading signals explain behavior movement; the lagging metric confirms business outcome.</div>
             </div>
           </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
@@ -388,7 +388,7 @@ def render() -> None:
             <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">10</span>
             <div style="min-width:0;">
               <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Time-boundary rules</div>
-              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Define: completed booking timestamp, timezone, and whether the 90-day window uses calendar days or 24-hour windows. Current definition states ?within 90 days of the anchor booking?; implementation should make the boundary explicit.</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Define: completed booking timestamp, timezone, and whether the 90-day window uses calendar days or 24-hour windows. Current definition states - within 90 days of the anchor booking; implementation should make the boundary explicit.</div>
             </div>
           </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
@@ -514,7 +514,7 @@ def render() -> None:
             <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">28</span>
             <div style="min-width:0;">
               <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Action playbook link</div>
-              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">If the metric moves, look first at: decomposition tree (D1?D6), guardrail metrics, and segment/cohort cuts before attributing cause.</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">If the metric moves, look first at: decomposition tree (D1-D6), guardrail metrics, and segment/cohort cuts before attributing cause.</div>
             </div>
           </div>
         </div>
@@ -550,15 +550,153 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Business metric → product outcomes → customer behaviours → measurable indicators")
+    st.markdown('<h3 style="color:#500C6B;">Business metric → product outcomes → customer behaviours → measurable indicators</h3>', unsafe_allow_html=True)
     chain = [
         ("Business metric", "90-day repeat completion rate for eligible anchor customers"),
         ("Product outcomes", "Need recognition, mental availability, category clarity, choice confidence, frictionless completion"),
         ("Customer behaviours", "D1-D6: what the customer actually does or decides"),
         ("Measurable indicators", "Customer self-report (interviews) or public traces only - no internal UC data"),
     ]
-    for label, detail in chain:
-        st.markdown(f"**{label}:** {detail}")
+    chain_cards = "".join(
+        f"""
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+          <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">{i:02d}</span>
+          <div style="min-width:0;">
+            <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">{html.escape(label)}</div>
+            <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">{html.escape(detail)}</div>
+          </div>
+        </div>
+        """
+        for i, (label, detail) in enumerate(chain, start=1)
+    )
+    st.markdown(
+        f"""
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; margin-bottom:12px;">
+          {chain_cards}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown('<h4 style="color:#500C6B;">Chain details</h4>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; margin-bottom:12px;">
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">01</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">How to read it</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Business metric is lagging; outcomes/behaviors/indicators are leading and diagnostic.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">02</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">D1-D6 mapping</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Explicitly list each behavior (D1-D6) under Customer behaviours.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">03</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Outcome-to-behavior link</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Which behaviors drive which product outcome.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">04</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Indicator quality</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Signal type (self-report/public), confidence, sample coverage, and caveats.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">05</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Guardrails</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">What this chain does not claim (no causation, no internal UC data).</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">06</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Decision use</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">What action to take when an indicator moves but the 90-day metric does not.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">07</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Example</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">One end-to-end example from indicator ? behavior ? outcome ? metric.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">08</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Ownership/cadence</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Who reviews each layer and how often.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">09</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Data source per indicator</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Exact source, collection method, and refresh frequency.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">10</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Thresholds/trigger rules</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">What change in an indicator warrants investigation.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">11</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Evidence strength</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Label each link as observed, inferred, or TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">12</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Failure modes</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Where the chain can break (bad proxy, bias, low coverage).</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">13</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Version/history</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">When the chain was updated and why.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">14</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Scope boundaries</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Which categories/segments/time windows this chain applies to.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">15</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Dependency notes</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">External factors (seasonality, pricing, availability) that can affect the chain.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">16</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Visualization</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">A simple flow diagram with color/status for each link.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.subheader("Implemented feature → indicator map")
     st.caption("How the current Insta Talk implementation maps to D2-D5. Indicators are leading signals only.")
