@@ -703,36 +703,70 @@ def render() -> None:
     feature_map = pd.DataFrame([
         {
             "implementation_feature": "Step 1 saved home snapshot + Step 2 planning cues",
-            "decomposition": "D2 · Need recognition",
+            "decomposition": "D2 - Need recognition",
             "leading_indicator": "Cue shown with why, basis, source and confidence",
             "evidence_source": "Session event + S. No. home snapshot",
         },
         {
             "implementation_feature": "Step 2 guided intake + next-cycle care plan",
-            "decomposition": "D3 · Mental availability",
+            "decomposition": "D3 - Mental availability",
             "leading_indicator": "Care plan built and private reminder added back to Step 2",
             "evidence_source": "Guided-intake check snapshot + tool trace",
         },
         {
             "implementation_feature": "Step 3 service-category explainer + coverage badge",
-            "decomposition": "D4 · Category consideration",
+            "decomposition": "D4 - Category consideration",
             "leading_indicator": "Category route shown with public basis and confidence",
             "evidence_source": "Decision-journal entry + tool trace",
         },
         {
             "implementation_feature": "Step 3 modes, quick prompts, why-not explanation",
-            "decomposition": "D5 · Choice confidence",
+            "decomposition": "D5 - Choice confidence",
             "leading_indicator": "Route confidence and why-not explanation understood without a booking prompt",
             "evidence_source": "Quick feedback snapshot + tool trace",
         },
         {
             "implementation_feature": "Step 4 continuity loop + review cue in Step 2",
-            "decomposition": "D3/D5 · Continuity and choice",
+            "decomposition": "D3/D5 - Continuity and choice",
             "leading_indicator": "Review cue added to Step 2 plan; revisit intent recorded",
             "evidence_source": "Continuity check snapshot + feedback snapshot",
         },
     ])
-    st.dataframe(feature_map, width="stretch", hide_index=True)
+    feature_view_df = feature_map.copy()
+    feature_view_df.insert(0, "S.No.", range(1, len(feature_view_df) + 1))
+    _html_table(feature_view_df, bold_first=True, body_color="#500C6B")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+    feature_xlsx = _build_xlsx(feature_view_df, sheet_title="Implemented feature", styled=True, text_color="500C6B", bg_color="EBDFF0", border_color="500C6B")
+    feature_csv = feature_view_df.to_csv(index=False).encode("utf-8-sig")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Implemented feature (XLSX)",
+            data=feature_xlsx,
+            file_name="implemented_feature_indicator_map.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="impl_feature_dl_xlsx",
+        ):
+            st.session_state["impl_feature_xlsx_downloaded"] = True
+            st.session_state["impl_feature_csv_downloaded"] = False
+        if st.download_button(
+            "Download Implemented feature (CSV)",
+            data=feature_csv,
+            file_name="implemented_feature_indicator_map.csv",
+            mime="text/csv",
+            type="primary",
+            key="impl_feature_dl_csv",
+        ):
+            st.session_state["impl_feature_csv_downloaded"] = True
+            st.session_state["impl_feature_xlsx_downloaded"] = False
+
+    mfeat, _ = st.columns([7, 3], gap="small")
+    with mfeat:
+        if st.session_state.get("impl_feature_xlsx_downloaded"):
+            st.success("Implemented feature (XLSX) is downloaded.")
+        elif st.session_state.get("impl_feature_csv_downloaded"):
+            st.success("Implemented feature (CSV) is downloaded.")
 
     tree = pd.DataFrame([
         {
