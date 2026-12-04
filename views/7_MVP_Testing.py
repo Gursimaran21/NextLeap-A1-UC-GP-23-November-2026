@@ -1006,85 +1006,110 @@ def render() -> None:
             """,
             unsafe_allow_html=True,
         )
-    st.subheader("Synthesis")
+    st.markdown('<h3 style="color:#500C6B;">Synthesis</h3>', unsafe_allow_html=True)
+
+    def _profile_card(source_label: str, title: str, items: list[tuple[str, str]]) -> str:
+        rows = "".join(
+            (
+                '<div style="margin-bottom:12px;">'
+                f'<div style="font-size:12px; font-weight:700; color:#500C6B;">{html.escape(label)}</div>'
+                f'<div style="margin-top:3px; font-size:12px; line-height:1.7; color:#52606A;">{body}</div>'
+                '</div>'
+            )
+            for label, body in items
+        )
+        return (
+            '<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; height:100%;">'
+            f'<div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:10px;">{html.escape(source_label)}</div>'
+            f'<h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">{html.escape(title)}</h2>'
+            f'{rows}'
+            '</div>'
+        )
+
+    def _bullets(items: list[str]) -> str:
+        return "".join(f"<div style='margin:0 0 6px 0;'>• {html.escape(x)}</div>" for x in items)
+
     if len(completed) >= 3:
         successful = int((completed["task_success"].str.lower().isin({"yes", "pass", "success", "true"})).sum())
         useful = int((completed["feedback_useful"].str.lower().isin({"yes", "mostly", "true"})).sum())
         relevance = int((completed["feedback_relevance"].str.lower().isin({"yes", "mostly", "true"})).sum())
         changes = [x for x in completed["change_next_iteration"].tolist() if _filled(x)]
-        c1, c2 = st.columns(2)
+        left_card = _profile_card(
+            "Synthesis 01",
+            "Recorded outcomes",
+            [
+                ("Task completion", f"{successful}/{len(completed)} recorded as successful."),
+                ("Usefulness", f"{useful}/{len(completed)} positive responses."),
+                ("Relevance", f"{relevance}/{len(completed)} positive responses."),
+                ("Evidence rule", "Counts come only from completed rows in the local test log; no placeholder is counted."),
+            ],
+        )
+        right_card = _profile_card(
+            "Synthesis 02",
+            "Changes proposed for next iteration",
+            [
+                ("Next-iteration changes", _bullets(changes[:5]) if changes else "<div style='margin:0;'>• No changes recorded in the completed rows.</div>"),
+            ],
+        )
+        c1, c2 = st.columns(2, gap="large")
         with c1:
-            st.markdown(f"**Task completion:** {successful}/{len(completed)} recorded as successful.")
-            st.markdown(f"**Usefulness:** {useful}/{len(completed)} positive responses.")
-            st.markdown(f"**Relevance:** {relevance}/{len(completed)} positive responses.")
+            st.markdown(left_card, unsafe_allow_html=True)
         with c2:
-            st.markdown("**Changes proposed for next iteration**")
-            for change in changes[:5]:
-                st.markdown(f"- {change}")
-            if not changes:
-                st.markdown("- No changes recorded in the completed rows.")
-        st.caption("Counts come only from completed rows in the local test log; no placeholder is counted.")
+            st.markdown(right_card, unsafe_allow_html=True)
     else:
-        c1, c2 = st.columns(2)
+        worked = [
+            "Guided intake returned confidence-scored care plans (0.77 moderate) with source class, freshness, match and public-source links; urgency paused categories and routed to SEEK_IMMEDIATE_HELP.",
+            "Confidence v2 made provenance differences explicit (freshness 0.95 vs blocked 0.52) while keeping labels higher, moderate and low.",
+            "Continuity loop converted a reflection into a Step 2 review cue (AC filter cleaning, 30 days) with a coverage badge and local PDF.",
+            "Leading indicators captured self-reported recall, clarity, confidence and usefulness with user_input_length 0 and local XLSX/CSV snapshots.",
+            "Quick prompts produced chat turns with tool, route and confidence captions; typed input continued to work beside browser voice.",
+            "Anonymous home and feedback snapshots captured only broad categories and relative timings, with side-by-side XLSX/CSV downloads and no PII fields.",
+            "No-action correctly created no reminder, while a separate care-plan request could add a private Step 2 cue.",
+            "No booking, message, upload or account action was attempted in any checked path.",
+        ]
+        feedback = [
+            "No completed participant rows exist yet; the synthesis does not count system walkthroughs or local implementation checks as user evidence.",
+            "The only feedback-like data so far are self-reported leading checks (intake confidence 3-4/5, continuity usefulness 3/5) and one simulated Quick feedback form (Yes / Yes / Partly / Maybe), not target-segment users.",
+            "The app captures usefulness, real-need match, route clarity and revisit intent, but these need real participants before product decisions.",
+        ]
+        issues = [
+            "build_calendar and continuity_loop did not emit tool_trace records; audit evidence lists continuity_loop as a called function without a trace.",
+            "No dedicated session-summary panel showed service, change, timing and review window; those fields appeared only in the Step 2 care-plan display.",
+            "Edit guided answers and reset guided notes controls were absent even though the helper and CSS selectors exist.",
+            "Browser voice could not be exercised in this local check; only the mounted controls and typed fallback were verified.",
+            "The continuity summary had only a PDF export, not the local JSON download expected by one test card.",
+            "Some expected evidence was only partly observed: guided_intake_plan appeared as a CARE_PLAN route hint rather than a chosen_tool trace, and voice transcript visibility was not demonstrated.",
+        ]
+        changes = [
+            "Emit tool_trace records from the plan builder and continuity loop.",
+            "Add or relabel a session summary with service, change, timing and review window, and wire or remove the unused edit/reset controls.",
+            "Add a local JSON or CSV export for the continuity summary.",
+            "Exercise browser voice with real users and devices while keeping typed input.",
+            "Populate completed test rows with target-segment participants before claiming product-level findings.",
+            "Keep confidence labels as planning-cue provenance, not measured outcomes.",
+            "Retain the no-action path and separate care-plan reminder flow.",
+        ]
+        left_card = _profile_card(
+            "Synthesis 01",
+            "What worked well",
+            [
+                ("What worked well (local implementation checks)", _bullets(worked)),
+                ("User feedback on usefulness / relevance", _bullets(feedback)),
+            ],
+        )
+        right_card = _profile_card(
+            "Synthesis 02",
+            "Issues and next iteration",
+            [
+                ("What did not work / issues identified", _bullets(issues)),
+                ("Changes proposed for next iteration", _bullets(changes)),
+            ],
+        )
+        c1, c2 = st.columns(2, gap="large")
         with c1:
-            st.markdown("**What worked well (local implementation checks)**")
-            st.markdown(
-                "- Guided intake returned confidence-scored care plans (0.77 moderate) "
-                "with source class, freshness, match and public-source links; urgency "
-                "paused categories and routed to SEEK_IMMEDIATE_HELP.\n"
-                "- Confidence v2 made provenance differences explicit (freshness 0.95 vs "
-                "blocked 0.52) while keeping labels higher, moderate and low.\n"
-                "- Continuity loop converted a reflection into a Step 2 review cue "
-                "(AC filter cleaning, 30 days) with a coverage badge and local PDF.\n"
-                "- Leading indicators captured self-reported recall, clarity, confidence "
-                "and usefulness with user_input_length 0 and local XLSX/CSV snapshots.\n"
-                "- Quick prompts produced chat turns with tool, route and confidence captions; "
-                "typed input continued to work beside browser voice.\n"
-                "- Anonymous home and feedback snapshots captured only broad categories and "
-                "relative timings, with side-by-side XLSX/CSV downloads and no PII fields.\n"
-                "- No-action correctly created no reminder, while a separate care-plan "
-                "request could add a private Step 2 cue.\n"
-                "- No booking, message, upload or account action was attempted in any checked path."
-            )
-            st.markdown("**User feedback on usefulness / relevance**")
-            st.markdown(
-                "- No completed participant rows exist yet; the synthesis does not count "
-                "system walkthroughs or local implementation checks as user evidence.\n"
-                "- The only feedback-like data so far are self-reported leading checks "
-                "(intake confidence 3-4/5, continuity usefulness 3/5) and one simulated "
-                "Quick feedback form (Yes / Yes / Partly / Maybe), not target-segment users.\n"
-                "- The app captures usefulness, real-need match, route clarity and revisit "
-                "intent, but these need real participants before product decisions."
-            )
+            st.markdown(left_card, unsafe_allow_html=True)
         with c2:
-            st.markdown("**What did not work / issues identified**")
-            st.markdown(
-                "- build_calendar and continuity_loop did not emit tool_trace records; "
-                "audit evidence lists continuity_loop as a called function without a trace.\n"
-                "- No dedicated session-summary panel showed service, change, timing and "
-                "review window; those fields appeared only in the Step 2 care-plan display.\n"
-                "- Edit guided answers and reset guided notes controls were absent even "
-                "though the helper and CSS selectors exist.\n"
-                "- Browser voice could not be exercised in this local check; only the "
-                "mounted controls and typed fallback were verified.\n"
-                "- The continuity summary had only a PDF export, not the local JSON download "
-                "expected by one test card.\n"
-                "- Some expected evidence was only partly observed: guided_intake_plan "
-                "appeared as a CARE_PLAN route hint rather than a chosen_tool trace, and "
-                "voice transcript visibility was not demonstrated."
-            )
-            st.markdown("**Changes proposed for next iteration**")
-            st.markdown(
-                "- Emit tool_trace records from the plan builder and continuity loop.\n"
-                "- Add or relabel a session summary with service, change, timing and review "
-                "window, and wire or remove the unused edit/reset controls.\n"
-                "- Add a local JSON or CSV export for the continuity summary.\n"
-                "- Exercise browser voice with real users and devices while keeping typed input.\n"
-                "- Populate completed test rows with target-segment participants before "
-                "claiming product-level findings.\n"
-                "- Keep confidence labels as planning-cue provenance, not measured outcomes.\n"
-                "- Retain the no-action path and separate care-plan reminder flow."
-            )
+            st.markdown(right_card, unsafe_allow_html=True)
 
     st.subheader("Finding confidence level")
     st.markdown(
