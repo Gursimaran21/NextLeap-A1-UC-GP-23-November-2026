@@ -65,19 +65,106 @@ def render() -> None:
     st.subheader("Structured problem statement")
     st.markdown(
         f"""
-        **Segment:** {config.SEGMENT_NAME}
+**One-line problem statement / HMW (tight summary)**
+- **Problem:** {config.SEGMENT_NAME} often miss a genuine next home need within 90 days because post-service continuity, need recognition, and decision confidence are weak.
+- **HMW:** How might we help eligible post-service customers recognize and plan genuine next home needs within 90 days with calm, trustworthy guidance - without discounts, spam, or booking pressure?
 
-        **Scenario:** After completing one core-category service, the customer manages home needs over the next 90 days without a clear planning/decision aid. When another need arises, they may not recognize it, may not think of Urban Company, or may default to local/DIY options.
+**Who (persona/segment detail)**
+- Eligible Urban Company customers who completed one core-category anchor service and may need another core-category service within 90 days.
+- Persona detail (TBD): first-time vs repeat core-category customer, city tier, household type, home ownership/rental context.
 
-        **Product outcome:** Increase the share of eligible customers who complete another core-category booking within 90 days of the anchor booking, excluding InstaHelp, redos, warranty, and refunds.
+**Trigger moment**
+- Service is completed (post-service closure), then a new symptom/need appears (or is missed) during the next 90-day window.
 
-        **Root cause (hypothesis):** Post-service closure and home-care planning gaps reduce need recognition, mental availability, and decision confidence.
+**Frequency & severity**
+- **Frequency:** TBD (needs instrumented data/interview validation).
+- **Severity:** Medium-high for users (stress, delay, wrong/late action); medium-high for business (missed genuine repeat) - directional, TBD.
 
-        **Current workarounds:** Remembering ad hoc, asking neighbours/family, WhatsApp/local vendors, DIY, or ignoring until urgent.
+**Evidence**
+- **Metric framing (Observed):** 90-day repeat completion rate for eligible core-category customers; excludes InstaHelp/redos/warranty/refunds.
+- **Discovery Engine (Observed, directional):** Public corpus signals show planning/trust/category-decision gaps.
+- **User research (Observed, small sample):** Anonymized interviews show continuity/workaround/decision barriers.
+- **Internal baseline/impact (TBD):** Actual repeat baseline and segment-level lift.
 
-        **User value:** A calm, trustworthy way to anticipate, understand, and route home needs - without pressure, spam, or transactions.
+**Impact**
+- **Customer impact:** Missed maintenance, last-minute stress, uncertainty about DIY/local/wait/UC, delayed action.
+- **Business impact:** Lower 90-day repeat completion and missed genuine repeat demand (repeat share context: ~{config.REPEAT_NTV_PCT}% NTV from repeat customers, as given; causal impact TBD).
 
-        **Business sense:** Repeat bookings drive a large share of NTV (~{config.REPEAT_NTV_PCT}% from repeat customers, as given). Improving continuity for genuine needs can increase repeat completion while respecting trust.
+**Desired outcome / success signal**
+- **Leading:** Better need recognition, category clarity, route confidence, plan/review-cue completion (D2-D5).
+- **Lagging:** Higher 90-day repeat completion rate for eligible customers (guardrailed metric).
+- **"Solved" looks like:** Users take timely, confident next steps for genuine needs without pressure.
+
+**Constraints**
+- **C1:** No discounts/coupons/membership/pricing/professional-pay changes; no booking/payment/messaging/account actions in MVP.
+- **C2:** Customer-side only; no ops/partner allocation/SLA changes.
+- **C3:** Public data only; no PII or logged-in scraping.
+- **Non-goals:** No bad-experience-only framing; no InstaHelp scope.
+
+**Key assumptions & risks**
+- **Assumptions:** Genuine next needs occur in 90 days; users want calm planning/decision help; guidance can improve confidence without pushing bookings.
+- **Risks:** False needs, reminder fatigue, low trust, wrong guidance, metric gaming, scope creep into offers/ops.
+
+**Validation plan**
+- Validate problem with Discovery Engine evidence, anonymized interviews, and MVP usability tests.
+- Track D2-D5 leading signals and guardrailed 90-day repeat outcome (instrumentation TBD).
+
+**Why now / urgency**
+- The 90-day post-service window is a natural moment where continuity can be improved with low-risk customer-side support before users drift to memory/local/DIY defaults.
+
+**Current alternatives & why they fail**
+- **Memory/ad hoc:** easy to forget until urgent.
+- **WhatsApp/local vendor:** fast/familiar but inconsistent and not structured for next-need planning.
+- **Neighbours/family:** helpful but subjective and context-specific.
+- **DIY/ignore:** can delay or worsen issues when scope is unclear.
+
+**Cost of inaction**
+- **User:** stress, delayed fixes, avoidable escalation, low confidence.
+- **Business:** missed genuine repeat, weaker mental availability, lower trust/continuity.
+
+**Confidence level per claim**
+| Claim | Confidence |
+|---|---|
+| 90-day repeat is the target metric (guardrailed) | Observed (project context) |
+| Continuity/decision gaps exist in public signals | Observed (directional) |
+| Continuity/decision gaps exist in interviews | Observed (small sample) |
+| This is not primarily a discount/ops problem | Inferred (needs validation) |
+| MVP will improve 90-day repeat | TBD |
+
+**Primary evidence snippet (quote/data point)**
+- "Once the technician finished and left, I didn't really think about when the next service should be until summer heat hit." (R01, anonymized interview)
+
+**Scope boundary (in/out) inside the statement**
+- **In:** Customer-side planning, need recognition, category/decision guidance, aftercare continuity in 90-day window.
+- **Out:** Discounts/pricing, booking/transactions, ops/partner changes, internal/private data, InstaHelp/redos/warranty/refunds.
+
+**Decision to make**
+- Should we invest in a customer-side continuity MVP (Insta Talk) to improve D2-D5 and test impact on 90-day repeat?
+
+**Owner / next step**
+- **Owner:** Product/Research/Design/Data (TBD).
+- **Next step:** Run MVP usability tests + continue anonymized interviews; define instrumentation for D2-D5 signals and guardrailed 90-day repeat (TBD).
+
+**Problem priority/severity**
+- High priority because it sits directly on the 90-day repeat outcome and can be tested with a low-risk, customer-side MVP within C1/C2/C3.
+
+**Guardrail metrics**
+- 90-day repeat completion rate (primary outcome, guardrailed).
+- False-need perception, reminder fatigue, trust-negative feedback.
+- No increase in unsafe/incorrect guidance signals.
+- No C1/C2/C3 violations.
+
+**Dependencies/blockers**
+- Interview recruitment/sample quality.
+- Public-evidence coverage and freshness.
+- MVP instrumentation/analytics (TBD).
+- Product/design/engineering capacity (TBD).
+
+**Risks of solving it wrong**
+- Creating false urgency or reminder fatigue.
+- Reducing trust with generic or overconfident guidance.
+- Solving the wrong wedge (price/ops) instead of continuity.
+- Driving activity metrics without genuine repeat.
         """
     )
 
