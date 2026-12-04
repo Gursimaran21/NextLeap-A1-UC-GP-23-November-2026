@@ -263,9 +263,42 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown("#### Data / measurement note")
-    st.warning(
-        "This is a business metric definition. The app only shows customer self-report or public proxies — no internal Urban Company data."
+    st.markdown('<h4 style="color:#500C6B;">Data / measurement note</h4>', unsafe_allow_html=True)
+    dm_items = [
+        ("Data sources", "Customer self-report (interviews/surveys), public traces/reviews; explicitly no internal UC logs/transactions."),
+        ("Measurement method", "How proxies map to D1–D6 indicators vs the 90-day repeat outcome."),
+        ("Coverage limits", "Sample size, geography, category, and time-period coverage."),
+        ("Freshness/cadence", "How often data is collected/updated."),
+        ("Confidence/quality", "Known gaps, bias, and confidence labeling."),
+        ("Privacy boundary", "No PII/internal customer data; aggregated/public evidence only."),
+        ("Proxy validity", "What each proxy can/cannot infer about actual 90-day repeat behavior."),
+        ("Triangulation", "Combine multiple self-report/public signals before drawing conclusions."),
+        ("Instrumentation status", "What is tracked today vs planned/TBD."),
+        ("Reproducibility/auditability", "Where source data, extraction date, and method are logged."),
+        ("Known unknowns", "Gaps where no reliable public/self-report signal exists."),
+        ("Reporting granularity", "Reported at cohort/segment level; avoid over-interpreting small slices."),
+        ("Update trigger", "Refresh on new corpus ingest, golden-set change, or scheduled cadence."),
+        ("Data ownership/access", "Who can update source data and who reviews changes."),
+        ("Measurement exclusions", "What data is intentionally not collected/measured in this app."),
+    ]
+    dm_cards = "".join(
+        f"""
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(title)}</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(body)}</div>
+        </div>
+        """
+        for title, body in dm_items
+    )
+    st.markdown(
+        f"""
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            {dm_cards}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.markdown("#### Context note")
