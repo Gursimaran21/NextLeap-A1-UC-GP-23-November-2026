@@ -148,9 +148,44 @@ def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("5–6 anonymized interviews. No PII, no screenshots, no invoices, no personal documents.")
 
-    st.subheader("Interview questionnaire (9 areas, R3)")
-    for i, q in enumerate(PROTOCOL, start=1):
-        st.markdown(f"{i}. {q}")
+    st.subheader("Interview questionnaire")
+    questionnaire_sections = [
+        ("Section 1: Customer background", [
+            "When did you last use Urban Company?",
+            "Which service did you book?",
+            "How many times have you used Urban Company?",
+            "How did you discover Urban Company?",
+        ]),
+        ("Section 2: Booking experience", [
+            "Why did you decide to book that particular service?",
+            "How did you select Urban Company instead of a local provider?",
+            "What happened after the service was completed?",
+            "Did the service meet your expectations?",
+        ]),
+        ("Section 3: Subsequent household needs", [
+            "What other household services did you need after that booking?",
+            "How did you arrange those services?",
+            "Did you consider Urban Company again?",
+            "If not, what alternative did you choose?",
+        ]),
+        ("Section 4: Repeat booking behaviour", [
+            "What would make you book Urban Company again?",
+            "What stops you from booking another service?",
+            "Do you plan household services in advance or book only when something goes wrong?",
+        ]),
+        ("Section 5: Product opportunities", [
+            "Would you find it useful to have a tool that helps you track household maintenance requirements?",
+            "What information would help you decide when to book a service?",
+            "What would make such a tool genuinely useful?",
+        ]),
+    ]
+    q_num = 1
+    for section_title, questions in questionnaire_sections:
+        st.markdown(f"**{section_title}**")
+        for q in questions:
+            st.markdown(f"{q_num}. {q}")
+            q_num += 1
+        st.markdown("")
     st.info("Anonymity: respondents are labeled R01–R06. No names, phone numbers, addresses, screenshots, invoices, or personal documents.")
 
     st.subheader("Anonymized respondent profiles")
@@ -217,7 +252,7 @@ def render() -> None:
         f"""
         | Output | Status |
         |---|---|
-        | Interview questionnaire | Ready above (9 areas) |
+        | Interview questionnaire | Ready above (5 sections, 18 questions) |
         | Anonymized respondent profiles | {len(df)} real anonymized rows loaded |
         | Interview findings | Derived above from the loaded rows |
         | Repeat vs non-repeat comparison | Derived above from `returner_90d` |
