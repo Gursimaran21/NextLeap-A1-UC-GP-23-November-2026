@@ -276,6 +276,17 @@ def render() -> None:
 - **Counted once:** “First completed booking in that month” is counted once per eligible customer.
 - **Category change allowed:** The return booking can be in a different category than the anchor booking.
 - **Anchor scope:** Anchor must be in a core category; InstaHelp is excluded as anchor.
+- **90-day boundary:** Clarify if day 90 is inclusive and whether calendar days or 24-hour windows are used.
+- **Multiple returns:** Any qualifying return within 90 days counts; additional returns can be tracked as secondary metrics.
+- **Same-day bookings:** If multiple eligible bookings occur on same day, define anchor/return selection rule.
+- **Refund after return counted:** If a qualifying return is later refunded, define whether it remains counted or is restated.
+- **Cohort maturity:** Cohort is only final after the full 90-day window has passed for all anchors.
+- **Missing timestamps/status:** Rows with missing completion/refund timestamps need a data-quality rule (exclude/flag).
+- **Category taxonomy changes:** If core-category mapping changes, define which version applies to historical cohorts.
+- **Anchor cancelled/rescheduled:** If the first booking is rescheduled or cancelled before completion, the next eligible completed booking in that month becomes anchor (clarify rule).
+- **Late-arriving data:** Refunds/completions posted after cohort close may require restatement; define cutoff.
+- **Merged/duplicate identities:** Same customer across accounts should be deduped before “counted once.”
+- **Service completed, status pending:** Clarify whether operationally completed but system-pending bookings qualify.
         """
     )
 
