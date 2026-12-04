@@ -1111,15 +1111,36 @@ def render() -> None:
         with c2:
             st.markdown(right_card, unsafe_allow_html=True)
 
-    st.subheader("Finding confidence level")
+    st.markdown('<h3 style="color:#500C6B;">Finding confidence level</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Level | Rule |
-        |---|---|
-        | High | Repeated across multiple participants/tasks with consistent evidence |
-        | Medium | Seen more than once or supported by trace + observation, but limited sample |
-        | Low | Single occurrence, walkthrough-only, or conflicting evidence |
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">High</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Repeated across multiple participants/tasks with consistent evidence.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Medium</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Seen more than once or supported by trace + observation, but limited sample.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Low</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Single occurrence, walkthrough-only, or conflicting evidence.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Debrief template")
