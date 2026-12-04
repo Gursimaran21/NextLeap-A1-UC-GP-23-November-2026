@@ -1147,41 +1147,26 @@ def render() -> None:
     st.markdown(
         """
         <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
-                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Top 3 issues observed</span>
-              </div>
-              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Capture the highest-impact issues users faced during the session.</div>
+          <div style="display:grid; gap:10px;">
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="min-width:28px; height:28px; border-radius:999px; background:#500C6B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700;">1</div>
+              <div><div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:2px;">Top 3 issues observed</div><div style="font-size:0.82rem; color:#3B4C57; line-height:1.55;">Capture the highest-impact issues users faced during the session.</div></div>
             </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
-                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">What surprised us</span>
-              </div>
-              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Note unexpected behaviors, assumptions, or user reactions.</div>
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="min-width:28px; height:28px; border-radius:999px; background:#500C6B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700;">2</div>
+              <div><div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:2px;">What surprised us</div><div style="font-size:0.82rem; color:#3B4C57; line-height:1.55;">Note unexpected behaviors, assumptions, or user reactions.</div></div>
             </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
-                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">What worked well</span>
-              </div>
-              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Highlight flows, cues, or copy that helped users complete tasks.</div>
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="min-width:28px; height:28px; border-radius:999px; background:#500C6B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700;">3</div>
+              <div><div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:2px;">What worked well</div><div style="font-size:0.82rem; color:#3B4C57; line-height:1.55;">Highlight flows, cues, or copy that helped users complete tasks.</div></div>
             </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
-                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Decisions</span>
-              </div>
-              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Decide what to fix now, move to next iteration, or backlog.</div>
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="min-width:28px; height:28px; border-radius:999px; background:#500C6B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700;">4</div>
+              <div><div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:2px;">Decisions</div><div style="font-size:0.82rem; color:#3B4C57; line-height:1.55;">Decide what to fix now, move to next iteration, or backlog.</div></div>
             </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px; grid-column:1 / -1;">
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">05</span>
-                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Changes to next test script/tasks</span>
-              </div>
-              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">List script/task updates to improve the next test round.</div>
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="min-width:28px; height:28px; border-radius:999px; background:#500C6B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700;">5</div>
+              <div><div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:2px;">Changes to next test script/tasks</div><div style="font-size:0.82rem; color:#3B4C57; line-height:1.55;">List script/task updates to improve the next test round.</div></div>
             </div>
           </div>
         </div>
