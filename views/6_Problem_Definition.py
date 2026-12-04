@@ -572,35 +572,155 @@ def render() -> None:
     )
 
 
-    st.subheader("Problem-to-solution mapping")
+    st.markdown('<h3 style="color:#500C6B;">Problem-to-solution mapping</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Problem | Hypothesis | MVP feature (Insta Talk) | Signal / metric |
-        |---|---|---|---|
-        | Post-service closure, no next plan | Light continuity cues help | Step 1 snapshot + Step 2 planning cues | Plan saved, cue reviewed, return visits (TBD) |
-        | Need not recognized in time | Planning prompts improve recognition | Step 2 next 90 days + review cue | Need-recognition/self-report clarity |
-        | Category/scope confusion | Guided routing improves confidence | Step 3 Need Decider + why-not + sources | Route confidence, decision clarity |
-        | No continuity after service | Aftercare loop supports next step | Step 4 aftercare/reflection + review cue to Step 2 | Continuity-loop completion, next-step intent |
-        | Weak 90-day repeat (eligible) | Better D2-D5 support improves repeat | Full four-step flow (customer-side) | 90-day repeat completion rate (guardrailed) |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Post-service closure, no next plan</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Hypothesis</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Light continuity cues help</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">MVP feature (Insta Talk)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Step 1 snapshot + Step 2 planning cues</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Signal / metric</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Plan saved, cue reviewed, return visits (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Need not recognized in time</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Hypothesis</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Planning prompts improve recognition</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">MVP feature (Insta Talk)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Step 2 next 90 days + review cue</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Signal / metric</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Need-recognition/self-report clarity</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Category/scope confusion</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Hypothesis</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Guided routing improves confidence</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">MVP feature (Insta Talk)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Step 3 Need Decider + why-not + sources</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Signal / metric</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Route confidence, decision clarity</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">No continuity after service</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Hypothesis</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Aftercare loop supports next step</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">MVP feature (Insta Talk)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Step 4 aftercare/reflection + review cue to Step 2</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Signal / metric</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Continuity-loop completion, next-step intent</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">05</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Weak 90-day repeat (eligible)</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Hypothesis</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Better D2-D5 support improves repeat</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">MVP feature (Insta Talk)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Full four-step flow (customer-side)</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Signal / metric</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">90-day repeat completion rate (guardrailed)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Success criteria for this problem")
+
+    st.markdown('<h3 style="color:#500C6B;">Success criteria for this problem</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Leading indicators (D2-D5):**
-        - Users can identify a likely next need and timing window.
-        - Users understand the recommended route (DIY/local/wait/UC) and why.
-        - Users save a plan/review cue without feeling pressured.
-        - Users report higher confidence/clarity in next-step decisions.
-
-        **Outcome guardrail (lagging):**
-        - Improvement in 90-day repeat completion rate for eligible customers (core categories only; exclude InstaHelp/redos/warranty/refunds).
-
-        **Quality guardrails:**
-        - No increase in false-need perception, spam complaints, or trust-negative feedback.
-        - No discount/pricing/ops changes required (C1/C2).
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Leading indicators (D2-D5)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Users can identify a likely next need and timing window.<br>Users understand the recommended route (DIY/local/wait/UC) and why.<br>Users save a plan/review cue without feeling pressured.<br>Users report higher confidence/clarity in next-step decisions.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Outcome guardrail (lagging)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Improvement in 90-day repeat completion rate for eligible customers (core categories only; exclude InstaHelp/redos/warranty/refunds).<br><strong>"Solved" looks like:</strong> Users take timely, confident next steps for genuine needs without pressure.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Quality guardrails</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No increase in false-need perception, spam complaints, or trust-negative feedback.<br>No discount/pricing/ops changes required (C1/C2).</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Constraints & dependencies")
