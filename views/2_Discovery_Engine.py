@@ -1202,7 +1202,7 @@ def render() -> None:
                 else:
                     st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
 
-                st.markdown("<div style='height:36px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
                 theme_view_df = df.copy()
                 if not theme_view_df.empty:
@@ -1296,7 +1296,7 @@ def render() -> None:
                 else:
                     st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
 
-                st.markdown("<div style='height:36px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
                 src_view_df = df.copy()
                 if not src_view_df.empty:
