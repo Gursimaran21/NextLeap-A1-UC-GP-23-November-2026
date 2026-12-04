@@ -364,14 +364,43 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Accessibility/usability checks")
+    st.markdown('<h3 style="color:#500C6B;">Accessibility/usability checks</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - Readable labels, contrast, and plain language.
-        - Keyboard/tab navigation works for key actions.
-        - Voice is optional; typed input always works.
-        - Errors/empty states are clear and non-blaming.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Readability &amp; language</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Readable labels, contrast, and plain language.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Keyboard &amp; navigation</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Keyboard/tab navigation works for key actions.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Voice &amp; typed fallback</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Voice is optional; typed input always works.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Errors &amp; empty states</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Errors/empty states are clear and non-blaming.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("3-user test plan (task design)")
