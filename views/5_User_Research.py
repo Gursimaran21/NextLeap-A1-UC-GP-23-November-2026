@@ -325,34 +325,37 @@ def render() -> None:
         csv_bytes = display_df.to_csv(index=False).encode("utf-8-sig")
         d1, d2, _ = st.columns([2, 2, 6], gap="small")
         with d1:
-            if st.download_button(
+            xlsx_clicked = st.download_button(
                 "Download Anonymized respondent (XLSX)",
                 data=xlsx_bytes,
                 file_name="anonymized_respondent_profiles.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 type="primary",
                 key="dl_anon_xlsx",
-            ):
-                st.session_state["anon_xlsx_downloaded"] = True
-                st.session_state["anon_csv_downloaded"] = False
+            )
         with d2:
-            if st.download_button(
+            csv_clicked = st.download_button(
                 "Download Anonymized respondent (CSV)",
                 data=csv_bytes,
                 file_name="anonymized_respondent_profiles.csv",
                 mime="text/csv",
                 type="primary",
                 key="dl_anon_csv",
-            ):
-                st.session_state["anon_csv_downloaded"] = True
-                st.session_state["anon_xlsx_downloaded"] = False
+            )
 
-        m1, _ = st.columns([2, 6], gap="small")
+        if xlsx_clicked:
+            st.session_state["anon_xlsx_downloaded"] = True
+            st.session_state["anon_csv_downloaded"] = False
+        if csv_clicked:
+            st.session_state["anon_csv_downloaded"] = True
+            st.session_state["anon_xlsx_downloaded"] = False
+
+        m1, _ = st.columns([4, 6], gap="small")
         with m1:
             if st.session_state.get("anon_xlsx_downloaded"):
-                st.success("Anonymized respondent (XLSX) is downloaded.")
+                st.markdown('<div style="color:#1E7A3C; background:#EAF7EE; padding:8px 12px; border-radius:6px; white-space:nowrap; display:inline-block; font-size:0.9rem;">Anonymized respondent (XLSX) is downloaded.</div>', unsafe_allow_html=True)
             elif st.session_state.get("anon_csv_downloaded"):
-                st.success("Anonymized respondent (CSV) is downloaded.")
+                st.markdown('<div style="color:#1E7A3C; background:#EAF7EE; padding:8px 12px; border-radius:6px; white-space:nowrap; display:inline-block; font-size:0.9rem;">Anonymized respondent (CSV) is downloaded.</div>', unsafe_allow_html=True)
 
         st.metric("Respondents", df["respondent_id"].nunique())
         st.metric("Returners (90d)", int((df["returner_90d"] == "yes").sum()) if "returner_90d" in df.columns else 0)
