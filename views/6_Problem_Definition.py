@@ -874,53 +874,289 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Stakeholders & owners")
+    st.markdown('<h3 style="color:#500C6B;">Stakeholders & owners</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Stakeholder | Role / interest | Owner (TBD) |
-        |---|---|---|
-        | Target customers | Need clear, low-pressure next-step help | Research/Product |
-        | Product | Define problem, MVP, and validation plan | Product (TBD) |
-        | Design/UX | Make guidance calm, clear, trustworthy | Design (TBD) |
-        | Data/Analytics | Define signals and metric tracking | Analytics (TBD) |
-        | Engineering | Implement MVP and instrumentation | Engineering (TBD) |
-        | Research | Validate hypotheses and capture evidence | Research (TBD) |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Target customers</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Need clear, low-pressure next-step help</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Research/Product</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Product</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Define problem, MVP, and validation plan</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Product (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Design/UX</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Make guidance calm, clear, trustworthy</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Design (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Data/Analytics</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Define signals and metric tracking</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Analytics (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">05</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Engineering</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Implement MVP and instrumentation</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Engineering (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">06</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Research</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Validate hypotheses and capture evidence</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Research (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Failure modes / unintended consequences")
+
+    st.markdown('<h3 style="color:#500C6B;">Failure modes / unintended consequences</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **False needs:** cues make users think they need service when they don't.
-        - **Reminder fatigue:** too many prompts reduce trust.
-        - **Overconfidence:** guidance feels certain without enough evidence.
-        - **Misclassification:** wrong route/category creates confusion.
-        - **Metric gaming:** optimizing clicks instead of genuine repeat outcomes.
-        - **Scope creep:** slipping into booking/ops/discount solutions.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>False needs</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Cues make users think they need service when they don't.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Reminder fatigue</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Too many prompts reduce trust.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Overconfidence</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Guidance feels certain without enough evidence.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Misclassification</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Wrong route/category creates confusion.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>Metric gaming</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Optimizing clicks instead of genuine repeat outcomes.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Scope creep</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Slipping into booking/ops/discount solutions.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Validation plan")
+
+    st.markdown('<h3 style="color:#500C6B;">Validation plan</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Method | What to validate | Evidence source | Status |
-        |---|---|---|---|
-        | Discovery Engine | Public continuity/decision signals | `outputs/discovery_results.json`, Evidence Log | Available (directional) |
-        | User interviews | Real reasons for repeat/non-repeat and workarounds | `data/interviews.csv`, User Research page | In progress / small sample |
-        | MVP usability tests | Clarity, usefulness, trust, non-pushy feel | MVP Testing page/tasks | Planned/ongoing |
-        | Metric review | Leading indicators + 90-day repeat movement | Metric Breakdown + instrumentation (TBD) | TBD |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Discovery Engine</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Available (directional)</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What to validate</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Public continuity/decision signals</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence source</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">outputs/discovery_results.json, Evidence Log</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">User interviews</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">In progress / small sample</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What to validate</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Real reasons for repeat/non-repeat and workarounds</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence source</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">data/interviews.csv, User Research page</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">MVP usability tests</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Planned/ongoing</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What to validate</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Clarity, usefulness, trust, non-pushy feel</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence source</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">MVP Testing page/tasks</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Metric review</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">TBD</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What to validate</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Leading indicators + 90-day repeat movement</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence source</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Metric Breakdown + instrumentation (TBD)</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Kill/pivot criteria")
+
+    st.markdown('<h3 style="color:#500C6B;">Kill/pivot criteria</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - Pivot if evidence shows the dominant blocker is quality/price/availability, not continuity.
-        - Pivot if users consistently reject planning cues as intrusive or unhelpful.
-        - Kill/pivot feature if it increases confusion or false-need perception.
-        - Reframe problem if D2-D5 signals do not move after MVP tests/iterations.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Pivot on dominant blocker</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Pivot if evidence shows the dominant blocker is quality/price/availability, not continuity.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Pivot on cue rejection</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Pivot if users consistently reject planning cues as intrusive or unhelpful.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Kill/pivot on harm</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Kill/pivot feature if it increases confusion or false-need perception.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Reframe on no signal movement</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Reframe problem if D2-D5 signals do not move after MVP tests/iterations.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+
 
     st.subheader("Decision log")
     st.markdown(
