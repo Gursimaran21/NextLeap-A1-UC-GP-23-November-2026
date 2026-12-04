@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import html
 
 import pandas as pd
 import streamlit as st
@@ -148,7 +149,7 @@ def render() -> None:
     st.markdown(_header_html(), unsafe_allow_html=True)
     st.caption("5–6 anonymized interviews. No PII, no screenshots, no invoices, no personal documents.")
 
-    st.subheader("Interview questionnaire")
+    st.markdown('<h3 style="color:#500C6B;">Interview questionnaire</h3>', unsafe_allow_html=True)
     questionnaire_sections = [
         ("Section 1: Customer background", [
             "When did you last use Urban Company?",
@@ -180,13 +181,35 @@ def render() -> None:
         ]),
     ]
     q_num = 1
-    for section_title, questions in questionnaire_sections:
-        st.markdown(f"**{section_title}**")
+    for s_idx, (section_title, questions) in enumerate(questionnaire_sections, start=1):
+        q_rows = []
         for q in questions:
-            st.markdown(f"{q_num}. {q}")
+            q_rows.append(
+                '<div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #EFE3F3;">'
+                f'<span style="display:inline-block; min-width:28px; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">Q{q_num}</span>'
+                f'<span style="font-size:0.9rem; line-height:1.55; color:#3B4C57;">{html.escape(q)}</span>'
+                '</div>'
+            )
             q_num += 1
-        st.markdown("")
-    st.info("Anonymity: respondents are labeled R01–R06. No names, phone numbers, addresses, screenshots, invoices, or personal documents.")
+        if q_rows:
+            q_rows[-1] = q_rows[-1].replace(' border-bottom:1px solid #EFE3F3;', '', 1)
+        rows_html = "".join(q_rows)
+        st.markdown(
+            f'''
+            <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                <span style="display:inline-block; background:#500C6B; color:#FFFFFF; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">{s_idx:02d}</span>
+                <span style="color:#500C6B; font-size:1rem; font-weight:700;">{html.escape(section_title)}</span>
+                <span style="margin-left:auto; font-size:0.72rem; color:#6B7280; font-weight:600;">{len(questions)} questions</span>
+              </div>
+              <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:6px 12px;">
+                {rows_html}
+              </div>
+            </div>
+            ''',
+            unsafe_allow_html=True,
+        )
+    st.info("Anonymity: respondents are labeled R01?R06. No names, phone numbers, addresses, screenshots, invoices, or personal documents.")
 
     st.subheader("Anonymized respondent profiles")
     try:
