@@ -301,192 +301,254 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown("#### Context note")
-    st.caption(
-        "Business context (not the metric itself): About 84% of Urban Company’s net transaction value comes from repeat customers."
+    st.markdown('<h4 style="color:#500C6B;">Context note</h4>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-bottom:12px;">
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">01</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Business context</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">About 84% of Urban Company’s net transaction value comes from repeat customers. This is context, not the metric itself.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    with st.expander("Example calculation (illustrative)"):
-        st.markdown(
-            """
-**Illustrative example only — not real data.**
+    st.markdown('<h4 style="color:#500C6B;">Metric definition details</h4>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; margin-bottom:12px;">
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">01</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Example calculation (illustrative)</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Illustrative only ? not real data. Eligible anchor customers in anchor month: 100; qualifying returns within 90 days: 42; 90-day repeat completion rate: 42%. Calculation: 42 / 100 = 42%.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">02</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Cohort view</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Read the metric by anchor month/cohort, not just overall. Each cohort contains eligible customers whose first completed core-category booking in that month is their anchor; track their 90-day return outcome separately to avoid mixing cohorts with different maturity.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">03</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Segmentation cuts (if data available)</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Potential reporting dimensions (only if data available): city, category, new vs repeat, single-service vs multi-service, channel. Treat as segmentation cuts, not changes to the metric definition.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">04</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Guardrail / companion metrics</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Refund rate; Redo / warranty rate; Time-to-second-booking; Category expansion rate; Complaint rate. These help avoid optimizing repeat at the cost of quality.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">05</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Leading vs lagging map</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Use D1?D6 indicators as leading signals and 90-day repeat completion rate as the lagging outcome. Leading signals explain behavior movement; the lagging metric confirms business outcome.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">06</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Decision rules / thresholds</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">What change counts as meaningful movement: TBD (placeholder). Action triggered by movement: TBD (placeholder). Define thresholds before using the metric for decisions.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">07</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Caveats &amp; bias notes</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Self-report bias; Public-data coverage gaps; Seasonality; Promotions/pricing effects; Service availability.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">08</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Ownership / cadence</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Owner: TBD. Review cadence: weekly/monthly (TBD). Reporting location: TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">09</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Data lineage / provenance</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Definition source: src/config.py (METRIC_DEFINITION) and product PRD/decision log. Last updated: TBD. Version / change log: TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">10</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Time-boundary rules</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Define: completed booking timestamp, timezone, and whether the 90-day window uses calendar days or 24-hour windows. Current definition states ?within 90 days of the anchor booking?; implementation should make the boundary explicit.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">11</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Identity / eligibility rules</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Define how a customer is uniquely counted, and handle merged accounts, duplicate numbers, or household/shared devices (if applicable). For this app, no internal identity data is used.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">12</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Multiple-return handling</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Clarify whether the metric uses first return only, any return, or number of returns. Keep the primary 90-day repeat definition separate from secondary return-frequency metrics.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">13</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Window-sensitivity view</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Show 30/60/90/120-day repeat as sensitivity checks (clearly labeled secondary), while keeping 90-day as the primary metric.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">14</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Exclusion rationale</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">InstaHelp anchors excluded: quick-service housekeeping has different behavior/cadence than core categories. Redos/warranty claims excluded: not new demand; they are service recovery. Refund-ended bookings excluded: not a completed successful booking outcome. Rationale: prevent metric gaming/misinterpretation.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">15</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Data quality checks</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Missing completion dates; Negative/invalid intervals; Duplicate anchor bookings; Refund-status lag.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">16</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Metric governance</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Definition owner: TBD. Approver: TBD. Change-control process: TBD. Effective date: TBD. Version history: TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">17</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Interpretation guardrails</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Correlation, not causation. This metric shows repeat outcome movement; it does not by itself prove which product change caused the movement.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">18</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Benchmarking context</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Use internal baseline/trend first. External benchmarks only if verified; otherwise mark as TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">19</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Visualization spec</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Recommended views: cohort trend, funnel bridge, decomposition tree. Required annotations: definition version, window, exclusions, and data caveats.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">20</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Alert / anomaly rules</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Flag drops/spikes and distinguish data pipeline issues (missing data, refund lag, duplicates) from real behavior change (seasonality, availability, product changes). Thresholds: TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">21</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Related experiment readout</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Primary metric: 90-day repeat completion rate. Secondary: time-to-return, category expansion. Guardrails: refunds/complaints, redo/warranty rate.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">22</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Not in scope</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">This metric does not measure satisfaction, NPS, revenue, margin, or first-booking conversion.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">23</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Compliance / privacy note</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">If customer-level data is ever used, follow consent/privacy/aggregation requirements. This app keeps evidence to self-report/public-only proxies and no internal UC data.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">24</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Data freshness / SLA</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Define how late data can arrive (refunds/completions) and when the metric is considered final. SLA: TBD.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">25</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Audit trail</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Track where the definition lives, who changed it, and links to supporting PRD/decision log. Current canonical definition: src/config.py.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">26</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Deprecation / retirement criteria</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Replace or sunset the metric if business model, category scope, or booking lifecycle changes make the 90-day anchor definition no longer comparable.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">27</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Localization / consistency</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">Maintain a canonical name, formula, and translations/labels so teams do not create variant metric definitions.</div>
+            </div>
+          </div>
+          <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+            <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">28</span>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">Action playbook link</div>
+              <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">If the metric moves, look first at: decomposition tree (D1?D6), guardrail metrics, and segment/cohort cuts before attributing cause.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-| Item | Value |
-|---|---:|
-| Eligible anchor customers in anchor month | 100 |
-| Customers with any qualifying later booking within 90 days | 42 |
-| 90-day repeat completion rate | 42% |
-
-Calculation: `42 / 100 = 42%`.
-            """
-        )
-
-    with st.expander("Cohort view"):
-        st.markdown(
-            "Read the metric by **anchor month/cohort**, not just overall. Each cohort contains eligible customers whose first completed core-category booking in that month is their anchor; track their 90-day return outcome separately to avoid mixing cohorts with different maturity."
-        )
-
-    with st.expander("Segmentation cuts (if data available)"):
-        st.markdown(
-            "Potential reporting dimensions (only if data available): **city, category, new vs repeat, single-service vs multi-service, channel**. Treat as segmentation cuts, not changes to the metric definition."
-        )
-
-    with st.expander("Guardrail / companion metrics"):
-        st.markdown(
-            """
-- Refund rate
-- Redo / warranty rate
-- Time-to-second-booking
-- Category expansion rate
-- Complaint rate
-
-These help avoid optimizing repeat at the cost of quality.
-            """
-        )
-
-    with st.expander("Leading vs lagging map"):
-        st.markdown(
-            "Use **D1–D6 indicators** as leading signals and **90-day repeat completion rate** as the lagging outcome. Leading signals explain behavior movement; the lagging metric confirms business outcome."
-        )
-
-    with st.expander("Decision rules / thresholds"):
-        st.markdown(
-            "What change counts as meaningful movement: **TBD (placeholder)**. Action triggered by movement: **TBD (placeholder)**. Define thresholds before using the metric for decisions."
-        )
-
-    with st.expander("Caveats & bias notes"):
-        st.markdown(
-            "- Self-report bias\n- Public-data coverage gaps\n- Seasonality\n- Promotions/pricing effects\n- Service availability"
-        )
-
-    with st.expander("Ownership / cadence"):
-        st.markdown(
-            "Owner: **TBD**. Review cadence: **weekly/monthly (TBD)**. Reporting location: **TBD**."
-        )
-
-    with st.expander("Data lineage / provenance"):
-        st.markdown(
-            """
-- **Definition source:** `src/config.py` (`METRIC_DEFINITION`) and product PRD/decision log.
-- **Last updated:** TBD
-- **Version / change log:** TBD
-            """
-        )
-
-    with st.expander("Time-boundary rules"):
-        st.markdown(
-            "Define: **completed booking timestamp**, **timezone**, and whether the 90-day window uses **calendar days or 24-hour windows**. Current definition states “within 90 days of the anchor booking”; implementation should make the boundary explicit."
-        )
-
-    with st.expander("Identity / eligibility rules"):
-        st.markdown(
-            "Define how a customer is uniquely counted, and handle merged accounts, duplicate numbers, or household/shared devices (if applicable). For this app, no internal identity data is used."
-        )
-
-    with st.expander("Multiple-return handling"):
-        st.markdown(
-            "Clarify whether the metric uses **first return only**, **any return**, or **number of returns**. Keep the primary 90-day repeat definition separate from secondary return-frequency metrics."
-        )
-
-    with st.expander("Window-sensitivity view"):
-        st.markdown(
-            "Show **30/60/90/120-day repeat** as sensitivity checks (clearly labeled secondary), while keeping **90-day** as the primary metric."
-        )
-
-    with st.expander("Exclusion rationale"):
-        st.markdown(
-            """
-- **InstaHelp anchors excluded:** quick-service housekeeping has different behavior/cadence than core categories.
-- **Redos/warranty claims excluded:** not new demand; they are service recovery.
-- **Refund-ended bookings excluded:** not a completed successful booking outcome.
-
-Rationale: prevent metric gaming/misinterpretation.
-            """
-        )
-
-    with st.expander("Data quality checks"):
-        st.markdown(
-            "- Missing completion dates\n- Negative/invalid intervals\n- Duplicate anchor bookings\n- Refund-status lag"
-        )
-
-    with st.expander("Metric governance"):
-        st.markdown(
-            "Definition owner: **TBD**. Approver: **TBD**. Change-control process: **TBD**. Effective date: **TBD**. Version history: **TBD**."
-        )
-
-    with st.expander("Interpretation guardrails"):
-        st.markdown(
-            "**Correlation, not causation.** This metric shows repeat outcome movement; it does not by itself prove which product change caused the movement."
-        )
-
-    with st.expander("Benchmarking context"):
-        st.markdown(
-            "Use internal baseline/trend first. External benchmarks only if verified; otherwise mark as **TBD**."
-        )
-
-    with st.expander("Visualization spec"):
-        st.markdown(
-            "Recommended views: **cohort trend**, **funnel bridge**, **decomposition tree**. Required annotations: definition version, window, exclusions, and data caveats."
-        )
-
-    with st.expander("Alert / anomaly rules"):
-        st.markdown(
-            "Flag drops/spikes and distinguish **data pipeline issues** (missing data, refund lag, duplicates) from **real behavior change** (seasonality, availability, product changes). Thresholds: **TBD**."
-        )
-
-    with st.expander("Related experiment readout"):
-        st.markdown(
-            """
-- **Primary metric:** 90-day repeat completion rate.
-- **Secondary:** time-to-return, category expansion.
-- **Guardrails:** refunds/complaints, redo/warranty rate.
-            """
-        )
-
-    with st.expander("Not in scope"):
-        st.markdown(
-            "This metric does **not** measure satisfaction, NPS, revenue, margin, or first-booking conversion."
-        )
-
-    with st.expander("Compliance / privacy note"):
-        st.markdown(
-            "If customer-level data is ever used, follow consent/privacy/aggregation requirements. This app keeps evidence to **self-report/public-only** proxies and no internal UC data."
-        )
-
-    with st.expander("Data freshness / SLA"):
-        st.markdown(
-            "Define how late data can arrive (refunds/completions) and when the metric is considered final. SLA: **TBD**."
-        )
-
-    with st.expander("Audit trail"):
-        st.markdown(
-            "Track where the definition lives, who changed it, and links to supporting PRD/decision log. Current canonical definition: `src/config.py`."
-        )
-
-    with st.expander("Deprecation / retirement criteria"):
-        st.markdown(
-            "Replace or sunset the metric if business model, category scope, or booking lifecycle changes make the 90-day anchor definition no longer comparable."
-        )
-
-    with st.expander("Localization / consistency"):
-        st.markdown(
-            "Maintain a canonical name, formula, and translations/labels so teams do not create variant metric definitions."
-        )
-
-    with st.expander("Action playbook link"):
-        st.markdown(
-            "If the metric moves, look first at: **decomposition tree (D1–D6)**, **guardrail metrics**, and **segment/cohort cuts** before attributing cause."
-        )
-
-    with st.expander("Implementation details (this app)"):
-        st.markdown(
-            """
-- **Canonical definition:** `config.METRIC_DEFINITION` in `src/config.py`.
-- **UI location:** `views/4_Metric_Decomposition.py` under “Exact metric definition”.
-- **Data boundary:** customer self-report or public traces only; no internal Urban Company data.
-- **Related views:** Metric decomposition tree, Success Metrics, Evidence Log.
-            """
-        )
+    st.markdown('<h4 style="color:#500C6B;">Implementation details (this app)</h4>', unsafe_allow_html=True)
+    impl_items = [
+        ("Canonical definition", "config.METRIC_DEFINITION in src/config.py."),
+        ("UI location", "views/4_Metric_Decomposition.py under “Exact metric definition”."),
+        ("Data boundary", "Customer self-report or public traces only; no internal Urban Company data."),
+        ("Related views", "Metric decomposition tree, Success Metrics, Evidence Log."),
+    ]
+    impl_cards = "".join(
+        f"""
+        <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+          <span style="flex:0 0 26px; height:26px; border-radius:50%; background:#500C6B; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">{i:02d}</span>
+          <div style="min-width:0;">
+            <div style="font-size:12px; font-weight:700; color:#500C6B; line-height:1.3;">{html.escape(title)}</div>
+            <div style="margin-top:4px; font-size:11px; line-height:1.45; color:#52606A;">{html.escape(body)}</div>
+          </div>
+        </div>
+        """
+        for i, (title, body) in enumerate(impl_items, start=1)
+    )
+    st.markdown(
+        f"""
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; margin-bottom:12px;">
+          {impl_cards}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.subheader("Business metric → product outcomes → customer behaviours → measurable indicators")
     chain = [
