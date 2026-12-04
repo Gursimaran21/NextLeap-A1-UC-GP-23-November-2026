@@ -1649,13 +1649,100 @@ def render() -> None:
                 opp_table_df.to_csv(index=False).encode("utf-8-sig"),
             )
             eligible = opp[~opp["excluded"]]
-            if not eligible.empty:
-                chart_opp = alt.Chart(eligible).mark_bar().encode(
+
+            @st.fragment
+            def _opportunity_scores_block(df: pd.DataFrame) -> None:
+                if df.empty:
+                    return
+                st.markdown(
+                    '<span style="color:#500C6B; font-weight:600;">Opportunity scores (eligible themes)</span>',
+                    unsafe_allow_html=True,
+                )
+                chart_opp = alt.Chart(df).mark_bar().encode(
                     x=alt.X("score:Q", title="Heuristic score"),
                     y=alt.Y("label:N", sort="-x", title="Theme"),
                     tooltip=["theme_code", "share_pct", "score", "stage"],
                 ).properties(height=300)
                 st.altair_chart(chart_opp, width="stretch")
+
+                opp_chart_png = _bar_chart_png(df, "label", "score", title="Opportunity scores (eligible themes)", fmt="PNG")
+                opp_chart_jpg = _bar_chart_png(df, "label", "score", title="Opportunity scores (eligible themes)", fmt="JPEG")
+                with st.container(horizontal=True, gap="small"):
+                    if st.download_button(
+                        "Download Opportunity scores chart (PNG)",
+                        data=opp_chart_png,
+                        file_name="opportunity_scores_chart.png",
+                        mime="image/png",
+                        type="primary",
+                        key="opp_scores_chart_dl_png",
+                    ):
+                        st.session_state["opp_scores_chart_png_downloaded"] = True
+                        st.session_state["opp_scores_chart_jpg_downloaded"] = False
+                    if st.download_button(
+                        "Download Opportunity scores chart (JPG)",
+                        data=opp_chart_jpg,
+                        file_name="opportunity_scores_chart.jpg",
+                        mime="image/jpeg",
+                        type="primary",
+                        key="opp_scores_chart_dl_jpg",
+                    ):
+                        st.session_state["opp_scores_chart_jpg_downloaded"] = True
+                        st.session_state["opp_scores_chart_png_downloaded"] = False
+
+                opp_chart_msg = ""
+                if st.session_state.get("opp_scores_chart_png_downloaded"):
+                    opp_chart_msg = "Opportunity scores chart (PNG) is downloaded."
+                elif st.session_state.get("opp_scores_chart_jpg_downloaded"):
+                    opp_chart_msg = "Opportunity scores chart (JPG) is downloaded."
+                if opp_chart_msg:
+                    st.success(opp_chart_msg)
+                else:
+                    st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
+
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+                opp_scores_view_df = df.copy()
+                preferred_opp_cols = ["rank", "theme_code", "label", "share_pct", "score", "stage", "status"]
+                opp_scores_cols = [c for c in preferred_opp_cols if c in opp_scores_view_df.columns]
+                if opp_scores_cols:
+                    opp_scores_view_df = opp_scores_view_df[opp_scores_cols]
+                opp_scores_view_df = opp_scores_view_df.reset_index(drop=True)
+                opp_scores_view_df.insert(0, "S.No.", range(1, len(opp_scores_view_df) + 1))
+                _html_table(opp_scores_view_df, bold_first=True, body_color="#500C6B")
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+                opp_xlsx_bytes = _build_xlsx(opp_scores_view_df, sheet_title="Opportunity scores")
+                opp_csv_bytes = opp_scores_view_df.to_csv(index=False).encode("utf-8-sig")
+                with st.container(horizontal=True, gap="small"):
+                    if st.download_button(
+                        "Download Opportunity scores (XLSX)",
+                        data=opp_xlsx_bytes,
+                        file_name="opportunity_scores.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        type="primary",
+                        key="opp_scores_dl_xlsx",
+                    ):
+                        st.session_state["opp_scores_xlsx_downloaded"] = True
+                        st.session_state["opp_scores_csv_downloaded"] = False
+                    if st.download_button(
+                        "Download Opportunity scores (CSV)",
+                        data=opp_csv_bytes,
+                        file_name="opportunity_scores.csv",
+                        mime="text/csv",
+                        type="primary",
+                        key="opp_scores_dl_csv",
+                    ):
+                        st.session_state["opp_scores_csv_downloaded"] = True
+                        st.session_state["opp_scores_xlsx_downloaded"] = False
+
+                mopp, _ = st.columns([7, 3], gap="small")
+                with mopp:
+                    if st.session_state.get("opp_scores_xlsx_downloaded"):
+                        st.success("Opportunity scores (XLSX) is downloaded.")
+                    elif st.session_state.get("opp_scores_csv_downloaded"):
+                        st.success("Opportunity scores (CSV) is downloaded.")
+
+            _opportunity_scores_block(eligible)
             st.caption("Weights are hand-set heuristics, not data-derived; price themes are excluded under C1. Not validated until interviews are complete.")
 
         st.markdown(
