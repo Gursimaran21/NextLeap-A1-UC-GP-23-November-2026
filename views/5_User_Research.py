@@ -299,7 +299,7 @@ def render() -> None:
         )
     st.info("Anonymity: respondents are labeled R01?R06. No names, phone numbers, addresses, screenshots, invoices, or personal documents.")
 
-    st.subheader("Anonymized respondent profiles")
+    st.markdown('<h3 style="color:#500C6B;">Anonymized respondent profiles</h3>', unsafe_allow_html=True)
     try:
         df = research.load_interviews()
     except Exception as e:
