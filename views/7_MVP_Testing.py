@@ -1189,7 +1189,8 @@ def render() -> None:
         - Anonymized only (R01-style IDs); no PII/screenshots/invoices/personal documents.
         - Keep raw notes and exported artifacts consistent (same participant/task IDs).
         - Do not overwrite evidence; append dated notes/files when iterating.
-        """
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Evidence capture checklist")
@@ -1212,7 +1213,8 @@ def render() -> None:
         - Tag severity (Critical/Major/Minor) and D2-D5/metric traceability.
         - Confirm no PII was collected; no booking/payment/messaging/account actions were attempted.
         - Do not fill placeholders with invented observations.
-        """
+        """,
+        unsafe_allow_html=True,
     )
 
 
