@@ -70,6 +70,115 @@ def render() -> None:
 
     completed = _completed_tests(_load_mvp_tests())
 
+    st.subheader("Test objectives & hypotheses (mapped to D2-D5)")
+    st.markdown(
+        """
+        | Objective | Hypothesis | D2-D5 link | 90-day repeat link |
+        |---|---|---|---|
+        | Validate need recognition support | If users see saved context + planning cues, they can identify a likely next need earlier | D2 Need recognition | Earlier recognition can prevent missed genuine needs |
+        | Validate mental availability/continuity | If users get a calm review cue/plan, UC stays relevant without pressure | D3 Mental availability | Improves return timing when need is real |
+        | Validate category/route clarity | If Need Decider shows route + why-not + sources, users understand what to do next | D4 Category consideration / D5 Choice confidence | Clearer decisions reduce drop-off |
+        | Validate non-pushy continuity | If no-action/reminder controls are user-controlled, users trust the flow | D3/D5 | Trust supports repeat without spam/discounts (C1/C2) |
+        """
+    )
+
+    st.subheader("Participant criteria/screener")
+    st.markdown(
+        """
+        **Include (target):** 3-5 participants who used Urban Company (or similar home services) recently; mix of returners and non-returners within 90 days; varied categories/city contexts.
+
+        **Screener questions (example):** last UC/home-service use, category used, whether they booked again within 90 days, how they handle next home needs (plan/WhatsApp/local/DIY), comfort with phone/web.
+
+        **Exclude:** UC employees/internal stakeholders, participants unable to give consent, anyone asked to share PII/screenshots/invoices/personal documents.
+        """
+    )
+
+    st.subheader("Success metrics / pass criteria per task")
+    st.markdown(
+        """
+        | Metric | Pass criteria (per task) | Capture |
+        |---|---|---|
+        | Task success | Completed without moderator solving it (Pass/Partial/Fail) | Observation log |
+        | Time on task | Within expected range (TBD per task); note long delays | Timer/notes |
+        | Confusion points | No critical confusion; minor confusion documented | Notes + quote |
+        | Confidence rating | User self-rates confidence/clarity >= 4/5 (or explains why not) | Pre/post questions |
+        | Trust/non-pushy | No "spammy/pressuring" feedback for cues/reminders | Debrief question |
+        """
+    )
+
+    st.subheader("Moderator script + guardrails")
+    st.markdown(
+        """
+        - "Please think aloud as you go. There are no right or wrong answers."
+        - "This is a test of the prototype, not of you."
+        - "Use it as you naturally would. I may stay quiet unless you get stuck."
+        - Neutral probes: "What did you expect?", "What made you hesitate?", "What would you do next?"
+        - Guardrails: no leading, no pitching, no suggesting the 'correct' answer, no asking for PII.
+        """
+    )
+
+    st.subheader("Consent/privacy note")
+    st.markdown(
+        """
+        - Participation is voluntary; participant can skip any question or stop at any time.
+        - Record only anonymized notes (R01-style ID). No names, phone numbers, addresses, screenshots, invoices, recordings, or personal documents.
+        - No booking/payment/messaging/account actions during the test (C1).
+        """
+    )
+
+    st.subheader("Session setup")
+    st.markdown(
+        """
+        | Item | Plan |
+        |---|---|
+        | Duration | 20-30 minutes (TBD) |
+        | Device/environment | Mobile/desktop as available; quiet environment; stable browser |
+        | Roles | Moderator + note-taker (can be same person for pilot) |
+        | Materials | MVP link/build, task cards, observation sheet, consent note |
+        | Data captured | Anonymized notes, task outcome, time, quotes, severity, trace/export refs |
+        """
+    )
+
+    st.subheader("Issue severity rubric")
+    st.markdown(
+        """
+        | Severity | Definition | Priority action |
+        |---|---|---|
+        | Critical | Blocks task completion, causes wrong/unsafe action, or breaks trust/privacy | Fix before next test/release |
+        | Major | Task completed with significant confusion/delay/workaround | Fix in next iteration |
+        | Minor | Cosmetic or small friction; does not block task | Backlog / batch fix |
+        """
+    )
+
+    st.subheader("Pre/post-test questions")
+    st.markdown(
+        """
+        **Pre-test:** How do you usually handle the next home-service need after a booking? (plan/reminder/WhatsApp/local/DIY)
+
+        **Post-test (1-5 / short answer):** How clear was the next step? How confident did you feel? Did this feel useful? Did it feel pushy? Would you use it again? What was confusing?
+        """
+    )
+
+    st.subheader("Edge-case test scenarios")
+    st.markdown(
+        """
+        - **No-action case:** user selects "No need right now" / no issue - no reminder created.
+        - **Unclear input:** vague issue triggers clarifying questions, not a confident recommendation.
+        - **Safety case:** urgent/risky symptom routes to SEEK_IMMEDIATE_HELP.
+        - **Missing data:** user skips optional fields; flow still works.
+        """
+    )
+
+    st.subheader("Accessibility/usability checks")
+    st.markdown(
+        """
+        - Readable labels, contrast, and plain language.
+        - Keyboard/tab navigation works for key actions.
+        - Voice is optional; typed input always works.
+        - Errors/empty states are clear and non-blaming.
+        """
+    )
+
     st.subheader("3-user test plan (task design)")
     st.caption(
         "The R_T1, R_T2, and R_T3 results below are system walkthroughs; they are not "
@@ -572,6 +681,38 @@ def render() -> None:
                 "- Keep confidence labels as planning-cue provenance, not measured outcomes.\n"
                 "- Retain the no-action path and separate care-plan reminder flow."
             )
+
+    st.subheader("Finding confidence level")
+    st.markdown(
+        """
+        | Level | Rule |
+        |---|---|
+        | High | Repeated across multiple participants/tasks with consistent evidence |
+        | Medium | Seen more than once or supported by trace + observation, but limited sample |
+        | Low | Single occurrence, walkthrough-only, or conflicting evidence |
+        """
+    )
+
+    st.subheader("Debrief template")
+    st.markdown(
+        """
+        - Top 3 issues observed
+        - What surprised us
+        - What worked well
+        - Decisions (fix now / next iteration / backlog)
+        - Changes to next test script/tasks
+        """
+    )
+
+    st.subheader("Test-data/export section")
+    st.markdown(
+        """
+        - Local test log: `data/mvp_test_results.csv` (when populated)
+        - Tool trace: `outputs/tool_trace.jsonl`
+        - MVP feedback/events: `outputs/mvp_feedback.jsonl` / `outputs/mvp_events.jsonl` (if present)
+        - Export rule: anonymized only; no PII/screenshots/invoices/personal documents.
+        """
+    )
 
     st.subheader("Evidence capture checklist")
     st.markdown(
