@@ -1541,9 +1541,13 @@ def render() -> None:
             unsafe_allow_html=True,
         )
         seg_cov = agg.get("segmentation_coverage", {}) or {}
-        if seg_cov:
+
+        @st.fragment
+        def _segmentation_coverage_block(cov: dict) -> None:
+            if not cov:
+                return
             seg_df = pd.DataFrame(
-                {"segment_field": list(seg_cov.keys()), "coverage_pct": list(seg_cov.values())}
+                {"segment_field": list(cov.keys()), "coverage_pct": list(cov.values())}
             )
             seg_chart = alt.Chart(seg_df).mark_bar().encode(
                 x=alt.X("coverage_pct:Q", title="Coverage (%)", scale=alt.Scale(domain=[0, 100])),
@@ -1589,6 +1593,8 @@ def render() -> None:
                     st.success("Segmentation coverage (XLSX) is downloaded.")
                 elif st.session_state.get("seg_cov_csv_downloaded"):
                     st.success("Segmentation coverage (CSV) is downloaded.")
+
+        _segmentation_coverage_block(seg_cov)
         st.caption("Empty fields are reported as zero coverage - never treated as evidence.")
 
         st.markdown(
