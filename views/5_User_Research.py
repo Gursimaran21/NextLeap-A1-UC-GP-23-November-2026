@@ -163,9 +163,9 @@ def _synthesis(df: pd.DataFrame) -> dict[str, list[str]]:
         ("T1_POST_SERVICE_CLOSURE", "post-service closure"),
         ("T5_LOCAL_WHATSAPP_DEFAULT", "local/WhatsApp default for quick tasks"),
         ("T6_DECISION_CONFIDENCE", "decision confidence when scope is unclear"),
+        ("T3_MENTAL_AVAILABILITY", "mental availability of familiar categories"),
         ("T2_NEED_RECOGNITION", "need recognition from symptoms"),
         ("T7_PLANNING_SEASONALITY", "seasonal planning"),
-        ("T3_MENTAL_AVAILABILITY", "mental availability of familiar categories"),
     ]
     for code, label in theme_evidence:
         ids = _ids(df, "theme_code", code)
@@ -180,14 +180,27 @@ def _synthesis(df: pd.DataFrame) -> dict[str, list[str]]:
         challenges.append(f"R02 returned within 90 days yet still defaults to local/WhatsApp: “{r02}”")
     if r04:
         challenges.append(f"R04 returned in a familiar category but chose a local electrician for urgency: “{r04}”")
+
+    proactive_details = {
+        "R02": "It wants proactive tracking to avoid unnecessary reminders; with low service frequency and no new need, nudges must be timely and easy to ignore.",
+        "R04": "It wants clear escalation guidance (safety/urgency) so they know when to use a familiar provider vs a local/urgent option.",
+        "R05": "It wants simple decision guidance to understand scope (DIY safety and what category fits) before booking.",
+    }
     for rid in ("R02", "R04", "R05"):
         usefulness = _field(df, rid, "Q18_usefulness")
         if usefulness:
-            challenges.append(f"{rid} on proactive tracking: {usefulness}.")
+            detail = proactive_details.get(rid, "")
+            challenges.append(f"{rid} on proactive tracking: {usefulness}. {detail}".strip())
+
+    barrier_details = {
+        "R03": "It needs clearer availability/timing and confidence about the right fix before committing.",
+        "R05": "It is unsure which service category fits the issue (unclear service category / DIY safety and scope), which delays action.",
+    }
     for rid in ("R03", "R05"):
         barrier = _field(df, rid, "main_barrier")
         if barrier and barrier.lower() not in {"none identified", "nan"}:
-            challenges.append(f"{rid} barrier: {barrier}.")
+            detail = barrier_details.get(rid, "")
+            challenges.append(f"{rid} barrier: {barrier}. {detail}".strip())
 
     returners = _ids(df, "returner_90d", "yes")
     non_returners = _ids(df, "returner_90d", "no")
@@ -377,21 +390,36 @@ def render() -> None:
                 unsafe_allow_html=True,
             )
 
-    st.subheader("Findings: validates vs challenges AI discovery")
+    st.markdown('<h3 style="color:#500C6B;">Findings: validates vs challenges AI discovery</h3>', unsafe_allow_html=True)
     findings = _synthesis(df)
-    c1, c2 = st.columns(2)
+
+    def _finding_card(title: str, source_label: str, items: list[str]) -> str:
+        rows = "".join(
+            f'''<div style="margin-bottom:12px;">
+                  <div style="display:flex; gap:10px; align-items:flex-start;">
+                    <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                    <div style="font-size:12px; line-height:1.7; color:#52606A;">{html.escape(str(x))}</div>
+                  </div>
+                </div>'''
+            for i, x in enumerate(items, start=1)
+        )
+        if not rows:
+            rows = '<div style="font-size:12px; line-height:1.7; color:#52606A;">No interview rows available yet.</div>'
+        return f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; height:100%;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">{html.escape(source_label)}</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">{html.escape(title)}</h2>
+          {rows}
+        </div>
+        '''
+
+    c1, c2 = st.columns(2, gap="large")
     with c1:
-        st.markdown("**Validates continuity themes from interview evidence**")
-        for line in findings["validates"]:
-            st.markdown(f"- {line}")
-        if not findings["validates"]:
-            st.markdown("- No interview rows available yet.")
+        st.markdown(_finding_card("Validates continuity themes from interview evidence", "Interview finding 01", findings["validates"]), unsafe_allow_html=True)
     with c2:
-        st.markdown("**Challenges / nuances from the same interviews**")
-        for line in findings["challenges"]:
-            st.markdown(f"- {line}")
-        if not findings["challenges"]:
-            st.markdown("- No interview rows available yet.")
+        st.markdown(_finding_card("Challenges / nuances from the same interviews", "Interview finding 02", findings["challenges"]), unsafe_allow_html=True)
 
     st.subheader("Returner vs non-returner comparison")
     for line in findings["compare"]:
