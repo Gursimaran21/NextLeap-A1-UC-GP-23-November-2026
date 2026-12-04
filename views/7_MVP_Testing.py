@@ -177,17 +177,55 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Success metrics / pass criteria per task")
+    st.markdown('<h3 style="color:#500C6B;">Success metrics / pass criteria per task</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Metric | Pass criteria (per task) | Capture |
-        |---|---|---|
-        | Task success | Completed without moderator solving it (Pass/Partial/Fail) | Observation log |
-        | Time on task | Within expected range (TBD per task); note long delays | Timer/notes |
-        | Confusion points | No critical confusion; minor confusion documented | Notes + quote |
-        | Confidence rating | User self-rates confidence/clarity >= 4/5 (or explains why not) | Pre/post questions |
-        | Trust/non-pushy | No "spammy/pressuring" feedback for cues/reminders | Debrief question |
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Task success</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Pass criteria:</b> Completed without moderator solving it (Pass/Partial/Fail)</div>
+              <div style="font-size:0.75rem; color:#500C6B;"><b>Capture:</b> Observation log</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Time on task</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Pass criteria:</b> Within expected range (as per task); note long delays</div>
+              <div style="font-size:0.75rem; color:#500C6B;"><b>Capture:</b> Timer/notes</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Confusion points</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Pass criteria:</b> No critical confusion; minor confusion documented</div>
+              <div style="font-size:0.75rem; color:#500C6B;"><b>Capture:</b> Notes + quote</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Confidence rating</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Pass criteria:</b> User self-rates confidence/clarity &gt;= 4/5 (or explains why not)</div>
+              <div style="font-size:0.75rem; color:#500C6B;"><b>Capture:</b> Pre/post questions</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px; grid-column:1 / -1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">05</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Trust/non-pushy</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57; margin-bottom:6px;"><b>Pass criteria:</b> No "spammy/pressuring" feedback for cues/reminders</div>
+              <div style="font-size:0.75rem; color:#500C6B;"><b>Capture:</b> Debrief question</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Moderator script + guardrails")
