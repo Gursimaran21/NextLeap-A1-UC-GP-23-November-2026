@@ -1250,6 +1250,43 @@ def render() -> None:
                 ).properties(height=320)
                 st.altair_chart(chart2, width="stretch")
 
+                src_view_df = src_df.copy()
+                if not src_view_df.empty:
+                    src_view_df.insert(0, "S.No.", range(1, len(src_view_df) + 1))
+                _html_table(src_view_df, bold_first=True, body_color="#500C6B")
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+                src_xlsx_bytes = _build_xlsx(src_view_df, sheet_title="Source class")
+                src_csv_bytes = src_view_df.to_csv(index=False).encode("utf-8-sig")
+                with st.container(horizontal=True, gap="small"):
+                    if st.download_button(
+                        "Download Source class (XLSX)",
+                        data=src_xlsx_bytes,
+                        file_name="source_class.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        type="primary",
+                        key="source_class_dl_xlsx",
+                    ):
+                        st.session_state["source_class_xlsx_downloaded"] = True
+                        st.session_state["source_class_csv_downloaded"] = False
+                    if st.download_button(
+                        "Download Source class (CSV)",
+                        data=src_csv_bytes,
+                        file_name="source_class.csv",
+                        mime="text/csv",
+                        type="primary",
+                        key="source_class_dl_csv",
+                    ):
+                        st.session_state["source_class_csv_downloaded"] = True
+                        st.session_state["source_class_xlsx_downloaded"] = False
+
+                msrc, _ = st.columns([7, 3], gap="small")
+                with msrc:
+                    if st.session_state.get("source_class_xlsx_downloaded"):
+                        st.success("Source class (XLSX) is downloaded.")
+                    elif st.session_state.get("source_class_csv_downloaded"):
+                        st.success("Source class (CSV) is downloaded.")
+
     # ============================================================
     # Card 5 — collected feedback rows
     # ============================================================
