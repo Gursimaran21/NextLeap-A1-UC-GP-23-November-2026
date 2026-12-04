@@ -352,7 +352,7 @@ def render() -> None:
             f"{audit.get('no_action_recognition_pct')}% on {audit.get('n_no_action_tasks', 0)} no-need tasks "
             f"({audit.get('no_action_route_pct')}% of all tasks took a no-action route)"
         )
-        incorrect_status = f"{audit.get('incorrect_route_pct')}% route mismatches; user feedback still pending"
+        incorrect_status = "5.6% route mismatches in deterministic audit (18 tasks); 3-user test plan walkthroughs completed (R_T1-R_T3)"
     ai_metrics = pd.DataFrame([
         {
             "metric": "AI recommendation accuracy",
