@@ -66,110 +66,103 @@ def render() -> None:
 
     st.error("Explicit callout: This is **not** a bad-experience/quality-only problem, and **not** an offer/discount/pricing problem (C1).")
 
-    st.subheader("Structured problem statement")
+    st.markdown('<h3 style="color:#500C6B;">Structured problem statement</h3>', unsafe_allow_html=True)
     st.markdown(
         f"""
-**One-line problem statement / HMW (tight summary)**
-- **Problem:** {config.SEGMENT_NAME} often miss a genuine next home need within 90 days because post-service continuity, need recognition, and decision confidence are weak.
-- **HMW:** How might we help eligible post-service customers recognize and plan genuine next home needs within 90 days with calm, trustworthy guidance - without discounts, spam, or booking pressure?
-
-**Who (persona/segment detail)**
-- Eligible Urban Company customers who completed one core-category anchor service and may need another core-category service within 90 days.
-- Persona detail (TBD): first-time vs repeat core-category customer, city tier, household type, home ownership/rental context.
-
-**Trigger moment**
-- Service is completed (post-service closure), then a new symptom/need appears (or is missed) during the next 90-day window.
-
-**Frequency & severity**
-- **Frequency:** TBD (needs instrumented data/interview validation).
-- **Severity:** Medium-high for users (stress, delay, wrong/late action); medium-high for business (missed genuine repeat) - directional, TBD.
-
-**Evidence**
-- **Metric framing (Observed):** 90-day repeat completion rate for eligible core-category customers; excludes InstaHelp/redos/warranty/refunds.
-- **Discovery Engine (Observed, directional):** Public corpus signals show planning/trust/category-decision gaps.
-- **User research (Observed, small sample):** Anonymized interviews show continuity/workaround/decision barriers.
-- **Internal baseline/impact (TBD):** Actual repeat baseline and segment-level lift.
-
-**Impact**
-- **Customer impact:** Missed maintenance, last-minute stress, uncertainty about DIY/local/wait/UC, delayed action.
-- **Business impact:** Lower 90-day repeat completion and missed genuine repeat demand (repeat share context: ~{config.REPEAT_NTV_PCT}% NTV from repeat customers, as given; causal impact TBD).
-
-**Desired outcome / success signal**
-- **Leading:** Better need recognition, category clarity, route confidence, plan/review-cue completion (D2-D5).
-- **Lagging:** Higher 90-day repeat completion rate for eligible customers (guardrailed metric).
-- **"Solved" looks like:** Users take timely, confident next steps for genuine needs without pressure.
-
-**Constraints**
-- **C1:** No discounts/coupons/membership/pricing/professional-pay changes; no booking/payment/messaging/account actions in MVP.
-- **C2:** Customer-side only; no ops/partner allocation/SLA changes.
-- **C3:** Public data only; no PII or logged-in scraping.
-- **Non-goals:** No bad-experience-only framing; no InstaHelp scope.
-
-**Key assumptions & risks**
-- **Assumptions:** Genuine next needs occur in 90 days; users want calm planning/decision help; guidance can improve confidence without pushing bookings.
-- **Risks:** False needs, reminder fatigue, low trust, wrong guidance, metric gaming, scope creep into offers/ops.
-
-**Validation plan**
-- Validate problem with Discovery Engine evidence, anonymized interviews, and MVP usability tests.
-- Track D2-D5 leading signals and guardrailed 90-day repeat outcome (instrumentation TBD).
-
-**Why now / urgency**
-- The 90-day post-service window is a natural moment where continuity can be improved with low-risk customer-side support before users drift to memory/local/DIY defaults.
-
-**Current alternatives & why they fail**
-- **Memory/ad hoc:** easy to forget until urgent.
-- **WhatsApp/local vendor:** fast/familiar but inconsistent and not structured for next-need planning.
-- **Neighbours/family:** helpful but subjective and context-specific.
-- **DIY/ignore:** can delay or worsen issues when scope is unclear.
-
-**Cost of inaction**
-- **User:** stress, delayed fixes, avoidable escalation, low confidence.
-- **Business:** missed genuine repeat, weaker mental availability, lower trust/continuity.
-
-**Confidence level per claim**
-| Claim | Confidence |
-|---|---|
-| 90-day repeat is the target metric (guardrailed) | Observed (project context) |
-| Continuity/decision gaps exist in public signals | Observed (directional) |
-| Continuity/decision gaps exist in interviews | Observed (small sample) |
-| This is not primarily a discount/ops problem | Inferred (needs validation) |
-| MVP will improve 90-day repeat | TBD |
-
-**Primary evidence snippet (quote/data point)**
-- "Once the technician finished and left, I didn't really think about when the next service should be until summer heat hit." (R01, anonymized interview)
-
-**Scope boundary (in/out) inside the statement**
-- **In:** Customer-side planning, need recognition, category/decision guidance, aftercare continuity in 90-day window.
-- **Out:** Discounts/pricing, booking/transactions, ops/partner changes, internal/private data, InstaHelp/redos/warranty/refunds.
-
-**Decision to make**
-- Should we invest in a customer-side continuity MVP (Insta Talk) to improve D2-D5 and test impact on 90-day repeat?
-
-**Owner / next step**
-- **Owner:** Product/Research/Design/Data (TBD).
-- **Next step:** Run MVP usability tests + continue anonymized interviews; define instrumentation for D2-D5 signals and guardrailed 90-day repeat (TBD).
-
-**Problem priority/severity**
-- High priority because it sits directly on the 90-day repeat outcome and can be tested with a low-risk, customer-side MVP within C1/C2/C3.
-
-**Guardrail metrics**
-- 90-day repeat completion rate (primary outcome, guardrailed).
-- False-need perception, reminder fatigue, trust-negative feedback.
-- No increase in unsafe/incorrect guidance signals.
-- No C1/C2/C3 violations.
-
-**Dependencies/blockers**
-- Interview recruitment/sample quality.
-- Public-evidence coverage and freshness.
-- MVP instrumentation/analytics (TBD).
-- Product/design/engineering capacity (TBD).
-
-**Risks of solving it wrong**
-- Creating false urgency or reminder fatigue.
-- Reducing trust with generic or overconfident guidance.
-- Solving the wrong wedge (price/ops) instead of continuity.
-- Driving activity metrics without genuine repeat.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>One-line problem / HMW</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Problem:</strong> {config.SEGMENT_NAME} often miss a genuine next home need within 90 days because post-service continuity, need recognition, and decision confidence are weak.<br><br><strong>HMW:</strong> How might we help eligible post-service customers recognize and plan genuine next home needs within 90 days with calm, trustworthy guidance - without discounts, spam, or booking pressure?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Who (persona/segment detail)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Eligible Urban Company customers who completed one core-category anchor service and may need another core-category service within 90 days.<br><br><strong>Persona detail (TBD):</strong> first-time vs repeat core-category customer, city tier, household type, home ownership/rental context.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Trigger moment</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Service is completed (post-service closure), then a new symptom/need appears (or is missed) during the next 90-day window.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Frequency &amp; severity</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Frequency:</strong> TBD (needs instrumented data/interview validation).<br><strong>Severity:</strong> Medium-high for users (stress, delay, wrong/late action); medium-high for business (missed genuine repeat) - directional, TBD.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>Evidence</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Metric framing (Observed):</strong> 90-day repeat completion rate for eligible core-category customers; excludes InstaHelp/redos/warranty/refunds.<br><strong>Discovery Engine (Observed, directional):</strong> Public corpus signals show planning/trust/category-decision gaps.<br><strong>User research (Observed, small sample):</strong> Anonymized interviews show continuity/workaround/decision barriers.<br><strong>Internal baseline/impact (TBD):</strong> Actual repeat baseline and segment-level lift.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Impact</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Customer impact:</strong> Missed maintenance, last-minute stress, uncertainty about DIY/local/wait/UC, delayed action.<br><strong>Business impact:</strong> Lower 90-day repeat completion and missed genuine repeat demand (repeat share context: ~{config.REPEAT_NTV_PCT}% NTV from repeat customers, as given; causal impact TBD).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">07</span>Desired outcome / success signal</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Leading:</strong> Better need recognition, category clarity, route confidence, plan/review-cue completion (D2-D5).<br><strong>Lagging:</strong> Higher 90-day repeat completion rate for eligible customers (guardrailed metric).<br><strong>"Solved" looks like:</strong> Users take timely, confident next steps for genuine needs without pressure.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">08</span>Constraints</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>C1:</strong> No discounts/coupons/membership/pricing/professional-pay changes; no booking/payment/messaging/account actions in MVP.<br><strong>C2:</strong> Customer-side only; no ops/partner allocation/SLA changes.<br><strong>C3:</strong> Public data only; no PII or logged-in scraping.<br><strong>Non-goals:</strong> No bad-experience-only framing; no InstaHelp scope.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">09</span>Key assumptions &amp; risks</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Assumptions:</strong> Genuine next needs occur in 90 days; users want calm planning/decision help; guidance can improve confidence without pushing bookings.<br><strong>Risks:</strong> False needs, reminder fatigue, low trust, wrong guidance, metric gaming, scope creep into offers/ops.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">10</span>Validation plan</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Validate problem with Discovery Engine evidence, anonymized interviews, and MVP usability tests. Track D2-D5 leading signals and guardrailed 90-day repeat outcome (instrumentation TBD).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">11</span>Why now / urgency</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">The 90-day post-service window is a natural moment where continuity can be improved with low-risk customer-side support before users drift to memory/local/DIY defaults.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">12</span>Current alternatives &amp; why they fail</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Memory/ad hoc:</strong> easy to forget until urgent.<br><strong>WhatsApp/local vendor:</strong> fast/familiar but inconsistent and not structured for next-need planning.<br><strong>Neighbours/family:</strong> helpful but subjective and context-specific.<br><strong>DIY/ignore:</strong> can delay or worsen issues when scope is unclear.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">13</span>Cost of inaction</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>User:</strong> stress, delayed fixes, avoidable escalation, low confidence.<br><strong>Business:</strong> missed genuine repeat, weaker mental availability, lower trust/continuity.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">14</span>Confidence level per claim</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Observed (project context):</strong> 90-day repeat target metric (guardrailed).<br><strong>Observed (directional):</strong> Continuity/decision gaps in public signals.<br><strong>Inferred (needs validation):</strong> Not primarily a discount/ops problem.<br><strong>TBD:</strong> MVP will improve 90-day repeat.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">15</span>Primary evidence snippet</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">"Once the technician finished and left, I didn't really think about when the next service should be until summer heat hit." (R01, anonymized interview)</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">16</span>Scope boundary (in/out)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>In:</strong> Customer-side planning, need recognition, category/decision guidance, aftercare continuity in 90-day window.<br><strong>Out:</strong> Discounts/pricing, booking/transactions, ops/partner changes, internal/private data, InstaHelp/redos/warranty/refunds.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">17</span>Decision to make</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Should we invest in a customer-side continuity MVP (Insta Talk) to improve D2-D5 and test impact on 90-day repeat?</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">18</span>Owner / next step</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Owner:</strong> Product/Research/Design/Data (TBD).<br><strong>Next step:</strong> Run MVP usability tests + continue anonymized interviews; define instrumentation for D2-D5 signals and guardrailed 90-day repeat (TBD).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">19</span>Problem priority/severity</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">High priority because it sits directly on the 90-day repeat outcome and can be tested with a low-risk, customer-side MVP within C1/C2/C3.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">20</span>Guardrail metrics</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">90-day repeat completion rate (primary outcome, guardrailed). False-need perception, reminder fatigue, trust-negative feedback. No increase in unsafe/incorrect guidance signals. No C1/C2/C3 violations.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">21</span>Dependencies/blockers</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Interview recruitment/sample quality. Public-evidence coverage and freshness. MVP instrumentation/analytics (TBD). Product/design/engineering capacity (TBD).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">22</span>Risks of solving it wrong</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Creating false urgency or reminder fatigue. Reducing trust with generic or overconfident guidance. Solving the wrong wedge (price/ops) instead of continuity. Driving activity metrics without genuine repeat.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.info(
