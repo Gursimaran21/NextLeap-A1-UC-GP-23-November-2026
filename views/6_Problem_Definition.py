@@ -347,23 +347,54 @@ def render() -> None:
     )
 
 
-    st.subheader("What would change our mind")
+    st.markdown('<h3 style="color:#500C6B;">What would change our mind</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - Interviews show most non-repeat is driven mainly by price, availability, or bad experience (not continuity).
-        - Users perceive planning cues/reminders as intrusive or low value.
-        - Users do not need category/decision support; they already know what to do next.
-        - MVP tests show no improvement in clarity/confidence/next-step intent for D2-D5.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Different dominant blocker</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Interviews show most non-repeat is driven mainly by price, availability, or bad experience (not continuity).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Cues feel intrusive</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Users perceive planning cues/reminders as intrusive or low value.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>No decision support need</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Users do not need category/decision support; they already know what to do next.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>No D2-D5 improvement</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">MVP tests show no improvement in clarity/confidence/next-step intent for D2-D5.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.subheader("User context / JTBD")
+    st.markdown('<h3 style="color:#500C6B;">User context / JTBD</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **When** I finish a home service and return to normal routine, **I want to** know what might need attention next and when, **so I can** avoid last-minute stress and keep my home running smoothly.
-        - **When** a new home issue appears, **I want to** understand whether it is DIY, needs a local fix, can wait, or fits Urban Company, **so I can** act with confidence.
-        - **When** I am not ready to book, **I want to** save/plan the next step without pressure, **so I can** come back when the need is real.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>After a service</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>When</strong> I finish a home service and return to normal routine, <strong>I want to</strong> know what might need attention next and when, <strong>so I can</strong> avoid last-minute stress and keep my home running smoothly.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>When a new issue appears</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>When</strong> a new home issue appears, <strong>I want to</strong> understand whether it is DIY, needs a local fix, can wait, or fits Urban Company, <strong>so I can</strong> act with confidence.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>When not ready to book</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>When</strong> I am not ready to book, <strong>I want to</strong> save/plan the next step without pressure, <strong>so I can</strong> come back when the need is real.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Current journey (as-is) vs desired journey (to-be)")
