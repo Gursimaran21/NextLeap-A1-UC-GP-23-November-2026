@@ -55,10 +55,14 @@ def render() -> None:
             "<div style='color:#500C6B; font-size:1.1rem; font-weight:700; margin-top:0px;'>→</div>",
             unsafe_allow_html=True,
         )
-    st.info(
-        "Business Metric -> Product Outcomes -> AI Discovery -> Primary Research -> Problem Definition -> MVP/Test. "
-        "Each step narrows from metric movement to a testable customer-side problem."
+    st.markdown(
+        '<div style="background-color:#EBDFF0; color:#500C6B; padding:12px 16px; border-radius:8px; border-left:4px solid #500C6B; font-size:0.9rem;">'
+        'Business Metric -> Product Outcomes -> AI Discovery -> Primary Research -> Problem Definition -> MVP/Test. '
+        'Each step narrows from metric movement to a testable customer-side problem.'
+        '</div>',
+        unsafe_allow_html=True,
     )
+    st.write("")
 
     st.error("Explicit callout: This is **not** a bad-experience/quality-only problem, and **not** an offer/discount/pricing problem (C1).")
 
