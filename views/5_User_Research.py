@@ -643,30 +643,384 @@ def render() -> None:
     else:
         st.info("No anonymized quote rows available yet.")
 
-    st.subheader("Theme-to-question mapping")
+    st.markdown('<h3 style="color:#500C6B;">Theme-to-question mapping</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-| Questionnaire question | Primary D1–D6 | Primary T1–T8 theme (indicative) |
-|---|---|---|
-| Q1. When did you last use Urban Company? | D1/D6 context | T1 continuity / recency context |
-| Q2. Which service did you book? | D4 | T4 category consideration |
-| Q3. How many times have you used Urban Company? | D6 | T6 trust/experience history |
-| Q4. How did you discover Urban Company? | D1/D4 | T4 category consideration |
-| Q5. Why did you decide to book that particular service? | D2 | T2 need recognition |
-| Q6. How did you select UC instead of a local provider? | D5 | T5 choice confidence / T6 trust |
-| Q7. What happened after the service was completed? | D6 | T7 post-service continuity |
-| Q8. Did the service meet your expectations? | D6 | T6/T8 experience quality |
-| Q9. What other household services did you need after that booking? | D2/D3 | T2/T3 need recognition/mental availability |
-| Q10. How did you arrange those services? | D4/D5 | T4/T5 consideration/choice |
-| Q11. Did you consider Urban Company again? | D3/D5 | T3/T5 mental availability/choice |
-| Q12. If not, what alternative did you choose? | D5 | T5 choice confidence |
-| Q13. What would make you book Urban Company again? | D3/D5 | T3/T5/T6 |
-| Q14. What stops you from booking another service? | D2-D6 | T2-T7 depending on response |
-| Q15. Do you plan household services in advance or book only when something goes wrong? | D2/D3 | T2/T3 planning/reactive |
-| Q16. Useful to have a tool that helps track household maintenance requirements? | D2/D3 | T2/T3 |
-| Q17. What information would help you decide when to book a service? | D4/D5 | T4/T5 |
-| Q18. What would make such a tool genuinely useful? | D2-D5 | T2-T5/T7 |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q1. When did you last use Urban Company?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D1/D6 context</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T1 continuity / recency context</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
         """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q2. Which service did you book?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D4</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T4 category consideration</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q3. How many times have you used Urban Company?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D6</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T6 trust/experience history</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q4. How did you discover Urban Company?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D1/D4</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T4 category consideration</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">05</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q5. Why did you decide to book that particular service?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D2</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T2 need recognition</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">06</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q6. How did you select UC instead of a local provider?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T5 choice confidence / T6 trust</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">07</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q7. What happened after the service was completed?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D6</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T7 post-service continuity</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">08</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q8. Did the service meet your expectations?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D6</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T6/T8 experience quality</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">09</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q9. What other household services did you need after that booking?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D2/D3</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T2/T3 need recognition/mental availability</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">10</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q10. How did you arrange those services?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D4/D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T4/T5 consideration/choice</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">11</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q11. Did you consider Urban Company again?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D3/D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T3/T5 mental availability/choice</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">12</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q12. If not, what alternative did you choose?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T5 choice confidence</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">13</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q13. What would make you book Urban Company again?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D3/D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T3/T5/T6</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">14</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q14. What stops you from booking another service?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D2-D6</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T2-T7 depending on response</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">15</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q15. Do you plan household services in advance or book only when something goes wrong?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D2/D3</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T2/T3 planning/reactive</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">16</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q16. Useful to have a tool that helps track household maintenance requirements?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D2/D3</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T2/T3</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">17</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q17. What information would help you decide when to book a service?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D4/D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T4/T5</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">18</span>
+            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Q18. What would make such a tool genuinely useful?</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary D1-D6</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">D2-D5</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Primary T1-T8 theme (indicative)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">T2-T5/T7</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Insight confidence labels")
