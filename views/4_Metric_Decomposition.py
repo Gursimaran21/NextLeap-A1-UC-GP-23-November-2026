@@ -104,23 +104,23 @@ def render() -> None:
         <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Business metric</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">1</span>Business metric</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Share of customers who complete another booking within 90 days of a completed booking.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Anchor booking</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">2</span>Anchor booking</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Pick a month. Every customer whose first completed booking in that month was in a core category is counted once. That booking is their anchor booking. Quick-service housekeeping (InstaHelp) is excluded.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Return / "books another service"</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">3</span>Return / "books another service"</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Customer completes any later booking, in any category, within 90 days of the anchor booking.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Do not count</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">4</span>Do not count</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Redos, warranty claims, and bookings that end in a refund.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; grid-column:1 / -1;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Business context</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">5</span>Business context</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">About 84% of Urban Company's net transaction value comes from repeat customers.</div>
             </div>
           </div>
@@ -162,11 +162,11 @@ def render() -> None:
     formula_cards = "".join(
         f"""
         <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(str(r['Component']))}</div>
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">{i}</span>{html.escape(str(r['Component']))}</div>
           <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(r['Definition']))}</div>
         </div>
         """
-        for _, r in formula_df.iterrows()
+        for i, (_, r) in enumerate(formula_df.iterrows(), start=1)
     )
     st.markdown(
         f"""
@@ -208,11 +208,11 @@ def render() -> None:
     incl_cards = "".join(
         f"""
         <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(str(r['Type']))}</div>
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">{i}</span>{html.escape(str(r['Type']))}</div>
           <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(str(r['Rule']))}</div>
         </div>
         """
-        for _, r in incl_df.iterrows()
+        for i, (_, r) in enumerate(incl_df.iterrows(), start=1)
     )
     st.markdown(
         f"""
@@ -246,11 +246,11 @@ def render() -> None:
     edge_cards = "".join(
         f"""
         <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(title)}</div>
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">{i}</span>{html.escape(title)}</div>
           <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(body)}</div>
         </div>
         """
-        for title, body in edge_cases
+        for i, (title, body) in enumerate(edge_cases, start=1)
     )
     st.markdown(
         f"""
@@ -284,11 +284,11 @@ def render() -> None:
     dm_cards = "".join(
         f"""
         <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(title)}</div>
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">{i}</span>{html.escape(title)}</div>
           <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">{html.escape(body)}</div>
         </div>
         """
-        for title, body in dm_items
+        for i, (title, body) in enumerate(dm_items, start=1)
     )
     st.markdown(
         f"""
