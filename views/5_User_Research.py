@@ -421,66 +421,144 @@ def render() -> None:
     with c2:
         st.markdown(_finding_card("Challenges / nuances from the same interviews", "Interview finding 02", findings["challenges"]), unsafe_allow_html=True)
 
-    st.subheader("Returner vs non-returner comparison")
-    for line in findings["compare"]:
-        st.markdown(f"- {line}")
-
-    st.subheader("Common behavioural patterns")
-    for line in findings["patterns"]:
-        st.markdown(f"- {line}")
-
-    st.subheader("What interviews add to AI discovery")
-    for line in findings["ai"]:
-        st.markdown(f"- {line}")
-
-    st.subheader("MVP-specific probes (after implementation)")
-    st.markdown(
-        """
-        Ask these as neutral interview prompts; do not lead participants toward the intended answer.
-
-        - Did the saved home snapshot and Step 2 planning cues help you notice a need, or did they create a false need?
-        - Did the next-cycle care plan or a quick prompt make Urban Company more relevant, or did it feel pushy?
-        - Did the route, confidence and why-not explanation make DIY / local / wait / UC clearer?
-        - Did the Step 4 continuity loop and review cue feel useful after a service, or intrusive?
-        - Did browser voice help, and was typing still comfortable? Voice is optional by design.
-        - Did the Completed state and Back to Step 1 control feel clear rather than automatic?
-        """
+    st.markdown('<h3 style="color:#500C6B;">Returner vs non-returner comparison</h3>', unsafe_allow_html=True)
+    compare_items = findings.get("compare", [])
+    compare_rows = "".join(
+        f'''<div style="margin-bottom:12px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                <div style="font-size:12px; line-height:1.7; color:#52606A;">{html.escape(str(line))}</div>
+              </div>
+            </div>'''
+        for i, line in enumerate(compare_items, start=1)
     )
-    st.caption("These are prompts, not results. Record MVP feature feedback only after real user tests.")
-
-    st.subheader("Research goals / hypotheses")
+    if not compare_rows:
+        compare_rows = '<div style="font-size:12px; line-height:1.7; color:#52606A;">No comparison data available yet.</div>'
     st.markdown(
-        """
-- **Goal:** Understand why eligible customers do or do not complete another booking within 90 days (mapped to 90-day repeat metric).
-- **D1–D6 / PRD decisions to inform:** which stages block repeat (D1 context, D2 recognition, D3 mental availability, D4 category consideration, D5 choice confidence, D6 first experience/aftermath), and which customer-side interventions are useful.
-- **Hypotheses (to validate):** H1: post-service next needs are often unplanned. H2: users forget/lose confidence before booking again. H3: category clarity and trust affect return. H4: continuity cues/helpful planning can increase repeat intent without discounts/spam (C1/C2).
-        """
+        f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">Interview comparison</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Returner vs non-returner comparison</h2>
+          {compare_rows}
+        </div>
+        ''',
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Recruitment criteria & screener")
+    st.markdown('<h3 style="color:#500C6B;">Common behavioural patterns</h3>', unsafe_allow_html=True)
+    pattern_items = findings.get("patterns", [])
+    pattern_rows = "".join(
+        f'''<div style="margin-bottom:12px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                <div style="font-size:12px; line-height:1.7; color:#52606A;">{html.escape(str(line))}</div>
+              </div>
+            </div>'''
+        for i, line in enumerate(pattern_items, start=1)
+    )
+    if not pattern_rows:
+        pattern_rows = '<div style="font-size:12px; line-height:1.7; color:#52606A;">No behavioural pattern data available yet.</div>'
     st.markdown(
-        """
-| Criteria | Target / rule |
-|---|---|
-| Returner / non-returner | Mix of both (returner within 90 days = yes/no) |
-| Category | Core Urban Company categories; exclude InstaHelp anchors for metric context |
-| City tier | Mix across available tiers (record actual tier; TBD where unavailable) |
-| Recency | Recent service users preferred (last 90 days / last few months), with some older for recall contrast |
-| Exclusions | No PII, no UC employees/internal stakeholders, no incentivized promotional responses |
-        """
+        f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">Behavioural pattern</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Common behavioural patterns</h2>
+          {pattern_rows}
+        </div>
+        ''',
+        unsafe_allow_html=True,
     )
 
-    st.subheader("Interview method details")
+    st.markdown('<h3 style="color:#500C6B;">What interviews add to AI discovery</h3>', unsafe_allow_html=True)
+    ai_items = findings.get("ai", [])
+    ai_rows = "".join(
+        f'''<div style="margin-bottom:12px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                <div style="font-size:12px; line-height:1.7; color:#52606A;">{html.escape(str(line))}</div>
+              </div>
+            </div>'''
+        for i, line in enumerate(ai_items, start=1)
+    )
+    if not ai_rows:
+        ai_rows = '<div style="font-size:12px; line-height:1.7; color:#52606A;">No interview-to-AI comparison notes available yet.</div>'
     st.markdown(
-        """
-| Item | Detail |
-|---|---|
-| Format | Call / in-person (TBD per respondent) |
-| Duration | 20–30 minutes (TBD) |
-| Language | English / Hindi / local language as comfortable (TBD) |
-| Consent note | Verbal consent before recording/notes; participant can skip any question or stop anytime |
-| Recording policy | No recordings/screenshots/invoices/personal documents stored in repo; anonymized notes only |
-        """
+        f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">AI discovery check</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">What interviews add to AI discovery</h2>
+          {ai_rows}
+        </div>
+        ''',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<h3 style="color:#500C6B;">MVP-specific probes (after implementation)</h3>', unsafe_allow_html=True)
+    probe_intro = "Ask these as neutral interview prompts; do not lead participants toward the intended answer."
+    probe_items = [
+        "Did the saved home snapshot and Step 2 planning cues help you notice a need, or did they create a false need?",
+        "Did the next-cycle care plan or a quick prompt make Urban Company more relevant, or did it feel pushy?",
+        "Did the route, confidence and why-not explanation make DIY / local / wait / UC clearer?",
+        "Did the Step 4 continuity loop and review cue feel useful after a service, or intrusive?",
+        "Did browser voice help, and was typing still comfortable? Voice is optional by design.",
+        "Did the Completed state and Back to Step 1 control feel clear rather than automatic?",
+    ]
+    probe_rows = "".join(
+        f'''<div style="margin-bottom:12px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                <div style="font-size:12px; line-height:1.7; color:#52606A;">{html.escape(item)}</div>
+              </div>
+            </div>'''
+        for i, item in enumerate(probe_items, start=1)
+    )
+    st.markdown(
+        f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">MVP probe</div>
+          <h2 style="margin:0 0 10px 0; font-size:1.4rem; color:#500C6B;">MVP-specific probes (after implementation)</h2>
+          <div style="font-size:12px; line-height:1.7; color:#52606A; margin-bottom:14px;">{html.escape(probe_intro)}</div>
+          {probe_rows}
+          <div style="font-size:12px; line-height:1.7; color:#6B7280; margin-top:4px; font-style:italic;">These are prompts, not results. Record MVP feature feedback only after real user tests.</div>
+        </div>
+        ''',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<h3 style="color:#500C6B;">Research goals / hypotheses</h3>', unsafe_allow_html=True)
+    goal_items = [
+        ("Goal", "Understand why eligible customers do or do not complete another booking within 90 days (mapped to 90-day repeat metric)."),
+        ("D1-D6 / PRD decisions to inform", "Which stages block repeat (D1 context, D2 recognition, D3 mental availability, D4 category consideration, D5 choice confidence, D6 first experience/aftermath), and which customer-side interventions are useful."),
+        ("Hypotheses (to validate)", "H1: post-service next needs are often unplanned. H2: users forget/lose confidence before booking again. H3: category clarity and trust affect return. H4: continuity cues/helpful planning can increase repeat intent without discounts/spam (C1/C2)."),
+    ]
+    rows = "".join(
+        f'''<div style="margin-bottom:12px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <span style="display:inline-block; min-width:28px; flex-shrink:0; white-space:nowrap; background:#EBDFF0; color:#500C6B; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:999px; text-align:center;">{i:02d}</span>
+                <div style="font-size:12px; line-height:1.7; color:#52606A;"><span style="font-weight:700; color:#500C6B;">{html.escape(label)}:</span> {html.escape(body)}</div>
+              </div>
+            </div>'''
+        for i, (label, body) in enumerate(goal_items, start=1)
+    )
+    st.markdown(
+        f'''
+        <div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:18px; padding:22px; margin-bottom:8px;">
+          <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
+                      padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
+                      text-transform:uppercase; font-weight:700; margin-bottom:10px;">Research plan</div>
+          <h2 style="margin:0 0 14px 0; font-size:1.4rem; color:#500C6B;">Research goals / hypotheses</h2>
+          {rows}
+        </div>
+        ''',
+        unsafe_allow_html=True,
     )
 
     st.subheader("Sample snapshot table")
