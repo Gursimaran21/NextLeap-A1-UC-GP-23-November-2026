@@ -1440,6 +1440,43 @@ def render() -> None:
             ).properties(height=280)
             st.altair_chart(bias_chart, width="stretch")
 
+            bias_view_df = mix_df.copy()
+            if not bias_view_df.empty:
+                bias_view_df.insert(0, "S.No.", range(1, len(bias_view_df) + 1))
+            _html_table(bias_view_df, bold_first=True, body_color="#500C6B")
+            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+            bias_xlsx_bytes = _build_xlsx(bias_view_df, sheet_title="Bias report")
+            bias_csv_bytes = bias_view_df.to_csv(index=False).encode("utf-8-sig")
+            with st.container(horizontal=True, gap="small"):
+                if st.download_button(
+                    "Download Bias report (XLSX)",
+                    data=bias_xlsx_bytes,
+                    file_name="bias_report.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                    key="bias_report_dl_xlsx",
+                ):
+                    st.session_state["bias_report_xlsx_downloaded"] = True
+                    st.session_state["bias_report_csv_downloaded"] = False
+                if st.download_button(
+                    "Download Bias report (CSV)",
+                    data=bias_csv_bytes,
+                    file_name="bias_report.csv",
+                    mime="text/csv",
+                    type="primary",
+                    key="bias_report_dl_csv",
+                ):
+                    st.session_state["bias_report_csv_downloaded"] = True
+                    st.session_state["bias_report_xlsx_downloaded"] = False
+
+            mbias, _ = st.columns([7, 3], gap="small")
+            with mbias:
+                if st.session_state.get("bias_report_xlsx_downloaded"):
+                    st.success("Bias report (XLSX) is downloaded.")
+                elif st.session_state.get("bias_report_csv_downloaded"):
+                    st.success("Bias report (CSV) is downloaded.")
+
         st.markdown(
             '<span style="color:#500C6B; font-weight:600;">Part 1 discovery questions - evidence status</span>',
             unsafe_allow_html=True,
