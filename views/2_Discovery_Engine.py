@@ -1444,6 +1444,42 @@ def render() -> None:
             ).properties(height=280)
             st.altair_chart(bias_chart, width="stretch")
 
+            bias_chart_png_bytes = _bar_chart_png(mix_df, "source_class", "count", title="Bias report", fmt="PNG")
+            bias_chart_jpg_bytes = _bar_chart_png(mix_df, "source_class", "count", title="Bias report", fmt="JPEG")
+            with st.container(horizontal=True, gap="small"):
+                if st.download_button(
+                    "Download Bias report chart (PNG)",
+                    data=bias_chart_png_bytes,
+                    file_name="bias_report_chart.png",
+                    mime="image/png",
+                    type="primary",
+                    key="bias_report_chart_dl_png",
+                ):
+                    st.session_state["bias_report_chart_png_downloaded"] = True
+                    st.session_state["bias_report_chart_jpg_downloaded"] = False
+                if st.download_button(
+                    "Download Bias report chart (JPG)",
+                    data=bias_chart_jpg_bytes,
+                    file_name="bias_report_chart.jpg",
+                    mime="image/jpeg",
+                    type="primary",
+                    key="bias_report_chart_dl_jpg",
+                ):
+                    st.session_state["bias_report_chart_jpg_downloaded"] = True
+                    st.session_state["bias_report_chart_png_downloaded"] = False
+
+            bias_chart_msg = ""
+            if st.session_state.get("bias_report_chart_png_downloaded"):
+                bias_chart_msg = "Bias report chart (PNG) is downloaded."
+            elif st.session_state.get("bias_report_chart_jpg_downloaded"):
+                bias_chart_msg = "Bias report chart (JPG) is downloaded."
+            if bias_chart_msg:
+                st.success(bias_chart_msg)
+            else:
+                st.markdown("<div style='height:68px'></div>", unsafe_allow_html=True)
+
+            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
             bias_view_df = mix_df.copy()
             if not bias_view_df.empty:
                 bias_view_df.insert(0, "S.No.", range(1, len(bias_view_df) + 1))
