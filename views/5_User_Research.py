@@ -247,6 +247,116 @@ def render() -> None:
     )
     st.caption("These are prompts, not results. Record MVP feature feedback only after real user tests.")
 
+    st.subheader("Research goals / hypotheses")
+    st.markdown(
+        """
+- **Goal:** Understand why eligible customers do or do not complete another booking within 90 days (mapped to 90-day repeat metric).
+- **D1–D6 / PRD decisions to inform:** which stages block repeat (D1 context, D2 recognition, D3 mental availability, D4 category consideration, D5 choice confidence, D6 first experience/aftermath), and which customer-side interventions are useful.
+- **Hypotheses (to validate):** H1: post-service next needs are often unplanned. H2: users forget/lose confidence before booking again. H3: category clarity and trust affect return. H4: continuity cues/helpful planning can increase repeat intent without discounts/spam (C1/C2).
+        """
+    )
+
+    st.subheader("Recruitment criteria & screener")
+    st.markdown(
+        """
+| Criteria | Target / rule |
+|---|---|
+| Returner / non-returner | Mix of both (returner within 90 days = yes/no) |
+| Category | Core Urban Company categories; exclude InstaHelp anchors for metric context |
+| City tier | Mix across available tiers (record actual tier; TBD where unavailable) |
+| Recency | Recent service users preferred (last 90 days / last few months), with some older for recall contrast |
+| Exclusions | No PII, no UC employees/internal stakeholders, no incentivized promotional responses |
+        """
+    )
+
+    st.subheader("Interview method details")
+    st.markdown(
+        """
+| Item | Detail |
+|---|---|
+| Format | Call / in-person (TBD per respondent) |
+| Duration | 20–30 minutes (TBD) |
+| Language | English / Hindi / local language as comfortable (TBD) |
+| Consent note | Verbal consent before recording/notes; participant can skip any question or stop anytime |
+| Recording policy | No recordings/screenshots/invoices/personal documents stored in repo; anonymized notes only |
+        """
+    )
+
+    st.subheader("Sample snapshot table")
+    if not df.empty:
+        snap = pd.DataFrame([
+            {"Segment": "Total respondents", "Count": int(df["respondent_id"].nunique())},
+            {"Segment": "Returners (90d = yes)", "Count": int((df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower() == "yes").sum())},
+            {"Segment": "Non-returners (90d = no)", "Count": int((df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower() == "no").sum())},
+            {"Segment": "Unknown return status", "Count": int((~df.get("returner_90d", pd.Series(dtype=str)).astype(str).str.lower().isin(["yes", "no"])).sum())},
+            {"Segment": "Categories represented", "Count": int(df.get("category", pd.Series(dtype=str)).astype(str).replace("", pd.NA).dropna().nunique())},
+            {"Segment": "City tiers represented", "Count": int(df.get("city_tier", pd.Series(dtype=str)).astype(str).replace("", pd.NA).dropna().nunique())},
+        ])
+        st.dataframe(snap, width="stretch", hide_index=True)
+    else:
+        st.info("Sample snapshot will appear when anonymized interview rows are loaded. TBD.")
+
+    st.subheader("Key quotes/evidence table")
+    if not df.empty:
+        quote_cols = [c for c in ["respondent_id", "theme_code", "quote", "returner_90d", "category"] if c in df.columns]
+        quotes = df[quote_cols].copy()
+        if "quote" in quotes.columns:
+            quotes = quotes[quotes["quote"].astype(str).str.strip() != ""]
+        quotes.insert(0, "S.No.", range(1, len(quotes) + 1))
+        st.dataframe(quotes, width="stretch", hide_index=True)
+        st.caption("Only anonymized quotes from real rows in data/interviews.csv are shown.")
+    else:
+        st.info("No anonymized quote rows available yet.")
+
+    st.subheader("Theme-to-question mapping")
+    st.markdown(
+        """
+| Questionnaire question | Primary D1–D6 | Primary T1–T8 theme (indicative) |
+|---|---|---|
+| Q1. When did you last use Urban Company? | D1/D6 context | T1 continuity / recency context |
+| Q2. Which service did you book? | D4 | T4 category consideration |
+| Q3. How many times have you used Urban Company? | D6 | T6 trust/experience history |
+| Q4. How did you discover Urban Company? | D1/D4 | T4 category consideration |
+| Q5. Why did you decide to book that particular service? | D2 | T2 need recognition |
+| Q6. How did you select UC instead of a local provider? | D5 | T5 choice confidence / T6 trust |
+| Q7. What happened after the service was completed? | D6 | T7 post-service continuity |
+| Q8. Did the service meet your expectations? | D6 | T6/T8 experience quality |
+| Q9. What other household services did you need after that booking? | D2/D3 | T2/T3 need recognition/mental availability |
+| Q10. How did you arrange those services? | D4/D5 | T4/T5 consideration/choice |
+| Q11. Did you consider Urban Company again? | D3/D5 | T3/T5 mental availability/choice |
+| Q12. If not, what alternative did you choose? | D5 | T5 choice confidence |
+| Q13. What would make you book Urban Company again? | D3/D5 | T3/T5/T6 |
+| Q14. What stops you from booking another service? | D2-D6 | T2-T7 depending on response |
+| Q15. Do you plan household services in advance or book only when something goes wrong? | D2/D3 | T2/T3 planning/reactive |
+| Q16. Useful to have a tool that helps track household maintenance requirements? | D2/D3 | T2/T3 |
+| Q17. What information would help you decide when to book a service? | D4/D5 | T4/T5 |
+| Q18. What would make such a tool genuinely useful? | D2-D5 | T2-T5/T7 |
+        """
+    )
+
+    st.subheader("Insight confidence labels")
+    st.markdown(
+        """
+| Confidence | Rule (evidence-based) |
+|---|---|
+| High | Repeated across multiple respondents/segments with consistent evidence and no major contradiction |
+| Medium | Appears in more than one respondent or supported by interview + discovery evidence, but with gaps |
+| Low | Single mention, weak evidence, or conflicting signals; needs follow-up validation |
+        """
+    )
+
+    st.subheader("Pain points & opportunity areas")
+    st.markdown(
+        """
+| Journey stage | Pain points (to validate) | Opportunity areas |
+|---|---|---|
+| Discovery / need recognition | Needs are noticed late or only when urgent | Planning cues, home snapshot, need reminders (user-controlled) |
+| Booking / choice | Unclear category fit, trust/price uncertainty, local alternative easier | Public-grounded guidance, why-not explanation, confidence/sources |
+| Post-service | No clear next step after service; value fades | Aftercare/continuity loop, review window, saved notes |
+| Next need | Repeat need forgotten or handled outside UC | Next-cycle care plan, revisit cues, session summary/export |
+        """
+    )
+
     st.subheader("Expected outputs (R3)")
     st.markdown(
         f"""
