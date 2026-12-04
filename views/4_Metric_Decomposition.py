@@ -632,9 +632,10 @@ def render() -> None:
         elif st.session_state.get("impl_feature_csv_downloaded"):
             st.success("Implemented feature (CSV) is downloaded.")
 
+    st.markdown('<h3 style="color:#500C6B;">Metric decomposition tree</h3>', unsafe_allow_html=True)
     tree = pd.DataFrame([
         {
-            "stage": f"{d['id']} · {d['stage']}",
+            "stage": f"{d['id']} - {d['stage']}",
             "customer_behaviour": d["question"],
             "product_outcome": d["product_outcome"],
             "measurable_indicator": d["measurable_indicator"],
@@ -642,7 +643,41 @@ def render() -> None:
         }
         for d in config.DECOMPOSITION
     ])
-    st.dataframe(tree, width="stretch", hide_index=True)
+    tree_view_df = tree.copy()
+    tree_view_df.insert(0, "S.No.", range(1, len(tree_view_df) + 1))
+    _html_table(tree_view_df, bold_first=True, body_color="#500C6B")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+    tree_xlsx = _build_xlsx(tree_view_df, sheet_title="Metric decomposition", styled=True, text_color="500C6B", bg_color="EBDFF0", border_color="500C6B")
+    tree_csv = tree_view_df.to_csv(index=False).encode("utf-8-sig")
+    with st.container(horizontal=True, gap="small"):
+        if st.download_button(
+            "Download Metric decomposition tree (XLSX)",
+            data=tree_xlsx,
+            file_name="metric_decomposition_tree.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            type="primary",
+            key="metric_tree_dl_xlsx",
+        ):
+            st.session_state["metric_tree_xlsx_downloaded"] = True
+            st.session_state["metric_tree_csv_downloaded"] = False
+        if st.download_button(
+            "Download Metric decomposition tree (CSV)",
+            data=tree_csv,
+            file_name="metric_decomposition_tree.csv",
+            mime="text/csv",
+            type="primary",
+            key="metric_tree_dl_csv",
+        ):
+            st.session_state["metric_tree_csv_downloaded"] = True
+            st.session_state["metric_tree_xlsx_downloaded"] = False
+
+    mtree, _ = st.columns([7, 3], gap="small")
+    with mtree:
+        if st.session_state.get("metric_tree_xlsx_downloaded"):
+            st.success("Metric decomposition tree (XLSX) is downloaded.")
+        elif st.session_state.get("metric_tree_csv_downloaded"):
+            st.success("Metric decomposition tree (CSV) is downloaded.")
 
     st.subheader("D1-D6 decomposition")
     for d in config.DECOMPOSITION:
