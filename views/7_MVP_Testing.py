@@ -59,32 +59,36 @@ def render() -> None:
     st.markdown('<h3 style="color:#500C6B;">Testing methodology</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Study design**
-        - Moderated usability testing (task-based) with think-aloud; mix of guided tasks and one open-ended scenario.
-        - 3-5 target-segment participants (returners + non-returners) across at least 2-3 relevant home-service contexts.
-
-        **Procedure**
-        - Brief (consent/privacy, no PII, no booking actions) -> pre-test context questions -> 3 core tasks -> optional edge-case task -> post-test debrief.
-        - Moderator stays neutral; note-taker captures time, success, confusion, quotes, and severity.
-
-        **What we measure**
-        - Task completion (pass/partial/fail), time-on-task, errors/confusion points, help needed.
-        - Self-reported clarity, confidence, usefulness, trust, and non-pushy perception (1-5 + short reason).
-        - Behavioral evidence: route chosen, whether no-action respected, whether plan/reminder/cue was saved.
-
-        **Evidence sources**
-        - Task outcomes and notes (anonymized), tool trace (`outputs/tool_trace.jsonl`), MVP feedback/events (`outputs/mvp_feedback.jsonl` / `outputs/mvp_events.jsonl` when present).
-        - Local artifacts: saved home/intake/continuity/feedback snapshots, XLSX/CSV/PDF exports, and Step 3 voice transcript path (voice optional; typed input must always work).
-
-        **Analysis**
-        - Synthesize by iteration: what worked / failed / insights / changes.
-        - Tag issues by severity (Critical/Major/Minor) and map findings to D2-D5 and 90-day repeat hypothesis.
-        - Do not count walkthroughs as participant evidence.
-
-        **Safety & ethics**
-        - No PII, no screenshots/invoices/personal documents, no account access.
-        - No booking/payment/messaging/account actions (C1). Participant can stop anytime.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Study design</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Moderated usability testing (task-based) with think-aloud; mix of guided tasks and one open-ended scenario.<br>3-5 target-segment participants (returners + non-returners) across at least 2-3 relevant home-service contexts.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Procedure</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Brief (consent/privacy, no PII, no booking actions) -> pre-test context questions -> 3 core tasks -> optional edge-case task -> post-test debrief.<br>Moderator stays neutral; note-taker captures time, success, confusion, quotes, and severity.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>What we measure</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Task completion (pass/partial/fail), time-on-task, errors/confusion points, help needed.<br>Self-reported clarity, confidence, usefulness, trust, and non-pushy perception (1-5 + short reason).<br>Behavioral evidence: route chosen, whether no-action respected, whether plan/reminder/cue was saved.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Evidence sources</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Task outcomes and notes (anonymized), tool trace (<code style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;'>outputs/tool_trace.jsonl</code>), MVP feedback/events (<code style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;'>outputs/mvp_feedback.jsonl</code> / <code style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;'>outputs/mvp_events.jsonl</code> when present).<br>Local artifacts: saved home/intake/continuity/feedback snapshots, XLSX/CSV/PDF exports, and Step 3 voice transcript path (voice optional; typed input must always work).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>Analysis</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Synthesize by iteration: what worked / failed / insights / changes.<br>Tag issues by severity (Critical/Major/Minor) and map findings to D2-D5 and 90-day repeat hypothesis.<br>Do not count walkthroughs as participant evidence.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Safety &amp; ethics</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">No PII, no screenshots/invoices/personal documents, no account access.<br>No booking/payment/messaging/account actions (C1). Participant can stop anytime.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     completed = _completed_tests(_load_mvp_tests())
@@ -729,8 +733,8 @@ def render() -> None:
         | Artifact | Location | Format | Purpose | Status |
         |---|---|---|---|---|
         | MVP test log | `data/mvp_test_results.csv` | CSV | Task outcomes, observations, feedback, next-iteration notes | When populated |
-        | Tool trace | `outputs/tool_trace.jsonl` | JSONL | Tool calls/routes/confidence evidence for test sessions | When captured |
-        | MVP feedback/events | `outputs/mvp_feedback.jsonl` / `outputs/mvp_events.jsonl` | JSONL | In-app feedback and event logs | If present |
+        | Tool trace | <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/tool_trace.jsonl</span> | JSONL | Tool calls/routes/confidence evidence for test sessions | When captured |
+        | MVP feedback/events | <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/mvp_feedback.jsonl</span> / <span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/mvp_events.jsonl</span> | JSONL | In-app feedback and event logs | If present |
         | Session snapshots/exports | Local app downloads (XLSX/CSV/PDF) | XLSX/CSV/PDF | Participant-visible artifacts for planning/continuity/feedback | Local only |
         | Synthesis/report notes | `views/7_MVP_Testing.py` / team notes | UI/MD | Consolidated findings and decisions | Ongoing |
 
@@ -756,7 +760,7 @@ def render() -> None:
         - Save key anonymized quotes and map them to task IDs.
 
         **After session**
-        - Capture tool trace (`outputs/tool_trace.jsonl`) and relevant app exports/snapshots.
+        - Capture tool trace (<span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/tool_trace.jsonl</span>) and relevant app exports/snapshots.
         - Record post-test ratings (clarity, confidence, usefulness, trust, revisit intent).
         - Tag severity (Critical/Major/Minor) and D2-D5/metric traceability.
         - Confirm no PII was collected; no booking/payment/messaging/account actions were attempted.
