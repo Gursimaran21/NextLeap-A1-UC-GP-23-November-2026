@@ -488,208 +488,212 @@ def _render_profile() -> dict:
         unsafe_allow_html=True,
     )
 
-    saved_profile = dict(st.session_state.get("mvp_profile", {}))
-    saved_history = dict(st.session_state.get("mvp_history", {}))
-    profile_version = int(st.session_state.mvp_profile_version)
-    history_version = int(st.session_state.mvp_history_version)
-    history_labels = _numbered_history_labels(len(mvp.PROFILE_QUESTIONS) + 1)
+    @st.fragment
+    def _home_intake_form():
+        saved_profile = dict(st.session_state.get("mvp_profile", {}))
+        saved_history = dict(st.session_state.get("mvp_history", {}))
+        profile_version = int(st.session_state.mvp_profile_version)
+        history_version = int(st.session_state.mvp_history_version)
+        history_labels = _numbered_history_labels(len(mvp.PROFILE_QUESTIONS) + 1)
 
-    def _timing_index(key: str) -> int:
-        value = str(saved_history.get(key, "Not sure") or "Not sure")
-        return mvp.HISTORY_TIMING_OPTIONS.index(value) if value in mvp.HISTORY_TIMING_OPTIONS else 0
+        def _timing_index(key: str) -> int:
+            value = str(saved_history.get(key, "Not sure") or "Not sure")
+            return mvp.HISTORY_TIMING_OPTIONS.index(value) if value in mvp.HISTORY_TIMING_OPTIONS else 0
 
-    profile: dict[str, Any] = {}
-    history: dict[str, Any] = {}
+        profile: dict[str, Any] = {}
+        history: dict[str, Any] = {}
 
-    with st.form("home_intake_form", clear_on_submit=False):
-        st.markdown('<h3 style="color:#500C6B;">01 - About your home</h3>', unsafe_allow_html=True)
-        st.caption("Broad context only. This helps the plan avoid guesses about your space and habits.")
-        profile_cols = st.columns(2)
-        # Apply #500C6B text color to form element labels (no <span> tags in main page)
-        st.markdown(
-            """
-            <style>
-            /* Try to color profile question labels */
-            .stSelectbox label,
-            .stMultiSelect label,
-            .stForm label {
-                color: #500C6B !important;
-            }
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
-        for idx, q in enumerate(mvp.PROFILE_QUESTIONS, start=1):
-            qid = q["id"]
-            opts = q["options"]
-            default = saved_profile.get(qid)
-            widget_key = f"prof_{qid}_{profile_version}"
-            label = f"{idx}. {q['question']}"
-            with profile_cols[(idx - 1) % 2]:
-                if q["type"] == "single":
-                    selected = opts.index(default) if default in opts else 0
-                    profile[qid] = st.selectbox(label, opts, index=selected, key=widget_key)
-                else:
-                    default_list = default if isinstance(default, list) else []
-                    profile[qid] = st.multiselect(
-                        label,
-                        opts,
-                        default=[d for d in default_list if d in opts],
-                        key=widget_key,
-                    )
-        st.markdown("---")  # Line after 7th question
-        st.markdown('<h3 style="color:#500C6B;">02 - Household service history</h3>', unsafe_allow_html=True)
-        st.caption("Relative timing only. Leave as 'Not sure' if you do not remember.")
-
-        history_cols = st.columns(2)
-        with history_cols[0]:
-            history["last_ac_service"] = st.selectbox(
-                history_labels["last_ac_service"],
-                mvp.HISTORY_TIMING_OPTIONS,
-                index=_timing_index("last_ac_service"),
-                key=f"hist_ac_{history_version}",
-            )
-            history["last_deep_clean"] = st.selectbox(
-                history_labels["last_deep_clean"],
-                mvp.HISTORY_TIMING_OPTIONS,
-                index=_timing_index("last_deep_clean"),
-                key=f"hist_deep_{history_version}",
-            )
-        with history_cols[1]:
-            history["last_pest_control"] = st.selectbox(
-                history_labels["last_pest_control"],
-                mvp.HISTORY_TIMING_OPTIONS,
-                index=_timing_index("last_pest_control"),
-                key=f"hist_pest_{history_version}",
-            )
-            history["last_plumbing_check"] = st.selectbox(
-                history_labels["last_plumbing_check"],
-                mvp.HISTORY_TIMING_OPTIONS,
-                index=_timing_index("last_plumbing_check"),
-                key=f"hist_plumb_{history_version}",
-            )
-
-        issue_col, upcoming_col = st.columns(2)
-        with issue_col:
-            issue_default = str(saved_history.get("plumbing_issue", "None") or "None")
-            history["plumbing_issue"] = st.selectbox(
-                history_labels["plumbing_issue"],
-                mvp.PLUMBING_ISSUE_OPTIONS,
-                index=mvp.PLUMBING_ISSUE_OPTIONS.index(issue_default)
-                if issue_default in mvp.PLUMBING_ISSUE_OPTIONS else 0,
-                key=f"hist_issue_{history_version}",
-            )
-        with upcoming_col:
-            history["upcoming_need"] = st.text_input(
-                history_labels["upcoming_need"],
-                value=str(saved_history.get("upcoming_need", "") or ""),
-                placeholder="e.g., Bathroom cleaning",
-                key=f"hist_upcoming_{history_version}",
-            )
-
-        saved_no_need = [str(x) for x in saved_history.get("no_need_now", []) if str(x) in mvp.NO_NEED_OPTIONS]
-        history["no_need_now"] = st.multiselect(
-            history_labels["no_need_now"],
-            mvp.NO_NEED_OPTIONS,
-            default=saved_no_need,
-            key=f"hist_no_need_{history_version}",
-        )
-
-        # Gap after 14th question
-        st.markdown("---")
-        save_col, reset_col, _ = st.columns([1, 1, 4])
-        with save_col:
-            save_all = st.form_submit_button("Save home details", type="primary", width="stretch", wrap=True)
-        with reset_col:
-            reset_all = st.form_submit_button("Reset", width="stretch", wrap=True)
-
-    if save_all:
-        history["upcoming_need"] = str(history.get("upcoming_need", "") or "").strip()
-        st.session_state.mvp_profile = profile
-        st.session_state.mvp_history = history
-        st.session_state.mvp_plan = []
-        st.session_state.mvp_plan_summary = ""
-        st.session_state.mvp_continuity_review_notice = ""
-        st.session_state.mvp_care_plan = None
-        st.session_state.mvp_review_cues = []
-        st.session_state.mvp_review_summary = ""
-        st.session_state.mvp_continuity = None
-        st.success("Home details saved. Step 2 is ready.")
-    if reset_all:
-        _reset_home_intake_state()
-
-    current_profile = st.session_state.get("mvp_profile", {})
-    current_history = st.session_state.get("mvp_history", {})
-    if current_profile or current_history:
-        snapshot_rows: list[dict[str, str]] = []
-        for idx, q in enumerate(mvp.PROFILE_QUESTIONS, start=1):
-            value = current_profile.get(q["id"], "")
-            snapshot_rows.append({
-                "Section": "Profile",
-                "Field": f"{idx}. {q['question']}",
-                "Value": ", ".join(map(str, value)) if isinstance(value, list) else str(value or "Not provided"),
-            })
-        for key, _ in HISTORY_FIELDS:
-            value = current_history.get(key, "")
-            snapshot_rows.append({
-                "Section": "Household",
-                "Field": history_labels[key],
-                "Value": ", ".join(map(str, value)) if isinstance(value, list) else str(value or "Not provided"),
-            })
-        display_rows = [
-            {"S. No.": serial, **row} for serial, row in enumerate(snapshot_rows, start=1)
-        ]
-        columns = ("S. No.", "Section", "Field", "Value")
-        snapshot_df = pd.DataFrame(display_rows, columns=columns)
-        with st.expander("Saved home snapshot for the session", expanded=True):
-            header_html = "".join(
-                f'<th style="background:#EBDFF0; color:#500C6B; font-weight:700; '
-                f'text-align:left; padding:8px 10px; font-size:13px;">{col}</th>'
-                for col in columns
-            )
-            body_html = "".join(
-                "<tr>"
-                + "".join(
-                    f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
-                    f'color:#500C6B; font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
-                    f'{html.escape(str(row[col]))}</td>'
-                    for col in columns
-                )
-                + "</tr>"
-                for row in display_rows
-            )
+        with st.form("home_intake_form", clear_on_submit=False):
+            st.markdown('<h3 style="color:#500C6B;">01 - About your home</h3>', unsafe_allow_html=True)
+            st.caption("Broad context only. This helps the plan avoid guesses about your space and habits.")
+            profile_cols = st.columns(2)
+            # Apply #500C6B text color to form element labels (no <span> tags in main page)
             st.markdown(
-                f'<table style="width:100%; border-collapse:collapse;">'
-                f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+                """
+                <style>
+                /* Try to color profile question labels */
+                .stSelectbox label,
+                .stMultiSelect label,
+                .stForm label {
+                    color: #500C6B !important;
+                }
+                </style>
+                """,
                 unsafe_allow_html=True,
             )
-            with st.container(horizontal=True, gap="small"):
-                with st.container(width="content", key="home_xlsx_left"):
-                    snapshot_xlsx_downloaded = st.download_button(
-                        "Download home snapshot (XLSX)",
-                        data=_styled_home_snapshot_xlsx_bytes(snapshot_df),
-                        file_name=f"home_snapshot_{date.today().isoformat()}.xlsx",
-                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                        type="primary",
-                        key="home_snapshot_xlsx",
-                    )
-                with st.container(width="content", key="home_csv_left"):
-                    snapshot_downloaded = st.download_button(
-                        "Download home snapshot (CSV)",
-                        data=snapshot_df.to_csv(index=False).encode("utf-8"),
-                        file_name=f"home_snapshot_{date.today().isoformat()}.csv",
-                        mime="text/csv",
-                        type="primary",
-                        key="home_snapshot_csv",
-                    )
-            with st.container(key="home_download_message"):
-                home_download_message = st.empty()
-            if snapshot_xlsx_downloaded:
-                home_download_message.success("Home snapshot (XLSX) is downloaded.")
-            if snapshot_downloaded:
-                home_download_message.success("Home snapshot (CSV) is downloaded.")
+            for idx, q in enumerate(mvp.PROFILE_QUESTIONS, start=1):
+                qid = q["id"]
+                opts = q["options"]
+                default = saved_profile.get(qid)
+                widget_key = f"prof_{qid}_{profile_version}"
+                label = f"{idx}. {q['question']}"
+                with profile_cols[(idx - 1) % 2]:
+                    if q["type"] == "single":
+                        selected = opts.index(default) if default in opts else 0
+                        profile[qid] = st.selectbox(label, opts, index=selected, key=widget_key)
+                    else:
+                        default_list = default if isinstance(default, list) else []
+                        profile[qid] = st.multiselect(
+                            label,
+                            opts,
+                            default=[d for d in default_list if d in opts],
+                            key=widget_key,
+                        )
+            st.markdown("---")  # Line after 7th question
+            st.markdown('<h3 style="color:#500C6B;">02 - Household service history</h3>', unsafe_allow_html=True)
+            st.caption("Relative timing only. Leave as 'Not sure' if you do not remember.")
 
-    return st.session_state.get("mvp_profile", profile)
+            history_cols = st.columns(2)
+            with history_cols[0]:
+                history["last_ac_service"] = st.selectbox(
+                    history_labels["last_ac_service"],
+                    mvp.HISTORY_TIMING_OPTIONS,
+                    index=_timing_index("last_ac_service"),
+                    key=f"hist_ac_{history_version}",
+                )
+                history["last_deep_clean"] = st.selectbox(
+                    history_labels["last_deep_clean"],
+                    mvp.HISTORY_TIMING_OPTIONS,
+                    index=_timing_index("last_deep_clean"),
+                    key=f"hist_deep_{history_version}",
+                )
+            with history_cols[1]:
+                history["last_pest_control"] = st.selectbox(
+                    history_labels["last_pest_control"],
+                    mvp.HISTORY_TIMING_OPTIONS,
+                    index=_timing_index("last_pest_control"),
+                    key=f"hist_pest_{history_version}",
+                )
+                history["last_plumbing_check"] = st.selectbox(
+                    history_labels["last_plumbing_check"],
+                    mvp.HISTORY_TIMING_OPTIONS,
+                    index=_timing_index("last_plumbing_check"),
+                    key=f"hist_plumb_{history_version}",
+                )
+
+            issue_col, upcoming_col = st.columns(2)
+            with issue_col:
+                issue_default = str(saved_history.get("plumbing_issue", "None") or "None")
+                history["plumbing_issue"] = st.selectbox(
+                    history_labels["plumbing_issue"],
+                    mvp.PLUMBING_ISSUE_OPTIONS,
+                    index=mvp.PLUMBING_ISSUE_OPTIONS.index(issue_default)
+                    if issue_default in mvp.PLUMBING_ISSUE_OPTIONS else 0,
+                    key=f"hist_issue_{history_version}",
+                )
+            with upcoming_col:
+                history["upcoming_need"] = st.text_input(
+                    history_labels["upcoming_need"],
+                    value=str(saved_history.get("upcoming_need", "") or ""),
+                    placeholder="e.g., Bathroom cleaning",
+                    key=f"hist_upcoming_{history_version}",
+                )
+
+            saved_no_need = [str(x) for x in saved_history.get("no_need_now", []) if str(x) in mvp.NO_NEED_OPTIONS]
+            history["no_need_now"] = st.multiselect(
+                history_labels["no_need_now"],
+                mvp.NO_NEED_OPTIONS,
+                default=saved_no_need,
+                key=f"hist_no_need_{history_version}",
+            )
+
+            # Gap after 14th question
+            st.markdown("---")
+            save_col, reset_col, _ = st.columns([1, 1, 4])
+            with save_col:
+                save_all = st.form_submit_button("Save home details", type="primary", width="stretch", wrap=True)
+            with reset_col:
+                reset_all = st.form_submit_button("Reset", width="stretch", wrap=True)
+
+        if save_all:
+            history["upcoming_need"] = str(history.get("upcoming_need", "") or "").strip()
+            st.session_state.mvp_profile = profile
+            st.session_state.mvp_history = history
+            st.session_state.mvp_plan = []
+            st.session_state.mvp_plan_summary = ""
+            st.session_state.mvp_continuity_review_notice = ""
+            st.session_state.mvp_care_plan = None
+            st.session_state.mvp_review_cues = []
+            st.session_state.mvp_review_summary = ""
+            st.session_state.mvp_continuity = None
+            st.success("Home details saved. Step 2 is ready.")
+        if reset_all:
+            _reset_home_intake_state()
+
+        current_profile = st.session_state.get("mvp_profile", {})
+        current_history = st.session_state.get("mvp_history", {})
+        if current_profile or current_history:
+            snapshot_rows: list[dict[str, str]] = []
+            for idx, q in enumerate(mvp.PROFILE_QUESTIONS, start=1):
+                value = current_profile.get(q["id"], "")
+                snapshot_rows.append({
+                    "Section": "Profile",
+                    "Field": f"{idx}. {q['question']}",
+                    "Value": ", ".join(map(str, value)) if isinstance(value, list) else str(value or "Not provided"),
+                })
+            for key, _ in HISTORY_FIELDS:
+                value = current_history.get(key, "")
+                snapshot_rows.append({
+                    "Section": "Household",
+                    "Field": history_labels[key],
+                    "Value": ", ".join(map(str, value)) if isinstance(value, list) else str(value or "Not provided"),
+                })
+            display_rows = [
+                {"S. No.": serial, **row} for serial, row in enumerate(snapshot_rows, start=1)
+            ]
+            columns = ("S. No.", "Section", "Field", "Value")
+            snapshot_df = pd.DataFrame(display_rows, columns=columns)
+            with st.expander("Saved home snapshot for the session", expanded=True):
+                header_html = "".join(
+                    f'<th style="background:#EBDFF0; color:#500C6B; font-weight:700; '
+                    f'text-align:left; padding:8px 10px; font-size:13px;">{col}</th>'
+                    for col in columns
+                )
+                body_html = "".join(
+                    "<tr>"
+                    + "".join(
+                        f'<td style="padding:8px 10px; border-bottom:1px solid #E6D9EA; '
+                        f'color:#500C6B; font-size:13px; text-align:{"center" if col == "S. No." else "left"};">'
+                        f'{html.escape(str(row[col]))}</td>'
+                        for col in columns
+                    )
+                    + "</tr>"
+                    for row in display_rows
+                )
+                st.markdown(
+                    f'<table style="width:100%; border-collapse:collapse;">'
+                    f"<thead><tr>{header_html}</tr></thead><tbody>{body_html}</tbody></table>",
+                    unsafe_allow_html=True,
+                )
+                with st.container(horizontal=True, gap="small"):
+                    with st.container(width="content", key="home_xlsx_left"):
+                        snapshot_xlsx_downloaded = st.download_button(
+                            "Download home snapshot (XLSX)",
+                            data=_styled_home_snapshot_xlsx_bytes(snapshot_df),
+                            file_name=f"home_snapshot_{date.today().isoformat()}.xlsx",
+                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            type="primary",
+                            key="home_snapshot_xlsx",
+                        )
+                    with st.container(width="content", key="home_csv_left"):
+                        snapshot_downloaded = st.download_button(
+                            "Download home snapshot (CSV)",
+                            data=snapshot_df.to_csv(index=False).encode("utf-8"),
+                            file_name=f"home_snapshot_{date.today().isoformat()}.csv",
+                            mime="text/csv",
+                            type="primary",
+                            key="home_snapshot_csv",
+                        )
+                with st.container(key="home_download_message"):
+                    home_download_message = st.empty()
+                if snapshot_xlsx_downloaded:
+                    home_download_message.success("Home snapshot (XLSX) is downloaded.")
+                if snapshot_downloaded:
+                    home_download_message.success("Home snapshot (CSV) is downloaded.")
+
+
+    _home_intake_form()
+    return st.session_state.get("mvp_profile", {})
 
 
 def _tinted_note(text: str) -> str:
