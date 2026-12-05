@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import html
 
 import pandas as pd
 import streamlit as st
@@ -142,19 +143,44 @@ def render() -> None:
     st.caption("Risks, likelihood, severity, mitigations, and early-warning signals. Color + label (not color-only).")
 
     df = _risk_table()
-    for _, r in df.iterrows():
-        with st.container(border=True):
-            st.markdown(
-                f"<div style='border-left:6px solid {r['color']}; padding-left:12px;'>"
-                f"<strong>{r['label']}</strong> · <strong>{r['risk']}</strong></div>",
-                unsafe_allow_html=True,
-            )
-            st.write(
-                f"**Likelihood:** {r['likelihood']}  |  **Severity:** {r['severity']}  |  "
-                f"**Impact:** {r['impact']}"
-            )
-            st.write(f"**Mitigation:** {r['mitigation']}")
-            st.write(f"**Early-warning signal:** {r['early_warning']}")
+    cards = []
+    for i, (_, r) in enumerate(df.iterrows(), start=1):
+        color = str(r["color"])
+        label = html.escape(str(r["label"]))
+        risk = html.escape(str(r["risk"]))
+        likelihood = html.escape(str(r["likelihood"]))
+        severity = html.escape(str(r["severity"]))
+        impact = html.escape(str(r["impact"]))
+        mitigation = html.escape(str(r["mitigation"]))
+        early = html.escape(str(r["early_warning"]))
+        cards.append(f'''
+<div style="border:1px solid #E6D9EA; border-radius:12px; background:#FFFFFF; margin-bottom:10px; overflow:hidden;">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; background:#FAF6FC; border-bottom:1px solid #EFE3F3; border-left:6px solid {color};">
+<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+<span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span>
+<span style="font-size:0.9rem;font-weight:700;color:#500C6B;line-height:1.4;">{risk}</span>
+</div>
+<span style="display:inline-block;background:{color};color:#FFFFFF;font-size:0.64rem;padding:3px 10px;border-radius:999px;font-weight:700;white-space:nowrap;">{label}</span>
+</div>
+<div style="padding:12px 14px;">
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+<span style="background:#EBDFF0;color:#500C6B;font-size:0.68rem;padding:3px 9px;border-radius:999px;font-weight:700;">Likelihood: {likelihood}</span>
+<span style="background:#EBDFF0;color:#500C6B;font-size:0.68rem;padding:3px 9px;border-radius:999px;font-weight:700;">Severity: {severity}</span>
+<span style="background:#EBDFF0;color:#500C6B;font-size:0.68rem;padding:3px 9px;border-radius:999px;font-weight:700;">Impact: {impact}</span>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+<div style="background:#FAF6FC;border:1px solid #EFE3F3;border-radius:8px;padding:10px 12px;">
+<div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#500C6B;margin-bottom:4px;">Mitigation</div>
+<div style="font-size:0.8rem;line-height:1.55;color:#3B4C57;">{mitigation}</div>
+</div>
+<div style="background:#FAF6FC;border:1px solid #EFE3F3;border-radius:8px;padding:10px 12px;">
+<div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#500C6B;margin-bottom:4px;">Early-warning signal</div>
+<div style="font-size:0.8rem;line-height:1.55;color:#3B4C57;">{early}</div>
+</div>
+</div>
+</div>
+</div>''')
+    st.markdown("".join(cards), unsafe_allow_html=True)
 
     st.subheader("Risk register (table)")
     st.dataframe(df.drop(columns=["color"]), width="stretch", hide_index=True)
