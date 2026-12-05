@@ -6,6 +6,7 @@ import base64
 import html
 import io
 import json
+import textwrap
 
 import pandas as pd
 import streamlit as st
@@ -222,34 +223,28 @@ def render() -> None:
         },
     ])
     st.markdown('<h4 style="color:#500C6B;">Metric ladder details (business, leading, and guardrail metrics)</h4>', unsafe_allow_html=True)
-    metrics_df = metrics.copy()
-    metrics_df.insert(0, "S.No.", range(1, len(metrics_df) + 1))
-
-    def _esc(v):
-        return html.escape(str(v))
-
-    header_cells = "".join(
-        f'<th style="background:#EBDFF0;color:#500C6B;text-align:left;padding:10px 10px;border:1px solid #D9C7E2;font-weight:700;">{_esc(c)}</th>'
-        for c in metrics_df.columns
+    metric_cards = []
+    for i, row in metrics.iterrows():
+        metric_cards.append(
+            '<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">'
+            '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">'
+            f'<span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">{i+1:02d}</span>'
+            f'<span style="font-size:0.84rem;font-weight:700;color:#500C6B;">{html.escape(str(row["metric"]))}</span>'
+            f'<span style="display:inline-block;background:#EBDFF0;color:#500C6B;font-size:0.66rem;padding:2px 8px;border-radius:999px;font-weight:700;">{html.escape(str(row["type"]))}</span>'
+            '</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Definition:</b> {html.escape(str(row["definition"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Rationale:</b> {html.escape(str(row["rationale"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Target:</b> {html.escape(str(row["target"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Measurement source:</b> {html.escape(str(row["measurement_source"]))}</div>'
+            '</div>'
+        )
+    html_block = (
+        '<div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">'
+        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
+        + ''.join(metric_cards) +
+        '</div></div>'
     )
-    body_rows = []
-    for _, row in metrics_df.iterrows():
-        tds = []
-        for i, c in enumerate(metrics_df.columns):
-            weight = "700" if i == 0 else "400"
-            tds.append(
-                f'<td style="padding:9px 10px;border:1px solid #E6D9EA;color:#500C6B;font-weight:{weight};vertical-align:top;line-height:1.5;">{_esc(row[c])}</td>'
-            )
-        body_rows.append(f"<tr>{''.join(tds)}</tr>")
-    table_html = f"""
-    <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:12px 12px; background:#FFFFFF; margin-bottom:10px; overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; font-size:0.83rem; min-width:1100px;">
-        <thead><tr>{header_cells}</tr></thead>
-        <tbody>{''.join(body_rows)}</tbody>
-      </table>
-    </div>
-    """
-    st.markdown(table_html, unsafe_allow_html=True)
+    st.markdown(html_block, unsafe_allow_html=True)
 
     st.markdown('<h3 style="color:#500C6B;">AI performance metrics</h3>', unsafe_allow_html=True)
     st.caption(
