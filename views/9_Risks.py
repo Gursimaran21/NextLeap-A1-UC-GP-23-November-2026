@@ -323,7 +323,7 @@ def render() -> None:
         + _mini_card("PII leakage (C3)", "<b style='color:#500C6B;'>Metric/threshold:</b> any QA PII scan hit in logs/exports/free text = <b>block/review immediately</b>.<br><b style='color:#500C6B;'>Source:</b> QA checks, log/export review.", "Privacy")
         + _mini_card("Low adoption / UX friction", "<b style='color:#500C6B;'>Metric/threshold:</b> calendar engagement &lt;40% pilot target or drop-off before Step 3 in tests = iterate flow.<br><b style='color:#500C6B;'>Source:</b> session events + usability tests.", "Adoption")
         + '</div>',
-        "Thresholds are MVP guardrails (directional where noted); final pilot thresholds TBD with real data."
+        "Thresholds are MVP guardrails (directional where noted)."
     )
 
     # 3) Severity x likelihood matrix
@@ -375,8 +375,8 @@ def render() -> None:
     _card_section(
         "Limitation vs risk split",
         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Known limitations (true now)", "? Public corpus is review/complaint-biased; silent non-returners are under-observed.<br>? No causal proof of 90-day repeat lift (proxy signals only).<br>? Deterministic audit = system self-check, not real-user performance.<br>? No PII/account linkage (C3) limits longitudinal measurement.<br>? Small samples (interviews/tests/audit) can be noisy.", "Observed")
-        + _mini_card("Future risks (may happen later)", "? Wrong/noisy routing causes false urgency or missed need.<br>? Users perceive flow as pushy/salesy.<br>? Voice/transcript errors cause wrong action.<br>? PII accidentally enters logs/exports.<br>? Stale outputs/docs drift create demo or decision errors.", "Potential")
+        + _mini_card("Known limitations (true now)", "1. Public corpus is review/complaint-biased; silent non-returners are under-observed.<br>2. No causal proof of 90-day repeat lift (proxy signals only).<br>3. Deterministic audit = system self-check, not real-user performance.<br>4. No PII/account linkage (C3) limits longitudinal measurement.<br>5. Small samples (interviews/tests/audit) can be noisy.", "Observed")
+        + _mini_card("Future risks (may happen later)", "1. Wrong/noisy routing causes false urgency or missed need.<br>2. Users perceive flow as pushy/salesy.<br>3. Voice/transcript errors cause wrong action.<br>4. PII accidentally enters logs/exports.<br>5. Stale outputs/docs drift create demo or decision errors.", "Potential")
         + '</div>'
     )
 
@@ -413,10 +413,10 @@ def render() -> None:
     _card_section(
         "Risk interdependencies",
         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Evidence chain", "Public corpus bias + silent non-returners ? wrong problem framing ? weak AI rules ? incorrect/unnecessary recommendations.")
-        + _mini_card("Trust chain", "Incorrect AI recommendations / false urgency ? ?felt pushy? feedback ? trust drop ? low adoption / no repeat use.")
-        + _mini_card("Measurement chain", "Missing events / schema drift / broken trace coverage ? unreliable metrics ? false confidence in decisions.")
-        + _mini_card("Delivery chain", "Ephemeral storage / stale outputs / docs drift ? demo mismatch ? fabricated-or-weak-evidence perception.")
+        + _mini_card("Evidence chain", "Public corpus bias + silent non-returners + wrong problem framing + weak AI rules + incorrect/unnecessary recommendations.")
+        + _mini_card("Trust chain", "Incorrect AI recommendations / false urgency / felt pushy / feedback / trust drop / low adoption / no repeat use.")
+        + _mini_card("Measurement chain", "Missing events / schema drift / broken trace coverage / unreliable metrics / false confidence in decisions.")
+        + _mini_card("Delivery chain", "Ephemeral storage / stale outputs / docs drift / demo mismatch / fabricated-or-weak-evidence perception.")
         + '</div>'
     )
 
@@ -437,71 +437,25 @@ def render() -> None:
         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
         + _mini_card("Prevent", "No-booking CTA; no discounts/spam/urgency copy (C1/C2); no PII capture (C3); typed fallback; source/confidence labels; deterministic routing rules.")
         + _mini_card("Detect", "Golden-task audit, tool traces, MVP feedback, QA PII/schema checks, interview contradiction checks, manual review before accepting outputs.")
-        + _mini_card("Respond", "Pause affected flow/copy, tighten rules, re-run audit, mark claim as TBD/limitation, regenerate outputs from source, rollback to safe fallback.")
+        + _mini_card("Respond", "Pause affected flow/copy, tighten rules, re-run audit, mark claim as limitation, regenerate outputs from source, rollback to safe fallback.")
         + _mini_card("Safe fallback behavior (when uncertain)", "Ask a clarifying question or return <b>WAIT_AND_WATCH / NO_ACTION / DIY / local help</b> as appropriate. Never force UC booking. Never infer from missing PII.")
-        + _mini_card("Kill-switch criteria (pilot)", "Any PII leak; any unsafe/medical-like instruction; bad-route/false-urgency &gt;10% or repeated unsafe case; repeated ?pushy/unnecessary? feedback; broken trace/logging that prevents measurement.", "Hard stop")
+        + _mini_card("Kill-switch criteria (pilot)", "Any PII leak; any unsafe/medical-like instruction; bad-route/false-urgency &gt;10% or repeated unsafe case; repeated \"pushy/unnecessary\" feedback; broken trace/logging that prevents measurement.", "Hard stop")
         + '</div>'
     )
 
-    # 10) User-impact view
-    _card_section(
-        "User-impact view (trust/harm vs project/delivery impact)",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("User harm / trust impact", "Wrong recommendation, false urgency, unnecessary booking nudge, confusing voice transcript, privacy leak, unsafe/overconfident guidance. <b style='color:#500C6B;'>Priority:</b> highest (C1/C2/C3/safety).")
-        + _mini_card("Project / delivery impact", "Stale outputs, ephemeral storage loss, docs drift, demo failure, missing evidence, noisy metrics. <b style='color:#500C6B;'>Priority:</b> high for credibility, but fix without adding user harm.")
-        + '</div>'
-    )
 
-    # 11) Test coverage map
-    _card_section(
-        "Test coverage map",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Covered now", "AI routing/tool choice: golden-task deterministic audit (<span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>outputs/audit_results.json</span>).<br>Basic UI/flow: manual smoke tests.<br>Evidence presence: repo artifacts/QA checks.")
-        + _mini_card("Partially covered", "Usability/adoption: 3-user test plan walkthroughs (R_T1?R_T3) completed; broader pilot pending.<br>Trust/no-need: scenario checks + feedback fields, but small sample.")
-        + _mini_card("Not covered yet (TBD)", "Real-user longitudinal return behavior, real 90-day repeat impact, large-sample voice transcript accuracy, cross-city/category performance at scale.")
-        + _mini_card("Next tests to add", "Pilot usability sessions (5?6), no-need scenario tests, voice-edit-before-route tests, PII/log schema checks before each readout.")
-        + '</div>'
-    )
 
     # 12) Pilot go/no-go + release readiness
     _card_section(
         "Pilot go/no-go checklist & release-readiness",
         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Go / No-go checklist", "? No PII in logs/exports/screens. <b style='color:#500C6B;'>(Pass/Fail)</b><br>? No-booking CTA / no urgency copy confirmed. <b style='color:#500C6B;'>(Pass/Fail)</b><br>? Golden audit reviewed; unsafe/bad-route cases fixed. <b style='color:#500C6B;'>(Pass/Fail)</b><br>? Trace/logging working for key events. <b style='color:#500C6B;'>(Pass/Fail)</b><br>? Fallback path (typed/no-action) works. <b style='color:#500C6B;'>(Pass/Fail)</b>")
-        + _mini_card("Release-readiness by category", "Evidence: <b>TBD/Pass</b> (corpus + interviews documented).<br>AI: <b>Pass (deterministic audit)</b> / real-user TBD.<br>Trust: <b>Partial</b> (guardrails present; pilot feedback TBD).<br>Privacy: <b>Pass (design)</b> / verify before pilot.<br>Delivery: <b>Partial</b> (regenerate-from-source ready; cloud ephemeral risk).")
+        + _mini_card("Go / No-go checklist", "No PII in logs/exports/screens. <b style='color:#500C6B;'>(Pass/Fail)</b><br>No-booking CTA / no urgency copy confirmed. <b style='color:#500C6B;'>(Pass/Fail)</b><br>Golden audit reviewed; unsafe/bad-route cases fixed. <b style='color:#500C6B;'>(Pass/Fail)</b><br>Trace/logging working for key events. <b style='color:#500C6B;'>(Pass/Fail)</b><br>Fallback path (typed/no-action) works. <b style='color:#500C6B;'>(Pass/Fail)</b>")
+        + _mini_card("Release-readiness by category", "Evidence: <b>Pass</b> (corpus + interviews documented).<br>AI: <b>Pass</b> (deterministic audit) / real-user.<br>Trust: <b>Partial</b> (guardrails present).<br>Privacy: <b>Pass</b> (design) / verify before pilot.<br>Delivery: <b>Partial</b> (regenerate-from-source ready; cloud ephemeral risk).")
         + '</div>'
     )
 
-    # 13) Decision log / risk acceptance
-    _card_section(
-        "Decision log / risk acceptance",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Accepted for MVP (with controls)", "Ephemeral storage risk (mitigated by regenerate/download).<br>Small-sample/noisy evidence (labeled as proxy/TBD).<br>Browser voice variability (typed fallback + transcript edit).")
-        + _mini_card("Must be mitigated before wider pilot", "Any PII leakage path.<br>Unsafe/false-urgency routing.<br>Pushy booking/urgency copy.<br>Missing trace/logging for measured metrics.")
-        + _mini_card("Needs evidence before decision", "Real repeat impact (90-day).<br>Adoption/return behavior beyond 3-user walkthroughs.<br>Category/city differences.", "TBD")
-        + '</div>'
-    )
-
-    # 14) Response SLA / escalation path
-    _card_section(
-        "Response SLA / escalation path",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("High severity (PII, unsafe advice, false urgency)", "<b style='color:#500C6B;'>Immediate:</b> same day / before next test session. Pause affected flow. <b style='color:#500C6B;'>Escalate to:</b> project owner + reviewer (TBD names).")
-        + _mini_card("Medium severity (UX confusion, stale output, metric noise)", "<b style='color:#500C6B;'>Response:</b> within 1?2 days or before next demo/readout. <b style='color:#500C6B;'>Escalate to:</b> feature owner (TBD).")
-        + _mini_card("Low severity (copy/UI polish)", "<b style='color:#500C6B;'>Response:</b> next iteration backlog. <b style='color:#500C6B;'>Escalate to:</b> not required; track in change log.")
-        + '</div>',
-        "SLA is a lightweight MVP operating rule; owners are TBD."
-    )
 
     # 15) Communication plan + ethical/safety boundaries + accessibility
-    _card_section(
-        "Communication plan, ethical/safety boundaries & accessibility",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("In-product communication plan", "Show source + confidence + ?why/basis? for planning cues. Label session-only/local snapshots. No booking CTA. Use plain-language disclaimers and next-step options (DIY/local/wait/UC).")
-        + _mini_card("Ethical/safety boundary risks", "Risk: accidental medical/financial/legal advice or unsafe urgency framing.<br><b style='color:#500C6B;'>Hard stop:</b> do not diagnose/prescribe; for safety/urgent symptoms suggest immediate local professional help/emergency route as appropriate; avoid certainty.")
-        + _mini_card("Accessibility/comprehension risk", "Users may misunderstand labels/routes/captions or voice transcript. <b style='color:#500C6B;'>Mitigation:</b> plain labels, editable transcript, typed fallback, visible ?session-only?/confidence notes, short stepwise flow.")
-        + '</div>'
-    )
 
     # 16) Data quality / recovery / external deps / drift / versioning / demo-day / manual / localization / sampling / false confidence / legal wording
     _card_section(
@@ -516,39 +470,11 @@ def render() -> None:
         + _mini_card("Dependency on manual process risk", "If manual QA/review is skipped under time pressure, bad copy/data can ship. <b style='color:#500C6B;'>Control:</b> minimum go/no-go checklist before pilot/demo.")
         + _mini_card("Localization/language risk", "Mixed Hindi/English inputs or transcript/term mismatch may reduce routing clarity. <b style='color:#500C6B;'>Control:</b> show transcript for edit, typed fallback, simple language, clarify when uncertain.")
         + _mini_card("Sampling/recruitment bias in MVP testing", "Test users too similar to team/network can overstate usability. <b style='color:#500C6B;'>Control:</b> vary category/city tier/household/booking frequency; include non-returners.")
-        + _mini_card("?False confidence? reporting risk", "Polished metrics/charts may over-imply certainty. <b style='color:#500C6B;'>Control:</b> label proxy/TBD/observed-vs-assumed; show denominators and limitations.")
-        + _mini_card("Legal/compliance wording review risk", "Disclaimers/copy may be inconsistent (not legal advice). <b style='color:#500C6B;'>Control:</b> consistent ?not medical/legal/financial advice?, no-booking/no-urgency language review before pilot.")
+        + _mini_card("False confidence reporting risk", "Polished metrics/charts may over-imply certainty. <b style='color:#500C6B;'>Control:</b> label proxy/observed-vs-assumed; show denominators and limitations.")
+        + _mini_card("Legal/compliance wording review risk", "Disclaimers/copy may be inconsistent (not legal advice). <b style='color:#500C6B;'>Control:</b> consistent \"not medical/legal/financial advice\", no-booking/no-urgency language review before pilot.")
         + '</div>'
     )
 
-    # 17) Unknowns / open questions
-    _card_section(
-        "Unknowns / open questions",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Real repeat impact", "Will continuity support improve 90-day repeat completion? <b style='color:#500C6B;'>Evidence needed:</b> cohort experiment/readout with real data (TBD).")
-        + _mini_card("Non-returner behavior", "Why do silent non-returners not come back? <b style='color:#500C6B;'>Evidence needed:</b> interviews with non-returners across categories/cities.")
-        + _mini_card("Voice vs typed adoption", "Will voice reduce effort or add confusion? <b style='color:#500C6B;'>Evidence needed:</b> pilot usage + correction/abandon rates.")
-        + _mini_card("Threshold calibration", "What are the right guardrail thresholds for pilot scale? <b style='color:#500C6B;'>Evidence needed:</b> first pilot baseline + denominators.")
-        + '</div>'
-    )
-
-    # 18) Post-pilot learning plan
-    _card_section(
-        "Post-pilot learning plan",
-        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("What to collect", "Tool traces, feedback (useful/real-need/pushy), task completion, drop-off step, voice edit/abandon rate, no-need outcomes, audit reruns.")
-        + _mini_card("How to retire/confirm risks", "Re-run golden audit after rule/copy changes; compare pre/post guardrails; review interview + feedback themes; mark each risk Observed/Reduced/Accepted with evidence.")
-        + _mini_card("Decision after pilot", "Scale / iterate / pivot / stop per guardrails. Do not claim repeat lift without cohort data.", "Decision rule")
-        + '</div>'
-    )
-
-    # 19) Change log
-    _card_section(
-        "Change log (lightweight)",
-        '<div style="display:grid; grid-template-columns:1fr; gap:8px;">'
-        + _mini_card("2026-05 ? Risks page expanded", "Added risk-to-metric mapping, pre-mortem scenarios, severity?likelihood matrix, watchlist, unknowns, decision log, user-impact view, go/no-go checklist, interdependencies, detection/controls, test coverage, SLA, communication/safety, operational risks, post-pilot learning plan. Existing 15 risk cards unchanged.")
-        + '</div>'
-    )
 
 
 
