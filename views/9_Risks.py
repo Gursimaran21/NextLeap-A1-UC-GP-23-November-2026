@@ -29,111 +29,111 @@ def _header_html() -> str:
 
 
 def _risk_table() -> pd.DataFrame:
-    """Risk register from docs/ProblemStatement.txt R8 and PRD section 12."""
+    """Risk register grounded to project constraints (C1-C10), D2-D5, and MVP artifacts."""
     return pd.DataFrame([
         {
-            "risk": "Public corpus bias over-represents complaints",
+            "risk": "Public corpus bias over-represents complaints (T8-heavy signal)",
             "likelihood": "High", "severity": "High", "impact": "High",
-            "mitigation": "Bias report, continuity-vs-experience split, interview validation.",
-            "early_warning": "T8 dominates despite interview contradiction.",
+            "mitigation": "Use bias report + continuity-vs-experience split (T6/T7/T8), keep source links/access dates, and validate with 5?6 interviews (C6).",
+            "early_warning": "T8/complaint themes dominate while interviews show continuity/planning blockers (D2/D3).",
             "label": "Evidence", "color": "#E08A00",
         },
         {
-            "risk": "Silent non-returners absent from public data",
+            "risk": "Silent non-returners are missing from public data",
             "likelihood": "High", "severity": "High", "impact": "High",
-            "mitigation": "State limitation explicitly; recruit non-returners in interviews.",
-            "early_warning": "Findings rely only on people who posted reviews.",
+            "mitigation": "State limitation explicitly; recruit both returners and non-returners within 90 days (C6) across multiple categories.",
+            "early_warning": "Findings rely mostly on public posts/reviews and too few no-repeat interview cases.",
             "label": "Evidence", "color": "#E08A00",
         },
         {
-            "risk": "Fabricated or weak evidence",
+            "risk": "Fabricated or weak evidence slips into deliverables",
             "likelihood": "Medium", "severity": "High", "impact": "High",
-            "mitigation": "No-fabrication rule; TODO placeholders; QA blockers; no invented labels or quotes.",
-            "early_warning": "Missing labels, interviews, or tests near deadline.",
+            "mitigation": "No-fabrication rule; use public-source log (C3), hand-labelled golden set, QA checks, and mark unknowns as TBD.",
+            "early_warning": "Unsourced claims, missing labels/tests, or placeholder/TBD content presented as measured fact.",
             "label": "Integrity", "color": "#B00020",
         },
         {
-            "risk": "Incorrect or unnecessary AI recommendations",
+            "risk": "Incorrect or unnecessary AI route/recommendation",
             "likelihood": "Medium", "severity": "High", "impact": "High",
-            "mitigation": "Golden-set evaluation, tool-choice checks, confidence thresholds, no-action routes.",
-            "early_warning": "High UC_CATEGORY rate on vague or low-confidence inputs.",
+            "mitigation": "Deterministic routing, golden-task audit, tool-choice checks, no-action routes, and confidence/clarifying-question fallback.",
+            "early_warning": "UC route shown for vague/no-need cases; audit mismatch or false-urgency rises.",
             "label": "AI quality", "color": "#B00020",
         },
         {
-            "risk": "Incomplete or outdated public information",
+            "risk": "Incomplete, stale, or misread public information",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Show source links and access dates; label confidence; use non-UC-specific reference facts.",
-            "early_warning": "Unsourced or stale planning-card content.",
+            "mitigation": "Use only permitted public sources (C3); show source links/access dates; keep planning cues non-UC-specific and confidence-labelled.",
+            "early_warning": "Unsourced/stale reference content or users treating a planning cue as a confirmed service requirement.",
             "label": "Evidence", "color": "#E08A00",
         },
         {
-            "risk": "MVP nudges unnecessary bookings",
+            "risk": "MVP nudges unnecessary bookings (violates C1/C2 intent)",
             "likelihood": "Medium", "severity": "High", "impact": "High",
-            "mitigation": "DIY/local/wait routes, anti-nudge metrics, no booking CTA, no-action recognition.",
-            "early_warning": "Rising booking-intent language in tool traces or low 'matched real need' feedback.",
+            "mitigation": "No discounts/spam/urgency (C1), no booking/account actions (C2), non-UC routes (DIY/local/wait/immediate-help), and anti-nudge guardrails.",
+            "early_warning": "Booking-intent CTA/copy appears, UC is recommended by default, or feedback says 'pushy/not needed'.",
             "label": "Trust", "color": "#E08A00",
         },
         {
-            "risk": "Low adoption or poor user experience",
+            "risk": "Low adoption or poor user experience in the 4-step flow",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Keep flow short; task-based testing with >=3 users; iterate on observed friction.",
-            "early_warning": "Users abandon before step 3; low calendar/reflection completion.",
+            "mitigation": "Keep flow short (calendar ? decision ? routine check ? reflection); run 5?6 task-based tests (MVP test script) and iterate on friction.",
+            "early_warning": "Users drop before Step 3/4, skip save/check actions, or report confusion in decision support.",
             "label": "Adoption", "color": "#2C6EAA",
         },
         {
-            "risk": "Over-reliance on AI",
+            "risk": "Over-reliance on AI over evidence/manual review",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Deterministic fallback, transparent rationale, human-labelled validation, review before accepting outputs.",
-            "early_warning": "Team accepts AI output without checking evidence.",
+            "mitigation": "Deterministic fallback, transparent rationale/basis, human-labelled golden set, and QA/manual review before accepting outputs.",
+            "early_warning": "AI output accepted without checking source, trace, or interview evidence.",
             "label": "Process", "color": "#2C6EAA",
         },
         {
-            "risk": "PII leakage in corpus, interviews, or logs",
+            "risk": "PII leakage in corpus, interviews, logs, or exports (C3/C7)",
             "likelihood": "Low", "severity": "High", "impact": "High",
-            "mitigation": "PII redaction, schema validation, QA scan, no documents collected.",
-            "early_warning": "QA PII scan hits; free text contains phone/address.",
+            "mitigation": "No PII collection (C7), PII redaction/schema validation, QA scan, and anonymous IDs (R01?R06) only.",
+            "early_warning": "Phone/address/email/invoice/screenshot fields appear in data, logs, exports, or feedback.",
             "label": "Privacy", "color": "#B00020",
         },
         {
-            "risk": "Streamlit Cloud ephemeral storage",
+            "risk": "Streamlit Cloud ephemeral storage loses local artifacts",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "In-memory downloads; regenerate from source; commit final deliverables.",
-            "early_warning": "Generated files missing after redeploy.",
+            "mitigation": "Use in-memory downloads, regenerate from source scripts/data, and commit final deliverables/outputs needed for demo.",
+            "early_warning": "Generated files disappear after redeploy/restart or demo uses stale/missing outputs.",
             "label": "Delivery", "color": "#2C6EAA",
         },
         {
-            "risk": "Category or city behaviour differences invalidate segment",
+            "risk": "Category/city/household differences weaken the target segment",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Vary category, city tier, household type, and booking frequency in interviews.",
-            "early_warning": "One category or one city dominates all findings.",
+            "mitigation": "Vary category, city tier, household type, and booking frequency in interviews (C6); keep claims scoped to observed segments.",
+            "early_warning": "Evidence comes from one category/city only or contradictions appear across segments.",
             "label": "Segment", "color": "#2C6EAA",
         },
         {
-            "risk": "Browser voice transcript misrecognises a need",
+            "risk": "Browser voice transcript misrecognises the need",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Show the transcript for editing; typing always works; never route only from raw voice.",
-            "early_warning": "Users correct or abandon voice input before reaching a route.",
+            "mitigation": "Show transcript for edit before use, keep typing available, and never route from raw voice without confirmation.",
+            "early_warning": "Users frequently correct voice input, abandon after misrecognition, or wrong route is selected.",
             "label": "Implementation", "color": "#2C6EAA",
         },
         {
-            "risk": "Local snapshots or exports are mistaken for saved records",
+            "risk": "Local snapshots/exports are mistaken for saved account records",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Label artifacts 'for the session'; no upload; clear XLSX/CSV/PDF download messages.",
-            "early_warning": "Users expect a snapshot to survive a refresh or appear in an account.",
+            "mitigation": "Label artifacts as session-only/local export; no upload/account linkage (C2/C3); clear XLSX/CSV/PDF download messages.",
+            "early_warning": "Users expect saved history after refresh/login or ask where data is stored.",
             "label": "Implementation", "color": "#2C6EAA",
         },
         {
-            "risk": "Instant grounded summaries imply external validation",
+            "risk": "Grounded planning cues are mistaken for external validation",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Show why, basis, source and confidence; keep safety and routing local; no LLM dependency claim.",
-            "early_warning": "Users treat a planning cue as a confirmed service requirement.",
+            "mitigation": "Show why/basis/source/confidence, keep routing deterministic/local, and avoid claims of confirmed service need or LLM-backed diagnosis.",
+            "early_warning": "Users treat a cue as a confirmed UC requirement or ask for certainty the system cannot support.",
             "label": "AI quality", "color": "#B00020",
         },
         {
             "risk": "Completed state feels like a forced redirect or booking push",
             "likelihood": "Low", "severity": "High", "impact": "High",
-            "mitigation": "Keep Completed explicit with Back to Step 1; no automatic redirect and no booking CTA.",
-            "early_warning": "Users report being pushed to another step or to a service action.",
+            "mitigation": "Keep Step 4 as explicit Completed state with Back to Step 1 only; no auto-redirect, no booking CTA, no account action (C2).",
+            "early_warning": "Users report being pushed to book/continue or expect automatic next action after completion.",
             "label": "Trust", "color": "#E08A00",
         },
     ])
@@ -342,12 +342,12 @@ def render() -> None:
   <div style="display:flex;align-items:center;font-size:0.78rem;font-weight:700;color:#500C6B;">Medium likelihood</div>
   <div style="background:#FAF6FC;border:1px solid #EFE3F3;border-radius:8px;padding:12px;min-height:72px;color:#6B7280;font-size:0.8rem;line-height:1.5;">No current mapped risk</div>
   <div style="background:#FFF7E6;border:1px solid #F3E2B8;border-radius:8px;padding:12px;min-height:72px;color:#7A4A00;font-size:0.8rem;line-height:1.5;">Outdated info; Low adoption; Over-reliance on AI; Ephemeral storage; Category/city differences; Voice misrecognition; Snapshot/export confusion</div>
-  <div style="background:#FBE9EE;border:1px solid #F2C9D3;border-radius:8px;padding:12px;min-height:72px;color:#7A1F2B;font-size:0.8rem;line-height:1.5;">Fabricated/weak evidence; Incorrect AI recommendations; MVP nudges unnecessary bookings; Grounded summaries imply validation</div>
+  <div style="background:#FBE9EE;border:1px solid #F2C9D3;border-radius:8px;padding:12px;min-height:72px;color:#7A1F2B;font-size:0.8rem;line-height:1.5;">Fabricated/weak evidence; Incorrect/unnecessary AI route; MVP nudges unnecessary bookings (C1/C2); Grounded planning cues mistaken for validation</div>
 
   <div style="display:flex;align-items:center;font-size:0.78rem;font-weight:700;color:#500C6B;">Low likelihood</div>
   <div style="background:#FAF6FC;border:1px solid #EFE3F3;border-radius:8px;padding:12px;min-height:72px;color:#6B7280;font-size:0.8rem;line-height:1.5;">No current mapped risk</div>
   <div style="background:#FAF6FC;border:1px solid #EFE3F3;border-radius:8px;padding:12px;min-height:72px;color:#6B7280;font-size:0.8rem;line-height:1.5;">No current mapped risk</div>
-  <div style="background:#FFF7E6;border:1px solid #F3E2B8;border-radius:8px;padding:12px;min-height:72px;color:#7A4A00;font-size:0.8rem;line-height:1.5;">PII leakage; Completed state feels like forced redirect/push</div>
+  <div style="background:#FFF7E6;border:1px solid #F3E2B8;border-radius:8px;padding:12px;min-height:72px;color:#7A4A00;font-size:0.8rem;line-height:1.5;">PII leakage (C3/C7); Completed state feels like forced redirect/push (C2)</div>
 </div>
 <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:0.75rem; color:#3B4C57;">
   <span><span style="display:inline-block;width:10px;height:10px;background:#FBE9EE;border:1px solid #F2C9D3;border-radius:2px;margin-right:6px;"></span>Priority watch</span>
@@ -382,13 +382,20 @@ def render() -> None:
 
     # 6) Confidence/evidence strength per risk
     conf_rows = [
-        ("Public corpus bias over-represents complaints","Observed"),("Silent non-returners absent from public data","Observed"),
-        ("Fabricated or weak evidence","Assumed"),("Incorrect or unnecessary AI recommendations","Observed"),
-        ("Incomplete or outdated public information","Assumed"),("MVP nudges unnecessary bookings","Assumed"),
-        ("Low adoption or poor user experience","Assumed"),("Over-reliance on AI","Assumed"),
-        ("PII leakage in corpus, interviews, or logs","Assumed"),("Streamlit Cloud ephemeral storage","Observed"),
-        ("Category or city behaviour differences invalidate segment","Assumed"),("Browser voice transcript misrecognises a need","Assumed"),
-        ("Local snapshots or exports are mistaken for saved records","Assumed"),("Instant grounded summaries imply external validation","Assumed"),
+        ("Public corpus bias over-represents complaints (T8-heavy signal)","Observed"),
+        ("Silent non-returners are missing from public data","Observed"),
+        ("Fabricated or weak evidence slips into deliverables","Assumed"),
+        ("Incorrect or unnecessary AI route/recommendation","Observed"),
+        ("Incomplete, stale, or misread public information","Assumed"),
+        ("MVP nudges unnecessary bookings (violates C1/C2 intent)","Assumed"),
+        ("Low adoption or poor user experience in the 4-step flow","Assumed"),
+        ("Over-reliance on AI over evidence/manual review","Assumed"),
+        ("PII leakage in corpus, interviews, logs, or exports (C3/C7)","Assumed"),
+        ("Streamlit Cloud ephemeral storage loses local artifacts","Observed"),
+        ("Category/city/household differences weaken the target segment","Assumed"),
+        ("Browser voice transcript misrecognises the need","Assumed"),
+        ("Local snapshots/exports are mistaken for saved account records","Assumed"),
+        ("Grounded planning cues are mistaken for external validation","Assumed"),
         ("Completed state feels like a forced redirect or booking push","Assumed"),
     ]
     conf_cards = []
