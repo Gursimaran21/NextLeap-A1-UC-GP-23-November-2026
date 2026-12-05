@@ -1137,7 +1137,7 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                   <span class="dq-dot" style="background:#500C6B;"></span>
                   Guided care plan
                 </span>
-                <span class="dq-meta"><strong>Confidence:</strong> {confidence:.2f} &nbsp;\u00b7&nbsp; <strong>Timing:</strong> {timing}</span>
+                <span class="dq-meta"><strong>Confidence:</strong> {confidence:.2f} &nbsp;&nbsp; <strong>Timing:</strong> {timing}</span>
               </div>
               <div class="dq-panel">
                 <div class="dq-kicker">What the plan shows</div>
