@@ -612,32 +612,16 @@ def render() -> None:
     st.subheader("Metric-to-90-day-repeat hypothesis map")
     st.markdown(
         """
-        | Leading indicator | D2-D5 link | How it is expected to influence 90-day repeat | Confidence | Evidence status |
-        |---|---|---|---|---|
-        | Calendar engagement rate | D2 Need recognition | Better planning makes upcoming needs visible earlier | Medium | Hypothesis (TBD with pilot data) |
-        | Need Decider resolution rate | D4/D5 Consideration/Confidence | Clearer route reduces hesitation and drop-off | Medium | Hypothesis |
-        | Reflection checklist download rate | D2/D3 | Post-service reflection creates next-cycle intent | Low-Med | Hypothesis |
-        | Guided-intake check completion | D2/D3 | Quick check creates a tailored plan users can return to | Low-Med | Hypothesis |
-        | Continuity-loop reuse rate | D3 Mental availability | Reminder/cue brings user back at the right moment | Medium | Hypothesis |
-        | Local export use | D3/D5 | Saved artifact increases trust and revisit utility | Low | Hypothesis |
-        | Quick prompt / voice opt-in rate | D4/D5 | Lower effort entry improves completion and clarity | Low | Hypothesis |
-        | No-need respect rate (guardrail) | D5 Trust | Respecting no-action preserves trust needed for repeat | Medium | Hypothesis |
-        """
-    )
-
-    st.subheader("Experiment/readout template")
-    st.markdown(
-        """
-        | Field | Template |
-        |---|---|
-        | Hypothesis | If we [change], then [metric] will improve because [reason]. |
-        | Primary metric | One primary metric (e.g., Need Decider resolution rate). |
-        | Guardrails | No-need respect, false-urgency/bad-route, trust/usefulness. |
-        | Sample size | TBD (minimum N per variant/cohort before readout). |
-        | Duration | TBD (e.g., 2-4 weeks or until minimum sample). |
-        | Segments | New vs repeat, category, city tier, device, voice vs typed. |
-        | Decision rule | Ship / Iterate / Stop based on primary metric + guardrails. |
-        | Owner / date | TBD |
+        | Leading indicator | D2-D5 link | How it is expected to influence 90-day repeat | Confidence |
+        |---|---|---|---|
+        | Calendar engagement rate | D2 Need recognition | Better planning makes upcoming needs visible earlier | Medium |
+        | Need Decider resolution rate | D4/D5 Consideration/Confidence | Clearer route reduces hesitation and drop-off | Medium |
+        | Reflection checklist download rate | D2/D3 | Post-service reflection creates next-cycle intent | Low-Med |
+        | Guided-intake check completion | D2/D3 | Quick check creates a tailored plan users can return to | Low-Med |
+        | Continuity-loop reuse rate | D3 Mental availability | Reminder/cue brings user back at the right moment | Medium |
+        | Local export use | D3/D5 | Saved artifact increases trust and revisit utility | Low |
+        | Quick prompt / voice opt-in rate | D4/D5 | Lower effort entry improves completion and clarity | Low |
+        | No-need respect rate (guardrail) | D5 Trust | Respecting no-action preserves trust needed for repeat | Medium |
         """
     )
 
