@@ -289,55 +289,6 @@ def render() -> None:
     xlsx_bytes = xlsx_buf.getvalue()
     csv_bytes = metrics_df.to_csv(index=False).encode("utf-8-sig")
 
-    st.markdown(
-        """
-        <style>
-        div.st-key-download_metric_ladder_xlsx button,
-        div.st-key-download_metric_ladder_csv button {
-            background-color: #500C6B !important;
-            color: #FFFFFF !important;
-            border: 1px solid #500C6B !important;
-        }
-        div.st-key-download_metric_ladder_xlsx button:hover,
-        div.st-key-download_metric_ladder_csv button:hover {
-            background-color: #6A2A84 !important;
-            color: #FFFFFF !important;
-            border: 1px solid #6A2A84 !important;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-    @st.fragment
-    def _metric_ladder_downloads():
-        d1, d2, _ = st.columns([2, 2, 4], gap="small")
-        with d1:
-            xlsx_clicked = st.download_button(
-                "Download Metric ladder details (XLSX)",
-                data=xlsx_bytes,
-                file_name="metric_ladder_details.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                key="download_metric_ladder_xlsx",
-                use_container_width=True,
-            )
-        with d2:
-            csv_clicked = st.download_button(
-                "Download Metric ladder details (CSV)",
-                data=csv_bytes,
-                file_name="metric_ladder_details.csv",
-                mime="text/csv",
-                key="download_metric_ladder_csv",
-                use_container_width=True,
-            )
-        msg_col, _ = st.columns([2, 6])
-        with msg_col:
-            if xlsx_clicked:
-                st.success("Metric ladder details (XLSX) is downloaded.")
-            if csv_clicked:
-                st.success("Metric ladder details (CSV) is downloaded.")
-
-    _metric_ladder_downloads()
-
     st.markdown('<h3 style="color:#500C6B;">AI performance metrics</h3>', unsafe_allow_html=True)
     st.caption(
         "Golden-set agreement is measured on the canonical public-corpus run. Tool-choice figures come from a "
