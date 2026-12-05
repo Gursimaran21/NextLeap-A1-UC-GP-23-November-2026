@@ -546,7 +546,7 @@ def render() -> None:
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Leading indicators up, guardrails stable</span></div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">What to look for:</b> Planning/decision support used without pushing.</div>
-              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Continue pilot; prepare experiment design (TBD).</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Continue pilot; prepare experiment design.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">High usage but low trust/usefulness</span></div>
@@ -645,21 +645,21 @@ def render() -> None:
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
               <div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:6px;">Non-UC route rate</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">How to measure:</b> <span style="background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;">(DIY + local + wait/watch + immediate-help routes) / total routed recommendations</span></div>
-              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal (TBD):</b> Meaningful share of non-UC routes when appropriate</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal:</b> Meaningful share of non-UC routes when appropriate</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Warning signal:</b> Near-100% UC routing; UC pushed for no-need/DIY/safety cases</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action if breached:</b> Review routing rules/copy; add no-action/DIY/safety checks</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
               <div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:6px;">No-need rate</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">How to measure:</b> <span style="background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;">sessions where appropriate outcome is no action/wait / total assessed sessions</span></div>
-              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal (TBD):</b> No-need is surfaced honestly (not suppressed)</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal:</b> No-need is surfaced honestly (not suppressed)</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Warning signal:</b> Zero no-need outcomes or frequent unnecessary actions</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action if breached:</b> Tighten no-need handling, prompts, and audit cases</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
               <div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:6px;">2-week "did I actually need it?" follow-up</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">How to measure:</b> Opt-in response: "needed" / "not needed" / "unsure" (no booking prompt)</div>
-              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal (TBD):</b> Low false-positive rate; users feel respected</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal:</b> Low false-positive rate; users feel respected</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Warning signal:</b> High "not needed" or "felt pushy" feedback</div>
               <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action if breached:</b> Pause nudges, revise trigger logic, review trust impact</div>
             </div>
