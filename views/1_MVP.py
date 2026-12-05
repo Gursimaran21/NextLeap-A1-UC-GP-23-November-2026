@@ -1029,7 +1029,7 @@ def _render_plan_details(
         )
         with st.container(key=hint_key):
             st.markdown(
-                '<p style="color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">Generate a short summary grounded only in the items above.</p>',
+                '<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">Generate a short summary grounded only in the items above.</p>',
                 unsafe_allow_html=True,
             )
     _vertical_space()
@@ -1106,8 +1106,14 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
             .stTabs [data-testid="stMarkdownContainer"] p, 
             .stTabs [data-testid="stMarkdownContainer"] li,
             .stTabs [data-testid="stMarkdownContainer"] span,
-            .stTabs [data-testid="stMarkdownContainer"] strong { color:#500C6B !important; }
-            .stTabs .stCaption, .stTabs [data-testid="stCaptionContainer"] { color:#500C6B !important; }
+            .stTabs [data-testid="stMarkdownContainer"] strong { color:#500C6B; }
+            .stTabs .stCaption, .stTabs [data-testid="stCaptionContainer"] { color:#500C6B; }
+            .stTabs [data-testid="stMarkdownContainer"] p[style*="52606A"],
+            .stTabs [data-testid="stMarkdownContainer"] span[style*="52606A"],
+            .stTabs [data-testid="stMarkdownContainer"] li[style*="52606A"] {
+                color:#52606A !important;
+                -webkit-text-fill-color:#52606A !important;
+            }
             /* Primary buttons white text */
             button[kind="primary"] { color: white !important; }
             button[kind="primary"] p, button[kind="primary"] span, button[kind="primary"] div { color: white !important; }
@@ -1165,7 +1171,7 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
             with review_col:
                 st.markdown("**Review around this time**")
                 if care.get("review"):
-                    for item in care["review"]:
+                    for idx, item in enumerate(care["review"]):
                         badge = insta_talk.coverage_badge(
                             item.get("match_strength", ""), item.get("freshness", ""), item.get("source_url", "")
                         )
@@ -1174,9 +1180,28 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                             f"{_coverage_html(badge)}",
                             unsafe_allow_html=True,
                         )
-                        st.caption(f"{badge['note']} · {item.get('basis', 'Public timing guidance')}")
+                        _bn_key = f"badge_note_{idx}"
+                        st.markdown(
+                            f"""
+                            <style>
+                            .stTabs [class*="st-key-{_bn_key}"] [data-testid="stMarkdownContainer"] p,
+                            .stTabs [class*="st-key-{_bn_key}"] [data-testid="stMarkdownContainer"] span,
+                            .stTabs [class*="st-key-{_bn_key}"] [data-testid="stCaptionContainer"] *,
+                            .stTabs [class*="st-key-{_bn_key}"] * {{
+                                color:#52606A !important;
+                                -webkit-text-fill-color:#52606A !important;
+                            }}
+                            </style>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+                        with st.container(key=_bn_key):
+                            st.markdown(
+                                f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.25rem 0;">{badge["note"]} &middot; {item.get("basis", "Public timing guidance")}</p>',
+                                unsafe_allow_html=True,
+                            )
                 else:
-                    st.caption("Use your own notes; no public timing cue is available.")
+                    st.markdown('<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.25rem 0;">Use your own notes; no public timing cue is available.</p>', unsafe_allow_html=True)
             note_key = "review_windows_note_care_plan"
             st.markdown(
                 f"""
@@ -1184,6 +1209,7 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 .stTabs [class*="st-key-{note_key}"] [data-testid="stMarkdownContainer"] p,
                 [class*="st-key-{note_key}"] [data-testid="stMarkdownContainer"] p {{
                     color:#52606A !important;
+                    -webkit-text-fill-color:#52606A !important;
                 }}
                 </style>
                 """,
@@ -1191,7 +1217,7 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
             )
             with st.container(key=note_key):
                 st.markdown(
-                    '<p style="color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">'
+                    '<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">'
                     'Review windows are prompts to check your own situation, not service requirements.</p>',
                     unsafe_allow_html=True,
                 )
@@ -1293,7 +1319,7 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                     st.success("Next-cycle care plan (PDF) is downloaded.")
         with care_tabs[1]:
             if care.get("need_cues"):
-                for cue in care["need_cues"]:
+                for _ci, cue in enumerate(care["need_cues"]):
                     badge = insta_talk.coverage_badge(
                         cue.get("match_strength", care.get("match_strength", "")),
                         cue.get("freshness", care.get("freshness", "")),
@@ -1304,25 +1330,89 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                         f"(confidence {float(cue['confidence']):.2f}) {_coverage_html(badge)}",
                         unsafe_allow_html=True,
                     )
-                    st.caption(f"{badge['note']} · {cue.get('basis', 'Public guidance')}")
+                    _cue_note_key = f"need_cue_note_{_ci}"
+                    st.markdown(
+                        f"""
+                        <style>
+                        .stTabs [class*="st-key-{_cue_note_key}"] [data-testid="stMarkdownContainer"] p,
+                        .stTabs [class*="st-key-{_cue_note_key}"] * {{
+                            color:#52606A !important;
+                            -webkit-text-fill-color:#52606A !important;
+                        }}
+                        </style>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    with st.container(key=_cue_note_key):
+                        st.markdown(
+                            f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.25rem 0;">{badge["note"]} &middot; {cue.get("basis", "Public guidance")}</p>',
+                            unsafe_allow_html=True,
+                        )
             else:
-                st.caption("No public cue is available for this service. Use your own notes.")
+                st.markdown(
+                    '<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.25rem 0;">No public cue is available for this service. Use your own notes.</p>',
+                    unsafe_allow_html=True,
+                )
         with care_tabs[2]:
             for category in care.get("adjacent_categories", []):
                 row = next((x for x in mvp.category_guide() if x["category"] == category), {})
-                st.markdown(f"**{category}**")
-                st.caption(f"Covers: {row.get('covers', 'Public guidance')}")
-                st.caption(f"Consider when: {row.get('consider_when', 'Your own observation')}")
-            st.caption("Category information only. No provider names or availability are shown.")
+                _ck = f"care_cat_{category}".replace(" ", "_").replace("/", "_")
+                st.markdown(
+                    f"""
+                    <style>
+                    .stTabs [class*="st-key-{_ck}"] [data-testid="stMarkdownContainer"] p,
+                    [class*="st-key-{_ck}"] [data-testid="stMarkdownContainer"] p {{ color:#52606A !important; }}
+                    </style>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                with st.container(key=_ck):
+                    st.markdown(f"**{category}**")
+                    st.markdown(f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.15rem 0;">Covers: {row.get("covers", "Public guidance")}</p>', unsafe_allow_html=True)
+                    st.markdown(f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.25rem 0;">Consider when: {row.get("consider_when", "Your own observation")}</p>', unsafe_allow_html=True)
+            _ck2 = "care_cat_note"
+            st.markdown(
+                f"""
+                <style>
+                .stTabs [class*="st-key-{_ck2}"] [data-testid="stMarkdownContainer"] p,
+                [class*="st-key-{_ck2}"] [data-testid="stMarkdownContainer"] p {{ color:#52606A !important; }}
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+            with st.container(key=_ck2):
+                st.markdown('<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0.25rem 0 0 0;">Category information only. No provider names or availability are shown.</p>', unsafe_allow_html=True)
         with care_tabs[3]:
             for question in care.get("decision_questions", []):
                 st.markdown(f"- {question}")
         with care_tabs[4]:
             for item in care.get("route_guide", []):
-                st.markdown(f"**{item['route']}**")
-                st.caption(f"Fits: {item['fits']}")
-                st.caption(f"Caution: {item['caution']}")
-            st.caption("Decide what fits you. Nothing here contacts anyone.")
+                _rk = f"care_route_{item['route']}".replace(" ", "_").replace("/", "_")
+                st.markdown(
+                    f"""
+                    <style>
+                    .stTabs [class*="st-key-{_rk}"] [data-testid="stMarkdownContainer"] p,
+                    [class*="st-key-{_rk}"] [data-testid="stMarkdownContainer"] p {{ color:#52606A !important; }}
+                    </style>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                with st.container(key=_rk):
+                    st.markdown(f"**{item['route']}**")
+                    st.markdown(f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.15rem 0;">Fits: {item["fits"]}</p>', unsafe_allow_html=True)
+                    st.markdown(f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0 0 0.25rem 0;">Caution: {item["caution"]}</p>', unsafe_allow_html=True)
+            _rk2 = "care_route_note"
+            st.markdown(
+                f"""
+                <style>
+                .stTabs [class*="st-key-{_rk2}"] [data-testid="stMarkdownContainer"] p,
+                [class*="st-key-{_rk2}"] [data-testid="stMarkdownContainer"] p {{ color:#52606A !important; }}
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+            with st.container(key=_rk2):
+                st.markdown('<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:13px;line-height:1.5;margin:0.25rem 0 0 0;">Decide what fits you. Nothing here contacts anyone.</p>', unsafe_allow_html=True)
         with care_tabs[5]:
             st.markdown(_tinted_note(care.get("why", "")), unsafe_allow_html=True)
             _vertical_space()
@@ -1331,14 +1421,46 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 f"**Confidence:** {float(care.get('confidence', 0)):.2f} "
                 f"({parts.get('label', 'not scored')})"
             )
-            st.caption(
-                f"Source class: {parts.get('source_class', care.get('source_class', 'not recorded'))} · "
-                f"Freshness: {parts.get('freshness', 'not recorded')} · "
-                f"Match: {parts.get('match_strength', 'not recorded')}"
+            st.markdown(
+                """
+                <style>
+                .stTabs [class*="st-key-care_source_meta"] [data-testid="stMarkdownContainer"] p,
+                [class*="st-key-care_source_meta"] [data-testid="stMarkdownContainer"] p {
+                    color:#52606A !important;
+                    -webkit-text-fill-color:#52606A !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
             )
+            with st.container(key="care_source_meta"):
+                st.markdown(
+                    f'<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">'
+                    f"Source class: {parts.get('source_class', care.get('source_class', 'not recorded'))} · "
+                    f"Freshness: {parts.get('freshness', 'not recorded')} · "
+                    f"Match: {parts.get('match_strength', 'not recorded')}"
+                    f'</p>',
+                    unsafe_allow_html=True,
+                )
             if care.get("source_url"):
                 st.markdown(f"[Public source]({care['source_url']})")
-            st.caption("Your service name stays in this session only.")
+            st.markdown(
+                """
+                <style>
+                .stTabs [class*="st-key-care_service_note"] [data-testid="stMarkdownContainer"] p,
+                [class*="st-key-care_service_note"] [data-testid="stMarkdownContainer"] p {
+                    color:#52606A !important;
+                    -webkit-text-fill-color:#52606A !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+            with st.container(key="care_service_note"):
+                st.markdown(
+                    '<p style="color:#52606A !important;-webkit-text-fill-color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">Your service name stays in this session only.</p>',
+                    unsafe_allow_html=True,
+                )
 
 
 def _reset_guided_care_plan() -> None:
