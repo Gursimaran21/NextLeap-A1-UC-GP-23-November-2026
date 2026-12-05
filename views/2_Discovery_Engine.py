@@ -678,7 +678,7 @@ def _how_it_works_html() -> str:
             <div style="margin-top:6px; font-size:12px; line-height:1.6; color:#52606A;">{plain_terms}</div>
           </div>
           <div style="margin-top:16px; padding-top:14px; border-top:1px solid #E6D9EA; font-size:11px; line-height:1.6; color:#52606A;">
-            Runs on deterministic coding with an optional LLM and validation/fallback logic. Outputs and evidence stay in the project; no logged-in or private source is used.
+            Runs on deterministic coding with an optional LLM and validation/fallback logic. Outputs and evidence stay in the outputs folder; no logged-in or private source is used.
           </div>
         </div>
         """
