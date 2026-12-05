@@ -77,7 +77,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Who (persona/segment detail)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Eligible Urban Company customers who completed one core-category anchor service and may need another core-category service within 90 days.<br><br><strong>Persona detail (TBD):</strong> first-time vs repeat core-category customer, city tier, household type, home ownership/rental context.</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Eligible Urban Company customers who completed one core-category anchor service and may need another core-category service within 90 days.<br><br><strong>Persona detail:</strong> first-time vs repeat core-category customer, city tier, household type, home ownership/rental context.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">03</span>Trigger moment</div>
@@ -85,15 +85,15 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">04</span>Frequency &amp; severity</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Frequency:</strong> TBD (needs instrumented data/interview validation).<br><strong>Severity:</strong> Medium-high for users (stress, delay, wrong/late action); medium-high for business (missed genuine repeat) - directional, TBD.</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Frequency:</strong> (needs instrumented data/interview validation).<br><strong>Severity:</strong> Medium-high for users (stress, delay, wrong/late action); medium-high for business (missed genuine repeat) - directional.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">05</span>Evidence</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Metric framing (Observed):</strong> 90-day repeat completion rate for eligible core-category customers; excludes InstaHelp/redos/warranty/refunds.<br><strong>Discovery Engine (Observed, directional):</strong> Public corpus signals show planning/trust/category-decision gaps.<br><strong>User research (Observed, small sample):</strong> Anonymized interviews show continuity/workaround/decision barriers.<br><strong>Internal baseline/impact (TBD):</strong> Actual repeat baseline and segment-level lift.</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Metric framing (Observed):</strong> 90-day repeat completion rate for eligible core-category customers; excludes InstaHelp/redos/warranty/refunds.<br><strong>Discovery Engine (Observed, directional):</strong> Public corpus signals show planning/trust/category-decision gaps.<br><strong>User research (Observed, small sample):</strong> Anonymized interviews show continuity/workaround/decision barriers.<br><strong>Internal baseline/impact:</strong> Actual repeat baseline and segment-level lift.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Impact</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Customer impact:</strong> Missed maintenance, last-minute stress, uncertainty about DIY/local/wait/UC, delayed action.<br><strong>Business impact:</strong> Lower 90-day repeat completion and missed genuine repeat demand (repeat share context: ~{config.REPEAT_NTV_PCT}% NTV from repeat customers, as given; causal impact TBD).</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Customer impact:</strong> Missed maintenance, last-minute stress, uncertainty about DIY/local/wait/UC, delayed action.<br><strong>Business impact:</strong> Lower 90-day repeat completion and missed genuine repeat demand (repeat share context: ~{config.REPEAT_NTV_PCT}% NTV from repeat customers, as given; causal impact).</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">07</span>Desired outcome / success signal</div>
@@ -109,7 +109,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">10</span>Validation plan</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Validate problem with Discovery Engine evidence, anonymized interviews, and MVP usability tests. Track D2-D5 leading signals and guardrailed 90-day repeat outcome (instrumentation TBD).</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Validate problem with Discovery Engine evidence, anonymized interviews, and MVP usability tests. Track D2-D5 leading signals and guardrailed 90-day repeat outcome.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">11</span>Why now / urgency</div>
@@ -125,7 +125,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">14</span>Confidence level per claim</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Observed (project context):</strong> 90-day repeat target metric (guardrailed).<br><strong>Observed (directional):</strong> Continuity/decision gaps in public signals.<br><strong>Inferred (needs validation):</strong> Not primarily a discount/ops problem.<br><strong>TBD:</strong> MVP will improve 90-day repeat.</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Observed (context):</strong> 90-day repeat target metric (guardrailed).<br><strong>Observed (directional):</strong> Continuity/decision gaps in public signals.<br><strong>Inferred (needs validation):</strong> Not primarily a discount/ops problem.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">15</span>Primary evidence snippet</div>
@@ -141,7 +141,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">18</span>Owner / next step</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Owner:</strong> Product/Research/Design/Data (TBD).<br><strong>Next step:</strong> Run MVP usability tests + continue anonymized interviews; define instrumentation for D2-D5 signals and guardrailed 90-day repeat (TBD).</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;"><strong>Owner:</strong> Product/Research/Design/Data.<br><strong>Next step:</strong> Run MVP usability tests + continue anonymized interviews; define instrumentation for D2-D5 signals and guardrailed 90-day repeat.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">19</span>Problem priority/severity</div>
@@ -153,7 +153,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">21</span>Dependencies/blockers</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Interview recruitment/sample quality. Public-evidence coverage and freshness. MVP instrumentation/analytics (TBD). Product/design/engineering capacity (TBD).</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Interview recruitment/sample quality. Public-evidence coverage and freshness. MVP instrumentation/analytics. Product/design/engineering capacity.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">22</span>Risks of solving it wrong</div>
@@ -256,14 +256,14 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown('<h3 style="color:#500C6B;">Evidence so far (observed / inferred / TBD)</h3>', unsafe_allow_html=True)
+    st.markdown('<h3 style="color:#500C6B;">Evidence so far (observed / inferred)</h3>', unsafe_allow_html=True)
     st.markdown(
         """
         <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Metric definition (90-day repeat, core categories)</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (project context)</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (context)</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
@@ -271,7 +271,7 @@ def render() -> None:
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Clear outcome and guardrails</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What is still TBD</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">WHAT IT STILL NEEDS TO CHECK NEXT</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Actual internal baseline/movement</div>
             </div>
           </div>
@@ -293,7 +293,7 @@ def render() -> None:
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Public signals around planning, trust, category confusion</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What is still TBD</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">WHAT IT STILL NEEDS TO CHECK NEXT</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Representativeness vs all UC users</div>
             </div>
           </div>
@@ -315,7 +315,7 @@ def render() -> None:
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Continuity/decision barriers appear in interviews</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What is still TBD</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">WHAT IT STILL NEEDS TO CHECK NEXT</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Larger validation across segments/cities</div>
             </div>
           </div>
@@ -337,7 +337,7 @@ def render() -> None:
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">A customer-side response exists to test</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">What is still TBD</div>
+              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">WHAT IT STILL NEEDS TO CHECK NEXT</div>
               <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Whether it improves repeat intent/behavior</div>
             </div>
           </div>
@@ -512,7 +512,7 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Customer pain</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (interviews) / TBD scale</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (interviews) / scale</span>
           </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
             <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
@@ -528,7 +528,7 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Business impact</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (metric framing) / TBD magnitude</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Observed (metric framing) / magnitude</span>
           </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
             <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
@@ -544,7 +544,7 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Trust/brand</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Inferred / TBD</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Inferred</span>
           </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
             <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">If unsolved</div>
@@ -734,7 +734,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">02</span>Dependencies</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Public corpus and evidence quality (Discovery Engine / Evidence Log).<br>User research availability for validation (anonymized interviews).<br>Clear metric instrumentation definition (even if actual internal data is TBD).<br>Product/UX iteration based on MVP test feedback.</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Public corpus and evidence quality (Discovery Engine / Evidence Log).<br>User research availability for validation (anonymized interviews).<br>Clear metric instrumentation definition.<br>Product/UX iteration based on MVP test feedback.</div>
             </div>
           </div>
         </div>
@@ -874,134 +874,6 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown('<h3 style="color:#500C6B;">Stakeholders & owners</h3>', unsafe_allow_html=True)
-    st.markdown(
-        """
-        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
-            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Target customers</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Need clear, low-pressure next-step help</div>
-            </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Research/Product</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        """
-        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
-            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Product</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Define problem, MVP, and validation plan</div>
-            </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Product (TBD)</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        """
-        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
-            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Design/UX</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Make guidance calm, clear, trustworthy</div>
-            </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Design (TBD)</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        """
-        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
-            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Data/Analytics</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Define signals and metric tracking</div>
-            </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Analytics (TBD)</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        """
-        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">05</span>
-            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Engineering</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Implement MVP and instrumentation</div>
-            </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Engineering (TBD)</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        """
-        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-            <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">06</span>
-            <span style="color:#500C6B; font-size:1rem; font-weight:700;">Research</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Role / interest</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Validate hypotheses and capture evidence</div>
-            </div>
-            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Owner (TBD)</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Research (TBD)</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
 
     st.markdown('<h3 style="color:#500C6B;">Failure modes / unintended consequences</h3>', unsafe_allow_html=True)
     st.markdown(
@@ -1112,7 +984,7 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">04</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Metric review</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">TBD</span>
+            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">To check</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
@@ -1121,7 +993,7 @@ def render() -> None:
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Evidence source</div>
-              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Metric Breakdown + instrumentation (TBD)</div>
+              <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Metric Breakdown + instrumentation</div>
             </div>
           </div>
         </div>
@@ -1165,7 +1037,6 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">01</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Focus on customer-side continuity (not price/ops)</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Date: TBD</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
@@ -1187,7 +1058,6 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">02</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Use four-step Insta Talk MVP</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Date: TBD</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
@@ -1209,7 +1079,6 @@ def render() -> None:
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <span style="display:inline-block; background:#EBDFF0; color:#500C6B; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">03</span>
             <span style="color:#500C6B; font-size:1rem; font-weight:700;">Keep evidence public/anonymized</span>
-            <span style="display:inline-block; background:#F7F1F9; border:1px solid #D9C6E0; color:#500C6B; font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px;">Date: TBD</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
