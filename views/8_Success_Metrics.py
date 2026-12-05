@@ -615,57 +615,6 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Data quality checks")
-    st.markdown(
-        """
-        | Check | What to validate | Failure signal | Action |
-        |---|---|---|---|
-        | Missing events | Required events/fields present | Null/empty required fields | Fix instrumentation; exclude flagged rows |
-        | Duplicate rows | Same event/session/action logged twice | Duplicate IDs/timestamps/payloads | Deduplicate by event ID |
-        | Trace coverage | Tool calls produce trace records | Missing `tool_trace` for expected actions | Add logging before readout |
-        | Timestamp issues | Valid timezone/order | Negative durations, future timestamps | Normalize timezone; flag bad rows |
-        | Schema checks | Field names/types/enums valid | Unexpected type/value | Version schema; block bad writes |
-        """
-    )
-
-    st.subheader("Alert/rollback thresholds")
-    st.markdown(
-        """
-        | Guardrail/signal | Alert threshold (TBD/default) | Action |
-        |---|---|---|
-        | False-urgency / bad-route rate | >10% or any unsafe case | Pause affected flow; investigate immediately |
-        | No-need respect rate | <90% | Tighten no-action rules; retest before rollout |
-        | Customer trust / usefulness | Negative trend or repeated "pushy" feedback | Pause prompts/copy; review with evidence |
-        | Missing trace coverage | >5% expected actions missing trace | Fix logging before using metrics |
-        | Complaint/spam signal | Any verified spam/unwanted reminder issue | Roll back reminder/prompt behavior |
-        """
-    )
-
-    st.subheader("Segment cuts")
-    st.markdown(
-        """
-        | Segment | Cut | Why it matters |
-        |---|---|---|
-        | User type | New vs repeat | Repeat users may respond differently to continuity cues |
-        | Category | Cleaning / AC / Plumbing / Pest / etc. | Need frequency and urgency differ |
-        | City tier | Metro / Tier 1 / Tier 2 (TBD) | Supply/context differences may affect behavior |
-        | Device | Mobile vs desktop | UX and completion rates may differ |
-        | Input mode | Voice vs typed | Measures low-effort entry without forcing voice |
-        """
-    )
-
-    st.subheader("Stop/pivot/scale criteria")
-    st.markdown(
-        """
-        | Decision | Criteria (examples; TBD thresholds) |
-        |---|---|
-        | Scale | Primary leading indicators improve, guardrails stable, positive trust/usefulness feedback |
-        | Iterate | Mixed signal: usage exists but confusion/trust issues or weak completion |
-        | Pivot | Users don't value continuity flow; another problem (price/ops) dominates |
-        | Stop/Rollback | Guardrail breach (unsafe/pushy/no-need disrespect) or clear harm to trust |
-        """
-    )
-
     st.subheader("Metric glossary")
     st.markdown(
         """
