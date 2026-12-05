@@ -1038,9 +1038,6 @@ def _render_plan_details(
         guide_df = pd.DataFrame(mvp.category_guide())
         guide_df.insert(0, "S.No.", range(1, len(guide_df) + 1))
         _html_table(guide_df, bold_first=True, body_color="#500C6B")
-        if summary_key != "mvp_plan_summary":
-            st.caption("Category descriptions use public information. No external action is taken from this page.")
-
         st.write("")
         xlsx_bytes = _build_xlsx(guide_df, sheet_title="Service categories")
         csv_bytes = guide_df.to_csv(index=False).encode("utf-8-sig")
