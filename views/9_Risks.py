@@ -34,7 +34,7 @@ def _risk_table() -> pd.DataFrame:
         {
             "risk": "Public corpus bias over-represents complaints (T8-heavy signal)",
             "likelihood": "High", "severity": "High", "impact": "High",
-            "mitigation": "Use bias report + continuity-vs-experience split (T6/T7/T8), keep source links/access dates, and validate with 5?6 interviews (C6).",
+            "mitigation": "Use bias report + continuity-vs-experience split (T6/T7/T8), keep source links/access dates, and validate with 5-6 interviews (C6).",
             "early_warning": "T8/complaint themes dominate while interviews show continuity/planning blockers (D2/D3).",
             "label": "Evidence", "color": "#E08A00",
         },
@@ -76,7 +76,7 @@ def _risk_table() -> pd.DataFrame:
         {
             "risk": "Low adoption or poor user experience in the 4-step flow",
             "likelihood": "Medium", "severity": "Medium", "impact": "Medium",
-            "mitigation": "Keep flow short (calendar ? decision ? routine check ? reflection); run 5?6 task-based tests (MVP test script) and iterate on friction.",
+            "mitigation": "Keep flow short (calendar -> decision -> routine check -> reflection); run 5-6 task-based tests (MVP test script) and iterate on friction.",
             "early_warning": "Users drop before Step 3/4, skip save/check actions, or report confusion in decision support.",
             "label": "Adoption", "color": "#2C6EAA",
         },
@@ -90,7 +90,7 @@ def _risk_table() -> pd.DataFrame:
         {
             "risk": "PII leakage in corpus, interviews, logs, or exports (C3/C7)",
             "likelihood": "Low", "severity": "High", "impact": "High",
-            "mitigation": "No PII collection (C7), PII redaction/schema validation, QA scan, and anonymous IDs (R01?R06) only.",
+            "mitigation": "No PII collection (C7), PII redaction/schema validation, QA scan, and anonymous IDs (R01-R06) only.",
             "early_warning": "Phone/address/email/invoice/screenshot fields appear in data, logs, exports, or feedback.",
             "label": "Privacy", "color": "#B00020",
         },
