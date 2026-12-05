@@ -645,21 +645,6 @@ def render() -> None:
         """
     )
 
-    st.subheader("Per-metric evidence confidence")
-    st.markdown(
-        """
-        | Metric | Evidence confidence | Reason |
-        |---|---|---|
-        | 90-day repeat completion rate | Low | No real cohort/readout in MVP; definition only |
-        | Calendar engagement rate | Low-Med | Instrumentable in MVP, but no real pilot baseline yet |
-        | Need Decider resolution rate | Medium | Can be measured from traces; real-user usefulness still TBD |
-        | Reflection checklist download rate | Low-Med | Event is measurable; value interpretation needs user evidence |
-        | No-need respect rate | Medium | Testable via golden audit; real-world validation TBD |
-        | False-urgency / bad-route rate | Medium | Testable via audit; must include safety review |
-        | Customer trust / satisfaction | Low | Requires real user feedback |
-        """
-    )
-
     st.subheader("3 anti-nudge guardrails")
     st.markdown(
         """
