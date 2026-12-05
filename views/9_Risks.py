@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import io
 import html
 
 import pandas as pd
@@ -183,7 +184,98 @@ def render() -> None:
     st.markdown("".join(cards), unsafe_allow_html=True)
 
     st.markdown('<h3 style="color:#500C6B;">Risk register (table)</h3>', unsafe_allow_html=True)
-    st.dataframe(df.drop(columns=["color"]), width="stretch", hide_index=True)
+    reg = df.drop(columns=["color"]).copy()
+    reg.insert(0, "S.No.", range(1, len(reg) + 1))
+
+    header = "".join(
+        f'<th style="background:#EBDFF0;color:#500C6B;text-align:left;padding:10px 10px;border:1px solid #D9C7E2;font-weight:700;">{html.escape(str(c))}</th>'
+        for c in reg.columns
+    )
+    rows = []
+    for _, row in reg.iterrows():
+        tds = []
+        for i, c in enumerate(reg.columns):
+            weight = "700" if i == 0 else "400"
+            tds.append(
+                f'<td style="padding:9px 10px;border:1px solid #E6D9EA;color:#500C6B;font-weight:{weight};vertical-align:top;line-height:1.5;">{html.escape(str(row[c]))}</td>'
+            )
+        rows.append(f"<tr>{''.join(tds)}</tr>")
+    st.markdown(
+        f'<div style="overflow-x:auto; margin-bottom:10px;"><table style="width:100%; border-collapse:collapse; font-size:0.83rem; min-width:1100px;"><thead><tr>{header}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>',
+        unsafe_allow_html=True,
+    )
+
+    def _build_risk_xlsx(dataframe: pd.DataFrame) -> bytes:
+        buf = io.BytesIO()
+        with pd.ExcelWriter(buf, engine="openpyxl") as writer:
+            dataframe.to_excel(writer, index=False, sheet_name="Risk register")
+            ws = writer.sheets["Risk register"]
+            from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
+            header_font = Font(color="500C6B", bold=True)
+            fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+            side = Side(style="thin", color="500C6B")
+            border = Border(left=side, right=side, top=side, bottom=side)
+            for cell in ws[1]:
+                cell.font = header_font
+                cell.fill = fill
+                cell.border = border
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+            for row in ws.iter_rows(min_row=2):
+                for idx, cell in enumerate(row, start=1):
+                    cell.font = Font(color="500C6B", bold=(idx == 1))
+                    cell.border = border
+                    cell.alignment = Alignment(vertical="top", wrap_text=True)
+            for col in ws.columns:
+                max_len = max((len(str(c.value)) if c.value else 0) for c in col)
+                ws.column_dimensions[col[0].column_letter].width = min(max(max_len + 2, 12), 42)
+        return buf.getvalue()
+
+    st.markdown(
+        '''
+        <style>
+        div[data-testid="stDownloadButton"] > button {
+            background-color: #500C6B !important;
+            color: #FFFFFF !important;
+            border: 1px solid #500C6B !important;
+        }
+        div[data-testid="stDownloadButton"] > button:hover,
+        div[data-testid="stDownloadButton"] > button:focus {
+            background-color: #500C6B !important;
+            color: #FFFFFF !important;
+            border: 1px solid #500C6B !important;
+        }
+        </style>
+        ''',
+        unsafe_allow_html=True,
+    )
+
+    @st.fragment
+    def _risk_downloads() -> None:
+        left, _ = st.columns([3.1, 6.9])
+        with left:
+            c1, c2 = st.columns(2, gap="small")
+        with c1:
+            xlsx_clicked = st.download_button(
+                "Download Risk register (XLSX)",
+                data=_build_risk_xlsx(reg),
+                file_name="risk_register.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                key="dl_risk_register_xlsx",
+            )
+            if xlsx_clicked:
+                st.markdown('<div style="font-size:0.82rem; color:#3B4C57; margin-top:2px;">Risk register (XLSX) is downloaded.</div>', unsafe_allow_html=True)
+        with c2:
+            csv_clicked = st.download_button(
+                "Download Risk register (CSV)",
+                data=reg.to_csv(index=False).encode("utf-8"),
+                file_name="risk_register.csv",
+                mime="text/csv",
+                key="dl_risk_register_csv",
+            )
+            if csv_clicked:
+                st.markdown('<div style="font-size:0.82rem; color:#3B4C57; margin-top:2px;">Risk register (CSV) is downloaded.</div>', unsafe_allow_html=True)
+
+    _risk_downloads()
 
     # ---------- helper ----------
     def _card_section(title: str, inner_html: str, subtitle: str = "") -> None:
