@@ -338,7 +338,7 @@ def render() -> None:
 
     _metric_ladder_downloads()
 
-    st.subheader("AI performance metrics (R7)")
+    st.markdown('<h3 style="color:#500C6B;">AI performance metrics</h3>', unsafe_allow_html=True)
     st.caption(
         "Golden-set agreement is measured on the canonical public-corpus run. Tool-choice figures come from a "
         "deterministic system self-check, not from user tests or measured booking outcomes."
