@@ -809,6 +809,9 @@ def _own_plan_pdf_markdown(plan: list[dict]) -> str:
         "Planning cues only. No service is required by this plan.",
         "",
         "",
+        "",
+        "",
+        "",
         "From Urban Company,",
         "Insta Talk (Own Care Plan)",
     ])

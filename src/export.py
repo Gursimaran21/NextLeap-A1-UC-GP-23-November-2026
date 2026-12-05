@@ -51,6 +51,8 @@ def _build_md_story(md_text: str):
             story.append(Preformatted(line, styles["BodySmall"]))
         elif line.startswith("- "):
             story.append(Paragraph("• " + render(line[2:].strip()), styles["BodySmall"]))
+        elif re.match(r"^\d+\.\)\s", line):
+            story.append(Paragraph(render(line), styles["MdBoldLine"]))
         else:
             story.append(Paragraph(render(line), styles["BodySmall"]))
     if not story:
