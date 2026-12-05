@@ -159,7 +159,7 @@ def render() -> None:
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:6px;">
                 <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">01</span>Include (target)
               </div>
-              <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">3?5 participants who used Urban Company (or similar home services) recently; mix of returners and non-returners within 90 days; varied categories/city contexts.</div>
+              <div style="font-size:0.84rem; line-height:1.55; color:#3B4C57;">3-5 participants who used Urban Company (or similar home services) recently; mix of returners and non-returners within 90 days; varied categories/city contexts.</div>
             </div>
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:6px;">
