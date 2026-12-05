@@ -318,7 +318,7 @@ def render() -> None:
     )
     st.markdown(html_block, unsafe_allow_html=True)
 
-    st.subheader("Tool-choice golden tasks (10)")
+    st.markdown('<h3 style="color:#500C6B;">Tool-choice golden tasks (10)</h3>', unsafe_allow_html=True)
     golden_tasks = pd.DataFrame([
         {"task": "AC not cooling before summer", "expected_tool": "public_reference_lookup/route_need", "expected_route": "UC_CATEGORY"},
         {"task": "Tap dripping slowly", "expected_tool": "route_need", "expected_route": "UC_CATEGORY/LOCAL_OR_NEIGHBOUR"},
@@ -331,7 +331,25 @@ def render() -> None:
         {"task": "Do I need pest control before monsoon?", "expected_tool": "public_reference_lookup/route_need", "expected_route": "UC_CATEGORY or WAIT_AND_WATCH"},
         {"task": "No issue right now", "expected_tool": "ask_clarifying_question/show_public_info", "expected_route": "WAIT_AND_WATCH"},
     ])
-    st.dataframe(golden_tasks, width="stretch", hide_index=True)
+    golden_cards = []
+    for i, row in golden_tasks.iterrows():
+        golden_cards.append(
+            '<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">'
+            '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">'
+            f'<span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">{i+1:02d}</span>'
+            f'<span style="font-size:0.84rem;font-weight:700;color:#500C6B;">{html.escape(str(row["task"]))}</span>'
+            '</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Expected tool:</b> {html.escape(str(row["expected_tool"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Expected route:</b> {html.escape(str(row["expected_route"]))}</div>'
+            '</div>'
+        )
+    html_block = (
+        '<div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">'
+        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
+        + ''.join(golden_cards) +
+        '</div></div>'
+    )
+    st.markdown(html_block, unsafe_allow_html=True)
 
     st.subheader("Four-step Insta Talk implementation tasks")
     st.caption("Now included in outputs/audit_results.json. Expected tools/routes match the callable functions in src/insta_talk.py.")
