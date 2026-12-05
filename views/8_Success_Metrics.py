@@ -241,53 +241,15 @@ def render() -> None:
                 f'<td style="padding:9px 10px;border:1px solid #E6D9EA;color:#500C6B;font-weight:{weight};vertical-align:top;line-height:1.5;">{_esc(row[c])}</td>'
             )
         body_rows.append(f"<tr>{''.join(tds)}</tr>")
-    table_html = f'''
+    table_html = f"""
     <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:12px 12px; background:#FFFFFF; margin-bottom:10px; overflow-x:auto;">
       <table style="width:100%; border-collapse:collapse; font-size:0.83rem; min-width:1100px;">
         <thead><tr>{header_cells}</tr></thead>
         <tbody>{''.join(body_rows)}</tbody>
       </table>
     </div>
-    '''
+    """
     st.markdown(table_html, unsafe_allow_html=True)
-
-    xlsx_buf = io.BytesIO()
-    try:
-        from openpyxl import Workbook
-        from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-        from openpyxl.utils import get_column_letter
-
-        wb = Workbook()
-        ws = wb.active
-        ws.title = "Metric ladder"
-        thin = Side(style="thin", color="500C6B")
-        border = Border(left=thin, right=thin, top=thin, bottom=thin)
-        fill = PatternFill(start_color="EBDFF0", end_color="EBDFF0", fill_type="solid")
-        for col_idx, col_name in enumerate(metrics_df.columns, start=1):
-            cell = ws.cell(row=1, column=col_idx, value=str(col_name))
-            cell.fill = fill
-            cell.font = Font(bold=True, color="500C6B")
-            cell.border = border
-            cell.alignment = Alignment(vertical="top", wrap_text=True)
-        for row_idx, row in enumerate(metrics_df.itertuples(index=False), start=2):
-            for col_idx, value in enumerate(row, start=1):
-                cell = ws.cell(row=row_idx, column=col_idx, value=str(value))
-                cell.fill = fill
-                cell.font = Font(bold=(col_idx == 1), color="500C6B")
-                cell.border = border
-                cell.alignment = Alignment(vertical="top", wrap_text=True)
-        for col_idx, col_name in enumerate(metrics_df.columns, start=1):
-            max_len = len(str(col_name))
-            for v in metrics_df[col_name].astype(str).head(20):
-                max_len = max(max_len, min(len(v), 60))
-            ws.column_dimensions[get_column_letter(col_idx)].width = min(max(12, max_len + 2), 45)
-        ws.freeze_panes = "A2"
-        wb.save(xlsx_buf)
-    except Exception:
-        with pd.ExcelWriter(xlsx_buf, engine="openpyxl") as writer:
-            metrics_df.to_excel(writer, index=False, sheet_name="Metric ladder")
-    xlsx_bytes = xlsx_buf.getvalue()
-    csv_bytes = metrics_df.to_csv(index=False).encode("utf-8-sig")
 
     st.markdown('<h3 style="color:#500C6B;">AI performance metrics</h3>', unsafe_allow_html=True)
     st.caption(
