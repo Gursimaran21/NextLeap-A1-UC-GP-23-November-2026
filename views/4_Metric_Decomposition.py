@@ -193,7 +193,7 @@ def render() -> None:
             {"Type": "Excluded", "Rule": "Bookings outside the 90-day observation window."},
             {"Type": "Excluded/clarify", "Rule": "Rescheduled bookings - clarify whether treated as original booking or new booking."},
             {"Type": "Excluded/clarify", "Rule": "Same-day/multi-service duplicates - clarify dedupe/qualification rule."},
-            {"Type": "Clarify", "Rule": "Partially refunded bookings - counted as completed/refunded/excluded (TBD)."},
+            {"Type": "Clarify", "Rule": "Partially refunded bookings - counted as completed/refunded/excluded."},
             {"Type": "Clarify", "Rule": "Disputed/chargeback bookings - how final status is treated."},
             {"Type": "Clarify", "Rule": "Free/promotional/zero-value bookings - included or excluded."},
             {"Type": "Clarify", "Rule": "Non-core-category anchor bookings - excluded from denominator (currently implied)."},
@@ -273,7 +273,7 @@ def render() -> None:
         ("Privacy boundary", "No PII/internal customer data; aggregated/public evidence only."),
         ("Proxy validity", "What each proxy can/cannot infer about actual 90-day repeat behavior."),
         ("Triangulation", "Combine multiple self-report/public signals before drawing conclusions."),
-        ("Instrumentation status", "What is tracked today vs planned/TBD."),
+        ("Instrumentation status", "What is tracked today vs planned."),
         ("Reproducibility/auditability", "Where source data, extraction date, and method are logged."),
         ("Known unknowns", "Gaps where no reliable public/self-report signal exists."),
         ("Reporting granularity", "Reported at cohort/segment level; avoid over-interpreting small slices."),
@@ -341,7 +341,7 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">06</span>Decision rules / thresholds</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">What change counts as meaningful movement: TBD (placeholder). Action triggered by movement: TBD (placeholder). Define thresholds before using the metric for decisions.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">What change counts as meaningful movement. Action triggered by movement. Define thresholds before using the metric for decisions.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">07</span>Caveats &amp; bias notes</div>
@@ -349,11 +349,11 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">08</span>Ownership / cadence</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Owner: TBD. Review cadence: weekly/monthly (TBD). Reporting location: TBD.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Owner: Review cadence: weekly/monthly.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">09</span>Data lineage / provenance</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Definition source: src/config.py (METRIC_DEFINITION) and product PRD/decision log. Last updated: TBD. Version / change log: TBD.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Definition source: src/config.py (METRIC_DEFINITION) and product PRD/decision log.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">10</span>Time-boundary rules</div>
@@ -389,7 +389,7 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">18</span>Benchmarking context</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Use internal baseline/trend first. External benchmarks only if verified; otherwise mark as TBD.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Use internal baseline/trend first. External benchmarks only if verified.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">19</span>Visualization spec</div>
@@ -397,7 +397,7 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">20</span>Alert / anomaly rules</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Flag drops/spikes and distinguish data pipeline issues (missing data, refund lag, duplicates) from real behavior change (seasonality, availability, product changes). Thresholds: TBD.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Flag drops/spikes and distinguish data pipeline issues (missing data, refund lag, duplicates) from real behavior change (seasonality, availability, product changes).</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">21</span>Related experiment readout</div>
@@ -412,8 +412,8 @@ def render() -> None:
           <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">If customer-level data is ever used, follow consent/privacy/aggregation requirements. This app keeps evidence to self-report/public-only proxies and no internal UC data.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
-          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">24</span>Data freshness / SLA</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Define how late data can arrive (refunds/completions) and when the metric is considered final. SLA: TBD.</div>
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">24</span>Data freshness</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Define how late data can arrive (refunds/completions) and when the metric is considered final.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">25</span>Audit trail</div>
@@ -534,7 +534,7 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">11</span>Evidence strength</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Label each link as observed, inferred, or TBD.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Label each link as observed, inferred.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">12</span>Failure modes</div>
@@ -754,7 +754,7 @@ def render() -> None:
         </div>
         <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">08</span>Evidence standard</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Use self-report/public proxies only. Label claims as observed, inferred, or TBD; do not claim causation from leading indicators alone.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Use self-report/public proxies only. Label claims as observed, inferred; do not claim causation from leading indicators alone.</div>
         </div>
           </div>
         </div>
