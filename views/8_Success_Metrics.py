@@ -295,34 +295,28 @@ def render() -> None:
             "status": incorrect_status,
         },
     ])
-    ai_df = ai_metrics.copy()
-    ai_df.insert(0, "S.No.", range(1, len(ai_df) + 1))
-
-    def _esc(v):
-        return html.escape(str(v))
-
-    header_cells = "".join(
-        f'<th style="background:#EBDFF0;color:#500C6B;text-align:left;padding:10px 10px;border:1px solid #D9C7E2;font-weight:700;">{_esc(c)}</th>'
-        for c in ai_df.columns
+    ai_cards = []
+    for i, row in ai_metrics.iterrows():
+        ai_cards.append(
+            '<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">'
+            '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">'
+            f'<span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">{i+1:02d}</span>'
+            f'<span style="font-size:0.84rem;font-weight:700;color:#500C6B;">{html.escape(str(row["metric"]))}</span>'
+            '</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Definition:</b> {html.escape(str(row["definition"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Measurement method:</b> {html.escape(str(row["measurement_method"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Target:</b> {html.escape(str(row["target"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Rationale:</b> {html.escape(str(row["rationale"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Status:</b> {html.escape(str(row["status"]))}</div>'
+            '</div>'
+        )
+    html_block = (
+        '<div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">'
+        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
+        + ''.join(ai_cards) +
+        '</div></div>'
     )
-    body_rows = []
-    for _, row in ai_df.iterrows():
-        tds = []
-        for i, c in enumerate(ai_df.columns):
-            weight = "700" if i == 0 else "400"
-            tds.append(
-                f'<td style="padding:9px 10px;border:1px solid #E6D9EA;color:#500C6B;font-weight:{weight};vertical-align:top;line-height:1.5;">{_esc(row[c])}</td>'
-            )
-        body_rows.append(f"<tr>{''.join(tds)}</tr>")
-    table_html = f'''
-    <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:12px 12px; background:#FFFFFF; margin-bottom:10px; overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; font-size:0.83rem; min-width:1100px;">
-        <thead><tr>{header_cells}</tr></thead>
-        <tbody>{''.join(body_rows)}</tbody>
-      </table>
-    </div>
-    '''
-    st.markdown(table_html, unsafe_allow_html=True)
+    st.markdown(html_block, unsafe_allow_html=True)
 
     st.subheader("Tool-choice golden tasks (10)")
     golden_tasks = pd.DataFrame([
