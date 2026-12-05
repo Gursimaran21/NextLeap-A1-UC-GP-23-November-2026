@@ -162,7 +162,7 @@ def render() -> None:
             "metric": "Guided-intake check completion",
             "definition": "% of Step 2 users who save the three-question Quick check.",
             "rationale": "Shows whether a tailored next-cycle plan feels worth a quick check.",
-            "target": "Directional; baseline to be established in pilot",
+            "target": "Directional",
             "measurement_source": "Intake check snapshot + tool trace.",
         },
         {
@@ -170,7 +170,7 @@ def render() -> None:
             "metric": "Continuity-loop reuse rate",
             "definition": "% of Step 4 users who add the continuity review cue back to Step 2.",
             "rationale": "Tests whether post-service reflection feeds the next planning cycle.",
-            "target": "Directional; baseline to be established in pilot",
+            "target": "Directional",
             "measurement_source": "Continuity check snapshot + tool trace.",
         },
         {
@@ -178,7 +178,7 @@ def render() -> None:
             "metric": "Local export use",
             "definition": "% of sessions that download a session PDF, care-plan PDF or XLSX/CSV snapshot.",
             "rationale": "Indicates whether private artifacts are useful, without uploading anything.",
-            "target": "Directional; baseline to be established in pilot",
+            "target": "Directional",
             "measurement_source": "Anonymous session events; no account linkage.",
         },
         {
@@ -186,7 +186,7 @@ def render() -> None:
             "metric": "Quick prompt / voice opt-in rate",
             "definition": "% of Step 3 sessions using a Quick prompt or browser voice while typing remains available.",
             "rationale": "Measures low-effort entry without making voice mandatory.",
-            "target": "Directional; baseline to be established in pilot",
+            "target": "Directional",
             "measurement_source": "Tool trace + anonymous session events.",
         },
         {
@@ -210,7 +210,7 @@ def render() -> None:
             "metric": "Adoption / continued usage",
             "definition": "% of pilot users who return to the experience for a second planning or decision task.",
             "rationale": "Continued voluntary use signals durable customer value, not one-off curiosity.",
-            "target": "Directional; baseline to be established in pilot",
+            "target": "Directional",
             "measurement_source": "Anonymous session counts and opt-in feedback; no account linkage.",
         },
         {
