@@ -494,7 +494,7 @@ def render() -> None:
             )
         body_rows.append(f"<tr>{''.join(tds)}</tr>")
     table_html = f'''
-    <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:12px 12px; background:#FFFFFF; margin-bottom:10px; overflow-x:auto;">
+    <div style="overflow-x:auto; margin-bottom:10px;">
       <table style="width:100%; border-collapse:collapse; font-size:0.83rem; min-width:900px;">
         <thead><tr>{header_cells}</tr></thead>
         <tbody>{''.join(body_rows)}</tbody>
