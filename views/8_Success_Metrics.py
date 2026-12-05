@@ -621,33 +621,64 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("3 anti-nudge guardrails")
+    st.markdown('<h3 style="color:#500C6B;">3 anti-nudge guardrails</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        1. **Non-UC route rate:** Track % of recommendations that are DIY/local/wait/immediate-help. A healthy system should not push UC for every case.
-        2. **No-need rate:** Track % of sessions where the appropriate outcome is no action/wait. System must respect no-need.
-        3. **2-week "did I actually need it?" follow-up:** Optional opt-in check (outside MVP transactions) to measure false positives and trust. No booking prompts.
-        """
-    )
-    st.markdown(
-        """
-        | Guardrail | How to measure | Healthy signal (TBD) | Warning signal | Action if breached |
-        |---|---|---|---|---|
-        | Non-UC route rate | `(DIY + local + wait/watch + immediate-help routes) / total routed recommendations` | Meaningful share of non-UC routes when appropriate | Near-100% UC routing; UC pushed for no-need/DIY/safety cases | Review routing rules/copy; add no-action/DIY/safety checks |
-        | No-need rate | `sessions where appropriate outcome is no action/wait / total assessed sessions` | No-need is surfaced honestly (not suppressed) | Zero no-need outcomes or frequent unnecessary actions | Tighten no-need handling, prompts, and audit cases |
-        | 2-week "did I actually need it?" follow-up | Opt-in response: "needed" / "not needed" / "unsure" (no booking prompt) | Low false-positive rate; users feel respected | High "not needed" or "felt pushy" feedback | Pause nudges, revise trigger logic, review trust impact |
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Non-UC route rate</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Track % of recommendations that are DIY/local/wait/immediate-help. A healthy system should not push UC for every case.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">No-need rate</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Track % of sessions where the appropriate outcome is no action/wait. System must respect no-need.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">2-week "did I actually need it?" follow-up</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Optional opt-in check (outside MVP transactions) to measure false positives and trust. No booking prompts.</div>
+            </div>
+          </div>
 
-        **Guardrail operating notes**
-        - **Non-UC routes are valid outcomes:** DIY, local help, wait/watch, and immediate help are success states when they fit the user's situation.
-        - **No prompts to book:** follow-up is opt-in and informational only (no discounts, no urgency copy, no booking CTA).
-        - **Evidence required:** any guardrail breach should be reviewed with trace + user evidence before changing routing.
-        - **C1/C2/C3 alignment:** no spam, no fake urgency, no PII/account actions.
-        """
+          <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin:2px 0 8px 0;">Guardrail measurement details</div>
+          <div style="display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:12px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:6px;">Non-UC route rate</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">How to measure:</b> <span style="background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;">(DIY + local + wait/watch + immediate-help routes) / total routed recommendations</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal (TBD):</b> Meaningful share of non-UC routes when appropriate</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Warning signal:</b> Near-100% UC routing; UC pushed for no-need/DIY/safety cases</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action if breached:</b> Review routing rules/copy; add no-action/DIY/safety checks</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:6px;">No-need rate</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">How to measure:</b> <span style="background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;">sessions where appropriate outcome is no action/wait / total assessed sessions</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal (TBD):</b> No-need is surfaced honestly (not suppressed)</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Warning signal:</b> Zero no-need outcomes or frequent unnecessary actions</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action if breached:</b> Tighten no-need handling, prompts, and audit cases</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="font-size:0.84rem; font-weight:700; color:#500C6B; margin-bottom:6px;">2-week "did I actually need it?" follow-up</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">How to measure:</b> Opt-in response: "needed" / "not needed" / "unsure" (no booking prompt)</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Healthy signal (TBD):</b> Low false-positive rate; users feel respected</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Warning signal:</b> High "not needed" or "felt pushy" feedback</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action if breached:</b> Pause nudges, revise trigger logic, review trust impact</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin:2px 0 8px 0;">Guardrail operating notes</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Non-UC routes are valid outcomes:</b> DIY, local help, wait/watch, and immediate help are success states when they fit the user's situation.</div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">No prompts to book:</b> follow-up is opt-in and informational only (no discounts, no urgency copy, no booking CTA).</div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Evidence required:</b> any guardrail breach should be reviewed with trace + user evidence before changing routing.</div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px; font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">C1/C2/C3 alignment:</b> no spam, no fake urgency, no PII/account actions.</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
     st.caption(
         "Step 4 now shows a Completed state with Back to Step 1. There is no automatic redirect, booking prompt "
         "or account action."
     )
-
 
 render()
