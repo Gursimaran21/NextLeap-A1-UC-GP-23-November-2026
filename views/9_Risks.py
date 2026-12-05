@@ -48,8 +48,8 @@ def _risk_table() -> pd.DataFrame:
         {
             "risk": "Fabricated or weak evidence slips into deliverables",
             "likelihood": "Medium", "severity": "High", "impact": "High",
-            "mitigation": "No-fabrication rule; use public-source log (C3), hand-labelled golden set, QA checks, and mark unknowns as TBD.",
-            "early_warning": "Unsourced claims, missing labels/tests, or placeholder/TBD content presented as measured fact.",
+            "mitigation": "No-fabrication rule; use public-source log (C3), hand-labelled golden set, QA checks, and mark unknowns.",
+            "early_warning": "Unsourced claims, missing labels/tests content presented as measured fact.",
             "label": "Integrity", "color": "#B00020",
         },
         {
@@ -407,7 +407,7 @@ def render() -> None:
             '</div>'
         )
     _card_section("Confidence / evidence strength per risk", '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' + ''.join(conf_cards) + '</div>',
-                  "Observed = seen in current artifacts/tests; Assumed = plausible but not yet measured in pilot; TBD = unknown.")
+                  "Observed = seen in current artifacts/tests and Assumed = plausible but not yet measured in pilot.")
 
     # 7) Risk interdependencies
     _card_section(
