@@ -212,17 +212,19 @@ def render() -> None:
             ws = writer.sheets["Risk register"]
             from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
             header_font = Font(color="500C6B", bold=True)
-            fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+            header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
+            data_fill = PatternFill(fill_type="solid", fgColor="EFE3F3")
             side = Side(style="thin", color="500C6B")
             border = Border(left=side, right=side, top=side, bottom=side)
             for cell in ws[1]:
                 cell.font = header_font
-                cell.fill = fill
+                cell.fill = header_fill
                 cell.border = border
                 cell.alignment = Alignment(vertical="top", wrap_text=True)
             for row in ws.iter_rows(min_row=2):
                 for idx, cell in enumerate(row, start=1):
                     cell.font = Font(color="500C6B", bold=(idx == 1))
+                    cell.fill = data_fill
                     cell.border = border
                     cell.alignment = Alignment(vertical="top", wrap_text=True)
             for col in ws.columns:
@@ -262,8 +264,6 @@ def render() -> None:
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 key="dl_risk_register_xlsx",
             )
-            if xlsx_clicked:
-                st.markdown('<div style="font-size:0.82rem; color:#3B4C57; margin-top:2px;">Risk register (XLSX) is downloaded.</div>', unsafe_allow_html=True)
         with c2:
             csv_clicked = st.download_button(
                 "Download Risk register (CSV)",
@@ -272,8 +272,12 @@ def render() -> None:
                 mime="text/csv",
                 key="dl_risk_register_csv",
             )
-            if csv_clicked:
-                st.markdown('<div style="font-size:0.82rem; color:#3B4C57; margin-top:2px;">Risk register (CSV) is downloaded.</div>', unsafe_allow_html=True)
+        msg_col, _ = st.columns([4, 6])
+        with msg_col:
+            if xlsx_clicked:
+                st.success("Risk register (XLSX) is downloaded.")
+            elif csv_clicked:
+                st.success("Risk register (CSV) is downloaded.")
 
     _risk_downloads()
 
