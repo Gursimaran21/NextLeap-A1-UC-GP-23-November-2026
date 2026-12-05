@@ -388,7 +388,7 @@ def render() -> None:
           <div style="font-size:0.84rem; line-height:1.6; color:#3B4C57; margin-bottom:10px;">
             <b style="color:#500C6B;">Precision/recall of tool choice:</b> computed below from real deterministic runs of the router against the written task specification.
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
             <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Precision</div>
               <div style="font-size:0.88rem; color:#3B4C57; font-family:monospace;">precision = TP / (TP + FP)</div>
@@ -401,6 +401,9 @@ def render() -> None:
               <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">Reporting</div>
               <div style="font-size:0.84rem; color:#3B4C57;">Report per tool and macro average.</div>
             </div>
+          </div>
+          <div style="background:#F7F1F9; border:1px solid #EBDFF0; border-radius:8px; padding:10px 12px; font-size:0.82rem; line-height:1.6; color:#3B4C57;">
+            <b style="color:#500C6B;">In one line:</b> TP = correct tool picked, FP = wrong tool picked, FN = correct tool missed; precision shows how often picked tools were right, and recall shows how many right tools were found.
           </div>
         </div>
         """,
