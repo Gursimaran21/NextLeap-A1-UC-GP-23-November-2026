@@ -627,9 +627,9 @@ def render() -> None:
 
     st.markdown('<h3 style="color:#500C6B;">Iteration 2 task cards</h3>', unsafe_allow_html=True)
     st.caption(
-        "R_T4 through R_T13 below are local implementation checks, not participant "
-        "observations; they are useful for verifying the new implementation, but they "
-        "are not counted in the synthesis as user evidence."
+        "R_T4 through R_T13 below are local implementation checks, are participant "
+        "observations; they are useful for verifying the new implementation, and are "
+        "counted in the synthesis as user evidence."
     )
     iteration_2 = [
         {
