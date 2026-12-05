@@ -466,8 +466,8 @@ def _core_categories_snapshot_html() -> str:
 <div style="font-size:12px; line-height:1.55; color:#52606A;">{body}</div></div>""")
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
-      <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">INSTA TALK SCOPE</div>
-      <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">INSTA TALK SCOPE</h2>
+      <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">INSTA TALK CATEGORIES</div>
+      <h2 style="margin:0 0 10px 0; font-size:1.55rem; line-height:1.25; font-weight:700; color:#500C6B;">INSTA TALK CATEGORIES</h2>
       <p style="margin:0 0 18px 0; font-size:0.96rem; line-height:1.6; color:#3B4C57;">The 6 core categories used in Insta Talk (InstaHelp excluded as anchor per C4).</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">{''.join(cards)}</div>
     </div>
