@@ -629,20 +629,6 @@ def render() -> None:
         """
     )
 
-    st.subheader("Weekly scorecard layout")
-    st.markdown(
-        """
-        | Slot | Metric | Why it is on scorecard |
-        |---|---|---|
-        | Signal 1 | Calendar engagement rate | Shows planning intent (D2) |
-        | Signal 2 | Need Decider resolution rate | Shows decision support quality (D4/D5) |
-        | Signal 3 | Continuity-loop reuse / reflection download | Shows return/closure intent (D3) |
-        | Guardrail 1 | No-need respect rate | Protects against false demand |
-        | Guardrail 2 | False-urgency / bad-route rate | Protects against unsafe/pushy guidance |
-        | Decision | Iterate / hold / escalate | Weekly action based on signals + guardrails |
-        """
-    )
-
     st.subheader("Event/data dictionary")
     st.markdown(
         """
