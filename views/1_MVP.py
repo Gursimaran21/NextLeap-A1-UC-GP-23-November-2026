@@ -1048,11 +1048,22 @@ def _render_plan_details(
             ):
                 st.session_state[csv_key] = True
                 st.session_state[xlsx_key] = False
-        svc_download_message = st.empty()
-        if st.session_state.get(xlsx_key):
-            svc_download_message.success("Service categories (XLSX) is downloaded.")
-        elif st.session_state.get(csv_key):
-            svc_download_message.success("Service categories (CSV) is downloaded.")
+        st.markdown(
+            f"""
+            <style>
+            [class*="st-key-svc_dl_msg_{summary_key}"] [data-testid="stAlert"] p {{
+                color: #2E7D32 !important;
+            }}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.container(key=f"svc_dl_msg_{summary_key}"):
+            svc_download_message = st.empty()
+            if st.session_state.get(xlsx_key):
+                svc_download_message.success("Service categories (XLSX) is downloaded.")
+            elif st.session_state.get(csv_key):
+                svc_download_message.success("Service categories (CSV) is downloaded.")
 
 
 def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
