@@ -327,8 +327,8 @@ def render() -> None:
         {"task": "Need to clean AC filter", "expected_tool": "route_need", "expected_route": "DIY"},
         {"task": "Society wants common-area electrician", "expected_tool": "route_need", "expected_route": "LOCAL_OR_NEIGHBOUR"},
         {"task": "Plan next 90 days after AC service", "expected_tool": "build_calendar", "expected_route": "CALENDAR"},
-        {"task": "What did I notice after cleaning service?", "expected_tool": "capture_reflection", "expected_route": "REFLECTION"},
-        {"task": "Do I need pest control before monsoon?", "expected_tool": "public_reference_lookup/route_need", "expected_route": "UC_CATEGORY or WAIT_AND_WATCH"},
+        {"task": "What did I notice after cleaning service", "expected_tool": "capture_reflection", "expected_route": "REFLECTION"},
+        {"task": "Do I need pest control before monsoon", "expected_tool": "public_reference_lookup/route_need", "expected_route": "UC_CATEGORY or WAIT_AND_WATCH"},
         {"task": "No issue right now", "expected_tool": "ask_clarifying_question/show_public_info", "expected_route": "WAIT_AND_WATCH"},
     ])
     golden_cards = []
