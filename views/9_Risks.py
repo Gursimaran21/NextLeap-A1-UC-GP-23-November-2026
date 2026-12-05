@@ -182,7 +182,7 @@ def render() -> None:
 </div>''')
     st.markdown("".join(cards), unsafe_allow_html=True)
 
-    st.subheader("Risk register (table)")
+    st.markdown('<h3 style="color:#500C6B;">Risk register (table)</h3>', unsafe_allow_html=True)
     st.dataframe(df.drop(columns=["color"]), width="stretch", hide_index=True)
 
     # ---------- helper ----------
