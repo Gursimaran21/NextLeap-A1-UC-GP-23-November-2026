@@ -1177,7 +1177,25 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                         st.caption(f"{badge['note']} · {item.get('basis', 'Public timing guidance')}")
                 else:
                     st.caption("Use your own notes; no public timing cue is available.")
-            st.caption("Review windows are prompts to check your own situation, not service requirements.")
+            note_key = "review_windows_note_care_plan"
+            st.markdown(
+                f"""
+                <style>
+                .stTabs [class*="st-key-{note_key}"] [data-testid="stMarkdownContainer"] p,
+                [class*="st-key-{note_key}"] [data-testid="stMarkdownContainer"] p {{
+                    color:#52606A !important;
+                }}
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+            with st.container(key=note_key):
+                st.markdown(
+                    '<p style="color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">'
+                    'Review windows are prompts to check your own situation, not service requirements.</p>',
+                    unsafe_allow_html=True,
+                )
+            st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
             add_cue_clicked = False
             if care.get("plan_item"):
                 with st.container(horizontal=True, gap="small"):
