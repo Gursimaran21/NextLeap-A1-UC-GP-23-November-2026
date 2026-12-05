@@ -489,20 +489,20 @@ def render() -> None:
     st.subheader("Measurement plan (instrumentation map)")
     st.markdown(
         """
-        | Metric / signal | Event or field | Source | Cadence | Owner | Notes |
-        |---|---|---|---|---|---|
-        | 90-day repeat completion rate | Eligible anchor cohort + repeat booking within 90 days | Product analytics / warehouse (internal) | Weekly / experiment readout | TBD | Business outcome; MVP does not measure real bookings |
-        | Calendar engagement rate | `build_calendar` / save/add need action | MVP events / tool trace | Per session / weekly | TBD | Proxy for planning value (D2) |
-        | Need Decider resolution rate | Route or useful clarifying question returned | `outputs/tool_trace.jsonl` + feedback | Per session / weekly | TBD | Decision-support quality (D4/D5) |
-        | Reflection checklist download rate | Checklist download click | MVP UI event/log | Per session / weekly | TBD | Post-service closure intent |
-        | Guided-intake check completion | Intake check saved | Intake snapshot + tool trace | Per session / weekly | TBD | Quick-check completion |
-        | Continuity-loop reuse rate | Continuity cue added back to Step 2 | Continuity snapshot + tool trace | Per session / weekly | TBD | Post-service to planning reuse |
-        | Local export use | PDF/XLSX/CSV download event | Anonymous session events | Per session / weekly | TBD | No account linkage |
-        | Quick prompt / voice opt-in rate | Quick prompt or voice used | Tool trace + session events | Per session / weekly | TBD | Typing remains available |
-        | False-urgency / bad-route rate | Wrong route / unsafe suggestion | Golden task audit | Per audit run | TBD | Guardrail |
-        | No-need respect rate | WAIT_AND_WATCH / NO_ACTION on no-need cases | Golden audit + interviews | Per audit / test round | TBD | Guardrail |
-        | Adoption / continued usage | Second planning/decision task | Anonymous session counts | Weekly | TBD | No account linkage |
-        | Customer trust / satisfaction | Useful + real-need match feedback | `outputs/mvp_feedback.jsonl` | Per feedback / weekly | TBD | Guardrail |
+        | Metric / signal | Event or field | Source | Cadence | Notes |
+        |---|---|---|---|---|
+        | 90-day repeat completion rate | Eligible anchor cohort + repeat booking within 90 days | Product analytics / warehouse (internal) | Weekly / experiment readout | Business outcome; MVP does not measure real bookings |
+        | Calendar engagement rate | `build_calendar` / save/add need action | MVP events / tool trace | Per session / weekly | Proxy for planning value (D2) |
+        | Need Decider resolution rate | Route or useful clarifying question returned | `outputs/tool_trace.jsonl` + feedback | Per session / weekly | Decision-support quality (D4/D5) |
+        | Reflection checklist download rate | Checklist download click | MVP UI event/log | Per session / weekly | Post-service closure intent |
+        | Guided-intake check completion | Intake check saved | Intake snapshot + tool trace | Per session / weekly | Quick-check completion |
+        | Continuity-loop reuse rate | Continuity cue added back to Step 2 | Continuity snapshot + tool trace | Per session / weekly | Post-service to planning reuse |
+        | Local export use | PDF/XLSX/CSV download event | Anonymous session events | Per session / weekly | No account linkage |
+        | Quick prompt / voice opt-in rate | Quick prompt or voice used | Tool trace + session events | Per session / weekly | Typing remains available |
+        | False-urgency / bad-route rate | Wrong route / unsafe suggestion | Golden task audit | Per audit run | Guardrail |
+        | No-need respect rate | WAIT_AND_WATCH / NO_ACTION on no-need cases | Golden audit + interviews | Per audit / test round | Guardrail |
+        | Adoption / continued usage | Second planning/decision task | Anonymous session counts | Weekly | No account linkage |
+        | Customer trust / satisfaction | Useful + real-need match feedback | `outputs/mvp_feedback.jsonl` | Per feedback / weekly | Guardrail |
         """
     )
 
