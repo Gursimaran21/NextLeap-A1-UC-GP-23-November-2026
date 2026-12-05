@@ -574,16 +574,39 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Risks, caveats & limitations")
+    st.markdown('<h3 style="color:#500C6B;">Risks, caveats & limitations</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **Proxy vs outcome:** MVP metrics are leading/proxy signals; they do not prove 90-day repeat lift.
-        - **Small samples:** Pilot/audit counts can be noisy; report denominators and avoid overclaiming.
-        - **Self-reported feedback:** Useful/relevant ratings can be biased; pair with behavioral traces.
-        - **Deterministic audit scope:** Tool-choice audit is a system self-check, not real-user performance.
-        - **Privacy constraint (C3):** No PII/account linkage; this limits longitudinal measurement.
-        - **No dark patterns (C1/C2):** No discounts/spam/forced reminders; growth must come from usefulness.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Proxy vs outcome</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">MVP metrics are leading/proxy signals; they do not prove 90-day repeat lift.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Small samples</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Pilot/audit counts can be noisy; report denominators and avoid overclaiming.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Self-reported feedback</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Useful/relevant ratings can be biased; pair with behavioral traces.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Deterministic audit scope</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Tool-choice audit is a system self-check, not real-user performance.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">05</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Privacy constraint (C3)</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">No PII/account linkage; this limits longitudinal measurement.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">06</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">No dark patterns (C1/C2)</span></div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">No discounts/spam/forced reminders; growth must come from usefulness.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Metric-to-90-day-repeat hypothesis map")
