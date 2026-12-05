@@ -381,7 +381,7 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">16</span>Metric governance</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Definition owner: TBD. Approver: TBD. Change-control process: TBD. Effective date: TBD. Version history: TBD.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">Metric governance is the process of defining, owning, reviewing, and controlling changes to a metric so everyone uses the same calculation, source of truth, and interpretation when making decisions.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">17</span>Interpretation guardrails</div>
@@ -518,7 +518,7 @@ def render() -> None:
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">07</span>Example</div>
-          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">One end-to-end example from indicator ? behavior ? outcome ? metric.</div>
+          <div style="font-size:0.85rem; line-height:1.55; color:#3B4C57;">One end-to-end example from indicator -> behavior -> outcome -> metric.</div>
         </div>
           <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:10px 12px;">
           <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 6px;border-radius:999px;margin-right:6px;">08</span>Ownership/cadence</div>
