@@ -797,9 +797,28 @@ pg.run()
 
 st.markdown(
     """
-    <div style="margin-top:2rem; padding:14px 18px; background:#F7F1F9; border:1px solid #E6D9EA;
-                border-radius:12px; text-align:center; color:#52606A; font-size:0.82rem; line-height:1.5;">
-      <strong style="color:#500C6B;">&copy; 2026 Urban Company</strong> · NextLeap Graduation Project · November 2026 · PMF Cohort 52 · Public prototype · No bookings · No account access · Public information only · No personal details
+    <style>
+      .block-container { padding-bottom: 5.8rem !important; }
+      .app-footer-fixed {
+        position: fixed;
+        left: 4.95rem;
+        right: 5.5rem;
+        bottom: 0.75rem;
+        z-index: 999;
+        margin: 0;
+        padding: 14px 18px;
+        background: #F7F1F9;
+        border: 1px solid #E6D9EA;
+        border-radius: 12px;
+        text-align: center;
+        color: #52606A;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        box-shadow: 0 8px 24px rgba(15,27,38,0.06);
+      }
+    </style>
+    <div class="app-footer-fixed">
+      <strong style="color:#500C6B;">&copy; 2026 Urban Company</strong> &bull; NextLeap Graduation Project &bull; November 2026 &bull; PMF Cohort 52 &bull; Public prototype &bull; No bookings &bull; No account access &bull; Public information only &bull; No personal details
     </div>
     """,
     unsafe_allow_html=True,
