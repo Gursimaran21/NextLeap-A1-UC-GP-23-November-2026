@@ -413,17 +413,62 @@ def render() -> None:
     audit_path = config.OUTPUTS_DIR / "audit_results.json"
     if audit_path.exists():
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
-        st.subheader("Computed tool-choice audit (system self-check)")
-        st.caption(
+        st.markdown('<h3 style="color:#500C6B;">Computed tool-choice audit (system self-check)</h3>', unsafe_allow_html=True)
+        scope_text = (
             f"Scope: {audit_scope} · Generated: {audit.get('generated_at', 'unknown')} · "
-            f"No-action recognition: {audit.get('no_action_recognition_pct')}% on "
-            f"{audit.get('n_no_action_tasks', 0)} no-need tasks"
+            f"No-action recognition: {audit.get('no_action_recognition_pct')}% on {audit.get('n_no_action_tasks', 0)} no-need tasks"
         )
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Tool accuracy", f"{audit.get('tool_accuracy_pct')}%")
-        m2.metric("Route accuracy", f"{audit.get('route_accuracy_pct')}%")
-        m3.metric("No-action routes", f"{audit.get('no_action_route_pct')}%")
-        m4.metric("Incorrect routes", f"{audit.get('incorrect_route_pct')}%")
+        metric_cards = [
+            ("Tool accuracy", f"{audit.get('tool_accuracy_pct')}%"),
+            ("Route accuracy", f"{audit.get('route_accuracy_pct')}%"),
+            ("No-action routes", f"{audit.get('no_action_route_pct')}%"),
+            ("Incorrect routes", f"{audit.get('incorrect_route_pct')}%"),
+        ]
+        cards_html = "".join(
+            f'<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">'
+            f'<div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#500C6B; margin-bottom:4px;">{html.escape(label)}</div>'
+            f'<div style="font-size:1.5rem; font-weight:400; color:#500C6B; line-height:1.2;">{html.escape(value)}</div>'
+            f'</div>'
+            for label, value in metric_cards
+        )
+        st.markdown(
+            '<div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">'
+            f'<div style="font-size:0.82rem; line-height:1.6; color:#3B4C57; margin-bottom:12px;">{html.escape(scope_text)}</div>'
+            f'<div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px;">{cards_html}</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+
+        def _audit_html_table(df: pd.DataFrame, title: str) -> None:
+            if df.empty:
+                return
+            st.markdown(f'<h4 style="color:#500C6B;">{html.escape(title)}</h4>', unsafe_allow_html=True)
+            cards = []
+            cols = list(df.columns)
+            for idx, (_, row) in enumerate(df.iterrows(), start=1):
+                title_col = cols[0]
+                detail_lines = []
+                for c in cols[1:]:
+                    detail_lines.append(
+                        f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">{html.escape(str(c))}:</b> {html.escape(str(row[c]))}</div>'
+                    )
+                cards.append(
+                    '<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">'
+                    '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">'
+                    f'<span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">{idx:02d}</span>'
+                    f'<span style="font-size:0.84rem;font-weight:700;color:#500C6B;">{html.escape(str(row[title_col]))}</span>'
+                    '</div>'
+                    + ''.join(detail_lines) +
+                    '</div>'
+                )
+            st.markdown(
+                '<div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">'
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
+                + ''.join(cards) +
+                '</div></div>',
+                unsafe_allow_html=True,
+            )
+
         audit_rows = pd.DataFrame(audit.get("rows", []))
         if not audit_rows.empty:
             show_cols = [
@@ -431,12 +476,12 @@ def render() -> None:
                             "expected_route", "actual_route", "tool_evidence"]
                 if c in audit_rows.columns
             ]
-            st.dataframe(audit_rows[show_cols], width="stretch", hide_index=True)
+            _audit_html_table(audit_rows[show_cols], "Audit rows")
         per_tool = pd.DataFrame([
             {"tool": k, **v} for k, v in audit.get("per_tool", {}).items()
         ])
         if not per_tool.empty:
-            st.dataframe(per_tool, width="stretch", hide_index=True)
+            _audit_html_table(per_tool, "Per-tool precision/recall")
         st.caption(audit.get("limitation", ""))
     else:
         st.warning("Run `python -m scripts.audit_tool_choice` to compute real tool-choice metrics.")
