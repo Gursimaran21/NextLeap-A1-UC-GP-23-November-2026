@@ -538,17 +538,40 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Readout & decision rules")
+    st.markdown('<h3 style="color:#500C6B;">Readout & decision rules</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        | Signal | What to look for | Action |
-        |---|---|---|
-        | Leading indicators up, guardrails stable | Planning/decision support used without pushing | Continue pilot; prepare experiment design (TBD) |
-        | High usage but low trust/usefulness | Users click but don't find it relevant | Iterate copy/flow; review false positives |
-        | High false-urgency / bad-route rate | Unsafe or pushy recommendations | Stop/rollback affected flow; fix rules/audit before retest |
-        | Low no-need respect | System creates unnecessary actions | Tighten no-action handling and prompts |
-        | No movement in leading indicators | Feature not used/understood | Revisit UX, entry point, and task framing |
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Leading indicators up, guardrails stable</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">What to look for:</b> Planning/decision support used without pushing.</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Continue pilot; prepare experiment design (TBD).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">High usage but low trust/usefulness</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">What to look for:</b> Users click but don't find it relevant.</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Iterate copy/flow; review false positives.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">High false-urgency / bad-route rate</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">What to look for:</b> Unsafe or pushy recommendations.</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Stop/rollback affected flow; fix rules/audit before retest.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Low no-need respect</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">What to look for:</b> System creates unnecessary actions.</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Tighten no-action handling and prompts.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px; grid-column:1 / -1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">05</span><span style="font-size:0.84rem;font-weight:700;color:#500C6B;">No movement in leading indicators</span></div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">What to look for:</b> Feature not used/understood.</div>
+              <div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Action:</b> Revisit UX, entry point, and task framing.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Risks, caveats & limitations")
