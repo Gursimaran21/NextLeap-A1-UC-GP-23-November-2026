@@ -48,7 +48,7 @@ def _card(title: str, body: str, *, tag: str = "") -> str:
     return _clean(
         f"""
         <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:16px;
-                    padding:18px; height:100%; box-shadow:0 12px 28px rgba(15,27,38,0.06);">
+                    padding:18px; margin-top:14px; height:100%; box-shadow:0 12px 28px rgba(15,27,38,0.06);">
           {pill}
           <div style="font-size:14px; font-weight:700; color:#500C6B; line-height:1.35;">{title}</div>
           <div style="margin-top:7px; font-size:12px; line-height:1.6; color:#52606A;">{body}</div>
@@ -240,7 +240,7 @@ def _snapshot_html() -> str:
     return _clean(
         f"""
         <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px;
-                    padding:22px; margin-top:20px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
+                    padding:22px; margin-top:20px; margin-bottom:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
           <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                       padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
                       text-transform:uppercase; font-weight:700; margin-bottom:12px;">Market snapshot</div>
@@ -345,7 +345,7 @@ def render() -> None:
     st.markdown(
         _clean(
             """
-            <div style="margin-top:24px; background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px;
+            <div style="margin-top:24px; margin-bottom:16px; background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px;
                         padding:22px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
               <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0;
                           padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em;
