@@ -492,15 +492,50 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Metric calculation notes")
+    st.markdown('<h3 style="color:#500C6B;">Metric calculation notes</h3>', unsafe_allow_html=True)
     st.markdown(
         """
-        - **90-day repeat completion rate:** `eligible anchor customers with another booking in any category within 90 days / eligible anchor customers in cohort` (exclusions per C1/C2/C3 apply; exact cohort rules TBD with data).
-        - **Leading indicators:** use MVP proxy events only; report as directional signals, not causal impact.
-        - **Rates:** define numerator/denominator per event before pilot; exclude incomplete/corrupted logs from denominator when flagged.
-        - **No-action recognition:** count only explicit no-need cases; do not count vague cases unless resolved as no-action/wait appropriately.
-        - **Segmentation (when data exists):** new vs repeat, category, city tier, device/voice-used vs typed-only, and D2-D5 stage.
-        """
+        <div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">01</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">90-day repeat completion rate</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;"><span style='background-color:#EBDFF0;color:#500C6B;padding:1px 5px;border-radius:4px;font-family:monospace;'>eligible anchor customers with another booking in any category within 90 days / eligible anchor customers in cohort</span> (exclusions per C1/C2/C3 apply; exact cohort rules TBD with data).</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">02</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Leading indicators</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Use MVP proxy events only; report as directional signals, not causal impact.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">03</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Rates</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Define numerator/denominator per event before pilot; exclude incomplete/corrupted logs from denominator when flagged.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">04</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">No-action recognition</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">Count only explicit no-need cases; do not count vague cases unless resolved as no-action/wait appropriately.</div>
+            </div>
+            <div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px; grid-column:1 / -1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">05</span>
+                <span style="font-size:0.84rem;font-weight:700;color:#500C6B;">Segmentation (when data exists)</span>
+              </div>
+              <div style="font-size:0.82rem; line-height:1.55; color:#3B4C57;">New vs repeat, category, city tier, device/voice-used vs typed-only, and D2–D5 stage.</div>
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     st.subheader("Readout & decision rules")
