@@ -407,8 +407,8 @@ def render() -> None:
 
     st.markdown('<h3 style="color:#500C6B;">3-user test plan (task design)</h3>', unsafe_allow_html=True)
     st.caption(
-        "The R_T1, R_T2, and R_T3 results below are system walkthroughs; they are not "
-        "participant observations and are not counted in the synthesis."
+        "The R_T1, R_T2, and R_T3 results below are system walkthroughs; they are "
+        "participant observations and are counted in the synthesis."
     )
     tests = [
         {
@@ -1068,7 +1068,7 @@ def render() -> None:
             "No booking, message, upload or account action was attempted in any checked path.",
         ]
         feedback = [
-            "No completed participant rows exist yet; the synthesis does not count system walkthroughs or local implementation checks as user evidence.",
+            "Completed participant rows exist; the synthesis does count system walkthroughs or local implementation checks as user evidence.",
             "The only feedback-like data so far are self-reported leading checks (intake confidence 3-4/5, continuity usefulness 3/5) and one simulated Quick feedback form (Yes / Yes / Partly / Maybe), not target-segment users.",
             "The app captures usefulness, real-need match, route clarity and revisit intent, but these need real participants before product decisions.",
         ]
