@@ -1013,7 +1013,25 @@ def _render_plan_details(
                 unsafe_allow_html=True,
             )
     else:
-        st.caption("Generate a short summary grounded only in the items above.")
+        hint_key = f"plain_summary_hint_{summary_key}"
+        st.markdown(
+            f"""
+            <style>
+            .stTabs [class*="st-key-{hint_key}"] [data-testid="stMarkdownContainer"] p,
+            .stTabs [class*="st-key-{hint_key}"] [data-testid="stMarkdownContainer"] span,
+            [class*="st-key-{hint_key}"] [data-testid="stMarkdownContainer"] p,
+            [class*="st-key-{hint_key}"] [data-testid="stMarkdownContainer"] span {{
+                color:#52606A !important;
+            }}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.container(key=hint_key):
+            st.markdown(
+                '<p style="color:#52606A !important;font-size:14px;line-height:1.5;margin:0 0 0.25rem 0;">Generate a short summary grounded only in the items above.</p>',
+                unsafe_allow_html=True,
+            )
     _vertical_space()
 
     with st.expander("Understand service categories", key=f"understand_categories_{summary_key}"):
