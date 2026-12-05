@@ -629,22 +629,6 @@ def render() -> None:
         """
     )
 
-    st.subheader("Event/data dictionary")
-    st.markdown(
-        """
-        | Field | Type | Example | Notes |
-        |---|---|---|---|
-        | event_name | string | `need_decider_resolved` | Canonical event name |
-        | session_id | string | `sess_001` | Anonymous session identifier |
-        | timestamp | datetime/string | `2026-12-04T10:30:00Z` | ISO timestamp |
-        | tool_name | string | `route_need` | From tool trace |
-        | route | string | `WAIT_AND_WATCH` | Final route/outcome |
-        | confidence | float | `0.77` | Model/rule confidence where available |
-        | user_input_length | int | `0` | Used for privacy-safe leading indicators |
-        | export_type | string | `xlsx` | For local export events |
-        """
-    )
-
     st.subheader("3 anti-nudge guardrails")
     st.markdown(
         """
