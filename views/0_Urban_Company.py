@@ -374,10 +374,13 @@ def _why_it_matters_html() -> str:
         ("Digital + human delivery", "The platform combines app/tech workflows with on-ground professional service delivery."),
     ]
     cards = []
-    for title, body in points:
+    for i, (title, body) in enumerate(points, start=1):
         cards.append(
             f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-  <div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{title}</div>
+  <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+    <span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span>
+    <div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{title}</div>
+  </div>
   <div style="font-size:12px; line-height:1.55; color:#52606A;">{body}</div>
 </div>"""
         )
@@ -484,8 +487,8 @@ def _decision_moments_html() -> str:
         ("Safety/urgency","Is this urgent enough to seek immediate help"),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Decision Moments</div>
@@ -504,8 +507,8 @@ def _seasonal_examples_html() -> str:
         ("Appliance/plumbing checks before heavy use","Small checks before high-use periods to reduce urgent failures."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Recurring Needs</div>
@@ -523,8 +526,8 @@ def _before_during_after_html() -> str:
         ("After service","Customer evaluates outcome, gives feedback, and may face a future repeat/maintenance decision."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Service Experience</div>
@@ -542,8 +545,8 @@ def _why_repeat_matters_html() -> str:
         ("Right repeat, not forced repeat","A good outcome is the right action ? including wait/DIY/no action when there is no real need."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Project Lens</div>
@@ -561,8 +564,8 @@ def _trust_signals_html() -> str:
         ("Transparent service flow","Clear service selection, expectations, and communication improve decision confidence."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Trust Signals</div>
@@ -581,8 +584,8 @@ def _business_model_html() -> str:
         ("Platform layer","Technology supports discovery, matching, scheduling, communication, and feedback loops."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Business Model</div>
@@ -600,8 +603,8 @@ def _page_is_isnt_html() -> str:
         ("No action on behalf of user (C2)","This app does not book services, message professionals, or take account actions."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Scope</div>
@@ -619,8 +622,8 @@ def _data_uses_html() -> str:
         ("Storage note","Some outputs are local/session artifacts; no account linkage (C3)."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Data Boundaries</div>
@@ -656,8 +659,8 @@ def _risks_followup_html() -> str:
         ("Trust drop","Poor timing or irrelevant nudges can reduce confidence in future decisions."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Problem Context</div>
@@ -674,9 +677,9 @@ def _personas_html() -> str:
         ("Renter / new mover","Needs setup/cleaning/repairs around move-in and may not know local service cadence."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
 <div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div>
-<div style="margin-top:8px; font-size:11px; color:#6B7A85;">Illustrative persona (anonymous).</div></div>""" for t,b in items]
+<div style="margin-top:8px; font-size:11px; color:#6B7A85;">Illustrative persona (anonymous).</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Personas</div>
@@ -715,8 +718,8 @@ def _timeline_html() -> str:
         ("Source note","For specific public milestones/dates, refer to cited public sources in docs/sources.md (C3)."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Public Snapshot</div>
@@ -744,8 +747,8 @@ def _next_pages_html() -> str:
         ("Success Metrics","See how the project measures value and guardrails."),
     ]
     cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Navigation</div>
