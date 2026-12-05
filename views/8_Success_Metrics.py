@@ -351,7 +351,7 @@ def render() -> None:
     )
     st.markdown(html_block, unsafe_allow_html=True)
 
-    st.subheader("Four-step Insta Talk implementation tasks")
+    st.markdown('<h3 style="color:#500C6B;">Four-step Insta Talk implementation tasks</h3>', unsafe_allow_html=True)
     st.caption("Now included in outputs/audit_results.json. Expected tools/routes match the callable functions in src/insta_talk.py.")
     implementation_tasks = pd.DataFrame([
         {"task": "Guided intake: routine Deep Cleaning answer", "expected_tool": "guided_intake_plan", "expected_route": "CARE_PLAN", "audited": "Yes"},
@@ -361,7 +361,26 @@ def render() -> None:
         {"task": "Explain why a checked public cue outranks an unrecorded note", "expected_tool": "confidence_v2", "expected_route": "EXPLAIN (score + parts)", "audited": "Yes"},
         {"task": "Complete aftercare and build the continuity review cue", "expected_tool": "continuity_loop", "expected_route": "CONTINUITY", "audited": "Yes"},
     ])
-    st.dataframe(implementation_tasks, width="stretch", hide_index=True)
+    impl_cards = []
+    for i, row in implementation_tasks.iterrows():
+        impl_cards.append(
+            '<div style="background:#FAF6FC; border:1px solid #EFE3F3; border-radius:8px; padding:12px 12px;">'
+            '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">'
+            f'<span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:1px 7px;border-radius:999px;font-weight:700;">{i+1:02d}</span>'
+            f'<span style="font-size:0.84rem;font-weight:700;color:#500C6B;">{html.escape(str(row["task"]))}</span>'
+            f'<span style="display:inline-block;background:#EBDFF0;color:#500C6B;font-size:0.66rem;padding:2px 8px;border-radius:999px;font-weight:700;">Audited: {html.escape(str(row["audited"]))}</span>'
+            '</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57; margin-bottom:4px;"><b style="color:#500C6B;">Expected tool:</b> {html.escape(str(row["expected_tool"]))}</div>'
+            f'<div style="font-size:0.8rem; line-height:1.55; color:#3B4C57;"><b style="color:#500C6B;">Expected route:</b> {html.escape(str(row["expected_route"]))}</div>'
+            '</div>'
+        )
+    html_block = (
+        '<div style="border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:12px; padding:16px 18px; background:#FFFFFF; margin-bottom:12px;">'
+        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
+        + ''.join(impl_cards) +
+        '</div></div>'
+    )
+    st.markdown(html_block, unsafe_allow_html=True)
 
     st.markdown("**Precision/recall of tool choice:** computed below from real deterministic runs of the router against the written task specification.")
     st.code("precision = TP / (TP + FP)\nrecall = TP / (TP + FN)\nReport per tool and macro average.", language="text")
