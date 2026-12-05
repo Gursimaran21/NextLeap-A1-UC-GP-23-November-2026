@@ -1216,7 +1216,7 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                             summary_key="mvp_review_summary",
                         )
                 st.divider()
-            pdf_col, _gap, none_col, note_col, _pdf_spacer = st.columns([0.313, 0.01, 0.18, 0.377, 0.12])
+            pdf_col, _gap, none_col, note_col, _pdf_spacer = st.columns([0.313, 0.01, 0.18, 0.42, 0.077])
             with pdf_col:
                 care_pdf_downloaded = st.download_button(
                     "Download Next-cycle care plan (PDF)",
@@ -1238,8 +1238,8 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                 if no_need_clicked:
                     st.markdown(
                         '<div style="background:#E8F5E9; color:#1B5E20; border:1px solid #C8E6C9; '
-                        'border-radius:8px; padding:8px 12px; font-size:14px; line-height:1.2; '
-                        'white-space:nowrap;">Nothing added. You can return if that changes.</div>',
+                        'border-radius:8px; padding:6px 12px; font-size:14px; line-height:1.2; '
+                        'white-space:nowrap; width:max-content; max-width:100%;">Nothing added. You can return if that changes.</div>',
                         unsafe_allow_html=True,
                     )
             if care_pdf_downloaded:
