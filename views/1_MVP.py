@@ -1242,8 +1242,19 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                         'white-space:nowrap; width:max-content; max-width:100%;">Nothing added. You can return if that changes.</div>',
                         unsafe_allow_html=True,
                     )
-            if care_pdf_downloaded:
-                st.success("Next-cycle care plan (PDF) is downloaded.")
+            st.markdown(
+                """
+                <style>
+                [class*="st-key-care_pdf_dl_msg"] [data-testid="stAlert"] p {
+                    color: #2E7D32 !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+            with st.container(key="care_pdf_dl_msg"):
+                if care_pdf_downloaded:
+                    st.success("Next-cycle care plan (PDF) is downloaded.")
         with care_tabs[1]:
             if care.get("need_cues"):
                 for cue in care["need_cues"]:
