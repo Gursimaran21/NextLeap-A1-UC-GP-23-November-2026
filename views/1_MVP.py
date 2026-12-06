@@ -2460,7 +2460,9 @@ def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
         "",
         "Public prototype · No bookings · No account access · Public information only",
         "",
-        f"**Completed service:** {summary.get('completed_service', '')}",
+        "## Completed service",
+        "",
+        str(summary.get("completed_service", "") or ""),
         "",
     ]
     monitor = list(summary.get("monitor") or [])
