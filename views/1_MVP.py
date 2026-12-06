@@ -3050,11 +3050,10 @@ def _render_reflection() -> None:
                     if coverage:
                         if str(coverage.get("label", "")) == "No public basis":
                             st.markdown(
-                                "<span style='display:inline-block;background:#EBDFF0 !important;"
+                                "<p style='margin:0;display:inline-block;background:#EBDFF0;"
                                 "color:#500C6B !important;-webkit-text-fill-color:#500C6B !important;"
-                                "border:1px solid #D9C6E0 !important;border-radius:999px;"
-                                "padding:2px 8px;font-size:10px;font-weight:700;white-space:nowrap;'>"
-                                "No public basis</span>",
+                                "border:1px solid #D9C6E0;border-radius:999px;"
+                                "padding:2px 8px;font-size:10px;font-weight:700;'>No public basis</p>",
                                 unsafe_allow_html=True,
                             )
                         else:
