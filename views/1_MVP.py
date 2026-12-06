@@ -2606,14 +2606,19 @@ def _talk_mode_selector(profile: dict) -> str:
         [class*="st-key-talk_mode_clear"] button:focus,
         [class*="st-key-clear_context_mode"] button,
         [class*="st-key-clear_context_mode"] button:hover,
-        [class*="st-key-clear_context_mode"] button:focus {
+        [class*="st-key-clear_context_mode"] button:focus,
+        [class*="st-key-clarify_clear"] button,
+        [class*="st-key-clarify_clear"] button:hover,
+        [class*="st-key-clarify_clear"] button:focus {
             background-color: #EBDFF0 !important;
             border: 1px solid #D9C6E0 !important;
         }
         [class*="st-key-talk_mode_clear"] button,
         [class*="st-key-talk_mode_clear"] button *,
         [class*="st-key-clear_context_mode"] button,
-        [class*="st-key-clear_context_mode"] button * {
+        [class*="st-key-clear_context_mode"] button *,
+        [class*="st-key-clarify_clear"] button,
+        [class*="st-key-clarify_clear"] button * {
             color: #500C6B !important;
         }
         </style>
