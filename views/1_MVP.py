@@ -2391,12 +2391,21 @@ def _styled_feedback_xlsx_bytes(df: pd.DataFrame) -> bytes:
 
 def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
     """Build a private PDF version of the generated reflection checklist."""
+    generated = str(checklist.get("generated_at") or "").strip()
+    if generated:
+        try:
+            dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+            generated = dt.strftime("%d %B %Y, %H:%M")
+        except ValueError:
+            pass
+    else:
+        generated = datetime.now().strftime("%d %B %Y, %H:%M")
     lines = [
+        f"Date and Time: {generated}",
+        "",
         "# Personal reflection checklist",
         "",
         "Public prototype · No bookings · No account access · Public information only",
-        "",
-        f"Generated: {checklist.get('generated_at', '')}",
         "",
     ]
     open_topics = list(checklist.get("open_topics") or [])
@@ -2411,8 +2420,12 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
         [
             str(checklist.get("note") or ""),
             "",
-            "From Urban Company,",
-            "Insta Talk",
+            "",
+            "",
+            "",
+            "",
+            "**From Urban Company,**",
+            "**Insta Talk**",
         ]
     )
     return export.md_to_pdf_bytes("\n".join(lines).strip() + "\n")
