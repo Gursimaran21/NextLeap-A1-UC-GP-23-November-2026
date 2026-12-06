@@ -805,14 +805,14 @@ def render() -> None:
             margin: 0 !important;
           }
           /* Keep download-button rows compact and clear of their tables. */
-          [data-testid="stHorizontalBlock"]:has([data-testid="stDownloadButton"]) {
+          [data-testid="stHorizontalBlock"]:has([data-testid="stDownloadButton"]):not(:has([data-testid="stHorizontalBlock"])) {
             display: flex !important;
             gap: 8px !important;
             flex-wrap: nowrap !important;
             align-items: flex-start !important;
             margin-top: 12px !important;
           }
-          [data-testid="stHorizontalBlock"]:has([data-testid="stDownloadButton"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([data-testid="stDownloadButton"]):not(:has([data-testid="stHorizontalBlock"])) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
