@@ -803,16 +803,22 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]),
           [data-testid="stHorizontalBlock"]:has([class*="st-key-discovery_reset_corpus"]),
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (CSV)"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_xlsx"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_csv"]) {
             display: flex !important;
-            gap: 4px !important;
+            gap: 8px !important;
             flex-wrap: nowrap !important;
             align-items: flex-start !important;
           }
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([class*="st-key-discovery_reset_corpus"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (CSV)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_xlsx"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_csv"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -1013,7 +1019,7 @@ def render() -> None:
 
         xlsx_bytes = _build_xlsx(coverage_df, sheet_title="Source coverage")
         csv_bytes = coverage_df.to_csv(index=False).encode("utf-8-sig")
-        d1, d2, _ = st.columns([1, 1, 6], gap="small")
+        d1, d2, _ = st.columns([2, 2, 6], gap="small")
         with d1:
             if st.download_button(
                 "Download Source coverage (XLSX)",
