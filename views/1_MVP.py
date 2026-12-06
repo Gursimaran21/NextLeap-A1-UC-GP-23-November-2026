@@ -3013,6 +3013,31 @@ def _render_reflection() -> None:
             if xlsx_downloaded:
                 st.success("Service snapshot (XLSX) is downloaded.")
 
+    st.markdown(
+        """
+        <style>
+        [class*="st-key-aftercare_check"] button,
+        [class*="st-key-aftercare_check"] button:hover,
+        [class*="st-key-aftercare_check"] button:focus {
+            background-color: #500C6B !important;
+            border: 1px solid #500C6B !important;
+        }
+        [class*="st-key-aftercare_check"] button,
+        [class*="st-key-aftercare_check"] button * {
+            color: #FFFFFF !important;
+        }
+        [class*="st-key-clear_aftercare_check"] button,
+        [class*="st-key-clear_reflection_checklist"] button,
+        [class*="st-key-reset_service_details"] button,
+        [class*="st-key-reset_feedback"] button {
+            padding-left: 0.9rem !important;
+            padding-right: 0.9rem !important;
+            min-height: 2.25rem !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     with st.container(horizontal=True, gap="small"):
         if st.button("Aftercare check", key="aftercare_check"):
             result = insta_talk.mode_response(
