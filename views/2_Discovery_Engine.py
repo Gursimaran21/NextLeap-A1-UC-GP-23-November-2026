@@ -830,33 +830,15 @@ def render() -> None:
             padding: 0 !important;
             margin: 0 !important;
           }
-          /* Keep download buttons clear of their tables and of each other. */
-          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_fb_xlsx"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_tq_xlsx"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_es_xlsx"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_or_xlsx"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_dt_xlsx"]) {
+          /* Keep download-button rows compact and clear of their tables. */
+          [data-testid="stHorizontalBlock"]:has([data-testid="stDownloadButton"]) {
             display: flex !important;
             gap: 8px !important;
             flex-wrap: nowrap !important;
             align-items: flex-start !important;
-            margin-top: 16px !important;
+            margin-top: 12px !important;
           }
-          [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_fb_xlsx"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_tq_xlsx"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_es_xlsx"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_or_xlsx"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_dt_xlsx"]) [data-testid="stColumn] {
+          [data-testid="stHorizontalBlock"]:has([data-testid="stDownloadButton"]) [data-testid="stColumn"] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
