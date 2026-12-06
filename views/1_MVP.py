@@ -795,7 +795,7 @@ def _own_plan_pdf_markdown(plan: list[dict]) -> str:
         lines.append("No planning cues yet.")
     for i, item in enumerate(plan, 1):
         lines.extend([
-            f"{i}.) {item.get('need', 'Cue')}",
+            f"**{i}.) {item.get('need', 'Cue')}**",
             f"Status: {item.get('status', 'Unclear')}",
         ])
         if item.get("due_in_days") is not None:
