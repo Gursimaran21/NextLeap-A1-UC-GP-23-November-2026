@@ -240,7 +240,7 @@ def render_evidence_md(
         src_rows = [{"source": k, "count": v} for k, v in sorted(by_src.items())]
 
     lines = []
-    from datetime import datetime
+    from datetime import datetime, timedelta, timezone
     lines.append(f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M')}")
     lines.append("")
     lines.append("# AI Evidence Log of Insta Talk")
