@@ -426,8 +426,7 @@ def _clear_text_box(key: str) -> None:
 def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
     """Isolated download row so clicking a button does not scroll the whole page."""
     st.write("")
-    fb1, fb2, _ = st.columns([2, 2, 6], gap="small")
-    with fb1:
+    with st.container(horizontal=True, gap="small"):
         fb_xlsx_clicked = st.download_button(
             "Download Feedback rows as (XLSX)",
             data=fb_xlsx_bytes,
@@ -436,7 +435,6 @@ def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
             type="primary",
             key="dl_fb_xlsx",
         )
-    with fb2:
         fb_csv_clicked = st.download_button(
             "Download Feedback rows as (CSV)",
             data=fb_csv_bytes,
@@ -446,22 +444,17 @@ def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
             key="dl_fb_csv",
         )
     if fb_xlsx_clicked or fb_csv_clicked:
-        # Render the confirmation in its own row under the XLSX button so the
-        # message cannot widen the column or push the CSV button out of place.
-        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
-        with msg_col:
-            if fb_xlsx_clicked:
-                st.success("Feedback rows as (XLSX) is downloaded.")
-            else:
-                st.success("Feedback rows as (CSV) is downloaded.")
+        if fb_xlsx_clicked:
+            st.success("Feedback rows as (XLSX) is downloaded.")
+        else:
+            st.success("Feedback rows as (CSV) is downloaded.")
 
 
 @st.fragment
 def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Top quotes download row so clicking a button keeps the page scroll."""
     st.write("")
-    q1, q2, _ = st.columns([2, 2, 6], gap="small")
-    with q1:
+    with st.container(horizontal=True, gap="small"):
         xlsx_clicked = st.download_button(
             "Download Top quotes as (XLSX)",
             data=xlsx_bytes,
@@ -470,7 +463,6 @@ def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
             type="primary",
             key="dl_tq_xlsx",
         )
-    with q2:
         csv_clicked = st.download_button(
             "Download Top quotes as (CSV)",
             data=csv_bytes,
@@ -480,21 +472,17 @@ def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
             key="dl_tq_csv",
         )
     if xlsx_clicked or csv_clicked:
-        # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
-        with msg_col:
-            if xlsx_clicked:
-                st.success("Top quotes as (XLSX) is downloaded.")
-            else:
-                st.success("Top quotes as (CSV) is downloaded.")
+        if xlsx_clicked:
+            st.success("Top quotes as (XLSX) is downloaded.")
+        else:
+            st.success("Top quotes as (CSV) is downloaded.")
 
 
 @st.fragment
 def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Evidence status download row so clicking a button keeps the page scroll."""
     st.write("")
-    e1, e2, _ = st.columns([2, 2, 6], gap="small")
-    with e1:
+    with st.container(horizontal=True, gap="small"):
         xlsx_clicked = st.download_button(
             "Download Evidence status as (XLSX)",
             data=xlsx_bytes,
@@ -503,7 +491,6 @@ def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
             type="primary",
             key="dl_es_xlsx",
         )
-    with e2:
         csv_clicked = st.download_button(
             "Download Evidence status as (CSV)",
             data=csv_bytes,
@@ -513,21 +500,17 @@ def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
             key="dl_es_csv",
         )
     if xlsx_clicked or csv_clicked:
-        # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
-        with msg_col:
-            if xlsx_clicked:
-                st.success("Evidence status as (XLSX) is downloaded.")
-            else:
-                st.success("Evidence status as (CSV) is downloaded.")
+        if xlsx_clicked:
+            st.success("Evidence status as (XLSX) is downloaded.")
+        else:
+            st.success("Evidence status as (CSV) is downloaded.")
 
 
 @st.fragment
 def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Opportunity ranking download row so clicking keeps the page scroll."""
     st.write("")
-    o1, o2, _ = st.columns([2, 2, 6], gap="small")
-    with o1:
+    with st.container(horizontal=True, gap="small"):
         xlsx_clicked = st.download_button(
             "Download Opportunity ranking as (XLSX)",
             data=xlsx_bytes,
@@ -536,7 +519,6 @@ def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> No
             type="primary",
             key="dl_or_xlsx",
         )
-    with o2:
         csv_clicked = st.download_button(
             "Download Opportunity ranking as (CSV)",
             data=csv_bytes,
@@ -546,21 +528,17 @@ def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> No
             key="dl_or_csv",
         )
     if xlsx_clicked or csv_clicked:
-        # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
-        with msg_col:
-            if xlsx_clicked:
-                st.success("Opportunity ranking as (XLSX) is downloaded.")
-            else:
-                st.success("Opportunity ranking as (CSV) is downloaded.")
+        if xlsx_clicked:
+            st.success("Opportunity ranking as (XLSX) is downloaded.")
+        else:
+            st.success("Opportunity ranking as (CSV) is downloaded.")
 
 
 @st.fragment
 def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Discovery themes download row so clicking keeps the page scroll."""
     st.write("")
-    d1, d2, _ = st.columns([2, 2, 6], gap="small")
-    with d1:
+    with st.container(horizontal=True, gap="small"):
         xlsx_clicked = st.download_button(
             "Download Discovery themes as (XLSX)",
             data=xlsx_bytes,
@@ -569,7 +547,6 @@ def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
             type="primary",
             key="dl_dt_xlsx",
         )
-    with d2:
         csv_clicked = st.download_button(
             "Download Discovery themes as (CSV)",
             data=csv_bytes,
@@ -579,13 +556,10 @@ def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
             key="dl_dt_csv",
         )
     if xlsx_clicked or csv_clicked:
-        # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
-        with msg_col:
-            if xlsx_clicked:
-                st.success("Discovery themes as (XLSX) is downloaded.")
-            else:
-                st.success("Discovery themes as (CSV) is downloaded.")
+        if xlsx_clicked:
+            st.success("Discovery themes as (XLSX) is downloaded.")
+        else:
+            st.success("Discovery themes as (CSV) is downloaded.")
 
 
 def _how_it_works_html() -> str:
@@ -1016,8 +990,7 @@ def render() -> None:
 
         xlsx_bytes = _build_xlsx(coverage_df, sheet_title="Source coverage")
         csv_bytes = coverage_df.to_csv(index=False).encode("utf-8-sig")
-        d1, d2, _ = st.columns([2, 2, 6], gap="small")
-        with d1:
+        with st.container(horizontal=True, gap="small"):
             if st.download_button(
                 "Download Source coverage (XLSX)",
                 data=xlsx_bytes,
@@ -1028,7 +1001,6 @@ def render() -> None:
             ):
                 st.session_state["xlsx_downloaded"] = True
                 st.session_state["csv_downloaded"] = False
-        with d2:
             if st.download_button(
                 "Download Source coverage (CSV)",
                 data=csv_bytes,
