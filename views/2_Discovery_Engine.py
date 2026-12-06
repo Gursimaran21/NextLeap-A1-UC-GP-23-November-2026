@@ -801,6 +801,7 @@ def render() -> None:
         <style>
           /* Pack button pairs tightly: shrink columns to content width */
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-discovery_reset_corpus"]),
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) {
             display: flex !important;
@@ -809,6 +810,7 @@ def render() -> None:
             align-items: flex-start !important;
           }
           [data-testid="stHorizontalBlock"]:has([title="Run engine"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-discovery_reset_corpus"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Save public text"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Source coverage (XLSX)"]) [data-testid="stColumn"] {
             width: auto !important;
