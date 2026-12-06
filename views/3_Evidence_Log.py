@@ -403,6 +403,10 @@ def render() -> None:
         st.success("Corpus processing summary chart (JPG) is downloaded.")
 
     summary_view_df = summary_df.copy()
+    summary_view_df = pd.concat(
+        [summary_view_df, pd.DataFrame([{"Metric": "Illustrative", "Value": str(corpus.get("illustrative"))}])],
+        ignore_index=True,
+    )
     if not summary_view_df.empty:
         summary_view_df.insert(0, "S.No.", range(1, len(summary_view_df) + 1))
     _html_table(summary_view_df, bold_first=True, body_color="#500C6B")
@@ -438,8 +442,6 @@ def render() -> None:
             st.success("Corpus processing summary (XLSX) is downloaded.")
         elif st.session_state.get("corpus_summary_csv_downloaded"):
             st.success("Corpus processing summary (CSV) is downloaded.")
-
-    st.caption(f"Illustrative: {corpus.get('illustrative')}")
 
     st.markdown('<h3 style="color:#500C6B;">MVP implementation evidence (local, session-only)</h3>', unsafe_allow_html=True)
     st.markdown(
