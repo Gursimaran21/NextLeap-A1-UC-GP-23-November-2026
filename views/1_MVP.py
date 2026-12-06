@@ -2665,36 +2665,30 @@ def _render_decider(profile: dict) -> None:
 
     st.markdown('<span style="color:#500C6B;"><b>Quick prompts</b></span>', unsafe_allow_html=True)
     st.caption("Tap an example to send it, or type your own below. Examples are not instructions.")
-    compact_labels = {
-        "AC not cooling",
-        "Tap dripping",
-        "Deep cleaning",
-        "Pest control",
-        "Explain AC service",
-        "After AC service",
-        "Planning cue",
-    }
-    prompt_cols = st.columns(len(QUICK_PROMPTS) + 1)
-    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
-        with prompt_cols[idx]:
-            if st.button(
-                label,
-                key=f"quick_prompt_{idx}",
-                width="content",
-                type="primary" if label in compact_labels else "secondary",
-            ):
-                st.session_state.mvp_talk_mode = mode
-                _handle_talk(mode, text, profile, replace=True)
-    with prompt_cols[-1]:
-        if st.button(
-            "Clear Quick prompts",
-            key="clear_quick_prompts",
-            width="content",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
+    prompt_rows = [QUICK_PROMPTS[:4], QUICK_PROMPTS[4:]]
+    for row_idx, row_prompts in enumerate(prompt_rows):
+        row_cols = st.columns(len(row_prompts) + (1 if row_idx == 1 else 0), gap="small")
+        for col_idx, (label, mode, text) in enumerate(row_prompts):
+            with row_cols[col_idx]:
+                if st.button(
+                    label,
+                    key=f"quick_prompt_{row_idx}_{col_idx}_{label}",
+                    width="stretch",
+                    type="primary",
+                ):
+                    st.session_state.mvp_talk_mode = mode
+                    _handle_talk(mode, text, profile, replace=True)
+        if row_idx == 1:
+            with row_cols[-1]:
+                if st.button(
+                    "Clear Quick prompts",
+                    key="clear_quick_prompts",
+                    width="stretch",
+                    type="secondary",
+                ):
+                    st.session_state.mvp_chat = []
+                    st.session_state.mvp_pending_clarification = None
+                    st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
