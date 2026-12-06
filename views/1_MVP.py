@@ -2610,6 +2610,28 @@ def _talk_mode_selector(profile: dict) -> str:
                 _handle_clarification_answer(pending, context, profile)
             else:
                 _handle_talk(active, context, profile, replace=True)
+        st.markdown(
+            """
+            <style>
+            [class*="st-key-talk_mode_clear"] button,
+            [class*="st-key-talk_mode_clear"] button:hover,
+            [class*="st-key-talk_mode_clear"] button:focus,
+            [class*="st-key-clear_context_mode"] button,
+            [class*="st-key-clear_context_mode"] button:hover,
+            [class*="st-key-clear_context_mode"] button:focus {
+                background-color: #EBDFF0 !important;
+                border: 1px solid #D9C6E0 !important;
+            }
+            [class*="st-key-talk_mode_clear"] button,
+            [class*="st-key-talk_mode_clear"] button *,
+            [class*="st-key-clear_context_mode"] button,
+            [class*="st-key-clear_context_mode"] button * {
+                color: #500C6B !important;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
         with st.container(horizontal=True, gap="small"):
             if st.button(
                 "Clear Insta Talk modes",
