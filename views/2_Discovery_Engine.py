@@ -1127,7 +1127,7 @@ def render() -> None:
     with st.container(border=True):
         st.markdown('### <span style="color:#500C6B;">Run summary</span>', unsafe_allow_html=True)
         st.caption(f"Golden rows in this run: {overlap_n}/{len(golden_ids)} · Source: {source_name}")
-        k1, k2, k3, k4, k5 = st.columns(5)
+        _, k1, k2, k3, k4, k5, _ = st.columns([0.5, 1, 1, 1, 1, 1, 0.5])
         k1.metric("Items", agg.get("total_items", 0))
         k2.metric("Sources", corpus.get("sources_count", 0))
         k3.metric("Themes present", sum(1 for r in agg.get("theme_distribution", []) if r.get("count", 0) > 0))
