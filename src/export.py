@@ -51,8 +51,25 @@ def _build_md_story(md_text: str):
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Preformatted, Spacer
 
+    def sanitize(text: str) -> str:
+        replacements = {
+            "\u2014": "-",
+            "\u2013": "-",
+            "\u2019": "'",
+            "\u2018": "'",
+            "\u201c": '"',
+            "\u201d": '"',
+            "\u2022": "-",
+            "\u00a0": " ",
+            "\ufffd": "",
+            "\u200b": "",
+        }
+        for k, v in replacements.items():
+            text = text.replace(k, v)
+        return text
+
     def escape(text: str) -> str:
-        return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return sanitize(str(text)).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     def _soften_long_tokens(text: str) -> str:
         # Insert zero-width break opportunities so long URLs/tokens wrap inside the PDF frame.
@@ -63,7 +80,7 @@ def _build_md_story(md_text: str):
                 return token
             return re.sub(r"([/\-\._?=&%#:])", lambda x: x.group(1) + "&#8203;", token)
         # Soften URLs and any token containing common break punctuation.
-        return re.sub(r"https?://\S+|\S+[\/\-\._?=&%#:\u2013]\S+", repl, text)
+        return re.sub(r"https?://\S+|\S+[\/\-\._?=&%#:]\S+", repl, text)
 
     def render(text: str) -> str:
         return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _soften_long_tokens(escape(text)))
@@ -116,7 +133,7 @@ def _build_md_story(md_text: str):
 
     story = []
     for raw_line in md_text.splitlines():
-        line = raw_line.rstrip()
+        line = sanitize(raw_line.rstrip())
         if not line.strip():
             story.append(Spacer(1, 4 * mm))
             continue
@@ -138,7 +155,7 @@ def _build_md_story(md_text: str):
         elif line.startswith("|"):
             story.append(Preformatted(line, styles["BodySmall"]))
         elif line.startswith("- "):
-            story.append(Paragraph("&#8226; " + render(line[2:].strip()), styles["BodySmall"]))
+            story.append(Paragraph("- " + render(line[2:].strip()), styles["BodySmall"]))
         elif re.match(r"^\d+\.\)\s", line):
             story.append(Paragraph(render(line), styles["BodySmall"]))
         else:
