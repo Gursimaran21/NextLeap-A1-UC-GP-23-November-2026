@@ -841,12 +841,18 @@ def render() -> None:
             margin: 0 !important;
           }
           [data-testid="stButton"]:has([title="Reset engine"]) > button,
-          [data-testid="stButton"]:has([title="Reset engine"]) > button:hover {
+          [data-testid="stButton"]:has([title="Reset engine"]) > button:hover,
+          [data-testid="stButton"]:has([title="Reset engine"]) > button:focus,
+          [class*="st-key-discovery_reset_corpus"] button,
+          [class*="st-key-discovery_reset_corpus"] button:hover,
+          [class*="st-key-discovery_reset_corpus"] button:focus {
             background-color: #EBDFF0 !important; border: 1px solid #D9C6E0 !important;
             width: auto !important; min-width: max-content !important;
           }
           [data-testid="stButton"]:has([title="Reset engine"]) > button,
-          [data-testid="stButton"]:has([title="Reset engine"]) > button * { color: #500C6B !important; }
+          [data-testid="stButton"]:has([title="Reset engine"]) > button *,
+          [class*="st-key-discovery_reset_corpus"] button,
+          [class*="st-key-discovery_reset_corpus"] button * { color: #500C6B !important; }
 
           [data-testid="stButton"]:has([title="Save public text"]) > button,
           [data-testid="stButton"]:has([title="Save public text"]) > button:hover {
