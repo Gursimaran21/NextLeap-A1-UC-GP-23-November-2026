@@ -752,7 +752,7 @@ def render() -> None:
     )
     # Cache the How-it-works PDF bytes in session_state so they are computed once
     # and not re-generated on every download-button click (which triggers a rerun).
-    if "how_it_works_pdf_bytes_v4" not in st.session_state:
+    if "how_it_works_pdf_bytes_v5" not in st.session_state:
         how_it_works_md = "\n".join(
             [
                 f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}",

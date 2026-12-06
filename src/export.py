@@ -70,6 +70,8 @@ def _build_md_story(md_text: str):
 
     regular_font, bold_font = _register_pdf_fonts()
     styles = getSampleStyleSheet()
+    accent_purple = colors.HexColor("#500C6B")
+    dark = colors.HexColor("#12212B")
     if "BodySmall" not in styles:
         styles.add(ParagraphStyle(name="BodySmall", parent=styles["Normal"], fontName=regular_font, fontSize=10, leading=13, splitLongWords=0, breakLongWords=0, wordWrap="LTR"))
     else:
@@ -78,21 +80,39 @@ def _build_md_story(md_text: str):
         styles["BodySmall"].breakLongWords = 0
         styles["BodySmall"].wordWrap = "LTR"
     if "MdH1" not in styles:
-        styles.add(ParagraphStyle(name="MdH1", parent=styles["Heading1"], fontName=bold_font, fontSize=16, leading=20, textColor=colors.HexColor("#12212B")))
+        styles.add(ParagraphStyle(name="MdH1", parent=styles["Heading1"], fontName=bold_font, fontSize=16, leading=20, textColor=dark))
     else:
         styles["MdH1"].fontName = bold_font
+        styles["MdH1"].textColor = dark
+    if "MdH1Accent" not in styles:
+        styles.add(ParagraphStyle(name="MdH1Accent", parent=styles["Heading1"], fontName=bold_font, fontSize=16, leading=20, textColor=accent_purple))
+    else:
+        styles["MdH1Accent"].fontName = bold_font
+        styles["MdH1Accent"].textColor = accent_purple
     if "MdH2" not in styles:
-        styles.add(ParagraphStyle(name="MdH2", parent=styles["Heading2"], fontName=bold_font, fontSize=13, leading=16, textColor=colors.HexColor("#0B6E4F")))
+        styles.add(ParagraphStyle(name="MdH2", parent=styles["Heading2"], fontName=bold_font, fontSize=13, leading=16, textColor=accent_purple))
     else:
         styles["MdH2"].fontName = bold_font
+        styles["MdH2"].textColor = accent_purple
     if "MdH3" not in styles:
-        styles.add(ParagraphStyle(name="MdH3", parent=styles["Normal"], fontName=bold_font, fontSize=11, leading=14, textColor=colors.HexColor("#12212B")))
+        styles.add(ParagraphStyle(name="MdH3", parent=styles["Normal"], fontName=bold_font, fontSize=11, leading=14, textColor=dark))
     else:
         styles["MdH3"].fontName = bold_font
+        styles["MdH3"].textColor = dark
     if "MdBoldLine" not in styles:
-        styles.add(ParagraphStyle(name="MdBoldLine", parent=styles["Normal"], fontName=bold_font, fontSize=10, leading=13, textColor=colors.HexColor("#12212B")))
+        styles.add(ParagraphStyle(name="MdBoldLine", parent=styles["Normal"], fontName=bold_font, fontSize=10, leading=13, textColor=dark))
     else:
         styles["MdBoldLine"].fontName = bold_font
+
+    accent_h1_prefixes = (
+        "Your Next-Cycle Care Plan:",
+        "Your Own Care Plan: Planning Cues",
+        "Insta Talk session",
+        "Personal reflection checklist",
+        "Continuity loop summary",
+        "How your AI Discovery Engine works",
+        "AI Evidence Log of Insta Talk",
+    )
 
     story = []
     for raw_line in md_text.splitlines():
@@ -101,7 +121,9 @@ def _build_md_story(md_text: str):
             story.append(Spacer(1, 4 * mm))
             continue
         if line.startswith("# "):
-            story.append(Paragraph(render(line[2:].strip()), styles["MdH1"]))
+            heading = line[2:].strip()
+            h1_style = styles["MdH1Accent"] if heading.startswith(accent_h1_prefixes) else styles["MdH1"]
+            story.append(Paragraph(render(heading), h1_style))
         elif line.startswith("## "):
             story.append(Paragraph(render(line[3:].strip()), styles["MdH2"]))
         elif line.startswith("### "):

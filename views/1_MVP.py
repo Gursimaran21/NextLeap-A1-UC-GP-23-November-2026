@@ -1720,8 +1720,8 @@ def _render_calendar(profile: dict) -> None:
             own_plan_md = _own_plan_pdf_markdown(plan)
             own_plan_hash = hashlib.md5(own_plan_md.encode("utf-8")).hexdigest()
             if (
-                "own_care_plan_pdf_bytes_v2" not in st.session_state
-                or st.session_state.get("own_care_plan_pdf_hash") != own_plan_hash
+                "own_care_plan_pdf_bytes_v3" not in st.session_state
+                or st.session_state.get("own_care_plan_pdf_hash_v3") != own_plan_hash
             ):
                 st.session_state.own_care_plan_pdf_bytes_v2 = export.md_to_pdf_bytes(own_plan_md)
                 st.session_state.own_care_plan_pdf_hash = own_plan_hash
@@ -2815,8 +2815,8 @@ def _render_decider(profile: dict) -> None:
         session_md = _insta_talk_session_markdown()
         session_hash = hashlib.md5(session_md.encode("utf-8")).hexdigest()
         if (
-            "insta_talk_session_pdf_bytes_v2" not in st.session_state
-            or st.session_state.get("insta_talk_session_pdf_hash") != session_hash
+            "insta_talk_session_pdf_bytes_v3" not in st.session_state
+            or st.session_state.get("insta_talk_session_pdf_hash_v3") != session_hash
         ):
             st.session_state.insta_talk_session_pdf_bytes_v2 = export.md_to_pdf_bytes(session_md)
             st.session_state.insta_talk_session_pdf_hash = session_hash
