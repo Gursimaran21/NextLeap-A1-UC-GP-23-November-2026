@@ -425,7 +425,8 @@ def _clear_text_box(key: str) -> None:
 @st.fragment
 def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
     """Isolated download row so clicking a button does not scroll the whole page."""
-    fb1, fb2, _ = st.columns([4, 4, 2], gap="small")
+    st.write("")
+    fb1, fb2, _ = st.columns([2, 2, 6], gap="small")
     with fb1:
         fb_xlsx_clicked = st.download_button(
             "Download Feedback rows as (XLSX)",
@@ -447,7 +448,7 @@ def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
     if fb_xlsx_clicked or fb_csv_clicked:
         # Render the confirmation in its own row under the XLSX button so the
         # message cannot widen the column or push the CSV button out of place.
-        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
         with msg_col:
             if fb_xlsx_clicked:
                 st.success("Feedback rows as (XLSX) is downloaded.")
@@ -827,17 +828,19 @@ def render() -> None:
           }
           /* Keep download buttons clear of their tables and of each other. */
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_fb_xlsx"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) {
             display: flex !important;
-            gap: 16px !important;
+            gap: 8px !important;
             flex-wrap: nowrap !important;
             align-items: flex-start !important;
             margin-top: 16px !important;
           }
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_fb_xlsx"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"],
