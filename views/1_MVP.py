@@ -3058,7 +3058,7 @@ def _render_reflection() -> None:
                             )
                         else:
                             st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
-                st.caption(cont.get("why", ""))
+                st.markdown(f"<span style='color:#500C6B;font-size:0.85rem;'>{html.escape(str(cont.get('why', '')))}</span>", unsafe_allow_html=True)
                 cont_json = {
                     "generated_at": datetime.now(timezone.utc).isoformat(),
                     "completed_service": cont.get("completed_service", ""),
