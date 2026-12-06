@@ -639,9 +639,9 @@ def _constraints_badges_html() -> str:
         ("C2 - No account actions","No booking, messaging, or actions on a customer's behalf."),
         ("C3 - Public sources only","Only permitted public sources; no logged-in UC pages/app scraping; no PII collection."),
     ]
-    cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-left:5px solid #500C6B; border-radius:14px; padding:16px;">
-<div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35; margin-bottom:8px;">{t}</div>
-<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for t,b in items]
+    cards=[f"""<div style="background:#FFFFFF; border:1px solid #E6D9EA; border-radius:14px; padding:16px; text-align:center;">
+<div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><span style="display:inline-block;background:#500C6B;color:#FFFFFF;font-size:0.62rem;padding:2px 8px;border-radius:999px;font-weight:700;">{i:02d}</span><div style="font-size:13px; font-weight:700; color:#500C6B; line-height:1.35;">{t}</div></div>
+<div style="font-size:12px; line-height:1.55; color:#52606A;">{b}</div></div>""" for i,(t,b) in enumerate(items, start=1)]
     return f"""
     <div style="background:#F7F1F9; border:1px solid #E6D9EA; border-radius:18px; padding:26px; margin-top:24px; box-shadow:0 16px 36px rgba(15,27,38,0.08);">
       <div style="display:inline-block; background:#EBDFF0; color:#500C6B; border:1px solid #D9C6E0; padding:5px 12px; border-radius:999px; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Constraints</div>
