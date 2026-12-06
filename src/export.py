@@ -78,14 +78,14 @@ def _build_md_story(md_text: str):
         return sanitize(str(text)).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     def _soften_long_tokens(text: str) -> str:
-        # Insert zero-width break opportunities so long URLs/tokens wrap inside the PDF frame.
+        # Keep long URLs/tokens readable without injecting non-ASCII glyphs.
         def repl(m: re.Match[str]) -> str:
             token = m.group(0)
             # Don't break numbered list markers like "1.)"
             if re.match(r"^\d+\.\)$", token):
                 return token
-            return re.sub(r"([/\-\._?=&%#:])", lambda x: x.group(1) + "&#8203;", token)
-        # Soften URLs and any token containing common break punctuation.
+            return token
+        # Preserve long tokens; line wrapping is handled by Paragraph style.
         return re.sub(r"https?://\S+|\S+[\/\-\._?=&%#:]\S+", repl, text)
 
     def render(text: str) -> str:
