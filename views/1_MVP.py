@@ -2418,13 +2418,14 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
         "",
     ]
     open_topics = list(checklist.get("open_topics") or [])
+    lines.extend(["## 1. Open topics to keep in mind"])
     if open_topics:
-        lines.extend(["## Open topics to keep in mind", ""])
         lines.extend([f"- {topic}" for topic in open_topics])
-        lines.append("")
+    lines.append("")
     followup = str(checklist.get("followup_question") or "").strip()
+    lines.extend(["## 2. Follow-up question"])
     if followup:
-        lines.extend(["## Follow-up question", "", followup, ""])
+        lines.append(followup)
     lines.extend(
         [
             str(checklist.get("note") or ""),
@@ -2460,31 +2461,32 @@ def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
         "",
         "Public prototype · No bookings · No account access · Public information only",
         "",
-        "## Completed service",
-        "",
+        "## 1. Completed service",
         str(summary.get("completed_service", "") or ""),
         "",
+        "## 2. What to monitor",
     ]
     monitor = list(summary.get("monitor") or [])
     if monitor:
-        lines.extend(["## What to monitor", ""])
         lines.extend([f"- {item}" for item in monitor])
-        lines.append("")
+    lines.append("")
+    lines.extend(["## 3. Private notes"])
     private_notes = list(summary.get("private_notes") or [])
     if private_notes:
-        lines.extend(["## Private notes", ""])
         lines.extend([f"- {item}" for item in private_notes])
-        lines.append("")
+    lines.append("")
     review_window = str(summary.get("review_window") or "").strip()
+    lines.extend(["## 4. Review window"])
     if review_window:
-        lines.extend(["## Review window", "", review_window, ""])
+        lines.append(review_window)
+    lines.append("")
     followup = str(summary.get("followup_question") or "").strip()
+    lines.extend(["## 5. Follow-up question"])
     if followup:
-        lines.extend(["## Follow-up question", "", followup, ""])
+        lines.append(followup)
     lines.extend(
         [
             f"Confidence: {summary.get('confidence', 0)}",
-            "",
             str(summary.get("note") or ""),
             "",
             "",
