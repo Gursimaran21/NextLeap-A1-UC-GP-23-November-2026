@@ -2433,12 +2433,21 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
 
 def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
     """Build a private PDF version of the continuity loop summary."""
+    generated = str(summary.get("generated_at") or "").strip()
+    if generated:
+        try:
+            dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+            generated = dt.strftime("%d %B %Y, %H:%M")
+        except ValueError:
+            pass
+    else:
+        generated = datetime.now().strftime("%d %B %Y, %H:%M")
     lines = [
+        f"Date and Time: {generated}",
+        "",
         "# Continuity loop summary",
         "",
         "Public prototype · No bookings · No account access · Public information only",
-        "",
-        f"Generated: {summary.get('generated_at', '')}",
         "",
         f"**Completed service:** {summary.get('completed_service', '')}",
         "",
@@ -2465,8 +2474,12 @@ def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
             "",
             str(summary.get("note") or ""),
             "",
-            "From Urban Company,",
-            "Insta Talk",
+            "",
+            "",
+            "",
+            "",
+            "**From Urban Company,**",
+            "**Insta Talk**",
         ]
     )
     return export.md_to_pdf_bytes("\n".join(lines).strip() + "\n")
