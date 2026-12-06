@@ -9,6 +9,42 @@ import re
 from pathlib import Path
 
 
+def _register_pdf_fonts() -> tuple[str, str]:
+    """Register a Windows TTF font for stable glyph rendering across viewers."""
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.lib.fonts import addMapping
+
+    regular_name = "Helvetica"
+    bold_name = "Helvetica-Bold"
+    candidates = [
+        ("AppSans", r"C:\Windows\Fonts\tahoma.ttf", r"C:\Windows\Fonts\tahomabd.ttf"),
+        ("AppSans", r"C:\Windows\Fonts\calibri.ttf", r"C:\Windows\Fonts\calibrib.ttf"),
+        ("AppSans", r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\arialbd.ttf"),
+        ("AppSans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ]
+    for family, regular_path, bold_path in candidates:
+        try:
+            if Path(regular_path).exists():
+                if family not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont(family, regular_path))
+                regular_name = family
+                bold_family = family
+                if Path(bold_path).exists():
+                    bold_family = f"{family}-Bold"
+                    if bold_family not in pdfmetrics.getRegisteredFontNames():
+                        pdfmetrics.registerFont(TTFont(bold_family, bold_path))
+                bold_name = bold_family
+                addMapping(family, 0, 0, regular_name)
+                addMapping(family, 1, 0, bold_name)
+                addMapping(family, 0, 1, regular_name)
+                addMapping(family, 1, 1, bold_name)
+                break
+        except Exception:
+            continue
+    return regular_name, bold_name
+
+
 def _build_md_story(md_text: str):
     from reportlab.lib import colors
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -18,20 +54,45 @@ def _build_md_story(md_text: str):
     def escape(text: str) -> str:
         return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    def render(text: str) -> str:
-        return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escape(text))
+    def _soften_long_tokens(text: str) -> str:
+        # Insert zero-width break opportunities so long URLs/tokens wrap inside the PDF frame.
+        def repl(m: re.Match[str]) -> str:
+            token = m.group(0)
+            # Don't break numbered list markers like "1.)"
+            if re.match(r"^\d+\.\)$", token):
+                return token
+            return re.sub(r"([/\-\._?=&%#:])", lambda x: x.group(1) + "&#8203;", token)
+        # Soften URLs and any token containing common break punctuation.
+        return re.sub(r"https?://\S+|\S+[\/\-\._?=&%#:\u2013]\S+", repl, text)
 
+    def render(text: str) -> str:
+        return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _soften_long_tokens(escape(text)))
+
+    regular_font, bold_font = _register_pdf_fonts()
     styles = getSampleStyleSheet()
     if "BodySmall" not in styles:
-        styles.add(ParagraphStyle(name="BodySmall", parent=styles["Normal"], fontSize=10, leading=13))
+        styles.add(ParagraphStyle(name="BodySmall", parent=styles["Normal"], fontName=regular_font, fontSize=10, leading=13, splitLongWords=0, breakLongWords=0, wordWrap="LTR"))
+    else:
+        styles["BodySmall"].fontName = regular_font
+        styles["BodySmall"].splitLongWords = 0
+        styles["BodySmall"].breakLongWords = 0
+        styles["BodySmall"].wordWrap = "LTR"
     if "MdH1" not in styles:
-        styles.add(ParagraphStyle(name="MdH1", parent=styles["Heading1"], fontSize=16, leading=20, textColor=colors.HexColor("#12212B")))
+        styles.add(ParagraphStyle(name="MdH1", parent=styles["Heading1"], fontName=bold_font, fontSize=16, leading=20, textColor=colors.HexColor("#12212B")))
+    else:
+        styles["MdH1"].fontName = bold_font
     if "MdH2" not in styles:
-        styles.add(ParagraphStyle(name="MdH2", parent=styles["Heading2"], fontSize=13, leading=16, textColor=colors.HexColor("#0B6E4F")))
+        styles.add(ParagraphStyle(name="MdH2", parent=styles["Heading2"], fontName=bold_font, fontSize=13, leading=16, textColor=colors.HexColor("#0B6E4F")))
+    else:
+        styles["MdH2"].fontName = bold_font
     if "MdH3" not in styles:
-        styles.add(ParagraphStyle(name="MdH3", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11, leading=14, textColor=colors.HexColor("#12212B")))
+        styles.add(ParagraphStyle(name="MdH3", parent=styles["Normal"], fontName=bold_font, fontSize=11, leading=14, textColor=colors.HexColor("#12212B")))
+    else:
+        styles["MdH3"].fontName = bold_font
     if "MdBoldLine" not in styles:
-        styles.add(ParagraphStyle(name="MdBoldLine", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10, leading=13, textColor=colors.HexColor("#12212B")))
+        styles.add(ParagraphStyle(name="MdBoldLine", parent=styles["Normal"], fontName=bold_font, fontSize=10, leading=13, textColor=colors.HexColor("#12212B")))
+    else:
+        styles["MdBoldLine"].fontName = bold_font
 
     story = []
     for raw_line in md_text.splitlines():
@@ -52,7 +113,7 @@ def _build_md_story(md_text: str):
         elif line.startswith("- "):
             story.append(Paragraph("• " + render(line[2:].strip()), styles["BodySmall"]))
         elif re.match(r"^\d+\.\)\s", line):
-            story.append(Paragraph(render(line), styles["MdBoldLine"]))
+            story.append(Paragraph(render(line), styles["BodySmall"]))
         else:
             story.append(Paragraph(render(line), styles["BodySmall"]))
     if not story:
