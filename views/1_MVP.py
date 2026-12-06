@@ -1681,7 +1681,7 @@ def _render_calendar(profile: dict) -> None:
                     "Clear personal note",
                     key="clear_personal_note",
                     type="tertiary",
-                    width="stretch",
+                    width="content",
                     on_click=_clear_text_box,
                     args=("mvp_custom_need",),
                 )
