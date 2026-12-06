@@ -819,20 +819,6 @@ def render() -> None:
             padding: 0 !important;
             margin: 0 !important;
           }
-
-          /* Center metric cards (Run summary). */
-          [data-testid="stMetric"] {
-            text-align: center;
-          }
-          [data-testid="stMetric"] > div,
-          [data-testid="stMetricLabel"] > div {
-            justify-content: center !important;
-            text-align: center !important;
-          }
-          [data-testid="stMetricValue"] > div {
-            justify-content: center !important;
-            text-align: center !important;
-          }
           [data-testid="stButton"]:has([title="Reset engine"]) > button,
           [data-testid="stButton"]:has([title="Reset engine"]) > button:hover,
           [data-testid="stButton"]:has([title="Reset engine"]) > button:focus,
