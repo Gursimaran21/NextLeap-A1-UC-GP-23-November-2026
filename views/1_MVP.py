@@ -2665,6 +2665,24 @@ def _render_decider(profile: dict) -> None:
 
     st.markdown('<span style="color:#500C6B;"><b>Quick prompts</b></span>', unsafe_allow_html=True)
     st.caption("Tap an example to send it, or type your own below. Examples are not instructions.")
+    st.markdown(
+        """
+        <style>
+        [class*="st-key-quick_prompt_"] button,
+        [class*="st-key-clear_quick_prompts"] button {
+            min-height: 2rem !important;
+            height: 2rem !important;
+            padding-top: 0.15rem !important;
+            padding-bottom: 0.15rem !important;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            line-height: 1.1 !important;
+            font-size: 0.9rem !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     prompt_rows = [QUICK_PROMPTS[:4], QUICK_PROMPTS[4:]]
     for row_idx, row_prompts in enumerate(prompt_rows):
         with st.container(horizontal=True, gap="small"):
