@@ -122,18 +122,23 @@ def _build_md_story(md_text: str):
             continue
         if line.startswith("# "):
             heading = line[2:].strip()
-            h1_style = styles["MdH1Accent"] if heading.startswith(accent_h1_prefixes) else styles["MdH1"]
-            story.append(Paragraph(render(heading), h1_style))
+            if heading:
+                h1_style = styles["MdH1Accent"] if heading.startswith(accent_h1_prefixes) else styles["MdH1"]
+                story.append(Paragraph(render(heading), h1_style))
         elif line.startswith("## "):
-            story.append(Paragraph(render(line[3:].strip()), styles["MdH2"]))
+            heading = line[3:].strip()
+            if heading:
+                story.append(Paragraph(render(heading), styles["MdH2"]))
         elif line.startswith("### "):
-            story.append(Paragraph(render(line[4:].strip()), styles["MdH3"]))
+            heading = line[4:].strip()
+            if heading:
+                story.append(Paragraph(render(heading), styles["MdH3"]))
         elif line in ("From Urban Company,", "Insta Talk (Next-Cycle Care Plan)", "Insta Talk (Own Care Plan)"):
             story.append(Paragraph(render(line), styles["MdBoldLine"]))
         elif line.startswith("|"):
             story.append(Preformatted(line, styles["BodySmall"]))
         elif line.startswith("- "):
-            story.append(Paragraph("• " + render(line[2:].strip()), styles["BodySmall"]))
+            story.append(Paragraph("&#8226; " + render(line[2:].strip()), styles["BodySmall"]))
         elif re.match(r"^\d+\.\)\s", line):
             story.append(Paragraph(render(line), styles["BodySmall"]))
         else:
