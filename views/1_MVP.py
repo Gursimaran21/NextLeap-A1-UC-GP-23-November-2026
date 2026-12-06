@@ -873,6 +873,7 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
     ws = wb.active
     ws.title = sheet_title[:31]
     header_fill = PatternFill("solid", fgColor="EBDFF0")
+    data_fill = PatternFill("solid", fgColor="EBDFF0")
     header_font = Font(color="500C6B", bold=True)
     border = Border(
         left=Side(style="thin", color="500C6B"),
@@ -889,6 +890,7 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
     for row_idx, row in enumerate(df.itertuples(index=False), start=2):
         for col_idx, val in enumerate(row, start=1):
             cell = ws.cell(row=row_idx, column=col_idx, value="" if pd.isna(val) else val)
+            cell.fill = data_fill
             cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
             cell.border = border
             col_name = str(df.columns[col_idx - 1])
