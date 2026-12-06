@@ -2642,9 +2642,16 @@ def _render_decider(profile: dict) -> None:
         with st.container(border=True):
             st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap;'>{html.escape(str(user_msg.get('content', '')))}</div>", unsafe_allow_html=True)
             st.markdown(str(assistant_msg.get("content", "")), unsafe_allow_html=True)
-            st.caption(
-                f"Tool used this turn: `{meta.get('chosen_tool','')}` · "
-                f"Route: {meta.get('route','')} · Confidence: {meta.get('confidence','')}"
+            st.markdown(
+                (
+                    "<div style='font-size:0.8rem;color:#6B7280;margin-top:2px;margin-bottom:10px;'>"
+                    "Tool used this turn: "
+                    f"<span style='color:#500C6B;background:#EBDFF0;padding:1px 6px;border-radius:6px;font-weight:600;'>"
+                    f"{html.escape(str(meta.get('chosen_tool','')))}</span>"
+                    f" &middot; Route: {html.escape(str(meta.get('route','')))}"
+                    f" &middot; Confidence: {html.escape(str(meta.get('confidence','')))}</div>"
+                ),
+                unsafe_allow_html=True,
             )
             pr = meta.get("public_reference")
             if meta.get("used_public_reference") and pr:
@@ -2665,9 +2672,16 @@ def _render_decider(profile: dict) -> None:
                     st.markdown(content, unsafe_allow_html=True)
                 if msg.get("meta"):
                     m = msg["meta"]
-                    st.caption(
-                        f"Tool used this turn: `{m.get('chosen_tool','')}` · "
-                        f"Route: {m.get('route','')} · Confidence: {m.get('confidence','')}"
+                    st.markdown(
+                        (
+                            "<div style='font-size:0.8rem;color:#6B7280;margin-top:2px;margin-bottom:10px;'>"
+                            "Tool used this turn: "
+                            f"<span style='color:#500C6B;background:#EBDFF0;padding:1px 6px;border-radius:6px;font-weight:600;'>"
+                            f"{html.escape(str(m.get('chosen_tool','')))}</span>"
+                            f" &middot; Route: {html.escape(str(m.get('route','')))}"
+                            f" &middot; Confidence: {html.escape(str(m.get('confidence','')))}</div>"
+                        ),
+                        unsafe_allow_html=True,
                     )
                     if m.get("clarifying_questions"):
                         st.markdown('<span style="color:#500C6B;"><strong>Clarifying questions:</strong></span>', unsafe_allow_html=True)
