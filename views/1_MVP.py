@@ -2667,21 +2667,23 @@ def _render_decider(profile: dict) -> None:
     st.caption("Tap an example to send it, or type your own below. Examples are not instructions.")
     prompt_rows = [QUICK_PROMPTS[:4], QUICK_PROMPTS[4:]]
     for row_idx, row_prompts in enumerate(prompt_rows):
-        with st.container(horizontal=True, gap="small"):
-            for col_idx, (label, mode, text) in enumerate(row_prompts):
+        cols = st.columns(len(row_prompts) + (1 if row_idx == 1 else 0), gap="small")
+        for col_idx, (label, mode, text) in enumerate(row_prompts):
+            with cols[col_idx]:
                 if st.button(
                     label,
                     key=f"quick_prompt_{row_idx}_{col_idx}_{label}",
-                    width="content",
+                    width="stretch",
                     type="primary",
                 ):
                     st.session_state.mvp_talk_mode = mode
                     _handle_talk(mode, text, profile, replace=True)
-            if row_idx == 1:
+        if row_idx == 1:
+            with cols[-1]:
                 if st.button(
                     "Clear Quick prompts",
                     key="clear_quick_prompts",
-                    width="content",
+                    width="stretch",
                     type="secondary",
                 ):
                     st.session_state.mvp_chat = []
