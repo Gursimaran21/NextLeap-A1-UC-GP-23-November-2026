@@ -1,4 +1,4 @@
-# PRD — Urban Company Home Care Companion
+# PRD - Urban Company Insta Talk
 
 > **Respect `docs/constraints.md`.** This PRD defines the product, scope, and acceptance criteria for the NextLeap Urban Company Graduation Project (Nov 2026, PMF Cohort 52). The authoritative brief is `docs/ProblemStatement.txt`; if any requirement conflicts with `docs/constraints.md`, the constraint wins.
 
@@ -6,11 +6,11 @@
 
 | Field | Value |
 |---|---|
-| **Product** | Urban Company — Home Care Companion (customer-side prototype) |
+| **Product** | Urban Company - Insta Talk (customer-side prototype) |
 | **Project** | NextLeap PM Fellowship Graduation Project, Nov 2026, PMF Cohort 52 |
 | **Role** | Product Manager, Urban Company Consumer Growth Team (project simulation) |
 | **Owner** | Fellow (name excluded from deck per C8) |
-| **Status** | Draft / in build |
+| **Status** | Implemented locally (MVP + supporting pages); deployment/public links pending |
 | **Primary docs** | `docs/ProblemStatement.txt`, `docs/brief.md`, `docs/constraints.md`, `README.md` |
 | **Submission deadline** | Dec 13, 2026, 3:59:00 PM IST |
 
@@ -112,33 +112,37 @@ Identify a customer-centric opportunity that addresses a **validated** need and 
 | Evidence log | MD/PDF/downloadable evidence log with sources/volume, agreement, failures, and **2–3** rejected/corrected AI outputs explained. |
 | Demo isolation | Sample/demo runs write to `discovery_results_sample.json` and never overwrite canonical real-corpus evidence. |
 
-### 7.2 MVP — Home Care Companion (R5)
+### 7.2 MVP — Home Care Companion / Insta Talk (R5)
 
-**Selection rule:** the MVP format and scope are chosen only after discovery, metric decomposition, and primary research. Acceptable formats: AI-powered feature, workflow, agent, or standalone customer experience. Current selected format: a customer-side Streamlit experience using customer-provided and public information only.
+**Selection rule:** the MVP format and scope are chosen only after discovery, metric decomposition, and primary research. Acceptable formats: AI-powered feature, workflow, agent, or standalone customer experience. Current selected format: a customer-side Streamlit experience (Insta Talk) using customer-provided and public information only.
 
 | Requirement | Acceptance criteria |
 |---|---|
 | Addresses validated problem | Every flow traces to the validated problem definition (§7.4), not to an assumed bad experience or incentive need. |
 | Functional & public | Deployed to production, accessible to mentors for real-task testing; usable without an API key. |
 | Customer-side only | Uses customer input and public information; no booking, messaging, account actions, scraping, pricing, or professional-side changes (C1/C2/C3). |
+| No-action path | User can explicitly choose “no service needed right now”; app does not push action. |
 
-| Step | User value | Acceptance criteria |
+| Step | User value | Implemented acceptance criteria |
 |---|---|---|
-| **1. Tell me about your home** | Capture planning context without PII. | 6 profile questions only; no name/phone/address/flat/booking screenshots; visible privacy note. |
-| **2. Your next 90 days** | Make upcoming home-care needs visible. | Calendar cards show need, timing, why, confidence, public basis, source link; cap at 6; editable "add a need" input. |
-| **3. Need Decider** | Route a need honestly. | Routes: `DIY`, `LOCAL_OR_NEIGHBOUR`, `UC_CATEGORY`, `WAIT_AND_WATCH`, `SEEK_IMMEDIATE_HELP`; vague input asks clarifying questions; urgent input routes to immediate help; UC_CATEGORY shows public info only, no booking CTA. |
-| **4. After a service** | Capture reflection and unresolved topics. | Reflection captures open topics/unmet expectation/follow-up; downloadable personal checklist; 2-question feedback; no upload. |
+| **1. Tell me about your home** | Capture planning context without PII. | Combined anonymous home-details form (profile + household service history) with one Save/Reset pair; no name/phone/address/flat/booking screenshots; visible privacy note; local session snapshot. |
+| **2. Your next 90 days** | Make upcoming home-care needs visible and editable. | Guided 3-question intake with safety pausing; next-cycle care plan (Watch for / Note down / Review) and own-care-plan builder (including personal notes); coverage badges/confidence v2; need cues/category awareness/decision-confidence support; local exports (PDF/Markdown/.ics/JSON where applicable). |
+| **3. Need Decider (Insta Talk)** | Route a need honestly with public grounding. | Quick prompts + chat input; routes include DIY / local / UC category / wait-watch / seek-immediate-help and no-action handling; vague input asks clarifying questions; urgent/safety input pauses for help; UC category shows public info only, no booking CTA; tool/route/confidence shown; session PDF export. |
+| **4. After a service** | Capture reflection and continuity without account actions. | Reflection captures open topics/follow-up; private continuity loop with review cue; downloadable personal checklist/continuity summary PDFs; local feedback capture; no upload/booking/message action. |
 
-### 7.3 Research & Strategy Pages
+### 7.3 Research & Strategy / Supporting Pages
 
 | Page | Purpose | Key output |
 |---|---|---|
 | **Metric Decomposition (R2)** | Break the metric into customer-side stages. | Explicit chain **Business Metric → Product Outcomes → Customer Behaviours → Measurable Indicators** (D1–D6 below); influenceable/publicly-measurable badges; exact metric definition. Used alongside discovery findings to prioritise opportunities. |
-| **User Research (R3)** | Validate/challenge discovery with interviews. | Interview questionnaire covering the 9 areas below; anonymized respondent profiles; repeat vs non-repeat comparison; common patterns; insights that validate/challenge AI findings. Empty placeholders until real interviews exist. |
+| **User Research (R3)** | Validate/challenge discovery with interviews. | Interview questionnaire covering the 9 areas below; anonymized respondent profiles; repeat vs non-repeat comparison; common patterns; insights that validate/challenge AI findings. |
 | **Problem Definition (R4)** | State the chosen problem from evidence. | Evolution chain, 7 required fields (§7.4), explicit "not bad experience / not offer" callout. |
-| **MVP Testing (R6)** | Capture real user tests. | Methodology, >=3 tasks with expected trace, observations, feedback, what worked/did not work, issues, and next-iteration changes. |
+| **MVP Testing (R6)** | Capture real user tests. | Methodology, tasks with expected trace, observations, feedback, what worked/did not work, issues, and next-iteration changes. |
 | **Success Metrics (R7)** | Define measurement, guardrails, AI quality. | Metrics framework (§11); business metric, leading indicators, guardrails, AI-performance checks. |
-| **Risks (R8)** | Identify failure modes. | >=6 risks with likelihood, severity, impact, mitigation, early warning. |
+| **Risks (R8)** | Identify failure modes. | Risk register with likelihood, severity, impact, mitigation, early warning, and visual severity×likelihood view. |
+| **Urban Company** | Project context page. | Business context, category/why-now framing, and grounded public-safe context for the project. |
+| **Competitors** | Market context. | Competitor/comparison view for alternatives and positioning context. |
+| **About Insta Talk** | Product explanation page. | How Insta Talk works, modes, guardrails, and step-by-step usage. |
 | **Deck** | Submission narrative. | 10 message-first slides covering the 9 required topics (§14); PDF export, QA checks. |
 
 **D1–D6 decomposition:**

@@ -1,4 +1,4 @@
-# Urban Company — Home Care Companion
+# Urban Company - Insta Talk
 
 Public, customer-side prototype for the **NextLeap PM Fellowship Graduation Project** (Nov 2026, PMF Cohort 52).  
 **Constraint:** No bookings, no account access, no discounts/coupons/pricing/professional-pay changes. Public information only.  
@@ -21,19 +21,22 @@ All work must respect [`docs/constraints.md`](docs/constraints.md).
 
 ## Current Status
 
-- **Build:** MVP, Discovery Engine, Evidence Log, Research/Strategy pages, and 10-slide deck are implemented.
+- **Build:** MVP (Insta Talk), Discovery Engine, Evidence Log, Research/Strategy pages, supporting project pages, and 10-slide deck are implemented.
+- **App pages:** Urban Company, MVP, AI Discovery Engine, AI Evidence Log, Metric Decomposition, Problem Definition, User Research, MVP Testing, Success Metrics, Risks, Deck, Competitors, and About Insta Talk.
 - **Real data:** active corpus `data/public_corpus_merged.csv` holds **679 real public rows** across nine source classes (App Store, Google Play, Trustpilot, Reddit, consumer-complaint forums, YouTube, X, shareholder letter, earnings transcript); 651 rows kept after ingest/redaction. Discovery results, evidence log, and deck regenerated from real data.
 - **Human validation:** `data/golden_set.csv` has **20/20 hand-labelled rows** (golden agreement **65.0%**, return-signal agreement **80.0%**). `data/interviews.csv` has **6 real anonymized interviews** (R01–R06, consent obtained, 24-11-2026); synthesis and deck slide 5 are derived from those rows.
 - **QA:** `python -m scripts.qa_check` currently reports **15/15 PASS**.
 - **Deterministic audit:** `python -m scripts.audit_tool_choice` covers **18 tasks** (12 router + 6 four-step implementation); tool accuracy **94.4%**, route accuracy **94.4%**, no-action recognition **66.7%** on 3 no-need tasks, incorrect routes **5.6%**. This is a system self-check, not user testing.
-- **Insta Talk guidance:** next-cycle care plans (Watch for / Note down / Review), 3-question guided intake with safety pausing, need cues, category awareness, decision-confidence questions, route-choice guidance, confidence v2 (source class + freshness + match), coverage badges per review cue, quick prompt chips, a private session summary with edit/reset, leading-indicator capture for intake and continuity, post-service continuity loop, and a no-action path. All are local, guidance-only, and based on user input plus `data/public_reference.csv`.
+- **Insta Talk (implemented):** 4-step MVP with combined Step 1 home-details save/reset, Step 2 guided 3-question intake + own-care-plan builder (including personal notes), Step 3 quick prompts + Need Decider/No-action routing + public-reference grounding, and Step 4 post-service continuity loop/reflection. Includes next-cycle care plans (Watch for / Note down / Review), need cues, category awareness, decision-confidence questions, route-choice guidance, confidence v2 (source class + freshness + match), coverage badges, private session summary with edit/reset, leading-indicator capture, and local-only exports (PDF/Markdown/.ics/JSON/checklist where applicable). No booking, no account access, no discounts/nudges.
 - **Pending before submission:** >=3 real MVP user tests (template: `data/mvp_user_tests.csv`), fellow-name exclusion set locally, Streamlit deployment/public links. No measured 90-day booking lift is claimed.
 
 ## What This Repo Contains
 
-- **Home Care Companion MVP** (Streamlit): 4-step wizard — one combined Step 1 form for anonymous home profile + household service history with a single Save/Reset pair, guided 3-question intake, private 90-day care plan with Watch for / Note down / Review sections, coverage badges and confidence breakdown, need cues, category awareness, decision-confidence questions and route-choice guidance, grounded summary with Markdown/.ics/JSON export, Need Decider with quick prompt chips and explicit no-action route, post-service continuity loop, private session summary, and local leading-indicator capture.
-- **AI Discovery Engine**: ingests public feedback, codes into fixed T1–T11 taxonomy, aggregates, bias report, golden-set evaluation.
-- **Evidence Log**: sources/volume, agreement, per-theme precision/recall, confusion matrix, corrections, bias/limitations; MD/PDF downloads.
+- **Home Care Companion MVP / Insta Talk** (Streamlit): 4-step customer-side flow — Step 1 anonymous home details (combined profile + service history, single Save/Reset), Step 2 guided 3-question intake and own-care-plan builder (with personal notes and PDF export), Step 3 Insta Talk quick prompts + Need Decider/route-choice guidance + explicit no-action path + public-reference grounding, Step 4 post-service reflection/continuity loop. Includes next-cycle care plans (Watch for / Note down / Review), need cues, category awareness, decision-confidence questions, confidence v2, coverage badges, private session summary/edit/reset, local leading-indicator capture, and local exports (PDF/Markdown/.ics/JSON/checklist where applicable).
+- **AI Discovery Engine**: ingests public feedback, codes into fixed T1–T11 taxonomy, aggregates, bias report, golden-set evaluation; includes “How your AI Discovery Engine works” PDF export.
+- **Evidence Log**: sources/volume, corpus processing summary, agreement, per-theme precision/recall, confusion matrix, corrections, bias/limitations; MD/PDF downloads.
+- **Research / strategy pages**: Metric Decomposition, Problem Definition, User Research, MVP Testing, Success Metrics, Risks.
+- **Supporting pages**: Urban Company (project context), Competitors, About Insta Talk, Deck.
 - **Deck**: 10-slide message-first PDF (`outputs/NL_UrbanCompany.pdf`).
 - **QA**: `python -m scripts.qa_check`.
 
@@ -55,9 +58,10 @@ outputs/discovery_results.json, evidence_log.md/pdf
         │
         ▼
 Streamlit app (app.py + views/*)
-  - MVP (src/mvp.py): build_calendar, route_need, reflect
-  - Guidance (src/insta_talk.py): guided_intake_plan, care_plan, confidence_v2, coverage_badge, continuity_loop, mode_response, guardrails, why-not notes
-  - Discovery/Evidence/Research/Problem/Testing/Metrics/Risks/Deck
+  - MVP/Insta Talk (src/mvp.py, src/insta_talk.py): profile + history, guided intake, own care plan, next-cycle care plan, need cues, route/decider/no-action guidance, reflection + continuity loop, session summary, local exports
+  - Discovery/Evidence (views + src/engine.py, src/eval.py): corpus coding, evidence log, discovery "how it works" export
+  - Research/Strategy pages: Urban Company, Metric Decomposition, Problem Definition, User Research, MVP Testing, Success Metrics, Risks, Competitors, About Insta Talk
+  - Deck: 10-slide narrative view + PDF artifact
         │
         ▼
 outputs/NL_UrbanCompany.pdf, tool_trace.jsonl, mvp_feedback.jsonl
@@ -120,10 +124,12 @@ python -m scripts.qa_check
 
 | Deliverable | App / Artifact | Status |
 |---|---|---|
-| AI Discovery Engine | `views/2_Discovery_Engine.py` | Implemented |
+| AI Discovery Engine | `views/2_Discovery_Engine.py` | Implemented (corpus coding, results, bias, exports, “How your AI Discovery Engine works” PDF) |
 | 10-slide deck | `outputs/NL_UrbanCompany.pdf`, `views/10_Deck.py` | Draft generated |
-| Deployed AI-native MVP | `app.py`, `views/1_MVP.py`, `src/insta_talk.py` | Implemented locally with history input, guided intake, coverage badges, confidence v2, quick prompts, session summary, continuity loop, leading-indicator capture, plan export, reminders, and explicit no-action; deploy pending |
-| AI Evidence Log | `views/3_Evidence_Log.py`, `outputs/evidence_log.md`, `outputs/evidence_log.pdf` | Draft generated |
+| Deployed AI-native MVP (Insta Talk) | `app.py`, `views/1_MVP.py`, `src/insta_talk.py` | Implemented locally: 4-step flow, guided intake, own/next-cycle care plans, quick prompts, Need Decider/no-action route, continuity loop, session summary/edit-reset, local PDF/MD/ICS/JSON/checklist exports, public-reference grounding; deploy pending |
+| AI Evidence Log | `views/3_Evidence_Log.py`, `outputs/evidence_log.md`, `outputs/evidence_log.pdf` | Implemented / draft artifact generated |
+| Research & strategy pages | `views/4_Metric_Decomposition.py`, `views/6_Problem_Definition.py`, `views/5_User_Research.py`, `views/7_MVP_Testing.py`, `views/8_Success_Metrics.py`, `views/9_Risks.py` | Implemented |
+| Supporting pages | `views/0_Urban_Company.py`, `views/11_Competitors.py`, `views/12_About_Insta_Talk.py` | Implemented |
 
 ## Deployed URLs
 
