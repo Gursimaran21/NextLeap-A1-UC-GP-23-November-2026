@@ -1175,7 +1175,7 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         st.markdown('### <span style="color:#500C6B;">Coded insights</span>', unsafe_allow_html=True)
-        left, right = st.columns(2, gap="large")
+        left, _, right = st.columns([10, 1, 10])
         with left:
             st.markdown(
                 '### <span style="color:#500C6B;">Theme distribution</span>',
