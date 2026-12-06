@@ -2402,6 +2402,8 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
     if generated:
         try:
             dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+            if dt.tzinfo is not None:
+                dt = dt.astimezone()
             generated = dt.strftime("%d %B %Y, %H:%M")
         except ValueError:
             pass
@@ -2444,6 +2446,8 @@ def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
     if generated:
         try:
             dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+            if dt.tzinfo is not None:
+                dt = dt.astimezone()
             generated = dt.strftime("%d %B %Y, %H:%M")
         except ValueError:
             pass
