@@ -458,8 +458,8 @@ _COVERAGE_STYLES = {
     "exact": ("Strong public basis", "#EAF6EE", "#1F5130", "#BFE3C8"),
     "partial": ("Partial public basis", "#EBDFF0", "#9A5B00", "#500C6B"),
     "category": ("Category-level basis", "#EBDFF0", "#500C6B", "#D9C6E0"),
-    "template": ("No public basis", "#F8F9FA", "#500C6B", "#E3E6E8"),
-    "none": ("No public basis", "#F8F9FA", "#500C6B", "#E3E6E8"),
+    "template": ("No public basis", "#EBDFF0", "#500C6B", "#D9C6E0"),
+    "none": ("No public basis", "#EBDFF0", "#500C6B", "#D9C6E0"),
 }
 
 

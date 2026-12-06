@@ -2026,10 +2026,17 @@ def _leading_check(
 
 def _coverage_html(badge: dict) -> str:
     """Inline a small public-basis badge next to one cue."""
+    label = str(badge.get("label", ""))
+    bg = badge.get("bg", "#F8F9FA")
+    fg = badge.get("fg", "#500C6B")
+    border = badge.get("border", "#E3E6E8")
+    if label == "No public basis":
+        bg, fg, border = "#EBDFF0", "#500C6B", "#D9C6E0"
     return (
-        f'<span style="display:inline-block; background:{badge["bg"]} !important; color:{badge["fg"]} !important; '
-        f'border:1px solid {badge["border"]} !important; border-radius:999px; padding:2px 8px; '
-        f'font-size:10px; font-weight:700; white-space:nowrap;">{badge["label"]}</span>'
+        f'<span style="display:inline-block; background:{bg} !important; color:{fg} !important; '
+        f'-webkit-text-fill-color:{fg} !important; '
+        f'border:1px solid {border} !important; border-radius:999px; padding:2px 8px; '
+        f'font-size:10px; font-weight:700; white-space:nowrap;">{html.escape(label)}</span>'
     )
 
 
@@ -3041,7 +3048,17 @@ def _render_reflection() -> None:
                     st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(cont.get('review_window', '')))}</span>", unsafe_allow_html=True)
                     coverage = (cont.get("plan_item", {}) or {}).get("coverage") or {}
                     if coverage:
-                        st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
+                        if str(coverage.get("label", "")) == "No public basis":
+                            st.markdown(
+                                "<span style='display:inline-block;background:#EBDFF0 !important;"
+                                "color:#500C6B !important;-webkit-text-fill-color:#500C6B !important;"
+                                "border:1px solid #D9C6E0 !important;border-radius:999px;"
+                                "padding:2px 8px;font-size:10px;font-weight:700;white-space:nowrap;'>"
+                                "No public basis</span>",
+                                unsafe_allow_html=True,
+                            )
+                        else:
+                            st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
                 st.caption(cont.get("why", ""))
                 cont_json = {
                     "generated_at": datetime.now(timezone.utc).isoformat(),
