@@ -1366,36 +1366,40 @@ def render() -> None:
         if feedback_df.empty:
             st.info("No collected feedback rows are available yet.")
         else:
-            source_options = ["All sources"] + sorted(
-                feedback_df["source"].dropna().astype(str).unique().tolist()
-            )
-            chosen_source = st.selectbox("Filter by source", source_options, key="feedback_source_filter")
-            shown = (
-                feedback_df
-                if chosen_source == "All sources"
-                else feedback_df[feedback_df["source"].astype(str) == chosen_source]
-            )
-            search = st.text_input("Search feedback text", key="feedback_text_search")
-            st.button(
-                "Clear feedback text",
-                key="clear_feedback_text",
-                type="secondary",
-                width="content",
-                on_click=_clear_text_box,
-                args=("feedback_text_search",),
-            )
-            if search.strip():
-                shown = shown[
-                    shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
-                ]
-            if not shown.empty:
-                shown = shown.copy()
-                shown.insert(0, "S.No.", range(1, len(shown) + 1))
-            st.caption(f"Showing {len(shown)} of {len(feedback_df)} collected rows.")
-            _html_table(shown, height=520, bold_first=True, body_color="#500C6B")
-            fb_xlsx_bytes = _build_xlsx(shown, sheet_title="Collected feedback")
-            fb_csv_bytes = shown.to_csv(index=False).encode("utf-8-sig")
-            _feedback_download_row(fb_xlsx_bytes, fb_csv_bytes)
+            @st.fragment
+            def _feedback_table_section(df: pd.DataFrame) -> None:
+                source_options = ["All sources"] + sorted(
+                    df["source"].dropna().astype(str).unique().tolist()
+                )
+                chosen_source = st.selectbox("Filter by source", source_options, key="feedback_source_filter")
+                shown = (
+                    df
+                    if chosen_source == "All sources"
+                    else df[df["source"].astype(str) == chosen_source]
+                )
+                search = st.text_input("Search feedback text", key="feedback_text_search")
+                st.button(
+                    "Clear feedback text",
+                    key="clear_feedback_text",
+                    type="secondary",
+                    width="content",
+                    on_click=_clear_text_box,
+                    args=("feedback_text_search",),
+                )
+                if search.strip():
+                    shown = shown[
+                        shown["text"].astype(str).str.contains(search.strip(), case=False, regex=False, na=False)
+                    ]
+                if not shown.empty:
+                    shown = shown.copy()
+                    shown.insert(0, "S.No.", range(1, len(shown) + 1))
+                st.caption(f"Showing {len(shown)} of {len(df)} collected rows.")
+                _html_table(shown, height=520, bold_first=True, body_color="#500C6B")
+                fb_xlsx_bytes = _build_xlsx(shown, sheet_title="Collected feedback")
+                fb_csv_bytes = shown.to_csv(index=False).encode("utf-8-sig")
+                _feedback_download_row(fb_xlsx_bytes, fb_csv_bytes)
+
+            _feedback_table_section(feedback_df)
 
     # ============================================================
     # Card 6 — quotes, bias, questions, segmentation, opportunity, implementation
