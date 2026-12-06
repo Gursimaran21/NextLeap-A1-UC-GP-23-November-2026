@@ -3047,14 +3047,11 @@ def _render_reflection() -> None:
                     st.markdown('<span style="color:#500C6B;"><strong>Review window</strong></span>', unsafe_allow_html=True)
                     st.markdown(f"<span style='color:#500C6B;'>- {html.escape(str(cont.get('review_window', '')))}</span>", unsafe_allow_html=True)
                     coverage = (cont.get("plan_item", {}) or {}).get("coverage") or {}
-                    if coverage:
-                        if str(coverage.get("label", "")) == "No public basis":
-                            st.markdown(
-                                "<div style='color:#500C6B !important;-webkit-text-fill-color:#500C6B !important;font-size:12px;font-weight:700;'>No public basis</div>",
-                                unsafe_allow_html=True,
-                            )
-                        else:
-                            st.markdown(_coverage_html(coverage), unsafe_allow_html=True)
+                    label = str((coverage or {}).get("label", "") or "No public basis")
+                    st.markdown(
+                        f"<span style='color:#500C6B !important;-webkit-text-fill-color:#500C6B !important;font-weight:700;font-size:12px;'>{html.escape(label)}</span>",
+                        unsafe_allow_html=True,
+                    )
                 st.markdown(f"<span style='color:#500C6B;font-size:0.85rem;'>{html.escape(str(cont.get('why', '')))}</span>", unsafe_allow_html=True)
                 cont_json = {
                     "generated_at": datetime.now(timezone.utc).isoformat(),
