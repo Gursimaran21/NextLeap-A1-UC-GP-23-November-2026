@@ -1194,11 +1194,11 @@ def render() -> None:
                     tooltip=["code", "name", "count", "share_pct"],
                 ).properties(height=320)
                 st.altair_chart(chart, width="stretch")
-                st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
 
                 theme_png_bytes = _bar_chart_png(df, "code", "share_pct", title="Theme distribution", fmt="PNG")
                 theme_jpg_bytes = _bar_chart_png(df, "code", "share_pct", title="Theme distribution", fmt="JPEG")
-                with st.container(horizontal=True, gap="small"):
+                with st.container(horizontal=True, gap="medium"):
                     if st.download_button(
                         "Download Theme distribution chart (PNG)",
                         data=theme_png_bytes,
@@ -1240,7 +1240,7 @@ def render() -> None:
 
                 theme_xlsx_bytes = _build_xlsx(theme_view_df, sheet_title="Theme distribution")
                 theme_csv_bytes = theme_view_df.to_csv(index=False).encode("utf-8-sig")
-                with st.container(horizontal=True, gap="small"):
+                with st.container(horizontal=True, gap="medium"):
                     if st.download_button(
                         "Download Theme distribution (XLSX)",
                         data=theme_xlsx_bytes,
@@ -1288,12 +1288,12 @@ def render() -> None:
                     tooltip=["source_class", "primary_theme", "count"],
                 ).properties(height=320)
                 st.altair_chart(chart2, width="stretch")
-                st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
 
                 src_chart_df = df.groupby("source_class", as_index=False)["count"].sum()
                 src_png_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="PNG")
                 src_jpg_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="JPEG")
-                with st.container(horizontal=True, gap="small"):
+                with st.container(horizontal=True, gap="medium"):
                     if st.download_button(
                         "Download Source class chart (PNG)",
                         data=src_png_bytes,
@@ -1335,7 +1335,7 @@ def render() -> None:
 
                 src_xlsx_bytes = _build_xlsx(src_view_df, sheet_title="Source class")
                 src_csv_bytes = src_view_df.to_csv(index=False).encode("utf-8-sig")
-                with st.container(horizontal=True, gap="small"):
+                with st.container(horizontal=True, gap="medium"):
                     if st.download_button(
                         "Download Source class (XLSX)",
                         data=src_xlsx_bytes,
