@@ -734,7 +734,7 @@ def render() -> None:
     if "how_it_works_pdf_bytes_v5" not in st.session_state:
         how_it_works_md = "\n".join(
             [
-                f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}",
+                f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M')}",
                 "",
                 "# How your AI Discovery Engine works",
                 "The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.",

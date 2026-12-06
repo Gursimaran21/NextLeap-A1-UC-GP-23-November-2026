@@ -60,12 +60,18 @@ def _build_md_story(md_text: str):
             "\u201c": '"',
             "\u201d": '"',
             "\u2022": "-",
+            "\u00b7": "-",
             "\u00a0": " ",
             "\ufffd": "",
             "\u200b": "",
+            "\u200e": "",
+            "\u200f": "",
+            "\ufeff": "",
         }
         for k, v in replacements.items():
             text = text.replace(k, v)
+        # Remove any remaining non-ASCII chars to prevent PDF square-box glyphs.
+        text = text.encode("ascii", errors="ignore").decode("ascii")
         return text
 
     def escape(text: str) -> str:

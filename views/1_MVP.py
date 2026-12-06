@@ -713,7 +713,7 @@ def _vertical_space(px: int = 16) -> None:
 def _care_pdf_markdown(care: dict) -> str:
     """Render the full on-screen care plan as a structured PDF document."""
     lines = [
-        f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}",
+        f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M')}",
         "",
         f"# Your Next-Cycle Care Plan: {care.get('category', 'your home')}",
         "",
@@ -784,7 +784,7 @@ def _care_pdf_markdown(care: dict) -> str:
 def _own_plan_pdf_markdown(plan: list[dict]) -> str:
     """Render the displayed planning cues as a standalone PDF document."""
     lines = [
-        f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}",
+        f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M')}",
         "",
         "# Your Own Care Plan: Planning Cues",
         "",
@@ -2521,7 +2521,7 @@ def _insta_talk_session_markdown() -> str:
         return text.strip()
 
     lines = [
-        f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}",
+        f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M')}",
         "",
         "# Insta Talk session",
         "",
