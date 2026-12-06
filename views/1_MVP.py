@@ -3049,7 +3049,12 @@ def _render_reflection() -> None:
                     coverage = (cont.get("plan_item", {}) or {}).get("coverage") or {}
                     label = str((coverage or {}).get("label", "") or "No public basis")
                     st.markdown(
-                        f"<span style='color:#500C6B !important;-webkit-text-fill-color:#500C6B !important;font-weight:700;font-size:12px;'>{html.escape(label)}</span>",
+                        """
+                        <style>
+                        span.no-public-basis-label { color:#500C6B !important; -webkit-text-fill-color:#500C6B !important; }
+                        </style>
+                        """
+                        + f"<span class='no-public-basis-label' style='color:#500C6B !important;-webkit-text-fill-color:#500C6B !important;font-weight:700;font-size:12px;'>{html.escape(label)}</span>",
                         unsafe_allow_html=True,
                     )
                 st.markdown(f"<span style='color:#500C6B;font-size:0.85rem;'>{html.escape(str(cont.get('why', '')))}</span>", unsafe_allow_html=True)
