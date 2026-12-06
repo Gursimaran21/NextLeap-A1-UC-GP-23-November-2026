@@ -2697,7 +2697,7 @@ def _render_decider(profile: dict) -> None:
     if preview:
         user_msg, assistant_msg, meta = preview
         with st.container(border=True):
-            st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap;'>{html.escape(str(user_msg.get('content', '')))}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap; margin-bottom:10px;'>{html.escape(str(user_msg.get('content', '')))}</div>", unsafe_allow_html=True)
             st.markdown(str(assistant_msg.get("content", "")), unsafe_allow_html=True)
             st.markdown(
                 (
@@ -2724,7 +2724,7 @@ def _render_decider(profile: dict) -> None:
             with st.chat_message(msg["role"]):
                 content = msg.get("content", "")
                 if msg.get("role") == "user":
-                    st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap;'>{html.escape(str(content))}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div style='color:#500C6B; white-space:pre-wrap; margin-bottom:10px;'>{html.escape(str(content))}</div>", unsafe_allow_html=True)
                 else:
                     st.markdown(content, unsafe_allow_html=True)
                 if msg.get("meta"):
