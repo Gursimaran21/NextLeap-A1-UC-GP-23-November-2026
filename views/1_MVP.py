@@ -2693,7 +2693,7 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    prompt_rows = [QUICK_PROMPTS[:7], QUICK_PROMPTS[7:]]
+    prompt_rows = [QUICK_PROMPTS[:5], QUICK_PROMPTS[5:]]
     for row_idx, row_prompts in enumerate(prompt_rows):
         with st.container(horizontal=True, gap="small"):
             for col_idx, (label, mode, text) in enumerate(row_prompts):
