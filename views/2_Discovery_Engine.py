@@ -459,7 +459,8 @@ def _feedback_download_row(fb_xlsx_bytes: bytes, fb_csv_bytes: bytes) -> None:
 @st.fragment
 def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Top quotes download row so clicking a button keeps the page scroll."""
-    q1, q2, _ = st.columns([4, 4, 2], gap="small")
+    st.write("")
+    q1, q2, _ = st.columns([2, 2, 6], gap="small")
     with q1:
         xlsx_clicked = st.download_button(
             "Download Top quotes as (XLSX)",
@@ -480,7 +481,7 @@ def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
         )
     if xlsx_clicked or csv_clicked:
         # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
         with msg_col:
             if xlsx_clicked:
                 st.success("Top quotes as (XLSX) is downloaded.")
@@ -491,7 +492,8 @@ def _top_quotes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
 @st.fragment
 def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Evidence status download row so clicking a button keeps the page scroll."""
-    e1, e2, _ = st.columns([4, 4, 2], gap="small")
+    st.write("")
+    e1, e2, _ = st.columns([2, 2, 6], gap="small")
     with e1:
         xlsx_clicked = st.download_button(
             "Download Evidence status as (XLSX)",
@@ -512,7 +514,7 @@ def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
         )
     if xlsx_clicked or csv_clicked:
         # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
         with msg_col:
             if xlsx_clicked:
                 st.success("Evidence status as (XLSX) is downloaded.")
@@ -523,7 +525,8 @@ def _evidence_status_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
 @st.fragment
 def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Opportunity ranking download row so clicking keeps the page scroll."""
-    o1, o2, _ = st.columns([4, 4, 2], gap="small")
+    st.write("")
+    o1, o2, _ = st.columns([2, 2, 6], gap="small")
     with o1:
         xlsx_clicked = st.download_button(
             "Download Opportunity ranking as (XLSX)",
@@ -544,7 +547,7 @@ def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> No
         )
     if xlsx_clicked or csv_clicked:
         # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
         with msg_col:
             if xlsx_clicked:
                 st.success("Opportunity ranking as (XLSX) is downloaded.")
@@ -555,7 +558,8 @@ def _opportunity_ranking_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> No
 @st.fragment
 def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
     """Isolated Discovery themes download row so clicking keeps the page scroll."""
-    d1, d2, _ = st.columns([4, 4, 2], gap="small")
+    st.write("")
+    d1, d2, _ = st.columns([2, 2, 6], gap="small")
     with d1:
         xlsx_clicked = st.download_button(
             "Download Discovery themes as (XLSX)",
@@ -576,7 +580,7 @@ def _discovery_themes_download_row(xlsx_bytes: bytes, csv_bytes: bytes) -> None:
         )
     if xlsx_clicked or csv_clicked:
         # Keep both confirmations in the same row under the XLSX button.
-        msg_col, _, _ = st.columns([4, 4, 2], gap="small")
+        msg_col, _, _ = st.columns([2, 2, 6], gap="small")
         with msg_col:
             if xlsx_clicked:
                 st.success("Discovery themes as (XLSX) is downloaded.")
@@ -830,6 +834,7 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_fb_xlsx"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_tq_xlsx"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) {
@@ -842,6 +847,7 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Download Feedback rows as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_fb_xlsx"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_tq_xlsx"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) [data-testid="stColumn"] {
