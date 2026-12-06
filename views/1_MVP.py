@@ -2674,15 +2674,24 @@ def _render_decider(profile: dict) -> None:
         }
         [class*="st-key-qp_"] button,
         [class*="st-key-clear_quick_prompts"] button {
-            min-height: 1.6rem !important;
-            height: 1.6rem !important;
+            min-height: 1.55rem !important;
+            height: 1.55rem !important;
             padding-top: 0.05rem !important;
             padding-bottom: 0.05rem !important;
-            padding-left: 0.45rem !important;
-            padding-right: 0.45rem !important;
+            padding-left: 0.4rem !important;
+            padding-right: 0.4rem !important;
             line-height: 1.1 !important;
-            font-size: 0.78rem !important;
+            font-size: 0.75rem !important;
             white-space: nowrap !important;
+        }
+        [class*="st-key-qp_"] button p,
+        [class*="st-key-qp_"] button span,
+        [class*="st-key-qp_"] button div,
+        [class*="st-key-clear_quick_prompts"] button p,
+        [class*="st-key-clear_quick_prompts"] button span,
+        [class*="st-key-clear_quick_prompts"] button div {
+            font-size: 0.75rem !important;
+            line-height: 1.1 !important;
         }
         [class*="st-key-clear_quick_prompts"] button,
         [class*="st-key-clear_quick_prompts"] button:hover,
@@ -2698,28 +2707,25 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    prompt_rows = [QUICK_PROMPTS[:7], QUICK_PROMPTS[7:]]
-    for row_idx, row_prompts in enumerate(prompt_rows):
-        with st.container(horizontal=True, gap="small"):
-            for col_idx, (label, mode, text) in enumerate(row_prompts):
-                if st.button(
-                    label,
-                    key=f"qp_{row_idx}_{col_idx}",
-                    width="content",
-                    type="primary",
-                ):
-                    st.session_state.mvp_talk_mode = mode
-                    _handle_talk(mode, text, profile, replace=True)
-            if row_idx == 1:
-                if st.button(
-                    "Clear Quick prompts",
-                    key="clear_quick_prompts",
-                    width="content",
-                    type="secondary",
-                ):
-                    st.session_state.mvp_chat = []
-                    st.session_state.mvp_pending_clarification = None
-                    st.rerun()
+    with st.container(horizontal=True, gap="small"):
+        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
+            if st.button(
+                label,
+                key=f"qp_{idx}",
+                width="content",
+                type="primary",
+            ):
+                st.session_state.mvp_talk_mode = mode
+                _handle_talk(mode, text, profile, replace=True)
+        if st.button(
+            "Clear Quick prompts",
+            key="clear_quick_prompts",
+            width="content",
+            type="secondary",
+        ):
+            st.session_state.mvp_chat = []
+            st.session_state.mvp_pending_clarification = None
+            st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
