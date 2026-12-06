@@ -240,17 +240,14 @@ def render_evidence_md(
         src_rows = [{"source": k, "count": v} for k, v in sorted(by_src.items())]
 
     lines = []
-    lines.append("# AI Evidence Log — Urban Company Graduation Project")
+    from datetime import datetime
+    lines.append(f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}")
     lines.append("")
-    lines.append("> Public document. Respect docs/constraints.md. No PII.")
+    lines.append("# AI Evidence Log of Insta Talk")
+    lines.append("")
+    lines.append("Public document. Respect docs/constraints.md. No PII.")
     lines.append("")
     lines.append("## Sources & Volume")
-    lines.append("")
-    lines.append("| Source | Items |")
-    lines.append("|---|---:|")
-    for row in src_rows:
-        lines.append(f"| {row.get('source','')} | {row.get('count',0)} |")
-    lines.append("")
     lines.append(f"- Total items loaded: **{corpus.get('rows_loaded', 0)}**")
     lines.append(f"- Total items kept after cleaning/redaction: **{corpus.get('rows_kept', 0)}**")
     lines.append(f"- PII redactions: **{corpus.get('redactions', 0)}**")
@@ -258,39 +255,18 @@ def render_evidence_md(
     lines.append("")
 
     lines.append("## Theme Taxonomy")
-    lines.append("")
     for t in config.THEMES:
         lines.append(f"- **{t['code']} — {t['name']}**: {t['meaning']}")
     lines.append("")
 
     lines.append("## Golden Set Agreement")
-    lines.append("")
     lines.append(f"- Status: **{eval_result.get('status')}**")
     lines.append(f"- Labelled rows: **{eval_result.get('n_labelled', 0)} / {eval_result.get('n_required', config.GOLDEN_N)}**")
     lines.append(f"- Overall agreement: **{eval_result.get('agreement_pct', 'N/A')}%**")
     lines.append(f"- Return-signal agreement: **{eval_result.get('return_signal_agreement_pct', 'N/A')}%**")
     lines.append("")
-    if eval_result.get("disagreements"):
-        lines.append("### Disagreements")
-        lines.append("")
-        lines.append("| Item | Engine | Human | Note |")
-        lines.append("|---|---|---|---|")
-        for d in eval_result["disagreements"][:20]:
-            note = str(d.get('human_note','')).replace('|','/')
-            lines.append(f"| {d.get('item_id','')} | {d.get('engine_label','')} | {d.get('human_label','')} | {note} |")
-        lines.append("")
-    if eval_result.get("confusion_matrix"):
-        lines.append("### Confusion Matrix (rows=human, cols=engine)")
-        lines.append("")
-        labels = eval_result.get("labels", [])
-        lines.append("| Human \\ Engine | " + " | ".join(labels) + " |")
-        lines.append("|---|" + "|".join(["---:"] * len(labels)) + "|")
-        for i, row in enumerate(eval_result["confusion_matrix"]):
-            lines.append(f"| {labels[i]} | " + " | ".join(str(x) for x in row) + " |")
-        lines.append("")
 
     lines.append("## Corrections (AI output rejected/corrected)")
-    lines.append("")
     for c in correction_items:
         lines.append(f"### {c.get('item_id','TODO')}")
         lines.append(f"- **AI output:** {c.get('ai_output','')}")
@@ -300,19 +276,20 @@ def render_evidence_md(
         lines.append("")
 
     lines.append("## Bias Handling")
-    lines.append("")
-    lines.append(f"- Source mix: {bias.get('source_mix', {})}")
+    source_mix = bias.get("source_mix", {}) or {}
+    source_mix_text = ", ".join(f"'{k}': {v}" for k, v in source_mix.items())
+    lines.append(f"- Source mix: {source_mix_text}")
     lines.append(f"- Complaint-heavy share: {bias.get('complaint_heavy_pct', 0)}% ({bias.get('complaint_heavy_count', 0)} items)")
     lines.append(f"- Silent-nonreturner proxy count: {bias.get('silent_nonreturner_proxy_count', 0)}")
     lines.append(f"- Limitation: {bias.get('limitation', '')}")
     lines.append("")
 
     lines.append("## Limitations")
-    lines.append("")
     lines.append("- Public data over-represents vocal and negative experiences; quiet non-returners are under-observed.")
     lines.append("- Illustrative sample data, if used, is for workflow demonstration only and must be replaced with real public evidence before submission.")
     lines.append("- LLM coding is probabilistic; golden-set review and human corrections are required.")
     lines.append("- This evidence log does not include PII and must not include screenshots, invoices, addresses, phone numbers, or personal documents.")
+    lines.extend(["", "", "", "", "", "**From Urban Company,**", "**Insta Talk**"])
     return "\n".join(lines)
 
 
