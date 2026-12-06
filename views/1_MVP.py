@@ -1718,13 +1718,13 @@ def _render_calendar(profile: dict) -> None:
             st.divider()
             # Cache the own-care-plan PDF bytes in session_state so they are computed once
             # and not re-generated on every download-button click (which triggers a rerun).
-            if "own_care_plan_pdf_bytes" not in st.session_state:
-                st.session_state.own_care_plan_pdf_bytes = export.md_to_pdf_bytes(
+            if "own_care_plan_pdf_bytes_v2" not in st.session_state:
+                st.session_state.own_care_plan_pdf_bytes_v2 = export.md_to_pdf_bytes(
                     _own_plan_pdf_markdown(plan)
                 )
             own_pdf_downloaded = st.download_button(
                 "Download own care plan (PDF)",
-                data=st.session_state.own_care_plan_pdf_bytes,
+                data=st.session_state.own_care_plan_pdf_bytes_v2,
                 file_name="own_care_plan.pdf",
                 mime="application/pdf",
                 type="primary",
@@ -2461,18 +2461,33 @@ def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
 
 def _insta_talk_session_markdown() -> str:
     """Build a compact, private markdown export of the current Step 3 conversation."""
+    import re as _re
+
+    def _html_to_text(value: str) -> str:
+        text = str(value or "")
+        text = _re.sub(r"<br\s*/?>", "\n", text, flags=_re.I)
+        text = _re.sub(r"</(div|p|li|h[1-6]|tr)>", "\n", text, flags=_re.I)
+        text = _re.sub(r"<li[^>]*>", "- ", text, flags=_re.I)
+        text = _re.sub(r"<[^>]+>", " ", text)
+        text = html.unescape(text)
+        text = text.replace("\xa0", " ")
+        text = _re.sub(r"[ \t]+", " ", text)
+        text = _re.sub(r" *\n *", "\n", text)
+        text = _re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
     lines = [
+        f"Date and Time: {datetime.now().strftime('%d %B %Y, %H:%M')}",
+        "",
         "# Insta Talk session",
         "",
         "Public prototype · No bookings · No account access · Public information only",
-        "",
-        f"Exported: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
         "",
     ]
     turns = 0
     for msg in list(st.session_state.get("mvp_chat", [])):
         role = "You" if msg.get("role") == "user" else "Insta Talk"
-        content = str(msg.get("content") or "").strip()
+        content = _html_to_text(msg.get("content") or "")
         if not content:
             continue
         if role == "You":
@@ -2493,19 +2508,20 @@ def _insta_talk_session_markdown() -> str:
             questions = list(meta.get("clarifying_questions") or [])
             if questions:
                 lines.extend(["", "Clarifying questions:"])
-                lines.extend([f"- {q}" for q in questions])
+                lines.extend([f"- {_html_to_text(q)}" for q in questions])
             reference = meta.get("public_reference") or {}
             if meta.get("used_public_reference") and reference:
                 lines.extend(
                     [
                         "",
                         "Public reference: "
-                        + str(reference.get("basis", ""))
+                        + _html_to_text(reference.get("basis", ""))
                         + (f" — {reference.get('source_url')}" if reference.get("source_url") else ""),
                     ]
                 )
             lines.append("")
-    lines.extend(["", "From Urban Company,", "Insta Talk"])
+    # 5-line gap before signature
+    lines.extend(["", "", "", "", "", "**From Urban Company,**", "**Insta Talk**"])
     return "\n".join(lines).strip() + "\n"
 
 
@@ -2753,12 +2769,12 @@ def _render_decider(profile: dict) -> None:
         st.caption("Download this Insta Talk conversation as a private PDF file.")
         # Cache the Insta Talk session PDF bytes in session_state so they are computed once
         # and not re-generated on every download-button click (which triggers a rerun).
-        if "insta_talk_session_pdf_bytes" not in st.session_state:
+        if "insta_talk_session_pdf_bytes_v2" not in st.session_state:
             session_md = _insta_talk_session_markdown()
-            st.session_state.insta_talk_session_pdf_bytes = export.md_to_pdf_bytes(session_md)
+            st.session_state.insta_talk_session_pdf_bytes_v2 = export.md_to_pdf_bytes(session_md)
         session_downloaded = st.download_button(
             "Download Insta Talk session (PDF)",
-            data=st.session_state.insta_talk_session_pdf_bytes,
+            data=st.session_state.insta_talk_session_pdf_bytes_v2,
             file_name="insta_talk_session.pdf",
             mime="application/pdf",
             type="primary",
