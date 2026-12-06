@@ -213,7 +213,7 @@ def render() -> None:
             from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
             header_font = Font(color="500C6B", bold=True)
             header_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
-            data_fill = PatternFill(fill_type="solid", fgColor="EFE3F3")
+            data_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
             side = Side(style="thin", color="500C6B")
             border = Border(left=side, right=side, top=side, bottom=side)
             for cell in ws[1]:
