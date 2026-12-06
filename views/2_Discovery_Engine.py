@@ -836,8 +836,11 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]),
           [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_tq_xlsx"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_es_xlsx"]),
           [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]),
-          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) {
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_or_xlsx"]),
+          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]),
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_dt_xlsx"]) {
             display: flex !important;
             gap: 8px !important;
             flex-wrap: nowrap !important;
@@ -849,8 +852,11 @@ def render() -> None:
           [data-testid="stHorizontalBlock"]:has([title="Download Top quotes as (XLSX)"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_tq_xlsx"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Evidence status as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_es_xlsx"]) [data-testid="stColumn"],
           [data-testid="stHorizontalBlock"]:has([title="Download Opportunity ranking as (XLSX)"]) [data-testid="stColumn"],
-          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) [data-testid="stColumn"] {
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_or_xlsx"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([title="Download Discovery themes as (XLSX)"]) [data-testid="stColumn"],
+          [data-testid="stHorizontalBlock"]:has([class*="st-key-dl_dt_xlsx"]) [data-testid="stColumn] {
             width: auto !important;
             flex: 0 0 auto !important;
             min-width: 0 !important;
