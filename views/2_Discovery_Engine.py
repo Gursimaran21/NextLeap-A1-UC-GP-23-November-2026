@@ -1175,7 +1175,7 @@ def render() -> None:
     # ============================================================
     with st.container(border=True):
         st.markdown('### <span style="color:#500C6B;">Coded insights</span>', unsafe_allow_html=True)
-        left, right = st.columns(2)
+        left, right = st.columns(2, gap="large")
         with left:
             st.markdown(
                 '### <span style="color:#500C6B;">Theme distribution</span>',
@@ -1194,6 +1194,7 @@ def render() -> None:
                     tooltip=["code", "name", "count", "share_pct"],
                 ).properties(height=320)
                 st.altair_chart(chart, width="stretch")
+                st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
                 theme_png_bytes = _bar_chart_png(df, "code", "share_pct", title="Theme distribution", fmt="PNG")
                 theme_jpg_bytes = _bar_chart_png(df, "code", "share_pct", title="Theme distribution", fmt="JPEG")
@@ -1287,6 +1288,7 @@ def render() -> None:
                     tooltip=["source_class", "primary_theme", "count"],
                 ).properties(height=320)
                 st.altair_chart(chart2, width="stretch")
+                st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
                 src_chart_df = df.groupby("source_class", as_index=False)["count"].sum()
                 src_png_bytes = _bar_chart_png(src_chart_df, "source_class", "count", title="Source class", fmt="PNG")
