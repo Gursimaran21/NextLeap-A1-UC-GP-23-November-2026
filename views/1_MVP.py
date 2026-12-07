@@ -2699,37 +2699,10 @@ def _render_decider(profile: dict) -> None:
             flex-wrap: nowrap !important;
             overflow-x: auto !important;
         }
-        [class*="st-key-qp_"] button,
-        [class*="st-key-clear_quick_prompts"] button {
-            min-height: 1.55rem !important;
-            height: 1.55rem !important;
-            padding-top: 0.05rem !important;
-            padding-bottom: 0.05rem !important;
-            padding-left: 0.4rem !important;
-            padding-right: 0.4rem !important;
-            line-height: 1.1 !important;
-            font-size: 0.75rem !important;
-            white-space: nowrap !important;
-        }
+        [class*="st-key-qp_"] button
         [class*="st-key-qp_"] button p,
         [class*="st-key-qp_"] button span,
-        [class*="st-key-qp_"] button div,
-        [class*="st-key-clear_quick_prompts"] button p,
-        [class*="st-key-clear_quick_prompts"] button span,
-        [class*="st-key-clear_quick_prompts"] button div {
-            font-size: 0.75rem !important;
-            line-height: 1.1 !important;
-        }
-        [class*="st-key-clear_quick_prompts"] button,
-        [class*="st-key-clear_quick_prompts"] button:hover,
-        [class*="st-key-clear_quick_prompts"] button:focus {
-            background-color: #EBDFF0 !important;
-            border: 1px solid #D9C6E0 !important;
-        }
-        [class*="st-key-clear_quick_prompts"] button,
-        [class*="st-key-clear_quick_prompts"] button * {
-            color: #500C6B !important;
-        }
+        [class*="st-key-qp_"] button div
         </style>
         """,
         unsafe_allow_html=True,
@@ -2744,15 +2717,6 @@ def _render_decider(profile: dict) -> None:
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-        if st.button(
-            "Clear Quick prompts",
-            key="clear_quick_prompts",
-            width="content",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
