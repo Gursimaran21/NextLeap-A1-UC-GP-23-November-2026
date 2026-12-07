@@ -2694,15 +2694,6 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
-        div[data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) {
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            gap: 0.5rem !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) > div {
-            width: auto !important;
-            flex: 0 0 auto !important;
-        }
         [class*="st-key-clear_quick_prompts"] button,
         [class*="st-key-clear_quick_prompts"] button:hover,
         [class*="st-key-clear_quick_prompts"] button:focus {
@@ -2727,8 +2718,9 @@ def _render_decider(profile: dict) -> None:
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
+    with st.container(horizontal=True, gap="small"):
         if st.button(
-            "Clear prompts",
+            "Clear Quick prompts",
             key="clear_quick_prompts",
             width="content",
             type="secondary",
