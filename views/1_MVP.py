@@ -1793,7 +1793,6 @@ def _log_decision_event(event: str, msg: dict) -> None:
         "revisit_intent": event == "revisit_later",
         "seconds_to_decision": seconds,
     })
-    st.toast("Intake check is saved locally.")
 
 
 def _log_leading_indicator(event: str, flow: str, fields: dict, quiet: bool = False) -> None:
@@ -1810,8 +1809,6 @@ def _log_leading_indicator(event: str, flow: str, fields: dict, quiet: bool = Fa
     record.update({k: v for k, v in fields.items() if v not in (None, "", "Select")})
     mvp.log_tool_trace(record)
     st.session_state.mvp_leading[event] = dict(fields)
-    if not quiet:
-        st.toast("Intake check is saved locally.")
 
 
 def _reset_leading_check(keys: tuple[str, str, str], event: str) -> None:
