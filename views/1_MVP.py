@@ -2708,9 +2708,8 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    qp_cols = st.columns([110, 95, 105, 100, 135, 115, 135, 100, 145, 260])
-    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
-        with qp_cols[idx]:
+    with st.container(horizontal=True, gap="small"):
+        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
             if st.button(
                 label,
                 key=f"qp_{idx}",
@@ -2719,7 +2718,6 @@ def _render_decider(profile: dict) -> None:
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-    with qp_cols[8]:
         if st.button(
             "Clear Quick prompts",
             key="clear_quick_prompts",
