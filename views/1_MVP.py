@@ -2699,14 +2699,11 @@ def _render_decider(profile: dict) -> None:
         }
         [class*="st-key-qp_"] button,
         [class*="st-key-clear_quick_prompts"] button {
-            min-height: 1.45rem !important;
-            height: 1.45rem !important;
-            padding-top: 0.02rem !important;
-            padding-bottom: 0.02rem !important;
-            padding-left: 0.3rem !important;
-            padding-right: 0.3rem !important;
+            min-height: 1.35rem !important;
+            height: 1.35rem !important;
+            padding: 0rem 0.35rem !important;
             line-height: 1.1 !important;
-            font-size: 0.68rem !important;
+            font-size: 0.7rem !important;
             white-space: nowrap !important;
         }
         [class*="st-key-qp_"] button p,
@@ -2715,7 +2712,7 @@ def _render_decider(profile: dict) -> None:
         [class*="st-key-clear_quick_prompts"] button p,
         [class*="st-key-clear_quick_prompts"] button span,
         [class*="st-key-clear_quick_prompts"] button div {
-            font-size: 0.68rem !important;
+            font-size: 0.7rem !important;
             line-height: 1.1 !important;
         }
         [class*="st-key-clear_quick_prompts"] button,
