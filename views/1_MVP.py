@@ -3042,8 +3042,8 @@ def _render_reflection() -> None:
             min-width: 12rem !important;
         }
         [class*="st-key-reset_feedback"] button {
-            padding-left: 0.9rem !important;
-            padding-right: 0.9rem !important;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
         }
         [class*="st-key-clear_aftercare_check"] button,
         [class*="st-key-clear_reflection_checklist"] button {
