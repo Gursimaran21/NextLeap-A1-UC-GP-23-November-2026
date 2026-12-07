@@ -2694,6 +2694,24 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
+        [class*="st-key-qp_"] button,
+        [class*="st-key-clear_quick_prompts"] button {
+            min-height: 1.75rem !important;
+            height: 1.75rem !important;
+            padding: 0.1rem 0.6rem !important;
+            font-size: 0.82rem !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+        }
+        [class*="st-key-qp_"] button p,
+        [class*="st-key-qp_"] button span,
+        [class*="st-key-qp_"] button div,
+        [class*="st-key-clear_quick_prompts"] button p,
+        [class*="st-key-clear_quick_prompts"] button span,
+        [class*="st-key-clear_quick_prompts"] button div {
+            font-size: 0.82rem !important;
+            line-height: 1.2 !important;
+        }
         [class*="st-key-clear_quick_prompts"] button,
         [class*="st-key-clear_quick_prompts"] button:hover,
         [class*="st-key-clear_quick_prompts"] button:focus {
