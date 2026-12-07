@@ -2694,36 +2694,6 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
-        [data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            gap: 0.25rem !important;
-            align-items: center !important;
-            overflow-x: auto !important;
-        }
-        [data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) > div {
-            flex: 0 0 auto !important;
-            width: auto !important;
-            min-width: 0 !important;
-        }
-        [class*="st-key-qp_"] button,
-        [class*="st-key-clear_quick_prompts"] button {
-            min-height: 1.35rem !important;
-            height: 1.35rem !important;
-            padding: 0rem 0.35rem !important;
-            line-height: 1.1 !important;
-            font-size: 0.7rem !important;
-            white-space: nowrap !important;
-        }
-        [class*="st-key-qp_"] button p,
-        [class*="st-key-qp_"] button span,
-        [class*="st-key-qp_"] button div,
-        [class*="st-key-clear_quick_prompts"] button p,
-        [class*="st-key-clear_quick_prompts"] button span,
-        [class*="st-key-clear_quick_prompts"] button div {
-            font-size: 0.7rem !important;
-            line-height: 1.1 !important;
-        }
         [class*="st-key-clear_quick_prompts"] button,
         [class*="st-key-clear_quick_prompts"] button:hover,
         [class*="st-key-clear_quick_prompts"] button:focus {
