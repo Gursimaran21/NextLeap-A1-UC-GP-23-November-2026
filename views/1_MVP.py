@@ -2694,14 +2694,14 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
-        [class*="st-key-refresh_quick_prompts"] button,
-        [class*="st-key-refresh_quick_prompts"] button:hover,
-        [class*="st-key-refresh_quick_prompts"] button:focus {
+        [class*="st-key-clear_quick_prompts_btn"] button,
+        [class*="st-key-clear_quick_prompts_btn"] button:hover,
+        [class*="st-key-clear_quick_prompts_btn"] button:focus {
             background-color: #EBDFF0 !important;
             border: 1px solid #D9C6E0 !important;
         }
-        [class*="st-key-refresh_quick_prompts"] button,
-        [class*="st-key-refresh_quick_prompts"] button * {
+        [class*="st-key-clear_quick_prompts_btn"] button,
+        [class*="st-key-clear_quick_prompts_btn"] button * {
             color: #500C6B !important;
         }
         </style>
@@ -2709,8 +2709,8 @@ def _render_decider(profile: dict) -> None:
         unsafe_allow_html=True,
     )
     if st.button(
-        "Refresh Quick prompts",
-        key="refresh_quick_prompts",
+        "Clear Quick prompts",
+        key="clear_quick_prompts_btn",
         width="content",
     ):
         st.session_state.mvp_chat = []
