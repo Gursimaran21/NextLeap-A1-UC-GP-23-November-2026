@@ -2713,6 +2713,7 @@ def _render_decider(profile: dict) -> None:
         unsafe_allow_html=True,
     )
     with st.container(horizontal=True, gap="small"):
+        st.button("Hello", key="hello_quick_prompts", width="content")
         if st.button(
             "Clear Quick prompts",
             key="clear_quick_prompts",
