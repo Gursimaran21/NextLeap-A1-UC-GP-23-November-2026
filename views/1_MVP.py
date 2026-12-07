@@ -2732,30 +2732,23 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    with st.container(horizontal=True, gap="small"):
-        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS[:7]):
+    qp_cols = st.columns([1, 1, 0.95, 0.95, 1.1, 1.1, 1.25, 0.95, 1.25], gap="small")
+    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
+        with qp_cols[idx]:
             if st.button(
                 label,
                 key=f"qp_{idx}",
-                width="content",
+                width="stretch",
                 type="primary",
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-    with st.container(horizontal=True, gap="small"):
-        label, mode, text = QUICK_PROMPTS[7]
-        if st.button(
-            label,
-            key="qp_7",
-            width="content",
-            type="primary",
-        ):
-            st.session_state.mvp_talk_mode = mode
-            _handle_talk(mode, text, profile, replace=True)
+        # place Clear Quick prompts right after Planning cue (8th, idx 7) in 9th position
+    with qp_cols[8]:
         if st.button(
             "Clear Quick prompts",
             key="clear_quick_prompts",
-            width="content",
+            width="stretch",
             type="secondary",
         ):
             st.session_state.mvp_chat = []
