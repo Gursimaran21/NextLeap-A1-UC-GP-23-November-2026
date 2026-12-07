@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insta Talk – Visual Wireframe</title>
+  <style>
+    :root{
+      --purple:#500C6B; --lav:#EBDFF0; --ink:#2B1B33; --muted:#6B7280; --line:#D9C6E0; --bg:#FAF7FC;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f3eef7;color:var(--ink);}
+    .page{max-width:1180px;margin:24px auto;padding:0 16px 32px;}
+    h1{margin:0 0 6px;color:var(--purple);font-size:28px;}
+    .sub{color:var(--muted);margin:0 0 18px;}
+    .screen{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(80,12,107,.06);}
+    .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+    .step{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;}
+    .step.active{background:var(--lav);border-color:#C9AEDA;}
+    .step .n{font-size:12px;color:var(--muted);font-weight:700;}
+    .step .t{color:var(--purple);font-weight:700;margin-top:2px;}
+    .section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;}
+    .label{color:var(--purple);font-weight:700;margin-bottom:8px;}
+    .caption{color:var(--muted);font-size:13px;margin:-2px 0 10px;}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    .btn{border:1px solid #C9AEDA;background:#fff;color:var(--purple);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;}
+    .btn.primary{background:var(--purple);color:#fff;border-color:var(--purple);}
+    .btn.soft{background:var(--lav);}
+    .btn.ghost{background:#fff;color:#6B4A77;}
+    .input{width:100%;min-height:46px;border:1px solid #D7C7DE;border-radius:10px;padding:10px 12px;color:#7A6A84;background:#FCFAFD;}
+    .input.tall{min-height:84px;}
+    .two{display:grid;grid-template-columns:1.4fr .9fr;gap:14px;}
+    .chat{min-height:320px;border:1px dashed #CDB7D8;border-radius:12px;padding:12px;background:#FCFAFD;}
+    .msg{max-width:82%;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:14px;line-height:1.45;}
+    .msg.user{margin-left:auto;background:#F2EAF6;border:1px solid #DFCFE7;}
+    .msg.ai{background:#fff;border:1px solid #E5D8EA;}
+    .meta{margin-top:8px;font-size:12px;color:var(--muted);}
+    .pill{display:inline-block;background:var(--lav);color:var(--purple);padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px;}
+    .card{border:1px solid #E6D9EA;border-radius:12px;padding:12px;background:#fff;margin-bottom:10px;}
+    .card h4{margin:0 0 6px;color:var(--purple);font-size:14px;}
+    .card p,.card li{margin:0;color:#4B3A52;font-size:13px;line-height:1.5;}
+    .card ul{margin:6px 0 0 18px;padding:0;}
+    .small{font-size:12px;color:var(--muted);}
+    .divider{height:1px;background:#E8DDEE;margin:12px 0;}
+    .footer-note{font-size:12px;color:var(--muted);margin-top:8px;}
+    .tag{display:inline-block;font-size:11px;color:#6B4A77;background:#F6F1F8;border:1px solid #E6D9EA;border-radius:999px;padding:2px 8px;margin-right:6px;}
+    @media (max-width:900px){.two{grid-template-columns:1fr}.stepper{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Insta Talk — Visual Wireframe</h1>
+    <p class="sub">MVP Step 3: calm planning assistant for home-care questions (no booking, no account access).</p>
+
+    <div class="screen">
+      <div class="stepper">
+        <div class="step"><div class="n">STEP 1</div><div class="t">Home details</div></div>
+        <div class="step"><div class="n">STEP 2</div><div class="t">Care plan</div></div>
+        <div class="step active"><div class="n">STEP 3</div><div class="t">Insta Talk</div></div>
+        <div class="step"><div class="n">STEP 4</div><div class="t">After a service</div></div>
+      </div>
+
+      <div class="section">
+        <div class="label">Step 3: Insta Talk</div>
+        <div class="caption">Type or speak a home issue. Insta Talk gives public-information guidance, a clear route, confidence, and why other routes were not preferred. No booking or account action.</div>
+
+        <div class="label">Insta Talk modes</div>
+        <div class="caption">Tap a mode to run a sample turn. Use the context box below to send your own details.</div>
+        <div class="row" style="margin-bottom:10px;">
+          <div class="btn primary">Explain a service</div>
+          <div class="btn primary">Decide my next step</div>
+          <div class="btn primary">Prepare for a service</div>
+          <div class="btn primary">Aftercare check</div>
+          <div class="btn primary">No service needed right now</div>
+          <div class="btn primary">What should I plan next?</div>
+          <div class="btn primary">Next-cycle care plan</div>
+        </div>
+        <div class="small" style="margin-bottom:12px;">Active mode: Decide</div>
+
+        <div class="label">Add context for this mode (optional)</div>
+        <div class="input">e.g., What's going on at home? (no personal details), Deep cleaning was 9 months ago</div>
+        <div class="row" style="margin-top:10px;">
+          <div class="btn primary">Send to Insta Talk</div>
+          <div class="btn soft">Clear Insta Talk modes</div>
+          <div class="btn soft">Clear Context mode</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="label">Quick prompts</div>
+        <div class="caption">Tap an example to send it, or type your own below. Examples are not instructions.</div>
+        <div class="row" style="margin-bottom:10px;">
+          <div class="btn soft">Clear Quick prompts</div>
+        </div>
+        <div class="row">
+          <div class="btn primary">AC not cooling</div>
+          <div class="btn primary">Tap dripping</div>
+          <div class="btn primary">Deep cleaning</div>
+          <div class="btn primary">Pest control</div>
+          <div class="btn primary">Explain AC service</div>
+          <div class="btn primary">After AC service</div>
+          <div class="btn primary">No need right now</div>
+          <div class="btn primary">Planning cue</div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="section" style="margin-bottom:0;">
+          <div class="label">Conversation</div>
+          <div class="chat">
+            <div class="msg user">Tap dripping in kitchen. What should I do next?</div>
+            <div class="msg ai">
+              <strong>Route:</strong> Try a simple check first<br/>
+              <strong>Why:</strong> A small leak can often be checked safely before planning a service visit.
+              <div class="meta"><span class="pill">Confidence: Medium</span> &nbsp; Tool used: insta_talk.decider</div>
+            </div>
+            <div class="msg user">I already tried tightening it.</div>
+            <div class="msg ai">
+              <strong>Route:</strong> Consider booking a plumber<br/>
+              <strong>Why:</strong> If the basic check didn’t help, a professional visit is the safer next step.
+              <div class="meta"><span class="pill">Confidence: High</span> &nbsp; Public reference used</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="label">Ask Insta Talk</div>
+          <div class="input tall">Type your question here… (no personal details)</div>
+          <div class="row" style="margin-top:10px;">
+            <div class="btn primary">Send</div>
+            <div class="btn soft">Clear answer to Insta Talk</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section">
+            <div class="label">Response details</div>
+            <div class="card">
+              <h4>Recommended route</h4>
+              <p>Try a simple check first / Book a service / No action now / Plan next cycle</p>
+            </div>
+            <div class="card">
+              <h4>Why this route</h4>
+              <p>Short, grounded explanation based on the user’s input and public guidance.</p>
+            </div>
+            <div class="card">
+              <h4>Why other routes were not preferred</h4>
+              <ul>
+                <li>Booking now: issue may be minor.</li>
+                <li>No action: may worsen if leak continues.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Confidence & source</h4>
+              <p><span class="pill">High / Medium / Low</span></p>
+              <p class="small" style="margin-top:6px;">Public reference: [source label] (when used)</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="label">After response</div>
+            <div class="row">
+              <div class="btn ghost">Add as personal note</div>
+              <div class="btn ghost">Clear personal note</div>
+            </div>
+            <div class="footer-note">Private note stays in the session only. No booking or account action.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="label">Trust & safety notes (always visible)</div>
+        <div class="row">
+          <span class="tag">No booking</span>
+          <span class="tag">No account access</span>
+          <span class="tag">No personal details</span>
+          <span class="tag">Public guidance only</span>
+          <span class="tag">User confirms next step</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
