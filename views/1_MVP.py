@@ -2727,7 +2727,7 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    qp_cols = st.columns([0.95, 0.85, 0.9, 0.9, 1.05, 1.0, 1.1, 0.9, 1.2], gap="small")
+    qp_cols = st.columns([0.95, 0.85, 0.9, 0.9, 1.05, 1.0, 1.1, 0.9, 1.2, 0.6], gap="small")
     for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
         with qp_cols[idx]:
             if st.button(
@@ -2748,6 +2748,8 @@ def _render_decider(profile: dict) -> None:
             st.session_state.mvp_chat = []
             st.session_state.mvp_pending_clarification = None
             st.rerun()
+    with qp_cols[9]:
+        st.button("Hello", key="qp_hello", width="stretch", type="secondary")
 
     preview = _quick_prompt_preview()
     if preview:
