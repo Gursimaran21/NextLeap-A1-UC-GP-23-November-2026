@@ -2729,8 +2729,8 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    qp_cols = st.columns([1, 1, 0.95, 0.95, 1.1, 1.1, 1.25, 0.95, 1.25], gap="small")
-    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
+    qp_cols = st.columns([1, 1, 0.95, 0.95, 1.05, 1.05, 1.15, 2.0], gap="small")
+    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS[:7]):
         with qp_cols[idx]:
             if st.button(
                 label,
@@ -2740,17 +2740,26 @@ def _render_decider(profile: dict) -> None:
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-        # place Clear Quick prompts right after Planning cue (8th, idx 7) in 9th position
-    with qp_cols[8]:
-        if st.button(
-            "Clear Quick prompts",
-            key="clear_quick_prompts",
-            width="stretch",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
+    with qp_cols[7]:
+        with st.container(horizontal=True, gap="small"):
+            label, mode, text = QUICK_PROMPTS[7]
+            if st.button(
+                label,
+                key="qp_7",
+                width="content",
+                type="primary",
+            ):
+                st.session_state.mvp_talk_mode = mode
+                _handle_talk(mode, text, profile, replace=True)
+            if st.button(
+                "Clear Quick prompts",
+                key="clear_quick_prompts",
+                width="content",
+                type="secondary",
+            ):
+                st.session_state.mvp_chat = []
+                st.session_state.mvp_pending_clarification = None
+                st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
