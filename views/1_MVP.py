@@ -2694,15 +2694,11 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
-        div[data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) {
-            flex-wrap: nowrap !important;
-            gap: 0.3rem !important;
-        }
         [class*="st-key-qp_"] button,
         [class*="st-key-clear_quick_prompts"] button {
-            min-height: 1.6rem !important;
-            padding: 0.1rem 0.45rem !important;
-            font-size: 0.76rem !important;
+            min-height: 1.5rem !important;
+            padding: 0.05rem 0.3rem !important;
+            font-size: 0.72rem !important;
             white-space: nowrap !important;
         }
         [class*="st-key-qp_"] button p,
@@ -2711,7 +2707,7 @@ def _render_decider(profile: dict) -> None:
         [class*="st-key-clear_quick_prompts"] button p,
         [class*="st-key-clear_quick_prompts"] button span,
         [class*="st-key-clear_quick_prompts"] button div {
-            font-size: 0.76rem !important;
+            font-size: 0.72rem !important;
         }
         [class*="st-key-clear_quick_prompts"] button,
         [class*="st-key-clear_quick_prompts"] button:hover,
@@ -2727,27 +2723,41 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    qp_cols = st.columns([0.95, 0.85, 0.9, 0.9, 1.05, 1.0, 1.1, 0.9, 1.2], gap="small")
-    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
-        with qp_cols[idx]:
+    left, right = st.columns([7.2, 2.2], gap="small")
+    with left:
+        qp_cols = st.columns([1, 0.9, 0.95, 0.95, 1.05, 1.0, 1.15], gap="small")
+        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS[:7]):
+            with qp_cols[idx]:
+                if st.button(
+                    label,
+                    key=f"qp_{idx}",
+                    width="stretch",
+                    type="primary",
+                ):
+                    st.session_state.mvp_talk_mode = mode
+                    _handle_talk(mode, text, profile, replace=True)
+    with right:
+        pair = st.columns([0.9, 1.3], gap="small")
+        label, mode, text = QUICK_PROMPTS[7]
+        with pair[0]:
             if st.button(
                 label,
-                key=f"qp_{idx}",
+                key="qp_7",
                 width="stretch",
                 type="primary",
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-    with qp_cols[8]:
-        if st.button(
-            "Clear Quick prompts",
-            key="clear_quick_prompts",
-            width="stretch",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
+        with pair[1]:
+            if st.button(
+                "Clear Quick prompts",
+                key="clear_quick_prompts",
+                width="stretch",
+                type="secondary",
+            ):
+                st.session_state.mvp_chat = []
+                st.session_state.mvp_pending_clarification = None
+                st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
