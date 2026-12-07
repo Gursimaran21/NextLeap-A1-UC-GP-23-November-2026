@@ -3030,9 +3030,10 @@ def _render_reflection() -> None:
         [class*="st-key-clear_reflection_checklist"] button,
         [class*="st-key-reset_service_details"] button,
         [class*="st-key-reset_feedback"] button {
-            padding-left: 0.9rem !important;
-            padding-right: 0.9rem !important;
-            min-height: 2.25rem !important;
+            padding-left: 1.4rem !important;
+            padding-right: 1.4rem !important;
+            min-height: 2.5rem !important;
+            min-width: 7rem !important;
         }
         </style>
         """,
