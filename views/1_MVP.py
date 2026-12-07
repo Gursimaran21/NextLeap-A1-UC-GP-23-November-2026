@@ -2732,27 +2732,26 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    cols = st.columns([1, 1, 1, 1, 1.1, 1.1, 1.2, 1, 1.2], gap="small")
-    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
-        with cols[idx]:
+    with st.container(horizontal=True, gap="small"):
+        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
             if st.button(
                 label,
                 key=f"qp_{idx}",
-                width="stretch",
+                width="content",
                 type="primary",
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-    with cols[8]:
-        if st.button(
-            "Clear Quick prompts",
-            key="clear_quick_prompts",
-            width="stretch",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
+            if idx == 7:
+                if st.button(
+                    "Clear Quick prompts",
+                    key="clear_quick_prompts",
+                    width="content",
+                    type="secondary",
+                ):
+                    st.session_state.mvp_chat = []
+                    st.session_state.mvp_pending_clarification = None
+                    st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
