@@ -2719,7 +2719,7 @@ def _render_decider(profile: dict) -> None:
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
         if st.button(
-            "Clear Quick prompts",
+            "Clear prompts",
             key="clear_quick_prompts",
             width="content",
             type="secondary",
