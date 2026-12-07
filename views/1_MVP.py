@@ -2708,41 +2708,27 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    left, right = st.columns([6.8, 2.2], gap="small")
-    with left:
-        qp_cols = st.columns(7, gap="small")
-        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS[:7]):
-            with qp_cols[idx]:
-                if st.button(
-                    label,
-                    key=f"qp_{idx}",
-                    width="content",
-                    type="primary",
-                ):
-                    st.session_state.mvp_talk_mode = mode
-                    _handle_talk(mode, text, profile, replace=True)
-    with right:
-        pair = st.columns(2, gap="small")
-        label, mode, text = QUICK_PROMPTS[7]
-        with pair[0]:
+    qp_cols = st.columns([110, 95, 105, 100, 135, 115, 135, 100, 145, 260])
+    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
+        with qp_cols[idx]:
             if st.button(
                 label,
-                key="qp_7",
+                key=f"qp_{idx}",
                 width="content",
                 type="primary",
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-        with pair[1]:
-            if st.button(
-                "Clear Quick prompts",
-                key="clear_quick_prompts",
-                width="content",
-                type="secondary",
-            ):
-                st.session_state.mvp_chat = []
-                st.session_state.mvp_pending_clarification = None
-                st.rerun()
+    with qp_cols[8]:
+        if st.button(
+            "Clear Quick prompts",
+            key="clear_quick_prompts",
+            width="content",
+            type="secondary",
+        ):
+            st.session_state.mvp_chat = []
+            st.session_state.mvp_pending_clarification = None
+            st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
