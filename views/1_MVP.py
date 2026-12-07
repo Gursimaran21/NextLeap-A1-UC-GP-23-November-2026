@@ -2694,6 +2694,10 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
+        div[data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) {
+            flex-wrap: nowrap !important;
+            gap: 0.2rem !important;
+        }
         [class*="st-key-clear_quick_prompts"] button,
         [class*="st-key-clear_quick_prompts"] button:hover,
         [class*="st-key-clear_quick_prompts"] button:focus {
@@ -2708,7 +2712,7 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    qp_cols = st.columns([120, 105, 110, 105, 150, 125, 140, 105, 150, 300])
+    qp_cols = st.columns([0.85, 0.75, 0.8, 0.8, 1.0, 0.95, 1.0, 0.75, 1.05, 0.8], gap="small")
     for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
         with qp_cols[idx]:
             if st.button(
