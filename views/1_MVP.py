@@ -2694,10 +2694,6 @@ def _render_decider(profile: dict) -> None:
     st.markdown(
         """
         <style>
-        div[data-testid="stHorizontalBlock"]:has([class*="st-key-qp_"]) {
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-        }
         [class*="st-key-reset_quick_prompts"] button,
         [class*="st-key-reset_quick_prompts"] button:hover,
         [class*="st-key-reset_quick_prompts"] button:focus {
@@ -2712,17 +2708,17 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    with st.container(horizontal=True, gap="small"):
-        if st.button(
-            "Reset Quick prompts",
-            key="reset_quick_prompts",
-            width="content",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
-    with st.container(horizontal=True, gap="small"):
-        for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
+    if st.button(
+        "Reset Quick prompts",
+        key="reset_quick_prompts",
+        width="content",
+    ):
+        st.session_state.mvp_chat = []
+        st.session_state.mvp_pending_clarification = None
+        st.rerun()
+    qp_cols = st.columns([120, 100, 110, 100, 145, 120, 145, 105, 260])
+    for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
+        with qp_cols[idx]:
             if st.button(
                 label,
                 key=f"qp_{idx}",
