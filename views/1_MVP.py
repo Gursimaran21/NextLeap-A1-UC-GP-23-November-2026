@@ -2712,15 +2712,17 @@ def _render_decider(profile: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
-    if st.button(
-        "Clear Quick prompts",
-        key="clear_quick_prompts",
-        width="content",
-        type="secondary",
-    ):
-        st.session_state.mvp_chat = []
-        st.session_state.mvp_pending_clarification = None
-        st.rerun()
+    clear_col, _ = st.columns([0.18, 0.82])
+    with clear_col:
+        if st.button(
+            "Clear Quick prompts",
+            key="clear_quick_prompts",
+            width="content",
+            type="secondary",
+        ):
+            st.session_state.mvp_chat = []
+            st.session_state.mvp_pending_clarification = None
+            st.rerun()
     with st.container(horizontal=True, gap="small"):
         for idx, (label, mode, text) in enumerate(QUICK_PROMPTS):
             if st.button(
