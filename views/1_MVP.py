@@ -2717,7 +2717,6 @@ def _render_decider(profile: dict) -> None:
             "Clear Quick prompts",
             key="clear_quick_prompts",
             width="content",
-            type="secondary",
         ):
             st.session_state.mvp_chat = []
             st.session_state.mvp_pending_clarification = None
