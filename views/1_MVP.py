@@ -2744,15 +2744,16 @@ def _render_decider(profile: dict) -> None:
             ):
                 st.session_state.mvp_talk_mode = mode
                 _handle_talk(mode, text, profile, replace=True)
-        if st.button(
-            "Clear Quick prompts",
-            key="clear_quick_prompts",
-            width="content",
-            type="secondary",
-        ):
-            st.session_state.mvp_chat = []
-            st.session_state.mvp_pending_clarification = None
-            st.rerun()
+            if idx == 7:
+                if st.button(
+                    "Clear Quick prompts",
+                    key="clear_quick_prompts",
+                    width="content",
+                    type="secondary",
+                ):
+                    st.session_state.mvp_chat = []
+                    st.session_state.mvp_pending_clarification = None
+                    st.rerun()
 
     preview = _quick_prompt_preview()
     if preview:
