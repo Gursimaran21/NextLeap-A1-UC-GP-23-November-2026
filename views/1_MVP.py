@@ -2698,14 +2698,14 @@ def _render_decider(profile: dict) -> None:
             flex-wrap: nowrap !important;
             overflow-x: auto !important;
         }
-        [class*="st-key-reset_quick_prompts"] button,
-        [class*="st-key-reset_quick_prompts"] button:hover,
-        [class*="st-key-reset_quick_prompts"] button:focus {
+        [class*="st-key-clear_quick_prompts"] button,
+        [class*="st-key-clear_quick_prompts"] button:hover,
+        [class*="st-key-clear_quick_prompts"] button:focus {
             background-color: #EBDFF0 !important;
             border: 1px solid #D9C6E0 !important;
         }
-        [class*="st-key-reset_quick_prompts"] button,
-        [class*="st-key-reset_quick_prompts"] button * {
+        [class*="st-key-clear_quick_prompts"] button,
+        [class*="st-key-clear_quick_prompts"] button * {
             color: #500C6B !important;
         }
         </style>
@@ -2714,8 +2714,8 @@ def _render_decider(profile: dict) -> None:
     )
     with st.container(horizontal=True, gap="small"):
         if st.button(
-            "Reset Quick prompts",
-            key="reset_quick_prompts",
+            "Clear Quick prompts",
+            key="clear_quick_prompts",
             width="content",
         ):
             st.session_state.mvp_chat = []
