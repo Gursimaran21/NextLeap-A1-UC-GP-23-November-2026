@@ -2402,16 +2402,17 @@ def _styled_feedback_xlsx_bytes(df: pd.DataFrame) -> bytes:
 def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
     """Build a private PDF version of the generated reflection checklist."""
     generated = str(checklist.get("generated_at") or "").strip()
+    ist = timezone(timedelta(hours=5, minutes=30))
     if generated:
         try:
             dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
             if dt.tzinfo is not None:
-                dt = dt.astimezone()
+                dt = dt.astimezone(ist)
             generated = dt.strftime("%d %B %Y, %H:%M")
         except ValueError:
             pass
     else:
-        generated = datetime.now().strftime("%d %B %Y, %H:%M")
+        generated = datetime.now(ist).strftime("%d %B %Y, %H:%M")
     lines = [
         f"Date and Time: {generated}",
         "",
@@ -2447,16 +2448,17 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
 def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
     """Build a private PDF version of the continuity loop summary."""
     generated = str(summary.get("generated_at") or "").strip()
+    ist = timezone(timedelta(hours=5, minutes=30))
     if generated:
         try:
             dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
             if dt.tzinfo is not None:
-                dt = dt.astimezone()
+                dt = dt.astimezone(ist)
             generated = dt.strftime("%d %B %Y, %H:%M")
         except ValueError:
             pass
     else:
-        generated = datetime.now().strftime("%d %B %Y, %H:%M")
+        generated = datetime.now(ist).strftime("%d %B %Y, %H:%M")
     lines = [
         f"Date and Time: {generated}",
         "",
