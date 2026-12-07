@@ -3026,14 +3026,26 @@ def _render_reflection() -> None:
         [class*="st-key-aftercare_check"] button * {
             color: #FFFFFF !important;
         }
+        [class*="st-key-aftercare_check"] button,
         [class*="st-key-clear_aftercare_check"] button,
-        [class*="st-key-clear_reflection_checklist"] button,
+        [class*="st-key-generate_reflection_checklist"] button,
+        [class*="st-key-clear_reflection_checklist"] button {
+            min-height: 2rem !important;
+            height: 2rem !important;
+            padding-top: 0.2rem !important;
+            padding-bottom: 0.2rem !important;
+        }
         [class*="st-key-reset_service_details"] button,
         [class*="st-key-reset_feedback"] button {
-            padding-left: 2rem !important;
-            padding-right: 2rem !important;
+            padding-left: 3rem !important;
+            padding-right: 3rem !important;
             min-height: 2.5rem !important;
-            min-width: 10rem !important;
+            min-width: 12rem !important;
+        }
+        [class*="st-key-clear_aftercare_check"] button,
+        [class*="st-key-clear_reflection_checklist"] button {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
         }
         </style>
         """,
