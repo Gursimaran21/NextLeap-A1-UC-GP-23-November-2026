@@ -3035,12 +3035,16 @@ def _render_reflection() -> None:
             padding-top: 0.2rem !important;
             padding-bottom: 0.2rem !important;
         }
-        [class*="st-key-reset_service_details"] button,
-        [class*="st-key-reset_feedback"] button {
+        [class*="st-key-reset_service_details"] button {
             padding-left: 3rem !important;
             padding-right: 3rem !important;
             min-height: 2.5rem !important;
             min-width: 12rem !important;
+        }
+        [class*="st-key-reset_feedback"] button {
+            padding-left: 0.9rem !important;
+            padding-right: 0.9rem !important;
+            min-height: 2rem !important;
         }
         [class*="st-key-clear_aftercare_check"] button,
         [class*="st-key-clear_reflection_checklist"] button {
