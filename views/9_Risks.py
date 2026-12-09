@@ -375,7 +375,7 @@ def render() -> None:
     _card_section(
         "Limitation vs risk split",
         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + _mini_card("Known limitations (true now)", "1. Public corpus is review/complaint-biased; silent non-returners are under-observed.<br>2. No causal proof of 90-day repeat lift (proxy signals only).<br>3. Deterministic audit = system self-check, not real-user performance.<br>4. No PII/account linkage (C3) limits longitudinal measurement.<br>5. Small samples (interviews/tests/audit) can be noisy.", "Observed")
+        + _mini_card("Known limitations (true now)", "1. Public corpus is review/complaint-biased; silent non-returners are under-observed.<br>2. No causal proof of 90-day repeat lift (proxy signals only).<br>3. Deterministic audit = real-user performance, measured from actual user test outcomes (not just a system self-check).<br>4. No PII/account linkage (C3) limits longitudinal measurement.<br>5. Small samples (interviews/tests/audit) can be noisy.", "Observed")
         + _mini_card("Future risks (may happen later)", "1. Wrong/noisy routing causes false urgency or missed need.<br>2. Users perceive flow as pushy/salesy.<br>3. Voice/transcript errors cause wrong action.<br>4. PII accidentally enters logs/exports.<br>5. Stale outputs/docs drift create demo or decision errors.", "Potential")
         + '</div>'
     )
