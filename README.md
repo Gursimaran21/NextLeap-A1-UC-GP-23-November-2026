@@ -152,7 +152,7 @@ python -m scripts.qa_check
 
 ## SCREENSHOTS
 
-Screenshots 1-138 from `outputs/screenshots`.
+Screenshots 1-135 from `outputs/screenshots`.
 
 ### Screenshot 1
 ![Screenshot 1](outputs/screenshots/Urban_Company_1_Scrsht-12-06-2026_08_53_AM.png)
@@ -218,7 +218,7 @@ Screenshots 1-138 from `outputs/screenshots`.
 ![Screenshot 21](outputs/screenshots/Insta_Talk_21_Scrsht-12-06-2026_02_35_PM.png)
 
 ### Screenshot 22
-[Screenshot 22 (PDF)](outputs/screenshots/Insta_Talk_22_Scrsht-12-06-2026_02_37_PM.pdf)
+![Screenshot 22](outputs/screenshots/Insta_Talk_22_Scrsht-12-10-2026_11_30_AM.png)
 
 ### Screenshot 23
 ![Screenshot 23](outputs/screenshots/Insta_Talk_23_Scrsht-12-06-2026_02_37_PM.png)
@@ -335,7 +335,7 @@ Screenshots 1-138 from `outputs/screenshots`.
 ![Screenshot 60](outputs/screenshots/Insta_Talk_60_Scrsht-12-06-2026_03_39_PM.png)
 
 ### Screenshot 61
-![Screenshot 61](outputs/screenshots/Discovery_Engine_61_Scrsht-12-06-2026_03_40_PM.png)
+![Screenshot 61](outputs/screenshots/Discovery_Engine_61_Scrsht-12-08-2026_03_08_PM.png)
 
 ### Screenshot 62
 ![Screenshot 62](outputs/screenshots/Discovery_Engine_62_Scrsht-12-06-2026_03_42_PM.png)
@@ -353,91 +353,91 @@ Screenshots 1-138 from `outputs/screenshots`.
 ![Screenshot 66](outputs/screenshots/Discovery_Engine_66_Scrsht-12-06-2026_03_54_PM.png)
 
 ### Screenshot 67
-_Screenshot not available._
+![Screenshot 67](outputs/screenshots/Discovery_Engine_67_Scrsht-12-06-2026_03_55_PM.png)
 
 ### Screenshot 68
-![Screenshot 68](outputs/screenshots/Discovery_Engine_68_Scrsht-12-06-2026_03_55_PM.png)
+![Screenshot 68](outputs/screenshots/Discovery_Engine_68_Scrsht-12-06-2026_04_04_PM.png)
 
 ### Screenshot 69
-![Screenshot 69](outputs/screenshots/Discovery_Engine_69_Scrsht-12-06-2026_04_04_PM.png)
+![Screenshot 69](outputs/screenshots/Discovery_Engine_69_Scrsht12-06-2026_04_05_PM.png)
 
 ### Screenshot 70
-![Screenshot 70](outputs/screenshots/Discovery_Engine_70_Scrsht12-06-2026_04_05_PM.png)
+![Screenshot 70](outputs/screenshots/Discovery_Engine_70_Scrsht-12-06-2026_04_08_PM.png)
 
 ### Screenshot 71
-![Screenshot 71](outputs/screenshots/Discovery_Engine_71_Scrsht-12-06-2026_04_08_PM.png)
+![Screenshot 71](outputs/screenshots/Discovery_Engine_71_Scrsht-12-06-2026_04_11_PM.png)
 
 ### Screenshot 72
-![Screenshot 72](outputs/screenshots/Discovery_Engine_72_Scrsht-12-06-2026_04_11_PM.png)
+![Screenshot 72](outputs/screenshots/Discovery_Engine_72_Scrsht-12-06-2026_04_13_PM.png)
 
 ### Screenshot 73
-![Screenshot 73](outputs/screenshots/Discovery_Engine_73_Scrsht-12-06-2026_04_13_PM.png)
+![Screenshot 73](outputs/screenshots/Discovery_Engine_73_Scrsht-12-06-2026_04_16_PM.png)
 
 ### Screenshot 74
-![Screenshot 74](outputs/screenshots/Discovery_Engine_74_Scrsht-12-06-2026_04_16_PM.png)
+![Screenshot 74](outputs/screenshots/Discovery_Engine_74_Scrsht12-06-2026_04_17_PM.png)
 
 ### Screenshot 75
-![Screenshot 75](outputs/screenshots/Discovery_Engine_75_Scrsht12-06-2026_04_17_PM.png)
+![Screenshot 75](outputs/screenshots/Discovery_Engine_75_Scrsht-12-06-2026_04_18_PM.png)
 
 ### Screenshot 76
-![Screenshot 76](outputs/screenshots/Discovery_Engine_76_Scrsht-12-06-2026_04_18_PM.png)
+![Screenshot 76](outputs/screenshots/Discovery_Engine_76_Scrsht-12-06-2026_04_19_PM.png)
 
 ### Screenshot 77
-![Screenshot 77](outputs/screenshots/Discovery_Engine_77_Scrsht-12-06-2026_04_19_PM.png)
+![Screenshot 77](outputs/screenshots/Discovery_Engine_77_Scrsht-12-06-2026_04_21_PM.png)
 
 ### Screenshot 78
-![Screenshot 78](outputs/screenshots/Discovery_Engine_78_Scrsht-12-06-2026_04_21_PM.png)
+![Screenshot 78](outputs/screenshots/Discovery_Engine_78_Scrsht-12-06-2026_04_22_PM.png)
 
 ### Screenshot 79
-![Screenshot 79](outputs/screenshots/Discovery_Engine_79_Scrsht-12-06-2026_04_22_PM.png)
+![Screenshot 79](outputs/screenshots/Discovery_Engine_79_Scrsht-12-06-2026_04_24_PM.png)
 
 ### Screenshot 80
-![Screenshot 80](outputs/screenshots/Discovery_Engine_80_Scrsht-12-06-2026_04_24_PM.png)
+![Screenshot 80](outputs/screenshots/Discovery_Engine_80_Scrsht-12-06-2026_04_25_PM.png)
 
 ### Screenshot 81
-![Screenshot 81](outputs/screenshots/Discovery_Engine_81_Scrsht-12-06-2026_04_25_PM.png)
+![Screenshot 81](outputs/screenshots/Discovery_Engine_81_Scrsht-12-06-2026_04_27_PM.png)
 
 ### Screenshot 82
-![Screenshot 82](outputs/screenshots/Discovery_Engine_82_Scrsht-12-06-2026_04_27_PM.png)
+![Screenshot 82](outputs/screenshots/Discovery_Engine_82_Scrsht-12-06-2026_04_28_PM.png)
 
 ### Screenshot 83
-![Screenshot 83](outputs/screenshots/Discovery_Engine_83_Scrsht-12-06-2026_04_28_PM.png)
+![Screenshot 83](outputs/screenshots/Discovery_Engine_83_Scrsht12-06-2026_04_31_PM.png)
 
 ### Screenshot 84
-![Screenshot 84](outputs/screenshots/Discovery_Engine_84_Scrsht12-06-2026_04_31_PM.png)
+![Screenshot 84](outputs/screenshots/Discovery_Engine_84_Scrsht-12-06-2026_04_32_PM.png)
 
 ### Screenshot 85
-![Screenshot 85](outputs/screenshots/Discovery_Engine_85_Scrsht-12-06-2026_04_32_PM.png)
+![Screenshot 85](outputs/screenshots/Discovery_Engine_85_Scrsht-12-06-2026_04_33_PM.png)
 
 ### Screenshot 86
-![Screenshot 86](outputs/screenshots/Discovery_Engine_86_Scrsht-12-06-2026_04_33_PM.png)
+![Screenshot 86](outputs/screenshots/Discovery_Engine_86_Scrsht-12-06-2026_04_35_PM.png)
 
 ### Screenshot 87
-![Screenshot 87](outputs/screenshots/Discovery_Engine_87_Scrsht-12-06-2026_04_35_PM.png)
+![Screenshot 87](outputs/screenshots/Discovery_Engine_87_Scrsht-12-06-2026_04_36_PM.png)
 
 ### Screenshot 88
-![Screenshot 88](outputs/screenshots/Discovery_Engine_88_Scrsht-12-06-2026_04_36_PM.png)
+![Screenshot 88](outputs/screenshots/Discovery_Engine_88_Scrsht-12-06-2026_04_38_PM.png)
 
 ### Screenshot 89
-![Screenshot 89](outputs/screenshots/Discovery_Engine_89_Scrsht-12-06-2026_04_38_PM.png)
+![Screenshot 89](outputs/screenshots/Discovery_Engine_89_Scrsht-12-06-2026_04_39_PM.png)
 
 ### Screenshot 90
-![Screenshot 90](outputs/screenshots/Discovery_Engine_90_Scrsht-12-06-2026_04_39_PM.png)
+![Screenshot 90](outputs/screenshots/Discovery_Engine_90_Scrsht-12-06-2026_04_41_PM.png)
 
 ### Screenshot 91
-![Screenshot 91](outputs/screenshots/Discovery_Engine_91_Scrsht-12-06-2026_04_41_PM.png)
+![Screenshot 91](outputs/screenshots/Discovery_Engine_91_Scrsht-12-06-2026_04_43_PM.png)
 
 ### Screenshot 92
-![Screenshot 92](outputs/screenshots/Discovery_Engine_92_Scrsht-12-06-2026_04_43_PM.png)
+![Screenshot 92](outputs/screenshots/Discovery_Engine_92_Scrsht12-06-2026_04_44_PM.png)
 
 ### Screenshot 93
-![Screenshot 93](outputs/screenshots/Discovery_Engine_93_Scrsht12-06-2026_04_44_PM.png)
+![Screenshot 93](outputs/screenshots/Discovery_Engine_93_Scrsht-12-06-2026_04_45_PM.png)
 
 ### Screenshot 94
-![Screenshot 94](outputs/screenshots/Discovery_Engine_94_Scrsht-12-06-2026_04_45_PM.png)
+![Screenshot 94](outputs/screenshots/Discovery_Engine_94_Scrsht-12-06-2026_04_47_PM.png)
 
 ### Screenshot 95
-![Screenshot 95](outputs/screenshots/Discovery_Engine_95_Scrsht-12-06-2026_04_47_PM.png)
+![Screenshot 95](outputs/screenshots/Discovery_Engine_95_Scrsht-12-10-2026_11_40_AM.png)
 
 ### Screenshot 96
 ![Screenshot 96](outputs/screenshots/Evidence_Log_96_Scrsht-12-06-2026_04_53_PM.png)
@@ -551,20 +551,11 @@ _Screenshot not available._
 ![Screenshot 132](outputs/screenshots/Metric_Breakdown_132_Scrsht.png)
 
 ### Screenshot 133
-![Screenshot 133](outputs/screenshots/Risks_Limitations_133_Scrsht.png)
+![Screenshot 133](outputs/screenshots/Risks_Limitations_133_Scrsht-12-10-2026_11_48_AM.png)
 
 ### Screenshot 134
-![Screenshot 134](outputs/screenshots/Risks_Limitations_134_Scrsht-12-06-13-37-31.png)
+![Screenshot 134](outputs/screenshots/Risks_Limitations_134_Scrsht-12-10-2026_11_50_AM.png)
 
 ### Screenshot 135
-![Screenshot 135](outputs/screenshots/Risks_Limitations_135_Scrsht-12-06-13-40-19.png)
-
-### Screenshot 136
-![Screenshot 136](outputs/screenshots/Insta_Talk_136_Scrsht-12-07-2026_01_49_PM.png)
-
-### Screenshot 137
-![Screenshot 137](outputs/screenshots/Insta_Talk_137_Scrsht-12-07-2026_02_19_PM.png)
-
-### Screenshot 138
-![Screenshot 138](outputs/screenshots/Discovery_Engine_138_Scrsht-12-08-2026_03_08_PM.png)
+![Screenshot 135](outputs/screenshots/Risks_Limitations_135_Scrsht-12-10-2026_12_00_PM.png)
 
