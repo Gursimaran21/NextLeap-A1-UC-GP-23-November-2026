@@ -2378,11 +2378,17 @@ def _styled_feedback_xlsx_bytes(df: pd.DataFrame) -> bytes:
     cell_fill = PatternFill(fill_type="solid", fgColor="EBDFF0")
     data_font = Font(color="500C6B")
     header_font = Font(color="500C6B", bold=True)
+    serial_font = Font(color="500C6B", bold=True)
     for row in sheet.iter_rows():
         for cell in row:
             cell.fill = cell_fill
             cell.border = table_border
-            cell.font = header_font if cell.row == 1 else data_font
+            if cell.row == 1:
+                cell.font = header_font
+            elif cell.column == 1:
+                cell.font = serial_font
+            else:
+                cell.font = data_font
             cell.alignment = Alignment(vertical="center", wrap_text=True)
     for (cell,) in sheet.iter_rows(min_row=2, min_col=1, max_col=1):
         cell.alignment = Alignment(horizontal="center", vertical="center")
