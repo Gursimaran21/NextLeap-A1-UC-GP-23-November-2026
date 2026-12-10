@@ -154,408 +154,183 @@ python -m scripts.qa_check
 
 Screenshots 1-135 from `outputs/screenshots`.
 
-### Screenshot 1
-![Screenshot 1](outputs/screenshots/Urban_Company_1_Scrsht-12-06-2026_08_53_AM.png)
-
-### Screenshot 2
-![Screenshot 2](outputs/screenshots/Urban_Company_Competitors_2_Scrsht-12-06-2026_08_57_AM.png)
-
-### Screenshot 3
-![Screenshot 3](outputs/screenshots/About_Insta_Talk_Steps_3_Scrsht-12-06-2026_08_59_AM.png)
-
-### Screenshot 4
-![Screenshot 4](outputs/screenshots/Insta_Talk_4_Scrsht-12-06-2026_09_01_AM.png)
-
-### Screenshot 5
-![Screenshot 5](outputs/screenshots/Insta_Talk_5_Scrsht-12-06-2026_02_06_PM.png)
-
-### Screenshot 6
-![Screenshot 6](outputs/screenshots/Insta_Talk_6_Scrsht-12-06-2026_02_11_PM.png)
-
-### Screenshot 7
-![Screenshot 7](outputs/screenshots/Insta_Talk_7_Scrsht-12-06-2026_02_12_PM.png)
-
-### Screenshot 8
-![Screenshot 8](outputs/screenshots/Insta_Talk_8_Scrsht-12-06-2026_02_14_PM.png)
-
-### Screenshot 9
-![Screenshot 9](outputs/screenshots/Insta_Talk_9_Scrsht-12-06-2026_02_15_PM.png)
-
-### Screenshot 10
-![Screenshot 10](outputs/screenshots/Insta_Talk_10_Scrsht-12-06-2026_02_17_PM.png)
-
-### Screenshot 11
-![Screenshot 11](outputs/screenshots/Insta_Talk_11_Scrsht-12-06-2026_02_18_PM.png)
-
-### Screenshot 12
-![Screenshot 12](outputs/screenshots/Insta_Talk_12_Scrsht-12-06-2026_02_20_PM.png)
-
-### Screenshot 13
-![Screenshot 13](outputs/screenshots/Insta_Talk_13_Scrsht12-06-2026_02_21_PM.png)
-
-### Screenshot 14
-![Screenshot 14](outputs/screenshots/Insta_Talk_14_Scrsht-12-06-2026_02_22_PM.png)
-
-### Screenshot 15
-![Screenshot 15](outputs/screenshots/Insta_Talk_15_Scrsht-12-06-2026_02_23_PM.png)
-
-### Screenshot 16
-![Screenshot 16](outputs/screenshots/Insta_Talk_16_Scrsht-12-06-2026_02_26_PM.png)
-
-### Screenshot 17
-![Screenshot 17](outputs/screenshots/Insta_Talk_17_Scrsht-12-06-2026_02_28_PM.png)
-
-### Screenshot 18
-![Screenshot 18](outputs/screenshots/Insta_Talk_18_Scrsht-12-06-2026_02_29_PM.png)
-
-### Screenshot 19
-![Screenshot 19](outputs/screenshots/Insta_Talk_19_Scrsht-12-06-2026_02_31_PM.png)
-
-### Screenshot 20
-![Screenshot 20](outputs/screenshots/Insta_Talk_20_Scrsht-12-06-2026_02_32_PM.png)
-
-### Screenshot 21
-![Screenshot 21](outputs/screenshots/Insta_Talk_21_Scrsht-12-06-2026_02_35_PM.png)
-
-### Screenshot 22
-![Screenshot 22](outputs/screenshots/Insta_Talk_22_Scrsht-12-10-2026_11_30_AM.png)
-
-### Screenshot 23
-![Screenshot 23](outputs/screenshots/Insta_Talk_23_Scrsht-12-06-2026_02_37_PM.png)
-
-### Screenshot 24
-![Screenshot 24](outputs/screenshots/Insta_Talk_24_Scrsht-12-06-2026_02_39_PM.png)
-
-### Screenshot 25
-![Screenshot 25](outputs/screenshots/Insta_Talk_25_Scrsht-12-06-2026_02_40_PM.png)
-
-### Screenshot 26
-![Screenshot 26](outputs/screenshots/Insta_Talk_26_Scrsht-12-06-2026_02_43_PM.png)
-
-### Screenshot 27
-![Screenshot 27](outputs/screenshots/Insta_Talk_27_Scrsht-12-06-2026_02_45_PM.png)
-
-### Screenshot 28
-![Screenshot 28](outputs/screenshots/Insta_Talk_28_Scrsht-12-06-2026_02_47_PM.png)
-
-### Screenshot 29
-![Screenshot 29](outputs/screenshots/Insta_Talk_29_Scrsht-12-06-2026_02_48_PM.png)
-
-### Screenshot 30
-![Screenshot 30](outputs/screenshots/Insta_Talk_30_Scrsht12-06-2026_02_49_PM.png)
-
-### Screenshot 31
-![Screenshot 31](outputs/screenshots/Insta_Talk_31_Scrsht12-06-2026_02_50_PM.png)
-
-### Screenshot 32
-![Screenshot 32](outputs/screenshots/Insta_Talk_32_Scrsht-12-06-2026_02_52_PM.png)
-
-### Screenshot 33
-![Screenshot 33](outputs/screenshots/Insta_Talk_33_Scrsht-12-06-2026_02_54_PM.png)
-
-### Screenshot 34
-![Screenshot 34](outputs/screenshots/Insta_Talk_34_Scrsht-12-06-2026_02_55_PM.png)
-
-### Screenshot 35
-![Screenshot 35](outputs/screenshots/Insta_Talk_35_Scrsht-12-06-2026_02_57_PM.png)
-
-### Screenshot 36
-![Screenshot 36](outputs/screenshots/Insta_Talk_36_Scrsht-12-06-2026_02_58_PM.png)
-
-### Screenshot 37
-![Screenshot 37](outputs/screenshots/Insta_Talk_37_Scrsht-12-06-2026_02_59_PM.png)
-
-### Screenshot 38
-![Screenshot 38](outputs/screenshots/Insta_Talk_38_Scrsht-12-06-2026_03_01_PM.png)
-
-### Screenshot 39
-![Screenshot 39](outputs/screenshots/Insta_Talk_39_Scrsht-12-06-2026_03_02_PM.png)
-
-### Screenshot 40
-![Screenshot 40](outputs/screenshots/Insta_Talk_40_Scrsht-12-06-2026_03_04_PM.png)
-
-### Screenshot 41
-![Screenshot 41](outputs/screenshots/Insta_Talk_41_Scrsht-12-06-2026_03_06_PM.png)
-
-### Screenshot 42
-![Screenshot 42](outputs/screenshots/Insta_Talk_42_Scrsht-12-06-2026_03_07_PM.png)
-
-### Screenshot 43
-![Screenshot 43](outputs/screenshots/Insta_Talk_43_Scrsht-12-06-2026_03_09_PM.png)
-
-### Screenshot 44
-![Screenshot 44](outputs/screenshots/Insta_Talk_44_Scrsht-12-06-2026_03_10_PM.png)
-
-### Screenshot 45
-![Screenshot 45](outputs/screenshots/Insta_Talk_45_Scrsht-12-06-2026_03_11_PM.png)
-
-### Screenshot 46
-![Screenshot 46](outputs/screenshots/Insta_Talk_46_Scrsht-12-06-2026_03_12_PM.png)
-
-### Screenshot 47
-![Screenshot 47](outputs/screenshots/Insta_Talk_47_Scrsht-12-06-2026_03_14_PM.png)
-
-### Screenshot 48
-![Screenshot 48](outputs/screenshots/Insta_Talk_48_Scrsht-12-06-2026_03_15_PM.png)
-
-### Screenshot 49
-![Screenshot 49](outputs/screenshots/Insta_Talk_49_Scrsht-12-06-2026_03_17_PM.png)
-
-### Screenshot 50
-![Screenshot 50](outputs/screenshots/Insta_Talk_50_Scrsht-12-06-2026_03_19_PM.png)
-
-### Screenshot 51
-![Screenshot 51](outputs/screenshots/Insta_Talk_51_Scrsht-12-06-2026_03_20_PM.png)
-
-### Screenshot 52
-![Screenshot 52](outputs/screenshots/Insta_Talk_52_Scrsht-12-06-2026_03_23_PM.png)
-
-### Screenshot 53
-![Screenshot 53](outputs/screenshots/Insta_Talk_53_Scrsht-12-06-2026_03_24_PM.png)
-
-### Screenshot 54
-![Screenshot 54](outputs/screenshots/Insta_Talk_54_Scrsht-12-06-2026_03_26_PM.png)
-
-### Screenshot 55
-![Screenshot 55](outputs/screenshots/Insta_Talk_55_Scrsht-12-06-2026_03_29_PM.png)
-
-### Screenshot 56
-![Screenshot 56](outputs/screenshots/Insta_Talk_56_Scrsht-12-06-2026_03_30_PM.png)
-
-### Screenshot 57
-![Screenshot 57](outputs/screenshots/Insta_Talk_57_Scrsht-12-06-2026_03_34_PM.png)
-
-### Screenshot 58
-![Screenshot 58](outputs/screenshots/Insta_Talk_58_Scrsht-12-06-2026_03_33_PM.png)
-
-### Screenshot 59
-![Screenshot 59](outputs/screenshots/Insta_Talk_59_Scrsht-12-06-2026_03_37_PM.png)
-
-### Screenshot 60
-![Screenshot 60](outputs/screenshots/Insta_Talk_60_Scrsht-12-06-2026_03_39_PM.png)
-
-### Screenshot 61
-![Screenshot 61](outputs/screenshots/Discovery_Engine_61_Scrsht-12-08-2026_03_08_PM.png)
-
-### Screenshot 62
-![Screenshot 62](outputs/screenshots/Discovery_Engine_62_Scrsht-12-06-2026_03_42_PM.png)
-
-### Screenshot 63
-![Screenshot 63](outputs/screenshots/Discovery_Engine_63_Scrsht-12-06-2026_03_45_PM.png)
-
-### Screenshot 64
-![Screenshot 64](outputs/screenshots/Discovery_Engine_64_Scrsht-12-06-2026_03_50_PM.png)
-
-### Screenshot 65
-![Screenshot 65](outputs/screenshots/Discovery_Engine_65_Scrsht-12-06-2026_03_52_PM.png)
-
-### Screenshot 66
-![Screenshot 66](outputs/screenshots/Discovery_Engine_66_Scrsht-12-06-2026_03_54_PM.png)
-
-### Screenshot 67
-![Screenshot 67](outputs/screenshots/Discovery_Engine_67_Scrsht-12-06-2026_03_55_PM.png)
-
-### Screenshot 68
-![Screenshot 68](outputs/screenshots/Discovery_Engine_68_Scrsht-12-06-2026_04_04_PM.png)
-
-### Screenshot 69
-![Screenshot 69](outputs/screenshots/Discovery_Engine_69_Scrsht12-06-2026_04_05_PM.png)
-
-### Screenshot 70
-![Screenshot 70](outputs/screenshots/Discovery_Engine_70_Scrsht-12-06-2026_04_08_PM.png)
-
-### Screenshot 71
-![Screenshot 71](outputs/screenshots/Discovery_Engine_71_Scrsht-12-06-2026_04_11_PM.png)
-
-### Screenshot 72
-![Screenshot 72](outputs/screenshots/Discovery_Engine_72_Scrsht-12-06-2026_04_13_PM.png)
-
-### Screenshot 73
-![Screenshot 73](outputs/screenshots/Discovery_Engine_73_Scrsht-12-06-2026_04_16_PM.png)
-
-### Screenshot 74
-![Screenshot 74](outputs/screenshots/Discovery_Engine_74_Scrsht12-06-2026_04_17_PM.png)
-
-### Screenshot 75
-![Screenshot 75](outputs/screenshots/Discovery_Engine_75_Scrsht-12-06-2026_04_18_PM.png)
-
-### Screenshot 76
-![Screenshot 76](outputs/screenshots/Discovery_Engine_76_Scrsht-12-06-2026_04_19_PM.png)
-
-### Screenshot 77
-![Screenshot 77](outputs/screenshots/Discovery_Engine_77_Scrsht-12-06-2026_04_21_PM.png)
-
-### Screenshot 78
-![Screenshot 78](outputs/screenshots/Discovery_Engine_78_Scrsht-12-06-2026_04_22_PM.png)
-
-### Screenshot 79
-![Screenshot 79](outputs/screenshots/Discovery_Engine_79_Scrsht-12-06-2026_04_24_PM.png)
-
-### Screenshot 80
-![Screenshot 80](outputs/screenshots/Discovery_Engine_80_Scrsht-12-06-2026_04_25_PM.png)
-
-### Screenshot 81
-![Screenshot 81](outputs/screenshots/Discovery_Engine_81_Scrsht-12-06-2026_04_27_PM.png)
-
-### Screenshot 82
-![Screenshot 82](outputs/screenshots/Discovery_Engine_82_Scrsht-12-06-2026_04_28_PM.png)
-
-### Screenshot 83
-![Screenshot 83](outputs/screenshots/Discovery_Engine_83_Scrsht12-06-2026_04_31_PM.png)
-
-### Screenshot 84
-![Screenshot 84](outputs/screenshots/Discovery_Engine_84_Scrsht-12-06-2026_04_32_PM.png)
-
-### Screenshot 85
-![Screenshot 85](outputs/screenshots/Discovery_Engine_85_Scrsht-12-06-2026_04_33_PM.png)
-
-### Screenshot 86
-![Screenshot 86](outputs/screenshots/Discovery_Engine_86_Scrsht-12-06-2026_04_35_PM.png)
-
-### Screenshot 87
-![Screenshot 87](outputs/screenshots/Discovery_Engine_87_Scrsht-12-06-2026_04_36_PM.png)
-
-### Screenshot 88
-![Screenshot 88](outputs/screenshots/Discovery_Engine_88_Scrsht-12-06-2026_04_38_PM.png)
-
-### Screenshot 89
-![Screenshot 89](outputs/screenshots/Discovery_Engine_89_Scrsht-12-06-2026_04_39_PM.png)
-
-### Screenshot 90
-![Screenshot 90](outputs/screenshots/Discovery_Engine_90_Scrsht-12-06-2026_04_41_PM.png)
-
-### Screenshot 91
-![Screenshot 91](outputs/screenshots/Discovery_Engine_91_Scrsht-12-06-2026_04_43_PM.png)
-
-### Screenshot 92
-![Screenshot 92](outputs/screenshots/Discovery_Engine_92_Scrsht12-06-2026_04_44_PM.png)
-
-### Screenshot 93
-![Screenshot 93](outputs/screenshots/Discovery_Engine_93_Scrsht-12-06-2026_04_45_PM.png)
-
-### Screenshot 94
-![Screenshot 94](outputs/screenshots/Discovery_Engine_94_Scrsht-12-06-2026_04_47_PM.png)
-
-### Screenshot 95
-![Screenshot 95](outputs/screenshots/Discovery_Engine_95_Scrsht-12-10-2026_11_40_AM.png)
-
-### Screenshot 96
-![Screenshot 96](outputs/screenshots/Evidence_Log_96_Scrsht-12-06-2026_04_53_PM.png)
-
-### Screenshot 97
-![Screenshot 97](outputs/screenshots/Evidence_Log_97_Scrsht-12-06-2026_04_55_PM.png)
-
-### Screenshot 98
-![Screenshot 98](outputs/screenshots/Evidence_Log_98_Scrsht-12-06-2026_04_56_PM.png)
-
-### Screenshot 99
-![Screenshot 99](outputs/screenshots/Evidence_Log_99_Scrsht-12-06-2026_04_58_PM.png)
-
-### Screenshot 100
-![Screenshot 100](outputs/screenshots/Evidence_Log_100_Scrsht-12-06-2026_04_59_PM.png)
-
-### Screenshot 101
-![Screenshot 101](outputs/screenshots/Evidence_Log_101_Scrsht-12-06-2026_05_00_PM.png)
-
-### Screenshot 102
-![Screenshot 102](outputs/screenshots/Evidence_Log_102_Scrsht-12-06-2026_05_02_PM.png)
-
-### Screenshot 103
-![Screenshot 103](outputs/screenshots/Evidence_Log_103_Scrsht-12-06-2026_05_03_PM.png)
-
-### Screenshot 104
-![Screenshot 104](outputs/screenshots/Evidence_Log_104_Scrsht-12-06-2026_05_05_PM.png)
-
-### Screenshot 105
-![Screenshot 105](outputs/screenshots/Evidence_Log_105_Scrsht-12-06-2026_05_06_PM.png)
-
-### Screenshot 106
-![Screenshot 106](outputs/screenshots/Evidence_Log_106_Scrsht-12-06-2026_05_07_PM.png)
-
-### Screenshot 107
-![Screenshot 107](outputs/screenshots/Evidence_Log_107_Scrsht-12-06-2026_05_09_PM.png)
-
-### Screenshot 108
-![Screenshot 108](outputs/screenshots/Evidence_Log_108_Scrsht-12-06-2026_05_10_PM.png)
-
-### Screenshot 109
-![Screenshot 109](outputs/screenshots/Evidence_Log_109_Scrsht12-06-2026_05_12_PM.png)
-
-### Screenshot 110
-![Screenshot 110](outputs/screenshots/Evidence_Log_110_Scrsht12-06-2026_05_14_PM.png)
-
-### Screenshot 111
-![Screenshot 111](outputs/screenshots/Evidence_Log_111_Scrsht-12-06-2026_05_15_PM.png)
-
-### Screenshot 112
-![Screenshot 112](outputs/screenshots/Evidence_Log_112_Scrsht-12-06-2026_05_16_PM.png)
-
-### Screenshot 113
-![Screenshot 113](outputs/screenshots/Evidence_Log_113_Scrsht-12-06-2026_05_18_PM.png)
-
-### Screenshot 114
-![Screenshot 114](outputs/screenshots/Evidence_Log_114_Scrsht-12-06-2026_05_19_PM.png)
-
-### Screenshot 115
-![Screenshot 115](outputs/screenshots/Evidence_Log_115_Scrsht-12-06-2026_05_21_PM.png)
-
-### Screenshot 116
-![Screenshot 116](outputs/screenshots/Evidence_Log_116_Scrsht-12-06-2026_05_22_PM.png)
-
-### Screenshot 117
-![Screenshot 117](outputs/screenshots/Evidence_Log_117_Scrsht-12-06-2026_05_24_PM.png)
-
-### Screenshot 118
-![Screenshot 118](outputs/screenshots/Evidence_Log_118_Scrsht-12-06-2026_05_26_PM.png)
-
-### Screenshot 119
-![Screenshot 119](outputs/screenshots/Evidence_Log_119_Scrsht-12-06-2026_05_27_PM.png)
-
-### Screenshot 120
-![Screenshot 120](outputs/screenshots/User_Research_120_Scrsht-12-06-2026_06_06_PM.png)
-
-### Screenshot 121
-![Screenshot 121](outputs/screenshots/User_Research_121_Scrsht-12-06-2026_06_09_PM.png)
-
-### Screenshot 122
-![Screenshot 122](outputs/screenshots/User_Research_122_Scrsht-12-06-2026_06_11_PM.png)
-
-### Screenshot 123
-![Screenshot 123](outputs/screenshots/Problem_Definition_123_Scrsht-12-06-2026_06_13_PM.png)
-
-### Screenshot 124
-![Screenshot 124](outputs/screenshots/MVP_Testing_124_Scrsht-12-06-2026_06_15_PM.png)
-
-### Screenshot 125
-![Screenshot 125](outputs/screenshots/MVP_Testing_125_Scrsht-12-06-2026_06_18_PM.png)
-
-### Screenshot 126
-![Screenshot 126](outputs/screenshots/MVP_Testing_126_Scrsht-12-06-2026_06_20_PM.png)
-
-### Screenshot 127
-![Screenshot 127](outputs/screenshots/Success_Metrics_127_Scrsht-12-06-2026_06_22_PM.png)
-
-### Screenshot 128
-![Screenshot 128](outputs/screenshots/Metric_Breakdown_128_Scrsht.png)
-
-### Screenshot 129
-![Screenshot 129](outputs/screenshots/Metric_Breakdown_129_Scrsht.png)
-
-### Screenshot 130
-![Screenshot 130](outputs/screenshots/Metric_Breakdown_130_Scrsht.png)
-
-### Screenshot 131
-![Screenshot 131](outputs/screenshots/Metric_Breakdown_131_Scrsht.png)
-
-### Screenshot 132
-![Screenshot 132](outputs/screenshots/Metric_Breakdown_132_Scrsht.png)
-
-### Screenshot 133
-![Screenshot 133](outputs/screenshots/Risks_Limitations_133_Scrsht-12-10-2026_11_48_AM.png)
-
-### Screenshot 134
-![Screenshot 134](outputs/screenshots/Risks_Limitations_134_Scrsht-12-10-2026_11_50_AM.png)
-
-### Screenshot 135
-![Screenshot 135](outputs/screenshots/Risks_Limitations_135_Scrsht-12-10-2026_12_00_PM.png)
+| Screenshot 1 | Screenshot 2 | Screenshot 3 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Urban_Company_1_Scrsht-12-06-2026_08_53_AM.png"><img src="outputs/screenshots/Urban_Company_1_Scrsht-12-06-2026_08_53_AM.png" width="260" alt="Screenshot 1"></a> | <a href="outputs/screenshots/Urban_Company_Competitors_2_Scrsht-12-06-2026_08_57_AM.png"><img src="outputs/screenshots/Urban_Company_Competitors_2_Scrsht-12-06-2026_08_57_AM.png" width="260" alt="Screenshot 2"></a> | <a href="outputs/screenshots/About_Insta_Talk_Steps_3_Scrsht-12-06-2026_08_59_AM.png"><img src="outputs/screenshots/About_Insta_Talk_Steps_3_Scrsht-12-06-2026_08_59_AM.png" width="260" alt="Screenshot 3"></a> |
+
+| Screenshot 4 | Screenshot 5 | Screenshot 6 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_4_Scrsht-12-06-2026_09_01_AM.png"><img src="outputs/screenshots/Insta_Talk_4_Scrsht-12-06-2026_09_01_AM.png" width="260" alt="Screenshot 4"></a> | <a href="outputs/screenshots/Insta_Talk_5_Scrsht-12-06-2026_02_06_PM.png"><img src="outputs/screenshots/Insta_Talk_5_Scrsht-12-06-2026_02_06_PM.png" width="260" alt="Screenshot 5"></a> | <a href="outputs/screenshots/Insta_Talk_6_Scrsht-12-06-2026_02_11_PM.png"><img src="outputs/screenshots/Insta_Talk_6_Scrsht-12-06-2026_02_11_PM.png" width="260" alt="Screenshot 6"></a> |
+
+| Screenshot 7 | Screenshot 8 | Screenshot 9 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_7_Scrsht-12-06-2026_02_12_PM.png"><img src="outputs/screenshots/Insta_Talk_7_Scrsht-12-06-2026_02_12_PM.png" width="260" alt="Screenshot 7"></a> | <a href="outputs/screenshots/Insta_Talk_8_Scrsht-12-06-2026_02_14_PM.png"><img src="outputs/screenshots/Insta_Talk_8_Scrsht-12-06-2026_02_14_PM.png" width="260" alt="Screenshot 8"></a> | <a href="outputs/screenshots/Insta_Talk_9_Scrsht-12-06-2026_02_15_PM.png"><img src="outputs/screenshots/Insta_Talk_9_Scrsht-12-06-2026_02_15_PM.png" width="260" alt="Screenshot 9"></a> |
+
+| Screenshot 10 | Screenshot 11 | Screenshot 12 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_10_Scrsht-12-06-2026_02_17_PM.png"><img src="outputs/screenshots/Insta_Talk_10_Scrsht-12-06-2026_02_17_PM.png" width="260" alt="Screenshot 10"></a> | <a href="outputs/screenshots/Insta_Talk_11_Scrsht-12-06-2026_02_18_PM.png"><img src="outputs/screenshots/Insta_Talk_11_Scrsht-12-06-2026_02_18_PM.png" width="260" alt="Screenshot 11"></a> | <a href="outputs/screenshots/Insta_Talk_12_Scrsht-12-06-2026_02_20_PM.png"><img src="outputs/screenshots/Insta_Talk_12_Scrsht-12-06-2026_02_20_PM.png" width="260" alt="Screenshot 12"></a> |
+
+| Screenshot 13 | Screenshot 14 | Screenshot 15 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_13_Scrsht12-06-2026_02_21_PM.png"><img src="outputs/screenshots/Insta_Talk_13_Scrsht12-06-2026_02_21_PM.png" width="260" alt="Screenshot 13"></a> | <a href="outputs/screenshots/Insta_Talk_14_Scrsht-12-06-2026_02_22_PM.png"><img src="outputs/screenshots/Insta_Talk_14_Scrsht-12-06-2026_02_22_PM.png" width="260" alt="Screenshot 14"></a> | <a href="outputs/screenshots/Insta_Talk_15_Scrsht-12-06-2026_02_23_PM.png"><img src="outputs/screenshots/Insta_Talk_15_Scrsht-12-06-2026_02_23_PM.png" width="260" alt="Screenshot 15"></a> |
+
+| Screenshot 16 | Screenshot 17 | Screenshot 18 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_16_Scrsht-12-06-2026_02_26_PM.png"><img src="outputs/screenshots/Insta_Talk_16_Scrsht-12-06-2026_02_26_PM.png" width="260" alt="Screenshot 16"></a> | <a href="outputs/screenshots/Insta_Talk_17_Scrsht-12-06-2026_02_28_PM.png"><img src="outputs/screenshots/Insta_Talk_17_Scrsht-12-06-2026_02_28_PM.png" width="260" alt="Screenshot 17"></a> | <a href="outputs/screenshots/Insta_Talk_18_Scrsht-12-06-2026_02_29_PM.png"><img src="outputs/screenshots/Insta_Talk_18_Scrsht-12-06-2026_02_29_PM.png" width="260" alt="Screenshot 18"></a> |
+
+| Screenshot 19 | Screenshot 20 | Screenshot 21 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_19_Scrsht-12-06-2026_02_31_PM.png"><img src="outputs/screenshots/Insta_Talk_19_Scrsht-12-06-2026_02_31_PM.png" width="260" alt="Screenshot 19"></a> | <a href="outputs/screenshots/Insta_Talk_20_Scrsht-12-06-2026_02_32_PM.png"><img src="outputs/screenshots/Insta_Talk_20_Scrsht-12-06-2026_02_32_PM.png" width="260" alt="Screenshot 20"></a> | <a href="outputs/screenshots/Insta_Talk_21_Scrsht-12-06-2026_02_35_PM.png"><img src="outputs/screenshots/Insta_Talk_21_Scrsht-12-06-2026_02_35_PM.png" width="260" alt="Screenshot 21"></a> |
+
+| Screenshot 22 | Screenshot 23 | Screenshot 24 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_22_Scrsht-12-10-2026_11_30_AM.png"><img src="outputs/screenshots/Insta_Talk_22_Scrsht-12-10-2026_11_30_AM.png" width="260" alt="Screenshot 22"></a> | <a href="outputs/screenshots/Insta_Talk_23_Scrsht-12-06-2026_02_37_PM.png"><img src="outputs/screenshots/Insta_Talk_23_Scrsht-12-06-2026_02_37_PM.png" width="260" alt="Screenshot 23"></a> | <a href="outputs/screenshots/Insta_Talk_24_Scrsht-12-06-2026_02_39_PM.png"><img src="outputs/screenshots/Insta_Talk_24_Scrsht-12-06-2026_02_39_PM.png" width="260" alt="Screenshot 24"></a> |
+
+| Screenshot 25 | Screenshot 26 | Screenshot 27 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_25_Scrsht-12-06-2026_02_40_PM.png"><img src="outputs/screenshots/Insta_Talk_25_Scrsht-12-06-2026_02_40_PM.png" width="260" alt="Screenshot 25"></a> | <a href="outputs/screenshots/Insta_Talk_26_Scrsht-12-06-2026_02_43_PM.png"><img src="outputs/screenshots/Insta_Talk_26_Scrsht-12-06-2026_02_43_PM.png" width="260" alt="Screenshot 26"></a> | <a href="outputs/screenshots/Insta_Talk_27_Scrsht-12-06-2026_02_45_PM.png"><img src="outputs/screenshots/Insta_Talk_27_Scrsht-12-06-2026_02_45_PM.png" width="260" alt="Screenshot 27"></a> |
+
+| Screenshot 28 | Screenshot 29 | Screenshot 30 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_28_Scrsht-12-06-2026_02_47_PM.png"><img src="outputs/screenshots/Insta_Talk_28_Scrsht-12-06-2026_02_47_PM.png" width="260" alt="Screenshot 28"></a> | <a href="outputs/screenshots/Insta_Talk_29_Scrsht-12-06-2026_02_48_PM.png"><img src="outputs/screenshots/Insta_Talk_29_Scrsht-12-06-2026_02_48_PM.png" width="260" alt="Screenshot 29"></a> | <a href="outputs/screenshots/Insta_Talk_30_Scrsht12-06-2026_02_49_PM.png"><img src="outputs/screenshots/Insta_Talk_30_Scrsht12-06-2026_02_49_PM.png" width="260" alt="Screenshot 30"></a> |
+
+| Screenshot 31 | Screenshot 32 | Screenshot 33 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_31_Scrsht12-06-2026_02_50_PM.png"><img src="outputs/screenshots/Insta_Talk_31_Scrsht12-06-2026_02_50_PM.png" width="260" alt="Screenshot 31"></a> | <a href="outputs/screenshots/Insta_Talk_32_Scrsht-12-06-2026_02_52_PM.png"><img src="outputs/screenshots/Insta_Talk_32_Scrsht-12-06-2026_02_52_PM.png" width="260" alt="Screenshot 32"></a> | <a href="outputs/screenshots/Insta_Talk_33_Scrsht-12-06-2026_02_54_PM.png"><img src="outputs/screenshots/Insta_Talk_33_Scrsht-12-06-2026_02_54_PM.png" width="260" alt="Screenshot 33"></a> |
+
+| Screenshot 34 | Screenshot 35 | Screenshot 36 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_34_Scrsht-12-06-2026_02_55_PM.png"><img src="outputs/screenshots/Insta_Talk_34_Scrsht-12-06-2026_02_55_PM.png" width="260" alt="Screenshot 34"></a> | <a href="outputs/screenshots/Insta_Talk_35_Scrsht-12-06-2026_02_57_PM.png"><img src="outputs/screenshots/Insta_Talk_35_Scrsht-12-06-2026_02_57_PM.png" width="260" alt="Screenshot 35"></a> | <a href="outputs/screenshots/Insta_Talk_36_Scrsht-12-06-2026_02_58_PM.png"><img src="outputs/screenshots/Insta_Talk_36_Scrsht-12-06-2026_02_58_PM.png" width="260" alt="Screenshot 36"></a> |
+
+| Screenshot 37 | Screenshot 38 | Screenshot 39 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_37_Scrsht-12-06-2026_02_59_PM.png"><img src="outputs/screenshots/Insta_Talk_37_Scrsht-12-06-2026_02_59_PM.png" width="260" alt="Screenshot 37"></a> | <a href="outputs/screenshots/Insta_Talk_38_Scrsht-12-06-2026_03_01_PM.png"><img src="outputs/screenshots/Insta_Talk_38_Scrsht-12-06-2026_03_01_PM.png" width="260" alt="Screenshot 38"></a> | <a href="outputs/screenshots/Insta_Talk_39_Scrsht-12-06-2026_03_02_PM.png"><img src="outputs/screenshots/Insta_Talk_39_Scrsht-12-06-2026_03_02_PM.png" width="260" alt="Screenshot 39"></a> |
+
+| Screenshot 40 | Screenshot 41 | Screenshot 42 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_40_Scrsht-12-06-2026_03_04_PM.png"><img src="outputs/screenshots/Insta_Talk_40_Scrsht-12-06-2026_03_04_PM.png" width="260" alt="Screenshot 40"></a> | <a href="outputs/screenshots/Insta_Talk_41_Scrsht-12-06-2026_03_06_PM.png"><img src="outputs/screenshots/Insta_Talk_41_Scrsht-12-06-2026_03_06_PM.png" width="260" alt="Screenshot 41"></a> | <a href="outputs/screenshots/Insta_Talk_42_Scrsht-12-06-2026_03_07_PM.png"><img src="outputs/screenshots/Insta_Talk_42_Scrsht-12-06-2026_03_07_PM.png" width="260" alt="Screenshot 42"></a> |
+
+| Screenshot 43 | Screenshot 44 | Screenshot 45 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_43_Scrsht-12-06-2026_03_09_PM.png"><img src="outputs/screenshots/Insta_Talk_43_Scrsht-12-06-2026_03_09_PM.png" width="260" alt="Screenshot 43"></a> | <a href="outputs/screenshots/Insta_Talk_44_Scrsht-12-06-2026_03_10_PM.png"><img src="outputs/screenshots/Insta_Talk_44_Scrsht-12-06-2026_03_10_PM.png" width="260" alt="Screenshot 44"></a> | <a href="outputs/screenshots/Insta_Talk_45_Scrsht-12-06-2026_03_11_PM.png"><img src="outputs/screenshots/Insta_Talk_45_Scrsht-12-06-2026_03_11_PM.png" width="260" alt="Screenshot 45"></a> |
+
+| Screenshot 46 | Screenshot 47 | Screenshot 48 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_46_Scrsht-12-06-2026_03_12_PM.png"><img src="outputs/screenshots/Insta_Talk_46_Scrsht-12-06-2026_03_12_PM.png" width="260" alt="Screenshot 46"></a> | <a href="outputs/screenshots/Insta_Talk_47_Scrsht-12-06-2026_03_14_PM.png"><img src="outputs/screenshots/Insta_Talk_47_Scrsht-12-06-2026_03_14_PM.png" width="260" alt="Screenshot 47"></a> | <a href="outputs/screenshots/Insta_Talk_48_Scrsht-12-06-2026_03_15_PM.png"><img src="outputs/screenshots/Insta_Talk_48_Scrsht-12-06-2026_03_15_PM.png" width="260" alt="Screenshot 48"></a> |
+
+| Screenshot 49 | Screenshot 50 | Screenshot 51 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_49_Scrsht-12-06-2026_03_17_PM.png"><img src="outputs/screenshots/Insta_Talk_49_Scrsht-12-06-2026_03_17_PM.png" width="260" alt="Screenshot 49"></a> | <a href="outputs/screenshots/Insta_Talk_50_Scrsht-12-06-2026_03_19_PM.png"><img src="outputs/screenshots/Insta_Talk_50_Scrsht-12-06-2026_03_19_PM.png" width="260" alt="Screenshot 50"></a> | <a href="outputs/screenshots/Insta_Talk_51_Scrsht-12-06-2026_03_20_PM.png"><img src="outputs/screenshots/Insta_Talk_51_Scrsht-12-06-2026_03_20_PM.png" width="260" alt="Screenshot 51"></a> |
+
+| Screenshot 52 | Screenshot 53 | Screenshot 54 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_52_Scrsht-12-06-2026_03_23_PM.png"><img src="outputs/screenshots/Insta_Talk_52_Scrsht-12-06-2026_03_23_PM.png" width="260" alt="Screenshot 52"></a> | <a href="outputs/screenshots/Insta_Talk_53_Scrsht-12-06-2026_03_24_PM.png"><img src="outputs/screenshots/Insta_Talk_53_Scrsht-12-06-2026_03_24_PM.png" width="260" alt="Screenshot 53"></a> | <a href="outputs/screenshots/Insta_Talk_54_Scrsht-12-06-2026_03_26_PM.png"><img src="outputs/screenshots/Insta_Talk_54_Scrsht-12-06-2026_03_26_PM.png" width="260" alt="Screenshot 54"></a> |
+
+| Screenshot 55 | Screenshot 56 | Screenshot 57 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_55_Scrsht-12-06-2026_03_29_PM.png"><img src="outputs/screenshots/Insta_Talk_55_Scrsht-12-06-2026_03_29_PM.png" width="260" alt="Screenshot 55"></a> | <a href="outputs/screenshots/Insta_Talk_56_Scrsht-12-06-2026_03_30_PM.png"><img src="outputs/screenshots/Insta_Talk_56_Scrsht-12-06-2026_03_30_PM.png" width="260" alt="Screenshot 56"></a> | <a href="outputs/screenshots/Insta_Talk_57_Scrsht-12-06-2026_03_34_PM.png"><img src="outputs/screenshots/Insta_Talk_57_Scrsht-12-06-2026_03_34_PM.png" width="260" alt="Screenshot 57"></a> |
+
+| Screenshot 58 | Screenshot 59 | Screenshot 60 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Insta_Talk_58_Scrsht-12-06-2026_03_33_PM.png"><img src="outputs/screenshots/Insta_Talk_58_Scrsht-12-06-2026_03_33_PM.png" width="260" alt="Screenshot 58"></a> | <a href="outputs/screenshots/Insta_Talk_59_Scrsht-12-06-2026_03_37_PM.png"><img src="outputs/screenshots/Insta_Talk_59_Scrsht-12-06-2026_03_37_PM.png" width="260" alt="Screenshot 59"></a> | <a href="outputs/screenshots/Insta_Talk_60_Scrsht-12-06-2026_03_39_PM.png"><img src="outputs/screenshots/Insta_Talk_60_Scrsht-12-06-2026_03_39_PM.png" width="260" alt="Screenshot 60"></a> |
+
+| Screenshot 61 | Screenshot 62 | Screenshot 63 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_61_Scrsht-12-08-2026_03_08_PM.png"><img src="outputs/screenshots/Discovery_Engine_61_Scrsht-12-08-2026_03_08_PM.png" width="260" alt="Screenshot 61"></a> | <a href="outputs/screenshots/Discovery_Engine_62_Scrsht-12-06-2026_03_42_PM.png"><img src="outputs/screenshots/Discovery_Engine_62_Scrsht-12-06-2026_03_42_PM.png" width="260" alt="Screenshot 62"></a> | <a href="outputs/screenshots/Discovery_Engine_63_Scrsht-12-06-2026_03_45_PM.png"><img src="outputs/screenshots/Discovery_Engine_63_Scrsht-12-06-2026_03_45_PM.png" width="260" alt="Screenshot 63"></a> |
+
+| Screenshot 64 | Screenshot 65 | Screenshot 66 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_64_Scrsht-12-06-2026_03_50_PM.png"><img src="outputs/screenshots/Discovery_Engine_64_Scrsht-12-06-2026_03_50_PM.png" width="260" alt="Screenshot 64"></a> | <a href="outputs/screenshots/Discovery_Engine_65_Scrsht-12-06-2026_03_52_PM.png"><img src="outputs/screenshots/Discovery_Engine_65_Scrsht-12-06-2026_03_52_PM.png" width="260" alt="Screenshot 65"></a> | <a href="outputs/screenshots/Discovery_Engine_66_Scrsht-12-06-2026_03_54_PM.png"><img src="outputs/screenshots/Discovery_Engine_66_Scrsht-12-06-2026_03_54_PM.png" width="260" alt="Screenshot 66"></a> |
+
+| Screenshot 67 | Screenshot 68 | Screenshot 69 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_67_Scrsht-12-06-2026_03_55_PM.png"><img src="outputs/screenshots/Discovery_Engine_67_Scrsht-12-06-2026_03_55_PM.png" width="260" alt="Screenshot 67"></a> | <a href="outputs/screenshots/Discovery_Engine_68_Scrsht-12-06-2026_04_04_PM.png"><img src="outputs/screenshots/Discovery_Engine_68_Scrsht-12-06-2026_04_04_PM.png" width="260" alt="Screenshot 68"></a> | <a href="outputs/screenshots/Discovery_Engine_69_Scrsht12-06-2026_04_05_PM.png"><img src="outputs/screenshots/Discovery_Engine_69_Scrsht12-06-2026_04_05_PM.png" width="260" alt="Screenshot 69"></a> |
+
+| Screenshot 70 | Screenshot 71 | Screenshot 72 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_70_Scrsht-12-06-2026_04_08_PM.png"><img src="outputs/screenshots/Discovery_Engine_70_Scrsht-12-06-2026_04_08_PM.png" width="260" alt="Screenshot 70"></a> | <a href="outputs/screenshots/Discovery_Engine_71_Scrsht-12-06-2026_04_11_PM.png"><img src="outputs/screenshots/Discovery_Engine_71_Scrsht-12-06-2026_04_11_PM.png" width="260" alt="Screenshot 71"></a> | <a href="outputs/screenshots/Discovery_Engine_72_Scrsht-12-06-2026_04_13_PM.png"><img src="outputs/screenshots/Discovery_Engine_72_Scrsht-12-06-2026_04_13_PM.png" width="260" alt="Screenshot 72"></a> |
+
+| Screenshot 73 | Screenshot 74 | Screenshot 75 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_73_Scrsht-12-06-2026_04_16_PM.png"><img src="outputs/screenshots/Discovery_Engine_73_Scrsht-12-06-2026_04_16_PM.png" width="260" alt="Screenshot 73"></a> | <a href="outputs/screenshots/Discovery_Engine_74_Scrsht12-06-2026_04_17_PM.png"><img src="outputs/screenshots/Discovery_Engine_74_Scrsht12-06-2026_04_17_PM.png" width="260" alt="Screenshot 74"></a> | <a href="outputs/screenshots/Discovery_Engine_75_Scrsht-12-06-2026_04_18_PM.png"><img src="outputs/screenshots/Discovery_Engine_75_Scrsht-12-06-2026_04_18_PM.png" width="260" alt="Screenshot 75"></a> |
+
+| Screenshot 76 | Screenshot 77 | Screenshot 78 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_76_Scrsht-12-06-2026_04_19_PM.png"><img src="outputs/screenshots/Discovery_Engine_76_Scrsht-12-06-2026_04_19_PM.png" width="260" alt="Screenshot 76"></a> | <a href="outputs/screenshots/Discovery_Engine_77_Scrsht-12-06-2026_04_21_PM.png"><img src="outputs/screenshots/Discovery_Engine_77_Scrsht-12-06-2026_04_21_PM.png" width="260" alt="Screenshot 77"></a> | <a href="outputs/screenshots/Discovery_Engine_78_Scrsht-12-06-2026_04_22_PM.png"><img src="outputs/screenshots/Discovery_Engine_78_Scrsht-12-06-2026_04_22_PM.png" width="260" alt="Screenshot 78"></a> |
+
+| Screenshot 79 | Screenshot 80 | Screenshot 81 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_79_Scrsht-12-06-2026_04_24_PM.png"><img src="outputs/screenshots/Discovery_Engine_79_Scrsht-12-06-2026_04_24_PM.png" width="260" alt="Screenshot 79"></a> | <a href="outputs/screenshots/Discovery_Engine_80_Scrsht-12-06-2026_04_25_PM.png"><img src="outputs/screenshots/Discovery_Engine_80_Scrsht-12-06-2026_04_25_PM.png" width="260" alt="Screenshot 80"></a> | <a href="outputs/screenshots/Discovery_Engine_81_Scrsht-12-06-2026_04_27_PM.png"><img src="outputs/screenshots/Discovery_Engine_81_Scrsht-12-06-2026_04_27_PM.png" width="260" alt="Screenshot 81"></a> |
+
+| Screenshot 82 | Screenshot 83 | Screenshot 84 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_82_Scrsht-12-06-2026_04_28_PM.png"><img src="outputs/screenshots/Discovery_Engine_82_Scrsht-12-06-2026_04_28_PM.png" width="260" alt="Screenshot 82"></a> | <a href="outputs/screenshots/Discovery_Engine_83_Scrsht12-06-2026_04_31_PM.png"><img src="outputs/screenshots/Discovery_Engine_83_Scrsht12-06-2026_04_31_PM.png" width="260" alt="Screenshot 83"></a> | <a href="outputs/screenshots/Discovery_Engine_84_Scrsht-12-06-2026_04_32_PM.png"><img src="outputs/screenshots/Discovery_Engine_84_Scrsht-12-06-2026_04_32_PM.png" width="260" alt="Screenshot 84"></a> |
+
+| Screenshot 85 | Screenshot 86 | Screenshot 87 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_85_Scrsht-12-06-2026_04_33_PM.png"><img src="outputs/screenshots/Discovery_Engine_85_Scrsht-12-06-2026_04_33_PM.png" width="260" alt="Screenshot 85"></a> | <a href="outputs/screenshots/Discovery_Engine_86_Scrsht-12-06-2026_04_35_PM.png"><img src="outputs/screenshots/Discovery_Engine_86_Scrsht-12-06-2026_04_35_PM.png" width="260" alt="Screenshot 86"></a> | <a href="outputs/screenshots/Discovery_Engine_87_Scrsht-12-06-2026_04_36_PM.png"><img src="outputs/screenshots/Discovery_Engine_87_Scrsht-12-06-2026_04_36_PM.png" width="260" alt="Screenshot 87"></a> |
+
+| Screenshot 88 | Screenshot 89 | Screenshot 90 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_88_Scrsht-12-06-2026_04_38_PM.png"><img src="outputs/screenshots/Discovery_Engine_88_Scrsht-12-06-2026_04_38_PM.png" width="260" alt="Screenshot 88"></a> | <a href="outputs/screenshots/Discovery_Engine_89_Scrsht-12-06-2026_04_39_PM.png"><img src="outputs/screenshots/Discovery_Engine_89_Scrsht-12-06-2026_04_39_PM.png" width="260" alt="Screenshot 89"></a> | <a href="outputs/screenshots/Discovery_Engine_90_Scrsht-12-06-2026_04_41_PM.png"><img src="outputs/screenshots/Discovery_Engine_90_Scrsht-12-06-2026_04_41_PM.png" width="260" alt="Screenshot 90"></a> |
+
+| Screenshot 91 | Screenshot 92 | Screenshot 93 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_91_Scrsht-12-06-2026_04_43_PM.png"><img src="outputs/screenshots/Discovery_Engine_91_Scrsht-12-06-2026_04_43_PM.png" width="260" alt="Screenshot 91"></a> | <a href="outputs/screenshots/Discovery_Engine_92_Scrsht12-06-2026_04_44_PM.png"><img src="outputs/screenshots/Discovery_Engine_92_Scrsht12-06-2026_04_44_PM.png" width="260" alt="Screenshot 92"></a> | <a href="outputs/screenshots/Discovery_Engine_93_Scrsht-12-06-2026_04_45_PM.png"><img src="outputs/screenshots/Discovery_Engine_93_Scrsht-12-06-2026_04_45_PM.png" width="260" alt="Screenshot 93"></a> |
+
+| Screenshot 94 | Screenshot 95 | Screenshot 96 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Discovery_Engine_94_Scrsht-12-06-2026_04_47_PM.png"><img src="outputs/screenshots/Discovery_Engine_94_Scrsht-12-06-2026_04_47_PM.png" width="260" alt="Screenshot 94"></a> | <a href="outputs/screenshots/Discovery_Engine_95_Scrsht-12-10-2026_11_40_AM.png"><img src="outputs/screenshots/Discovery_Engine_95_Scrsht-12-10-2026_11_40_AM.png" width="260" alt="Screenshot 95"></a> | <a href="outputs/screenshots/Evidence_Log_96_Scrsht-12-06-2026_04_53_PM.png"><img src="outputs/screenshots/Evidence_Log_96_Scrsht-12-06-2026_04_53_PM.png" width="260" alt="Screenshot 96"></a> |
+
+| Screenshot 97 | Screenshot 98 | Screenshot 99 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_97_Scrsht-12-06-2026_04_55_PM.png"><img src="outputs/screenshots/Evidence_Log_97_Scrsht-12-06-2026_04_55_PM.png" width="260" alt="Screenshot 97"></a> | <a href="outputs/screenshots/Evidence_Log_98_Scrsht-12-06-2026_04_56_PM.png"><img src="outputs/screenshots/Evidence_Log_98_Scrsht-12-06-2026_04_56_PM.png" width="260" alt="Screenshot 98"></a> | <a href="outputs/screenshots/Evidence_Log_99_Scrsht-12-06-2026_04_58_PM.png"><img src="outputs/screenshots/Evidence_Log_99_Scrsht-12-06-2026_04_58_PM.png" width="260" alt="Screenshot 99"></a> |
+
+| Screenshot 100 | Screenshot 101 | Screenshot 102 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_100_Scrsht-12-06-2026_04_59_PM.png"><img src="outputs/screenshots/Evidence_Log_100_Scrsht-12-06-2026_04_59_PM.png" width="260" alt="Screenshot 100"></a> | <a href="outputs/screenshots/Evidence_Log_101_Scrsht-12-06-2026_05_00_PM.png"><img src="outputs/screenshots/Evidence_Log_101_Scrsht-12-06-2026_05_00_PM.png" width="260" alt="Screenshot 101"></a> | <a href="outputs/screenshots/Evidence_Log_102_Scrsht-12-06-2026_05_02_PM.png"><img src="outputs/screenshots/Evidence_Log_102_Scrsht-12-06-2026_05_02_PM.png" width="260" alt="Screenshot 102"></a> |
+
+| Screenshot 103 | Screenshot 104 | Screenshot 105 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_103_Scrsht-12-06-2026_05_03_PM.png"><img src="outputs/screenshots/Evidence_Log_103_Scrsht-12-06-2026_05_03_PM.png" width="260" alt="Screenshot 103"></a> | <a href="outputs/screenshots/Evidence_Log_104_Scrsht-12-06-2026_05_05_PM.png"><img src="outputs/screenshots/Evidence_Log_104_Scrsht-12-06-2026_05_05_PM.png" width="260" alt="Screenshot 104"></a> | <a href="outputs/screenshots/Evidence_Log_105_Scrsht-12-06-2026_05_06_PM.png"><img src="outputs/screenshots/Evidence_Log_105_Scrsht-12-06-2026_05_06_PM.png" width="260" alt="Screenshot 105"></a> |
+
+| Screenshot 106 | Screenshot 107 | Screenshot 108 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_106_Scrsht-12-06-2026_05_07_PM.png"><img src="outputs/screenshots/Evidence_Log_106_Scrsht-12-06-2026_05_07_PM.png" width="260" alt="Screenshot 106"></a> | <a href="outputs/screenshots/Evidence_Log_107_Scrsht-12-06-2026_05_09_PM.png"><img src="outputs/screenshots/Evidence_Log_107_Scrsht-12-06-2026_05_09_PM.png" width="260" alt="Screenshot 107"></a> | <a href="outputs/screenshots/Evidence_Log_108_Scrsht-12-06-2026_05_10_PM.png"><img src="outputs/screenshots/Evidence_Log_108_Scrsht-12-06-2026_05_10_PM.png" width="260" alt="Screenshot 108"></a> |
+
+| Screenshot 109 | Screenshot 110 | Screenshot 111 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_109_Scrsht12-06-2026_05_12_PM.png"><img src="outputs/screenshots/Evidence_Log_109_Scrsht12-06-2026_05_12_PM.png" width="260" alt="Screenshot 109"></a> | <a href="outputs/screenshots/Evidence_Log_110_Scrsht12-06-2026_05_14_PM.png"><img src="outputs/screenshots/Evidence_Log_110_Scrsht12-06-2026_05_14_PM.png" width="260" alt="Screenshot 110"></a> | <a href="outputs/screenshots/Evidence_Log_111_Scrsht-12-06-2026_05_15_PM.png"><img src="outputs/screenshots/Evidence_Log_111_Scrsht-12-06-2026_05_15_PM.png" width="260" alt="Screenshot 111"></a> |
+
+| Screenshot 112 | Screenshot 113 | Screenshot 114 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_112_Scrsht-12-06-2026_05_16_PM.png"><img src="outputs/screenshots/Evidence_Log_112_Scrsht-12-06-2026_05_16_PM.png" width="260" alt="Screenshot 112"></a> | <a href="outputs/screenshots/Evidence_Log_113_Scrsht-12-06-2026_05_18_PM.png"><img src="outputs/screenshots/Evidence_Log_113_Scrsht-12-06-2026_05_18_PM.png" width="260" alt="Screenshot 113"></a> | <a href="outputs/screenshots/Evidence_Log_114_Scrsht-12-06-2026_05_19_PM.png"><img src="outputs/screenshots/Evidence_Log_114_Scrsht-12-06-2026_05_19_PM.png" width="260" alt="Screenshot 114"></a> |
+
+| Screenshot 115 | Screenshot 116 | Screenshot 117 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_115_Scrsht-12-06-2026_05_21_PM.png"><img src="outputs/screenshots/Evidence_Log_115_Scrsht-12-06-2026_05_21_PM.png" width="260" alt="Screenshot 115"></a> | <a href="outputs/screenshots/Evidence_Log_116_Scrsht-12-06-2026_05_22_PM.png"><img src="outputs/screenshots/Evidence_Log_116_Scrsht-12-06-2026_05_22_PM.png" width="260" alt="Screenshot 116"></a> | <a href="outputs/screenshots/Evidence_Log_117_Scrsht-12-06-2026_05_24_PM.png"><img src="outputs/screenshots/Evidence_Log_117_Scrsht-12-06-2026_05_24_PM.png" width="260" alt="Screenshot 117"></a> |
+
+| Screenshot 118 | Screenshot 119 | Screenshot 120 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Evidence_Log_118_Scrsht-12-06-2026_05_26_PM.png"><img src="outputs/screenshots/Evidence_Log_118_Scrsht-12-06-2026_05_26_PM.png" width="260" alt="Screenshot 118"></a> | <a href="outputs/screenshots/Evidence_Log_119_Scrsht-12-06-2026_05_27_PM.png"><img src="outputs/screenshots/Evidence_Log_119_Scrsht-12-06-2026_05_27_PM.png" width="260" alt="Screenshot 119"></a> | <a href="outputs/screenshots/User_Research_120_Scrsht-12-06-2026_06_06_PM.png"><img src="outputs/screenshots/User_Research_120_Scrsht-12-06-2026_06_06_PM.png" width="260" alt="Screenshot 120"></a> |
+
+| Screenshot 121 | Screenshot 122 | Screenshot 123 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/User_Research_121_Scrsht-12-06-2026_06_09_PM.png"><img src="outputs/screenshots/User_Research_121_Scrsht-12-06-2026_06_09_PM.png" width="260" alt="Screenshot 121"></a> | <a href="outputs/screenshots/User_Research_122_Scrsht-12-06-2026_06_11_PM.png"><img src="outputs/screenshots/User_Research_122_Scrsht-12-06-2026_06_11_PM.png" width="260" alt="Screenshot 122"></a> | <a href="outputs/screenshots/Problem_Definition_123_Scrsht-12-06-2026_06_13_PM.png"><img src="outputs/screenshots/Problem_Definition_123_Scrsht-12-06-2026_06_13_PM.png" width="260" alt="Screenshot 123"></a> |
+
+| Screenshot 124 | Screenshot 125 | Screenshot 126 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/MVP_Testing_124_Scrsht-12-06-2026_06_15_PM.png"><img src="outputs/screenshots/MVP_Testing_124_Scrsht-12-06-2026_06_15_PM.png" width="260" alt="Screenshot 124"></a> | <a href="outputs/screenshots/MVP_Testing_125_Scrsht-12-06-2026_06_18_PM.png"><img src="outputs/screenshots/MVP_Testing_125_Scrsht-12-06-2026_06_18_PM.png" width="260" alt="Screenshot 125"></a> | <a href="outputs/screenshots/MVP_Testing_126_Scrsht-12-06-2026_06_20_PM.png"><img src="outputs/screenshots/MVP_Testing_126_Scrsht-12-06-2026_06_20_PM.png" width="260" alt="Screenshot 126"></a> |
+
+| Screenshot 127 | Screenshot 128 | Screenshot 129 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Success_Metrics_127_Scrsht-12-06-2026_06_22_PM.png"><img src="outputs/screenshots/Success_Metrics_127_Scrsht-12-06-2026_06_22_PM.png" width="260" alt="Screenshot 127"></a> | <a href="outputs/screenshots/Metric_Breakdown_128_Scrsht.png"><img src="outputs/screenshots/Metric_Breakdown_128_Scrsht.png" width="260" alt="Screenshot 128"></a> | <a href="outputs/screenshots/Metric_Breakdown_129_Scrsht.png"><img src="outputs/screenshots/Metric_Breakdown_129_Scrsht.png" width="260" alt="Screenshot 129"></a> |
+
+| Screenshot 130 | Screenshot 131 | Screenshot 132 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Metric_Breakdown_130_Scrsht.png"><img src="outputs/screenshots/Metric_Breakdown_130_Scrsht.png" width="260" alt="Screenshot 130"></a> | <a href="outputs/screenshots/Metric_Breakdown_131_Scrsht.png"><img src="outputs/screenshots/Metric_Breakdown_131_Scrsht.png" width="260" alt="Screenshot 131"></a> | <a href="outputs/screenshots/Metric_Breakdown_132_Scrsht.png"><img src="outputs/screenshots/Metric_Breakdown_132_Scrsht.png" width="260" alt="Screenshot 132"></a> |
+
+| Screenshot 133 | Screenshot 134 | Screenshot 135 |
+| --- | --- | --- |
+| <a href="outputs/screenshots/Risks_Limitations_133_Scrsht-12-10-2026_11_48_AM.png"><img src="outputs/screenshots/Risks_Limitations_133_Scrsht-12-10-2026_11_48_AM.png" width="260" alt="Screenshot 133"></a> | <a href="outputs/screenshots/Risks_Limitations_134_Scrsht-12-10-2026_11_50_AM.png"><img src="outputs/screenshots/Risks_Limitations_134_Scrsht-12-10-2026_11_50_AM.png" width="260" alt="Screenshot 134"></a> | <a href="outputs/screenshots/Risks_Limitations_135_Scrsht-12-10-2026_12_00_PM.png"><img src="outputs/screenshots/Risks_Limitations_135_Scrsht-12-10-2026_12_00_PM.png" width="260" alt="Screenshot 135"></a> |
 
