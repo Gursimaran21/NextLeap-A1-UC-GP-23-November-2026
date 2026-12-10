@@ -10,39 +10,8 @@ from pathlib import Path
 
 
 def _register_pdf_fonts() -> tuple[str, str]:
-    """Register a Windows TTF font for stable glyph rendering across viewers."""
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.lib.fonts import addMapping
-
-    regular_name = "Helvetica"
-    bold_name = "Helvetica-Bold"
-    candidates = [
-        ("AppSans", r"C:\Windows\Fonts\tahoma.ttf", r"C:\Windows\Fonts\tahomabd.ttf"),
-        ("AppSans", r"C:\Windows\Fonts\calibri.ttf", r"C:\Windows\Fonts\calibrib.ttf"),
-        ("AppSans", r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\arialbd.ttf"),
-        ("AppSans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-    ]
-    for family, regular_path, bold_path in candidates:
-        try:
-            if Path(regular_path).exists():
-                if family not in pdfmetrics.getRegisteredFontNames():
-                    pdfmetrics.registerFont(TTFont(family, regular_path))
-                regular_name = family
-                bold_family = family
-                if Path(bold_path).exists():
-                    bold_family = f"{family}-Bold"
-                    if bold_family not in pdfmetrics.getRegisteredFontNames():
-                        pdfmetrics.registerFont(TTFont(bold_family, bold_path))
-                bold_name = bold_family
-                addMapping(family, 0, 0, regular_name)
-                addMapping(family, 1, 0, bold_name)
-                addMapping(family, 0, 1, regular_name)
-                addMapping(family, 1, 1, bold_name)
-                break
-        except Exception:
-            continue
-    return regular_name, bold_name
+    """Use built-in PDF fonts for stable ASCII rendering across viewers."""
+    return "Helvetica", "Helvetica-Bold"
 
 
 def _build_md_story(md_text: str):
