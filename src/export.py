@@ -65,12 +65,12 @@ def _build_md_story(md_text: str):
     accent_purple = colors.HexColor("#500C6B")
     dark = colors.HexColor("#12212B")
     if "BodySmall" not in styles:
-        styles.add(ParagraphStyle(name="BodySmall", parent=styles["Normal"], fontName=regular_font, fontSize=10, leading=13, splitLongWords=0, breakLongWords=0, wordWrap="LTR"))
+        styles.add(ParagraphStyle(name="BodySmall", parent=styles["Normal"], fontName=regular_font, fontSize=10, leading=13))
     else:
         styles["BodySmall"].fontName = regular_font
-        styles["BodySmall"].splitLongWords = 0
+        styles["BodySmall"].splitLongWords = 1
         styles["BodySmall"].breakLongWords = 0
-        styles["BodySmall"].wordWrap = "LTR"
+        styles["BodySmall"].wordWrap = None
     if "MdH1" not in styles:
         styles.add(ParagraphStyle(name="MdH1", parent=styles["Heading1"], fontName=bold_font, fontSize=16, leading=20, textColor=dark))
     else:
