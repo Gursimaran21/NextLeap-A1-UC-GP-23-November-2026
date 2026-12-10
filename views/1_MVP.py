@@ -2421,7 +2421,7 @@ def _personal_checklist_pdf_bytes(checklist: dict) -> bytes:
         "",
         "# Personal reflection checklist",
         "",
-        "Public prototype · No bookings · No account access · Public information only",
+        "Public prototype | No bookings | No account access | Public information only",
         "",
     ]
     open_topics = list(checklist.get("open_topics") or [])
@@ -2467,7 +2467,7 @@ def _continuity_summary_pdf_bytes(summary: dict) -> bytes:
         "",
         "# Continuity loop summary",
         "",
-        "Public prototype · No bookings · No account access · Public information only",
+        "Public prototype | No bookings | No account access | Public information only",
         "",
         "## 1. Completed service",
         str(summary.get("completed_service", "") or ""),
@@ -2530,7 +2530,7 @@ def _insta_talk_session_markdown() -> str:
         "",
         "# Insta Talk session",
         "",
-        "Public prototype · No bookings · No account access · Public information only",
+        "Public prototype | No bookings | No account access | Public information only",
         "",
     ]
     turns = 0
