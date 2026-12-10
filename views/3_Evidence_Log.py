@@ -109,7 +109,9 @@ def _build_xlsx(df: pd.DataFrame, sheet_title: str = "Data") -> bytes:
             cell.fill = fill
             cell.font = Font(bold=True, color="500C6B") if j in sno_cols else data_font
             cell.border = border
-            cell.alignment = Alignment(vertical="center", wrap_text=True)
+            col_name = str(df.columns[j - 1])
+            horizontal = "center" if (j in sno_cols or col_name == "Value") else "left"
+            cell.alignment = Alignment(horizontal=horizontal, vertical="center", wrap_text=True)
 
     for j, col in enumerate(df.columns, start=1):
         ws.column_dimensions[get_column_letter(j)].width = max(12, min(42, len(str(col)) + 6))
