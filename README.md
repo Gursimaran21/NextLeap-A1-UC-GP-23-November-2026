@@ -246,3 +246,6 @@ Screenshots 1-134 from `outputs/screenshots`.
 | --- | --- |
 | <a href="outputs/screenshots/Risks_Limitations_133_Scrsht-12-10-2026_11_50_AM.png"><img src="outputs/screenshots/Risks_Limitations_133_Scrsht-12-10-2026_11_50_AM.png" width="90" alt="Screenshot 133"></a> | <a href="outputs/screenshots/Risks_Limitations_134_Scrsht-12-10-2026_12_00_PM.png"><img src="outputs/screenshots/Risks_Limitations_134_Scrsht-12-10-2026_12_00_PM.png" width="90" alt="Screenshot 134"></a> |
 
+## Insta Talk Wireframe
+
+![Insta Talk Wireframe](outputs/screenshots/Insta_Talk_Wireframe.png)
