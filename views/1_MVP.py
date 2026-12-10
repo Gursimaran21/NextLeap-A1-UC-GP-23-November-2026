@@ -1603,7 +1603,7 @@ def _render_calendar(profile: dict) -> None:
             st.markdown(
                 '<div style="background:#E8F5E9; color:#1B5E20; border:1px solid #C8E6C9; '
                 'border-radius:8px; padding:6px 12px; font-size:14px; line-height:1.2; '
-                'width:max-content; max-width:100%; margin-top:6px;">Nothing added. You can return if that changes.</div>',
+                'width:max-content; max-width:100%; margin:12px 0 8px 4px;">Nothing added. You can return if that changes.</div>',
                 unsafe_allow_html=True,
             )
 
