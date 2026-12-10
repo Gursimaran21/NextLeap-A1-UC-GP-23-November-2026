@@ -731,49 +731,48 @@ def render() -> None:
     )
     # Cache the How-it-works PDF bytes in session_state so they are computed once
     # and not re-generated on every download-button click (which triggers a rerun).
-    if "how_it_works_pdf_bytes_v5" not in st.session_state:
-        how_it_works_md = "\n".join(
-            [
-                f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M')}",
-                "",
-                "# How your AI Discovery Engine works",
-                "The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.",
-                "",
-                "## What it does",
-                "src/engine.py builds and runs the discovery pipeline against the public corpus. It surfaces questions such as:",
-                "",
-                "- Which themes show up in public feedback?",
-                "- How strong is each theme?",
-                "- What return signals are present?",
-                "- What sentiment is attached?",
-                "- Where do bias or sampling limits appear?",
-                "- Which quotes are worth showcasing?",
-                "",
-                "The finished result is written to outputs/discovery_results.json and is used by the AI Evidence Log view.",
-                "",
-                "## Your AI Discovery Engine in Simple Steps",
-                "From public feedback to a grounded discovery report - in six simple steps.",
-                "",
-            ]
-            + [line for _, title, detail in HOW_IT_STEPS for line in [f"### {title}", detail]]
-            + [
-                "",
-                "## Inputs and outputs",
-                "**Inputs:** Public corpus rows with source + URL, plus an optional LLM key. The deterministic fallback always runs when no LLM key is available.",
-                "**Outputs:** The coded result is written to outputs/discovery_results.json and read by the AI Evidence Log view.",
-                "",
-                "## In plain terms",
-                "The AI Discovery Engine codes public feedback into fixed problem themes, return behaviour, sentiment and bias signals, then aggregates those codes into a discovery report. The local/default path is deterministic and keyword-grounded; the LLM is used when available with validation and fallback logic.",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "**From Urban Company,**",
-                "**Insta Talk**",
-            ]
-        )
-        st.session_state.how_it_works_pdf_bytes_v4 = export.md_to_pdf_bytes(how_it_works_md)
+    how_it_works_md = "\n".join(
+        [
+            f"Date and Time: {datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%d %B %Y, %H:%M IST')}",
+            "",
+            "# How your AI Discovery Engine works",
+            "The AI Discovery Engine from Urban Company forms part of the system that converts public feedback and corpus text into structured qualitative discovery insights, before writing those insights into the discovery output JSON.",
+            "",
+            "## What it does",
+            "src/engine.py builds and runs the discovery pipeline against the public corpus. It surfaces questions such as:",
+            "",
+            "- Which themes show up in public feedback?",
+            "- How strong is each theme?",
+            "- What return signals are present?",
+            "- What sentiment is attached?",
+            "- Where do bias or sampling limits appear?",
+            "- Which quotes are worth showcasing?",
+            "",
+            "The finished result is written to outputs/discovery_results.json and is used by the AI Evidence Log view.",
+            "",
+            "## Your AI Discovery Engine in Simple Steps",
+            "From public feedback to a grounded discovery report - in six simple steps.",
+            "",
+        ]
+        + [line for _, title, detail in HOW_IT_STEPS for line in [f"### {title}", detail]]
+        + [
+            "",
+            "## Inputs and outputs",
+            "**Inputs:** Public corpus rows with source + URL, plus an optional LLM key. The deterministic fallback always runs when no LLM key is available.",
+            "**Outputs:** The coded result is written to outputs/discovery_results.json and read by the AI Evidence Log view.",
+            "",
+            "## In plain terms",
+            "The AI Discovery Engine codes public feedback into fixed problem themes, return behaviour, sentiment and bias signals, then aggregates those codes into a discovery report. The local/default path is deterministic and keyword-grounded; the LLM is used when available with validation and fallback logic.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "**From Urban Company,**",
+            "**Insta Talk**",
+        ]
+    )
+    st.session_state.how_it_works_pdf_bytes = export.md_to_pdf_bytes(how_it_works_md)
 
     st.markdown(
         """
@@ -1784,7 +1783,7 @@ def render() -> None:
 
         works_downloaded = st.download_button(
             "Download Discovery works (PDF)",
-            data=st.session_state.how_it_works_pdf_bytes_v4,
+            data=st.session_state.how_it_works_pdf_bytes,
             file_name="discovery_how_it_works.pdf",
             mime="application/pdf",
             type="primary",
