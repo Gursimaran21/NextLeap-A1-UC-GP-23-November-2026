@@ -1290,22 +1290,14 @@ def _render_care_plan(care: dict, profile: dict, history: dict) -> None:
                     type="primary",
                     width="content",
                 )
-            no_need_clicked = False
             with none_col:
                 if st.button("No need right now", key="care_no_need", width="content"):
                     st.session_state.mvp_care_plan = None
                     st.session_state.mvp_review_cues = []
                     st.session_state.mvp_review_summary = ""
                     st.session_state.mvp_step2_ack = True
-                    no_need_clicked = True
-            with note_col:
-                if no_need_clicked:
-                    st.markdown(
-                        '<div style="background:#E8F5E9; color:#1B5E20; border:1px solid #C8E6C9; '
-                        'border-radius:8px; padding:6px 12px; font-size:14px; line-height:1.2; '
-                        'white-space:nowrap; width:max-content; max-width:100%;">Nothing added. You can return if that changes.</div>',
-                        unsafe_allow_html=True,
-                    )
+                    st.session_state.mvp_no_need_notice = True
+                    st.rerun()
             st.markdown(
                 """
                 <style>
@@ -1607,6 +1599,13 @@ def _render_calendar(profile: dict) -> None:
                 _render_care_plan(care, profile, history)
         else:
             _render_care_plan(care, profile, history)
+        if st.session_state.pop("mvp_no_need_notice", False):
+            st.markdown(
+                '<div style="background:#E8F5E9; color:#1B5E20; border:1px solid #C8E6C9; '
+                'border-radius:8px; padding:6px 12px; font-size:14px; line-height:1.2; '
+                'width:max-content; max-width:100%; margin-top:6px;">Nothing added. You can return if that changes.</div>',
+                unsafe_allow_html=True,
+            )
 
         if care and care.get("intake") and not care.get("intake_paused"):
             _leading_check(
